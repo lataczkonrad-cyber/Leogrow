@@ -22,7 +22,7 @@ function qbCleanName(n){return String(n||'').replace(/[<>"'`\\]/g,'').replace(/\
 /* quick match shows only a fun nickname, never a real name */
 const QB_ADJ=[['Swift','Szybki'],['Brave','Dzielny'],['Clever','Sprytny'],['Happy','Wesoły'],['Lucky','Szczęśliwy'],['Sunny','Słoneczny'],['Jolly','Radosny'],['Mighty','Potężny'],['Cosy','Przytulny'],['Bold','Śmiały'],['Calm','Spokojny'],['Bright','Bystry']];
 const QB_ANI=[['Lemur','Lemur'],['Panda','Panda'],['Otter','Wydra'],['Koala','Koala'],['Fox','Lis'],['Owl','Sowa'],['Tiger','Tygrys'],['Gecko','Gekon'],['Dolphin','Delfin'],['Falcon','Sokół']];
-function qbNick(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=QB_ADJ[h%QB_ADJ.length],b=QB_ANI[(h>>4)%QB_ANI.length];return a[0]+' '+b[0];}
+function qbNick(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=QB_ADJ[h%QB_ADJ.length],b=QB_ANI[(h>>>4)%QB_ANI.length];return a[0]+' '+b[0];}
 
 /* ---------- the network: Supabase Realtime, or BroadcastChannel on a file copy ---------- */
 function qbCloud(){return !!(typeof SUPA!=='undefined'&&SUPA&&SUPA.channel);}
@@ -179,7 +179,7 @@ function qbAsk(i){if(!QB.host)return;const q=QB.qs[i];if(!q){qbFinish();return;}
   QB.ans={};const d={i,n:QB.qs.length,kind:q.kind,q:q.q,em:q.em,opts:q.opts,ms:QB.set.sec*1000};
   if(QB.net)QB.net.send('q',d);qbShowQ(d);
   (QB._bt||[]).forEach(clearTimeout);QB._bt=[];
-  Object.values(QB.players).filter(p=>p.bot).forEach(p=>{const t=Math.round(d.ms*(.18+Math.random()*.55)),ok=Math.random()<p.acc;
+  Object.values(QB.players).filter(p=>p.bot).forEach(p=>{const t=Math.max(900,Math.round(d.ms*(.07+Math.random()*.25))),ok=Math.random()<p.acc;
     const k=ok?q.c:((q.c+1+Math.floor(Math.random()*(q.opts.length-1)))%q.opts.length);QB._bt.push(setTimeout(()=>qbGotAnswer(p.id,i,k,t),t));});
   clearTimeout(QB._t);QB._t=setTimeout(()=>qbClose(i),d.ms+700);}
 function qbGotAnswer(id,i,k,t){if(!QB.host||!QB.cur||QB.cur.i!==i||QB.phase!=='q'||!QB.players[id]||QB.ans[id])return;
@@ -348,6 +348,11 @@ function qbEndHtml(){const b=QB.board||[],rk=QB.place||qbRank(b,QB_ID),top=b.sli
 function qbHtml(){return QB.scr==='lobby'?qbLobbyHtml():QB.scr==='match'?qbMatchHtml():QB.scr==='play'?qbPlayHtml():QB.scr==='end'?qbEndHtml():qbHomeHtml();}
 
 /* ---------- drawing ---------- */
+/* every answer (and the word being asked) stays on one line: shrink the text until it fits (user 2026-11-28) */
+function qbFit(st){if(!st)return;requestAnimationFrame(()=>{st.querySelectorAll('.qb-opt b, .qb-q h2:not(.long)').forEach(el=>{
+  el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;const min=el.tagName==='H2'?16:11;
+  while(el.scrollWidth>el.clientWidth+1&&f>min){f-=.5;el.style.fontSize=f+'px';}});});}
+window.addEventListener('resize',()=>{if(VIEW.track==='battle')qbFit(document.getElementById('qbStage'));});
 function qbDraw(part){
   if(VIEW.track!=='battle'||activeLesson)return;
   const st=document.getElementById('qbStage');if(!st){renderCourse();return;}
@@ -356,7 +361,7 @@ function qbDraw(part){
   const live=QB.scr==='play'||QB.scr==='lobby'||QB.scr==='match';
   if(QB.scr==='home'){qbKeepName();}
   const same=QB._drawn===QB.scr;QB._drawn=QB.scr;
-  st.innerHTML=qbHtml();st.className='qb-stage scr-'+QB.scr+(same?' still':'');document.body.classList.toggle('qb-live',QB.scr==='play');
+  st.innerHTML=qbHtml();st.className='qb-stage scr-'+QB.scr+(same?' still':'');document.body.classList.toggle('qb-live',QB.scr==='play');qbFit(st);
   if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
   if(LANG==='pl'&&typeof applyLang==='function')applyLang(st);
   if(!live)return;}
@@ -378,6 +383,7 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
     if(VIEW.track==='battle'){document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
       if(QB.scr==='home')qbKeepName();
       QB._drawn=QB.scr;$('courseView').innerHTML=courseShell(testerBar()+`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 Home</a><span>›</span><b>⚔️ ${T2('Quiz battle','Bitwa quizowa')}</b></div><div id="qbStage" class="qb-stage scr-${QB.scr}">${qbHtml()}</div>`);
+      qbFit(document.getElementById('qbStage'));
       if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     document.body.classList.remove('qb-live');
