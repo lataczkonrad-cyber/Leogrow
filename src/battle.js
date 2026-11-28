@@ -371,6 +371,8 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
   if(p.length===6){QB.joinPin=p;q.delete('battle');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);VIEW={track:'battle',level:null};}}catch(e){}})();
 
 /* ---------- page, menu and home shortcut ---------- */
+function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('battle');return false;"><span class="qb-hc-ic">⚔️</span>
+  <span class="qb-hc-txt"><small>${T2('NEW · PLAY LIVE','NOWE · GRA NA ŻYWO')}</small><b>${T2('Quiz battle','Bitwa quizowa')}</b><em>${T2('Play a quiz against other learners, friends or Leo bots','Zagraj w quiz z innymi uczniami, znajomymi albo botami Leo')}</em></span><span class="qb-hc-go">›</span></a>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){
     if(VIEW.track==='battle'){document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
@@ -379,7 +381,12 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
       if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     document.body.classList.remove('qb-live');
-    _rc();};
+    _rc();
+    /* a clear "Quiz battle" card on the home page, right under the round shortcuts (user couldn't find the small tile) */
+    try{const main=document.querySelector('#courseView .course-main');
+      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
+        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
+        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);}}catch(e){console.warn('quiz battle card',e);}};
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>⚔️</span><b>${T2('Quiz battle','Bitwa quizowa')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;

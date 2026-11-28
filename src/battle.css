@@ -146,3 +146,15 @@
 body.qb-live .side-panels{display:none!important;}
 body.adult .qb-radar span{animation-duration:3s;}
 @media (prefers-reduced-motion: reduce){.qb-radar span,.qb-count,.qb-pl,.qb-result{animation:none!important;}}
+
+/* home card */
+.qb-homecard{display:flex;align-items:center;gap:14px;text-decoration:none;margin:0 0 18px;padding:14px 16px;border-radius:20px;
+  background:linear-gradient(135deg,#1c2670,#050a30);border:2px solid #ecb83a;box-shadow:0 5px 0 #c88a12;color:#fff;}
+.qb-homecard:active{transform:translateY(3px);box-shadow:0 2px 0 #c88a12;}
+.qb-hc-ic{font-size:38px;line-height:1;flex:0 0 auto;}
+.qb-hc-ic img{width:44px;height:44px;}
+.qb-hc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.qb-hc-txt small{color:#ffd873;font-weight:800;font-size:11.5px;letter-spacing:.5px;}
+.qb-hc-txt b{font-family:'Baloo 2',sans-serif;font-size:22px;line-height:1.1;color:#fff;}
+.qb-hc-txt em{font-style:normal;font-size:13.5px;color:#d8dcf5;line-height:1.3;}
+.qb-hc-go{font-size:30px;color:#ffd873;font-weight:800;flex:0 0 auto;}
