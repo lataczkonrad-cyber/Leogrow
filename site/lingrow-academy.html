@@ -2441,6 +2441,18 @@ body.lg-open{overflow:hidden}
 body.qb-live .side-panels{display:none!important;}
 body.adult .qb-radar span{animation-duration:3s;}
 @media (prefers-reduced-motion: reduce){.qb-radar span,.qb-count,.qb-pl,.qb-result{animation:none!important;}}
+
+/* home card */
+.qb-homecard{display:flex;align-items:center;gap:14px;text-decoration:none;margin:0 0 18px;padding:14px 16px;border-radius:20px;
+  background:linear-gradient(135deg,#1c2670,#050a30);border:2px solid #ecb83a;box-shadow:0 5px 0 #c88a12;color:#fff;}
+.qb-homecard:active{transform:translateY(3px);box-shadow:0 2px 0 #c88a12;}
+.qb-hc-ic{font-size:38px;line-height:1;flex:0 0 auto;}
+.qb-hc-ic img{width:44px;height:44px;}
+.qb-hc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.qb-hc-txt small{color:#ffd873;font-weight:800;font-size:11.5px;letter-spacing:.5px;}
+.qb-hc-txt b{font-family:'Baloo 2',sans-serif;font-size:22px;line-height:1.1;color:#fff;}
+.qb-hc-txt em{font-style:normal;font-size:13.5px;color:#d8dcf5;line-height:1.3;}
+.qb-hc-go{font-size:30px;color:#ffd873;font-weight:800;flex:0 0 auto;}
 /* ---------- Leogrow Business: calm, premium look (navy, ivory, a thin line of gold) ---------- */
 :root{--bz-ink:#14243d;--bz-navy:#1a2e4a;--bz-gold:#c9a84c;--bz-gold2:#e2c77a;--bz-paper:#fbfaf6;--bz-line:#e4ddcc;--bz-soft:#f3efe4;--bz-muted:#66748a;
   --bz-ok:#1e7a4f;--bz-okbg:#eaf5ef;--bz-no:#b83232;--bz-nobg:#fdf0f0;--bz-serif:'Fraunces',Georgia,'Times New Roman',serif;--bz-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;}
@@ -16618,6 +16630,8 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
   if(p.length===6){QB.joinPin=p;q.delete('battle');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);VIEW={track:'battle',level:null};}}catch(e){}})();
 
 /* ---------- page, menu and home shortcut ---------- */
+function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('battle');return false;"><span class="qb-hc-ic">⚔️</span>
+  <span class="qb-hc-txt"><small>${T2('NEW · PLAY LIVE','NOWE · GRA NA ŻYWO')}</small><b>${T2('Quiz battle','Bitwa quizowa')}</b><em>${T2('Play a quiz against other learners, friends or Leo bots','Zagraj w quiz z innymi uczniami, znajomymi albo botami Leo')}</em></span><span class="qb-hc-go">›</span></a>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){
     if(VIEW.track==='battle'){document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
@@ -16626,7 +16640,12 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
       if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     document.body.classList.remove('qb-live');
-    _rc();};
+    _rc();
+    /* a clear "Quiz battle" card on the home page, right under the round shortcuts (user couldn't find the small tile) */
+    try{const main=document.querySelector('#courseView .course-main');
+      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
+        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
+        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);}}catch(e){console.warn('quiz battle card',e);}};
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>⚔️</span><b>${T2('Quiz battle','Bitwa quizowa')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
