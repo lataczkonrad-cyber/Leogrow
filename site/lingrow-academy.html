@@ -2308,6 +2308,12 @@ body.lg-open{overflow:hidden}
   .course-layout .side-nav.snfit4 .sn-item b{line-height:1.05;}
   .course-layout .side-nav.snfit4 .sn-profile{display:none;}
 }
+/* equal right-column boxes: always some air between the text and the gold button (user asked 2026-11-30).
+   An invisible spacer sits just above the button and takes the free space (min 14px). */
+@media (min-width:1024px){
+  .side-panels.eqc>.fr-sp::after,.side-panels.eqc>.sp-prem-big::after{content:'';order:1;flex:1 0 14px;margin-top:0;}
+  .side-panels.eqc>.fr-sp>.sp-btn,.side-panels.eqc>.sp-prem-big>.sp-btn{order:2;margin-top:0!important;}
+}
 /* ===== Quiz battle ⚔️ (battle.js) ===== */
 .qb-stage{max-width:980px;margin:0 auto;}
 .qb-stage .panel{text-align:center;min-height:0;}
