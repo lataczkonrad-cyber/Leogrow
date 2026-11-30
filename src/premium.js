@@ -201,3 +201,14 @@ openAuth=function(mode){const r=_openAuthPlain.apply(this,arguments);const box=d
   if(box&&mode==='up'&&!box.querySelector('.legal-links'))box.insertAdjacentHTML('beforeend',`<p class="legal-links">${T2('By creating an account you accept the','Zakładając konto, akceptujesz')} <a href="terms.html?lang=${LANG}" target="_blank">${T2('Terms','Regulamin')}</a> ${T2('and','i')} <a href="privacy.html?lang=${LANG}" target="_blank">${T2('Privacy policy','Politykę prywatności')}</a>.</p>`);return r;};
 const _openPremiumPlain=openPremium;
 openPremium=function(){const r=_openPremiumPlain.apply(this,arguments);const box=document.querySelector('#authModal .auth-box');if(box&&!box.querySelector('.legal-links'))box.insertAdjacentHTML('beforeend',legalLinks());return r;};
+
+/* top bar: a small gold Premium button next to Log in (user asked 2026-11-30); replaces the Premium box in the right column */
+function renderPremTopBtn(){try{const ctl=document.querySelector('.topbar-controls');if(!ctl)return;
+  let b=document.getElementById('premTopBtn');
+  if(isPremium()){if(b)b.remove();return;}
+  if(!b){b=document.createElement('button');b.id='premTopBtn';b.className='prem-top-btn';b.onclick=()=>openPremium();}
+  const acc=document.getElementById('accountBtn');
+  if(acc){if(acc.nextSibling!==b)acc.after(b);}else if(ctl.firstChild!==b)ctl.insertBefore(b,ctl.firstChild);
+  b.innerHTML='⭐ Premium';b.title=T2('See Leogrow Premium','Zobacz Leogrow Premium');}catch(e){}}
+(function(){const _ra=renderAccountBtn;renderAccountBtn=function(){const r=_ra.apply(this,arguments);renderPremTopBtn();return r;};
+  const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);renderPremTopBtn();return r;};})();
