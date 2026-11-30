@@ -69,11 +69,26 @@ function mhDecorate(){
   if(MH_MQ.addEventListener)MH_MQ.addEventListener('change',re);else if(MH_MQ.addListener)MH_MQ.addListener(re);
 })();
 
-/* tablet/PC: Daily goal, Friends league and Premium share one height (left menu is no longer matched, user 2026-11-25) */
+/* tablet/PC: every box in the right column (Daily goal, Friends league, Quiz battle, Premium) shares one height
+   (user asked 2026-11-30). fitSidePanels() calls lgEqualize after each tightening step, so equal boxes still fit the screen. */
+function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
+  cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
+  /* keep the boxes slim (user: "they're too big"): tighten until the tallest box is about 120px */
+  const tall=()=>Math.max(...cs.map(c=>c.getBoundingClientRect().height));
+  for(const f of ['fit1','fit2','fit3','fit4']){if(tall()<=122)break;sp.classList.add(f);}
+  const m=tall();cs.forEach(c=>c.style.minHeight=m+'px');}
 function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side-panels');if(!sp)return;
-  const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.sp-prem-big')];cs.forEach(c=>c.style.minHeight='');
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
-  if(getComputedStyle(sp).display==='none'||!cs.length)return;
-  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');}catch(e){}}
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){const r=_f.apply(this,arguments);lgEqualCols();return r;};
+  if(getComputedStyle(sp).display==='none'){sp.querySelectorAll(':scope>*').forEach(c=>c.style.minHeight='');return;}
+  lgEqualize(sp);}catch(e){}}
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
+
+/* tablet + PC: the whole left menu (Home ... Settings) must fit on screen without scrolling (user asked 2026-11-30).
+   If it is taller than the screen, tighten it step by step (snfit1..snfit4). */
+function fitSideNav(){const n=document.querySelector('#courseView .course-layout>.side-nav');if(!n||getComputedStyle(n).display==='none')return;
+  const steps=['snfit1','snfit2','snfit3','snfit4'];n.classList.remove(...steps);
+  const top=parseFloat(getComputedStyle(n).top)||88,room=()=>window.innerHeight-top-12;
+  for(const c of steps){if(n.offsetHeight<=room())break;n.classList.add(c);}}
+(function(){const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);try{fitSideNav();}catch(e){}requestAnimationFrame(fitSideNav);setTimeout(fitSideNav,700);return r;};
+  window.addEventListener('resize',()=>requestAnimationFrame(fitSideNav));})();

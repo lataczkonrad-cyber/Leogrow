@@ -392,7 +392,14 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
     try{const main=document.querySelector('#courseView .course-main');
       if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
         const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);}}catch(e){console.warn('quiz battle card',e);}};
+        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);
+        /* tablet + PC: the card also sits in the right column, under Friends league (user asked 2026-11-30);
+           the middle copy is hidden whenever the right column is on screen (body.qb-side, set in fitSidePanels) */
+        const sp=document.querySelector('#courseView .side-panels');
+        if(sp&&!sp.querySelector('.qb-homecard')){const fr=sp.querySelector('.fr-sp'),pr=sp.querySelector('.sp-prem-big,.sp-prem');
+          const html=qbHomeCard().replace('class="qb-homecard"','class="qb-homecard qb-side-card"');
+          if(fr)fr.insertAdjacentHTML('afterend',html);else if(pr)pr.insertAdjacentHTML('beforebegin',html);else sp.insertAdjacentHTML('beforeend',html);
+          if(LANG==='pl'&&typeof applyLang==='function')applyLang(sp);}}}catch(e){console.warn('quiz battle card',e);}};
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>⚔️</span><b>${T2('Quiz battle','Bitwa quizowa')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
@@ -403,4 +410,9 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
     return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<button class="mh-tile[^"]*" onclick="nav\('shop'\)")/,t+'$1');};}
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
+/* is the right column on screen? then the Quiz battle card lives there, not in the middle */
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){
+  const sp=document.querySelector('#courseView .side-panels');
+  document.body.classList.toggle('qb-side',!!(sp&&getComputedStyle(sp).display!=='none'&&sp.querySelector('.qb-side-card')));
+  return _f.apply(this,arguments);};})();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa"});
