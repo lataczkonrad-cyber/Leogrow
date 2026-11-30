@@ -75,7 +75,11 @@ function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope
   cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
   /* keep the boxes slim (user: "they're too big"): tighten until the tallest box is about 120px */
   const tall=()=>Math.max(...cs.map(c=>c.getBoundingClientRect().height));
+<<<<<<< HEAD
   for(const f of ['fit2','fit3','fit4']){if(tall()<=126)break;sp.classList.add(f);}
+=======
+  for(const f of ['fit1','fit2','fit3','fit4']){if(tall()<=122)break;sp.classList.add(f);}
+>>>>>>> 46040401650252c1f95630477b4183f9b9a52d03
   const m=tall();cs.forEach(c=>c.style.minHeight=m+'px');}
 function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side-panels');if(!sp)return;
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');

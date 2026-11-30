@@ -1,5 +1,9 @@
 /* Leogrow — offline support. Bump VERSION when the app file changes. */
+<<<<<<< HEAD
 const VERSION = 'leogrow-v114';
+=======
+const VERSION = 'leogrow-v113';
+>>>>>>> 46040401650252c1f95630477b4183f9b9a52d03
 const CORE = ['./lingrow-academy.html', './lingrow-config.js', './lingrow.webmanifest', './lingrow-icon-192.png', './lingrow-icon-512.png', './lingrow-icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

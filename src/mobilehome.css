@@ -219,6 +219,7 @@
   .side-panels.eqc>.fr-sp p,.side-panels.eqc>.sp-prem-big p{margin-top:4px;line-height:1.3;}
   .side-panels.eqc>.qb-side-card{padding-top:9px;padding-bottom:9px;}
 }
+<<<<<<< HEAD
 /* slim Daily goal keeps its week dots, just smaller */
 @media (min-width:1024px){
   .side-panels.eqc .sp-goal .sp-week{margin-top:5px!important;}
@@ -227,3 +228,5 @@
   .side-panels.eqc .sp-goal .wk-day small{font-size:10px;}
   .side-panels.eqc>.sp-goal .sp-row{margin-top:4px;}
 }
+=======
+>>>>>>> 46040401650252c1f95630477b4183f9b9a52d03
