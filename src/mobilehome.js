@@ -73,7 +73,10 @@ function mhDecorate(){
    (user asked 2026-11-30). fitSidePanels() calls lgEqualize after each tightening step, so equal boxes still fit the screen. */
 function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
   cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
-  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');}
+  /* keep the boxes slim (user: "they're too big"): tighten until the tallest box is about 120px */
+  const tall=()=>Math.max(...cs.map(c=>c.getBoundingClientRect().height));
+  for(const f of ['fit1','fit2','fit3','fit4']){if(tall()<=122)break;sp.classList.add(f);}
+  const m=tall();cs.forEach(c=>c.style.minHeight=m+'px');}
 function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side-panels');if(!sp)return;
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
   if(getComputedStyle(sp).display==='none'){sp.querySelectorAll(':scope>*').forEach(c=>c.style.minHeight='');return;}
