@@ -169,3 +169,6 @@ body.qb-side .course-main .qb-homecard{display:none;}
 .side-panels .qb-side-card .qb-hc-txt b{font-size:19px;}
 .side-panels .qb-side-card .qb-hc-txt em{font-size:12.5px;}
 .side-panels .qb-side-card .qb-hc-go{font-size:26px;}
+/* home with the right column: Quiz battle sits on the right and Settings is the gear in the top bar,
+   so the left menu drops both (no duplicates, user asked 2026-11-30) */
+body.qb-side .side-nav .sn-item[onclick^="nav('battle')"],body.qb-side .side-nav .sn-item[onclick^="openSettings"]{display:none;}
