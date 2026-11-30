@@ -2512,8 +2512,8 @@ body.qb-side .course-main .qb-homecard{display:none;}
 .side-panels .qb-side-card .qb-hc-txt em{font-size:12.5px;}
 .side-panels .qb-side-card .qb-hc-go{font-size:26px;}
 /* home with the right column: Quiz battle sits on the right and Settings is the gear in the top bar,
-   so the left menu drops both (no duplicates, user asked 2026-11-30) */
-body.qb-side .side-nav .sn-item[onclick^="nav('battle')"],body.qb-side .side-nav .sn-item[onclick^="openSettings"]{display:none;}
+   so the left menu drops both on every page (user asked 2026-11-30) */
+.side-nav .sn-item[onclick^="nav('battle')"],.side-nav .sn-item[onclick^="openSettings"]{display:none;}
 /* ---------- Leogrow Business: calm, premium look (navy, ivory, a thin line of gold) ---------- */
 :root{--bz-ink:#14243d;--bz-navy:#1a2e4a;--bz-gold:#c9a84c;--bz-gold2:#e2c77a;--bz-paper:#fbfaf6;--bz-line:#e4ddcc;--bz-soft:#f3efe4;--bz-muted:#66748a;
   --bz-ok:#1e7a4f;--bz-okbg:#eaf5ef;--bz-no:#b83232;--bz-nobg:#fdf0f0;--bz-serif:'Fraunces',Georgia,'Times New Roman',serif;--bz-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;}
