@@ -69,14 +69,15 @@ function mhDecorate(){
   if(MH_MQ.addEventListener)MH_MQ.addEventListener('change',re);else if(MH_MQ.addListener)MH_MQ.addListener(re);
 })();
 
-/* tablet/PC: Daily goal, Friends league and Premium share one height (left menu is no longer matched, user 2026-11-25) */
+/* tablet/PC: every box in the right column (Daily goal, Friends league, Quiz battle, Premium) shares one height
+   (user asked 2026-11-30). fitSidePanels() calls lgEqualize after each tightening step, so equal boxes still fit the screen. */
+function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
+  cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
+  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');}
 function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side-panels');if(!sp)return;
-  const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.sp-prem-big')];cs.forEach(c=>c.style.minHeight='');
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
-  if(getComputedStyle(sp).display==='none'||!cs.length)return;
-  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');
-  /* equal boxes only while the column still fits the screen (else they push the Quiz battle card off) */
-  if(sp.scrollHeight>window.innerHeight-sp.getBoundingClientRect().top-12){cs.forEach(c=>c.style.minHeight='');sp.classList.remove('eqc');}}catch(e){}}
+  if(getComputedStyle(sp).display==='none'){sp.querySelectorAll(':scope>*').forEach(c=>c.style.minHeight='');return;}
+  lgEqualize(sp);}catch(e){}}
 (function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
 
