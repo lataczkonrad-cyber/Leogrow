@@ -74,6 +74,17 @@ function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side
   const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.sp-prem-big')];cs.forEach(c=>c.style.minHeight='');
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
   if(getComputedStyle(sp).display==='none'||!cs.length)return;
-  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');}catch(e){}}
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){const r=_f.apply(this,arguments);lgEqualCols();return r;};
+  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');
+  /* equal boxes only while the column still fits the screen (else they push the Quiz battle card off) */
+  if(sp.scrollHeight>window.innerHeight-sp.getBoundingClientRect().top-12){cs.forEach(c=>c.style.minHeight='');sp.classList.remove('eqc');}}catch(e){}}
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
+
+/* tablet + PC: the whole left menu (Home ... Settings) must fit on screen without scrolling (user asked 2026-11-30).
+   If it is taller than the screen, tighten it step by step (snfit1..snfit4). */
+function fitSideNav(){const n=document.querySelector('#courseView .course-layout>.side-nav');if(!n||getComputedStyle(n).display==='none')return;
+  const steps=['snfit1','snfit2','snfit3','snfit4'];n.classList.remove(...steps);
+  const top=parseFloat(getComputedStyle(n).top)||88,room=()=>window.innerHeight-top-12;
+  for(const c of steps){if(n.offsetHeight<=room())break;n.classList.add(c);}}
+(function(){const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);try{fitSideNav();}catch(e){}requestAnimationFrame(fitSideNav);setTimeout(fitSideNav,700);return r;};
+  window.addEventListener('resize',()=>requestAnimationFrame(fitSideNav));})();

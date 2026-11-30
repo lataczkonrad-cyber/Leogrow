@@ -2293,6 +2293,21 @@ body.lg-open{overflow:hidden}
   .side-panels.eqc .sp-btn{padding-top:8px!important;padding-bottom:8px!important;}
   .side-panels.eqc .sp-stats{padding-top:4px!important;padding-bottom:4px!important;}
 }
+
+/* left menu fits the screen (tablet + PC), tightened step by step by fitSideNav() */
+@media (min-width:1024px){
+  .course-layout .side-nav.snfit1 .sn-item{margin:1px 0;padding-top:6px;padding-bottom:6px;}
+  .course-layout .side-nav.snfit1 .sn-profile{padding-bottom:8px;margin-bottom:4px;}
+  .course-layout .side-nav.snfit2 .sn-title{display:none;}
+  .course-layout .side-nav.snfit2{padding-top:10px;padding-bottom:10px;}
+  .course-layout .side-nav.snfit2 .sn-profile .avatar,.course-layout .side-nav.snfit2 .sn-profile>:first-child{transform:scale(.85);}
+  .course-layout .side-nav.snfit3 .sn-item{padding-top:4px;padding-bottom:4px;font-size:14px;}
+  .course-layout .side-nav.snfit3 .sn-item>span{font-size:18px;}
+  .course-layout .side-nav.snfit3 .sn-item>span img{width:19px;height:19px;}
+  .course-layout .side-nav.snfit4 .sn-item{padding-top:2px;padding-bottom:2px;font-size:13.5px;}
+  .course-layout .side-nav.snfit4 .sn-item b{line-height:1.05;}
+  .course-layout .side-nav.snfit4 .sn-profile{display:none;}
+}
 /* ===== Quiz battle ⚔️ (battle.js) ===== */
 .qb-stage{max-width:980px;margin:0 auto;}
 .qb-stage .panel{text-align:center;min-height:0;}
@@ -2454,6 +2469,18 @@ body.adult .qb-radar span{animation-duration:3s;}
 .qb-hc-txt b{font-family:'Baloo 2',sans-serif;font-size:22px;line-height:1.1;color:#fff;}
 .qb-hc-txt em{font-style:normal;font-size:13.5px;color:#d8dcf5;line-height:1.3;}
 .qb-hc-go{font-size:30px;color:#ffd873;font-weight:800;flex:0 0 auto;}
+
+/* right column copy (tablet + PC, user asked 2026-11-30): smaller, same look */
+body.qb-side .course-main .qb-homecard{display:none;}
+.side-panels .qb-side-card{margin:0;padding:11px 13px;gap:11px;border-radius:20px;box-shadow:0 4px 0 #c88a12;flex:0 0 auto;}
+.side-panels .qb-side-card .qb-hc-ic{font-size:30px;}
+.side-panels .qb-side-card .qb-hc-ic img{width:34px;height:34px;}
+.side-panels .qb-side-card .qb-hc-txt small{font-size:10.5px;}
+.side-panels .qb-side-card .qb-hc-txt b{font-size:19px;}
+.side-panels .qb-side-card .qb-hc-txt em{font-size:12.5px;}
+.side-panels .qb-side-card .qb-hc-go{font-size:26px;}
+.side-panels.fit3 .qb-side-card .qb-hc-txt em,.side-panels.fit3 .qb-side-card .qb-hc-txt small{display:none;}
+.side-panels.fit3 .qb-side-card{padding:8px 13px;}
 /* ---------- Leogrow Business: calm, premium look (navy, ivory, a thin line of gold) ---------- */
 :root{--bz-ink:#14243d;--bz-navy:#1a2e4a;--bz-gold:#c9a84c;--bz-gold2:#e2c77a;--bz-paper:#fbfaf6;--bz-line:#e4ddcc;--bz-soft:#f3efe4;--bz-muted:#66748a;
   --bz-ok:#1e7a4f;--bz-okbg:#eaf5ef;--bz-no:#b83232;--bz-nobg:#fdf0f0;--bz-serif:'Fraunces',Georgia,'Times New Roman',serif;--bz-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;}
@@ -16254,9 +16281,20 @@ function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side
   const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.sp-prem-big')];cs.forEach(c=>c.style.minHeight='');
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
   if(getComputedStyle(sp).display==='none'||!cs.length)return;
-  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');}catch(e){}}
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){const r=_f.apply(this,arguments);lgEqualCols();return r;};
+  const m=Math.max(...cs.map(c=>c.getBoundingClientRect().height));cs.forEach(c=>c.style.minHeight=m+'px');sp.classList.add('eqc');
+  /* equal boxes only while the column still fits the screen (else they push the Quiz battle card off) */
+  if(sp.scrollHeight>window.innerHeight-sp.getBoundingClientRect().top-12){cs.forEach(c=>c.style.minHeight='');sp.classList.remove('eqc');}}catch(e){}}
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
+
+/* tablet + PC: the whole left menu (Home ... Settings) must fit on screen without scrolling (user asked 2026-11-30).
+   If it is taller than the screen, tighten it step by step (snfit1..snfit4). */
+function fitSideNav(){const n=document.querySelector('#courseView .course-layout>.side-nav');if(!n||getComputedStyle(n).display==='none')return;
+  const steps=['snfit1','snfit2','snfit3','snfit4'];n.classList.remove(...steps);
+  const top=parseFloat(getComputedStyle(n).top)||88,room=()=>window.innerHeight-top-12;
+  for(const c of steps){if(n.offsetHeight<=room())break;n.classList.add(c);}}
+(function(){const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);try{fitSideNav();}catch(e){}requestAnimationFrame(fitSideNav);setTimeout(fitSideNav,700);return r;};
+  window.addEventListener('resize',()=>requestAnimationFrame(fitSideNav));})();
 
 /* =====================================================================
    Quiz battle ⚔️ — play live against other learners (added 2026-11-28).
@@ -16652,7 +16690,14 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
     try{const main=document.querySelector('#courseView .course-main');
       if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
         const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);}}catch(e){console.warn('quiz battle card',e);}};
+        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);
+        /* tablet + PC: the card also sits in the right column, under Friends league (user asked 2026-11-30);
+           the middle copy is hidden whenever the right column is on screen (body.qb-side, set in fitSidePanels) */
+        const sp=document.querySelector('#courseView .side-panels');
+        if(sp&&!sp.querySelector('.qb-homecard')){const fr=sp.querySelector('.fr-sp'),pr=sp.querySelector('.sp-prem-big,.sp-prem');
+          const html=qbHomeCard().replace('class="qb-homecard"','class="qb-homecard qb-side-card"');
+          if(fr)fr.insertAdjacentHTML('afterend',html);else if(pr)pr.insertAdjacentHTML('beforebegin',html);else sp.insertAdjacentHTML('beforeend',html);
+          if(LANG==='pl'&&typeof applyLang==='function')applyLang(sp);}}}catch(e){console.warn('quiz battle card',e);}};
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>⚔️</span><b>${T2('Quiz battle','Bitwa quizowa')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
@@ -16663,6 +16708,11 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
     return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<button class="mh-tile[^"]*" onclick="nav\('shop'\)")/,t+'$1');};}
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
+/* is the right column on screen? then the Quiz battle card lives there, not in the middle */
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){
+  const sp=document.querySelector('#courseView .side-panels');
+  document.body.classList.toggle('qb-side',!!(sp&&getComputedStyle(sp).display!=='none'&&sp.querySelector('.qb-side-card')));
+  return _f.apply(this,arguments);};})();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa"});
 
 /* ---------- Leogrow Business · B1 units (content for biz.js) ----------
