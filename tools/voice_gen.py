@@ -4,7 +4,6 @@
 Usage (from the repo root):
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py          # only missing lines
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --redo   # remake every line
-    ELEVEN_KEY=... ELEVEN_VOICE=<owner voice> python3 tools/voice_gen.py --leo --redo   # Leo's lines
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --fix    # remake phrases + clips that fail the check
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --max-chars=20000   # stop at a credit budget
     python3 tools/voice_gen.py --polish                                  # only re-trim/level existing clips (no API)
@@ -38,7 +37,7 @@ TAG = '-v8'        # bump when clips are remade, so browsers/CDN fetch the new f
 REDO = '--redo' in sys.argv
 FIX = '--fix' in sys.argv
 POLISH = '--polish' in sys.argv
-LEO = '--leo' in sys.argv   # Leo's own lines (src/voice/leo_lines.json), usually in the owner's voice
+LEO = False   # Leo's own voice lines were removed (only the lesson voice is used)
 SHORT = '--short' in sys.argv   # remake only the 1-3 word lesson lines
 ONLY = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)  # --leo --only=win remakes one group
 if not POLISH and (not KEY or not VOICE):
