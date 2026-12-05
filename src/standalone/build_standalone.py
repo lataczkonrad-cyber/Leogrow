@@ -16,7 +16,8 @@ def b64(path, mime):
 
 # ---- voice: inline the clips this lesson can play (words, sentences, Leo's "lesson complete" lines)
 clips = json.loads(re.search(r'const VOICE_CLIPS=(\{.*?\});\n', html).group(1))
-leo = json.loads(re.search(r'const LEO_CLIPS=(\{.*?\});', html).group(1))
+_lm = re.search(r'const LEO_CLIPS=(\{.*?\});', html)   # gone since the owner's voice was removed (PR #95)
+leo = json.loads(_lm.group(1)) if _lm else {}
 strings = set()
 for m in re.finditer(r'(?:\["|en:"|word:"|options:\[)([^"\]]+)', lesson):
     strings.add(' '.join(m.group(1).strip().lower().split()))
