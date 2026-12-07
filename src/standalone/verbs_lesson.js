@@ -193,7 +193,7 @@ const VB_LESSON={id:"verbs-be-drink",title:"Irregular Verbs: be → drink",emoji
    {s:"Did you drank all the juice?",wrong:2,ok:"Did you drink all the juice?"},
    {s:"We was at the zoo on Saturday.",wrong:1,ok:"We were at the zoo on Saturday."},
    {s:"Zuzia drawed a beautiful dragon.",wrong:1,ok:"Zuzia drew a beautiful dragon."},
-   {s:"He didn't came to my party.",wrong:3,ok:"He didn't come to my party."},
+   {s:"He didn't came to my party.",wrong:2,ok:"He didn't come to my party."},
    {s:"The shoes costed 100 złoty.",wrong:2,ok:"The shoes cost 100 złoty."},
    {s:"Leo catched the ball with one hand.",wrong:1,ok:"Leo caught the ball with one hand."},
    {s:"I have never broke a window.",wrong:3,ok:"I have never broken a window."},
