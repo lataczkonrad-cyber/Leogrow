@@ -11,6 +11,10 @@ const [,, file, outDir, keysOut] = process.argv;
     p.on('request', r => { const m = r.url().match(/\/emoji\/([^/?]+)\.\w+$/); if (m) used.add(m[1]); });
     await p.goto('file://' + file); await p.waitForTimeout(1500);
     await p.screenshot({ path: `${outDir}/${name}-0-start.png` });
+    // every emoji written anywhere in the lesson's steps (pictures in later rounds of the games, too)
+    (await p.evaluate(() => { const RX = /\p{RI}\p{RI}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{EMod})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{EMod})?)*/gu;
+      const t = JSON.stringify(zones) + JSON.stringify(typeof CD_KEY !== 'undefined' ? CD_KEY : '') + (typeof FD !== 'undefined' ? JSON.stringify(FD) : '');
+      return [...t.matchAll(RX)].map(m => m[0]).filter(m => /\p{Emoji_Presentation}|\uFE0F|\u20E3|\p{RI}/u.test(m)).map(m => [...m].map(c => c.codePointAt(0).toString(16)).filter(h => h !== 'fe0f').join('-')); })).forEach(k => used.add(k));
     const n = await p.evaluate(() => zones.length);
     for (let i = 1; i < n; i++) {
       await p.evaluate(i => go(i), i); await p.waitForTimeout(250);
