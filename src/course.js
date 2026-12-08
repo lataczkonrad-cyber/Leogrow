@@ -3042,36 +3042,56 @@ function progressHtml(){
   });
   return h;
 }
-/* ---------- Placement test: find the right level ---------- */
-const PLACEMENT=[
- {lv:"A0",q:"Hello! What's your ___?",opts:["name","old","from"],c:0},
- {lv:"A0",q:"I ___ a student.",opts:["am","is","are"],c:0},
- {lv:"A0",q:"🍎 This is an ___.",opts:["apple","banana","pear"],c:0},
- {lv:"A1",q:"She ___ to school every day.",opts:["goes","go","going"],c:0},
- {lv:"A1",q:"There ___ some milk in the fridge.",opts:["is","are","be"],c:0},
- {lv:"A1",q:"___ you like coffee?",opts:["Do","Are","Does"],c:0},
- {lv:"A2",q:"Yesterday I ___ to the cinema.",opts:["went","go","have gone"],c:0},
- {lv:"A2",q:"My brother is ___ than me.",opts:["taller","more tall","tallest"],c:0},
- {lv:"A2",q:"We ___ TV when the phone rang.",opts:["were watching","watched","are watching"],c:0},
- {lv:"B1",q:"I've lived here ___ 2015.",opts:["since","for","from"],c:0},
- {lv:"B1",q:"If it rains tomorrow, we ___ at home.",opts:["will stay","stay","would stay"],c:0},
- {lv:"B1",q:"You ___ smoke in a hospital. It's forbidden.",opts:["mustn't","don't have to","shouldn't to"],c:0},
- {lv:"B2",q:"This bridge ___ in 1890.",opts:["was built","built","has built"],c:0},
- {lv:"B2",q:"If I had known, I ___ you.",opts:["would have told","would tell","had told"],c:0},
- {lv:"B2",q:"She told me she ___ tired.",opts:["was","is being","will"],c:0},
- {lv:"C1",q:"Never ___ such a beautiful view.",opts:["have I seen","I have seen","I saw"],c:0},
- {lv:"C1",q:"___ we need is more time.",opts:["What","That","It"],c:0},
- {lv:"C1",q:"The new policy is likely to ___ the problem rather than solve it.",opts:["exacerbate","alleviate","tackle"],c:0},
+/* ---------- Placement test: find the right level ----------
+   Two separate tests (user asked 2026-12-08): Kids (A0–A2, 4 picture questions per level, 3 answers, pass 3/4)
+   and Teens & Adults (A0–C1, 3 questions per level, 4 answers, pass 2/3).
+   Wrong answers are always close to the right one (same word family / same kind of thing), never obviously unrelated. */
+const PLACEMENT_KIDS=[
+ {lv:"A0",q:"🐶 It's a ___.",opts:["dog","cat","duck"],c:0},
+ {lv:"A0",q:"🍌 It's a ___.",opts:["banana","apple","orange"],c:0},
+ {lv:"A0",q:"🔵 What colour is it? It's ___.",opts:["blue","green","purple"],c:0},
+ {lv:"A0",q:"⭐⭐⭐ How many stars? ___.",opts:["Three","Two","Four"],c:0},
+ {lv:"A1",q:"How old are you?",opts:["I'm seven.","I have seven.","I'm seven years."],c:0},
+ {lv:"A1",q:"She ___ a cat. 🐱",opts:["has","have","is"],c:0},
+ {lv:"A1",q:"🐟 Fish can ___.",opts:["swim","fly","climb"],c:0},
+ {lv:"A1",q:"___ is your name?",opts:["What","Who","Where"],c:0},
+ {lv:"A2",q:"Yesterday I ___ football. ⚽",opts:["played","play","playing"],c:0},
+ {lv:"A2",q:"🐘 An elephant is ___ than a cat.",opts:["bigger","big","biggest"],c:0},
+ {lv:"A2",q:"There are three ___ in the garden. 🌳",opts:["children","childs","childrens"],c:0},
+ {lv:"A2",q:"Shh! The baby ___. 👶",opts:["is sleeping","sleeps","sleep"],c:0},
 ];
+const PLACEMENT_ADULTS=[
+ {lv:"A0",q:"Hi, I'm Anna. What's ___ name?",opts:["your","you","you're","yours"],c:0},
+ {lv:"A0",q:"I ___ a student.",opts:["am","is","are","be"],c:0},
+ {lv:"A0",q:"I have two ___.",opts:["brothers","brother","brother's","brotheres"],c:0},
+ {lv:"A1",q:"She ___ to school every day.",opts:["goes","go","going","is go"],c:0},
+ {lv:"A1",q:"There ___ some milk in the fridge.",opts:["is","are","am","be"],c:0},
+ {lv:"A1",q:"___ you like coffee?",opts:["Do","Does","Are","Is"],c:0},
+ {lv:"A2",q:"Yesterday I ___ to the cinema.",opts:["went","go","have gone","was go"],c:0},
+ {lv:"A2",q:"My brother is ___ than me.",opts:["taller","more tall","tallest","more taller"],c:0},
+ {lv:"A2",q:"We ___ TV when the phone rang.",opts:["were watching","watched","are watching","was watching"],c:0},
+ {lv:"B1",q:"I've lived here ___ 2015.",opts:["since","for","from","ago"],c:0},
+ {lv:"B1",q:"If it rains tomorrow, we ___ at home.",opts:["will stay","stay","would stay","stayed"],c:0},
+ {lv:"B1",q:"You ___ smoke in a hospital. It's forbidden.",opts:["mustn't","don't have to","needn't","shouldn't to"],c:0},
+ {lv:"B2",q:"This bridge ___ in 1890.",opts:["was built","built","has been built","is built"],c:0},
+ {lv:"B2",q:"If I had known, I ___ you.",opts:["would have told","would tell","had told","will have told"],c:0},
+ {lv:"B2",q:"I'm not used to ___ up so early.",opts:["getting","get","got","be getting"],c:0},
+ {lv:"C1",q:"Never ___ such a beautiful view.",opts:["have I seen","I have seen","I saw","did I saw"],c:0},
+ {lv:"C1",q:"___ we need is more time.",opts:["What","That","Which","It"],c:0},
+ {lv:"C1",q:"The new policy is likely to ___ the problem rather than solve it.",opts:["exacerbate","alleviate","mitigate","eradicate"],c:0},
+];
+const PL_SET={kids:{qs:PLACEMENT_KIDS,levels:["A0","A1","A2"],pass:3},adults:{qs:PLACEMENT_ADULTS,levels:["A0","A1","A2","B1","B2","C1"],pass:2}};
 const PL_LV=["A0","A1","A2","B1","B2","C1"];
 let PT=null;
+function plBuild(who){
+  return PL_SET[who].qs.map(q=>{const o=q.opts.map((x,k)=>({o:x,ok:k===q.c}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {...q,cur:o};});
+}
 function startPlacement(){
   sfxWhoosh();
-  const qs=PLACEMENT.map(q=>{const o=q.opts.map((x,k)=>({o:x,ok:k===q.c}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {...q,cur:o};});
-  PT={qs,i:0,right:{},who:null};
+  PT={qs:null,i:0,right:{},who:null};
   renderPlacement(); window.scrollTo({top:0,behavior:'smooth'});
 }
-function plWho(w){PT.who=w;renderPlacement();}
+function plWho(w){PT.who=w;PT.qs=null;PT.i=0;PT.right={};renderPlacement();}
 function plPick(k,el){
   if(PT.lock) return; PT.lock=true;
   const q=PT.qs[PT.i], ok=q.cur[k].ok;
@@ -3081,30 +3101,30 @@ function plPick(k,el){
 }
 function plSkip(){PT.i++;renderPlacement();}
 function plResult(){
-  // the first level where you got fewer than 2 of 3 right is where you start
-  let lv="C1"; for(const L of PL_LV){ if((PT.right[L]||0)<2){lv=L;break;} }
-  const track=PT.who==='kids'?'kids':'adults';
-  const t=TRACKS.find(x=>x.id===track);
-  const place=t.levels.includes(lv)?lv:t.levels[t.levels.length-1];
-  return {lv,place,track};
+  // the first level where you did not pass (kids: under 3 of 4, teens & adults: under 2 of 3) is where you start
+  const track=PT.who==='kids'?'kids':'adults', S=PL_SET[track];
+  let lv=S.levels[S.levels.length-1]; for(const L of S.levels){ if((PT.right[L]||0)<S.pass){lv=L;break;} }
+  return {lv,place:lv,track};
 }
 function renderPlacement(){
   document.body.classList.toggle('adult',PT.who==='adults');
+  if(PT.who&&!PT.qs) PT.qs=plBuild(PT.who==='kids'?'kids':'adults');
   let h=crumbs().replace('</div>','<span>›</span><b>Placement test</b></div>');
   if(!PT.who){
-    h+=`<div class="panel placement"><div style="text-align:center;">${zoneTag('PLACEMENT TEST')}<h2 class="title">Find your level</h2><p class="sub">18 quick questions, about 3 minutes. They get harder as you go — just skip the ones you don't know.</p><p class="sub" style="font-weight:800;">First: who is learning?</p></div>
+    h+=`<div class="panel placement"><div style="text-align:center;">${zoneTag('PLACEMENT TEST')}<h2 class="title">Find your level</h2><p class="sub">Quick questions that get harder as you go — just skip the ones you don't know.</p><p class="sub" style="font-weight:800;">First: who is learning?</p></div>
       <div class="opts"><div class="opt" onclick="plWho('kids')">🧒 A kid (3–12)</div><div class="opt" onclick="plWho('adults')">🧑‍💼 A teen or adult</div></div></div>`;
   } else if(PT.i<PT.qs.length){
-    const q=PT.qs[PT.i];
-    h+=`<div class="panel placement">${zoneTag('PLACEMENT TEST')}<div class="unit-progress" style="margin:10px 0 14px;"><div style="width:${PT.i/PT.qs.length*100}%"></div></div>
-      <h2 class="title">Question ${PT.i+1} / ${PT.qs.length}</h2><p class="sub" style="font-size:18px;font-weight:700;color:var(--navy);">${q.q}</p>
+    const q=PT.qs[PT.i], kid=PT.who==='kids';
+    h+=`<div class="panel placement ${kid?'pl-kids':'pl-adults'}">${zoneTag(kid?'PLACEMENT TEST · KIDS':'PLACEMENT TEST · TEENS & ADULTS')}<div class="unit-progress" style="margin:10px 0 14px;"><div style="width:${PT.i/PT.qs.length*100}%"></div></div>
+      <h2 class="title">Question ${PT.i+1} / ${PT.qs.length}</h2><p class="sub" style="font-size:${kid?22:18}px;font-weight:700;color:var(--navy);">${q.q}</p>
       <div class="opts">${q.cur.map((x,k)=>`<div class="opt" onclick="plPick(${k},this)">${x.o}</div>`).join('')}</div>
       <p style="text-align:center;margin-top:14px;"><button class="btn secondary lesson-btn" onclick="plSkip()">I don't know → skip</button></p></div>`;
   } else {
     const r=plResult(), L=LEVELS.find(x=>x.id===r.place), t=TRACKS.find(x=>x.id===r.track);
     const total=Object.values(PT.right).reduce((a,b)=>a+b,0);
     C.placed=C.placed||{}; C.placed[r.track]=r.place; saveProgress();
-    const note=r.place!==r.lv?`<p class="sub">You're already above A2 — the Kids section ends at A2. The <a href="#" onclick="nav('adults','${r.lv}');return false;">Teens &amp; Adults ${r.lv}</a> level would challenge you more.</p>`:'';
+    const top=r.track==='kids'&&r.place==='A2'&&(PT.right.A2||0)>=PL_SET.kids.pass;
+    const note=top?`<p class="sub">Wow, you know all of Kids A2! When you finish it, the <a href="#" onclick="PT=null;nav('adults','B1');return false;">Teens &amp; Adults</a> course goes up to C1.</p>`:'';
     h+=`<div class="panel placement" style="text-align:center;">${zoneTag('YOUR RESULT')}
       <div style="text-align:center;">${renderLemur('big',r.track==='adults'?['Nicely done.','Here is your level.']:['Great job! 🎉','Here is your level!'],r.track==='adults'?100:150,r.track==='adults'?'idle':'cheer')}</div>
       <div class="level-code" style="margin:6px auto 10px;width:80px;height:80px;font-size:34px;">${r.place}</div>
@@ -3182,7 +3202,7 @@ const PL_UI={
  "Talk about habits, past events and plans.":"Mów o nawykach, przeszłości i planach.",
  "Start →":"Start →","Continue →":"Kontynuuj →","↻ Play again":"↻ Zagraj jeszcze raz","All levels":"Wszystkie poziomy",
  "Find your level":"Znajdź swój poziom","First: who is learning?":"Najpierw: kto się uczy?","🧒 A kid (3–12)":"🧒 Dziecko (3–12)","🧑‍💼 A teen or adult":"🧑‍💼 Nastolatek lub dorosły",
- "18 quick questions, about 3 minutes. They get harder as you go — just skip the ones you don't know.":"18 szybkich pytań, ok. 3 minuty. Są coraz trudniejsze — pomiń te, których nie wiesz.",
+ "Quick questions that get harder as you go — just skip the ones you don't know.":"Szybkie pytania, coraz trudniejsze — pomiń te, których nie wiesz.","PLACEMENT TEST · KIDS":"TEST POZIOMUJĄCY · DZIECI","PLACEMENT TEST · TEENS & ADULTS":"TEST POZIOMUJĄCY · MŁODZIEŻ I DOROŚLI",
  "I don't know → skip":"Nie wiem → pomiń","Placement test":"Test poziomujący","PLACEMENT TEST":"TEST POZIOMUJĄCY","YOUR RESULT":"TWÓJ WYNIK","↻ Try again":"↻ Spróbuj ponownie",
  "Start":"Start","Finish!":"Koniec!","Let's start! 🚀":"Zaczynamy! 🚀","Ready? 🚀":"Gotowy? 🚀","← Back":"← Wstecz","Next →":"Dalej →",
  "Click the card to see the translation.":"Kliknij kartę, aby zobaczyć tłumaczenie.","Find the pairs 🧠":"Znajdź pary 🧠","Flip two cards — the picture and the word must match.":"Odwróć dwie karty — obrazek i słowo muszą pasować.",
