@@ -2340,6 +2340,13 @@ body.lg-open{overflow:hidden}
   .side-panels.eqc .sp-goal .wk-day small{font-size:10px;}
   .side-panels.eqc>.sp-goal .sp-row{margin-top:4px;}
 }
+
+/* right column stretched to the left menu's height (lgEqualCols adds .eqh): boxes share the extra space evenly */
+@media (min-width:1024px){
+  .side-panels.eqh>.sp-goal,.side-panels.eqh>.fr-sp,.side-panels.eqh>.sp-prem-big,.side-panels.eqh>.qb-side-card{flex:1 1 0;}
+  .side-panels.eqh>.sp-goal{justify-content:space-between;}
+  .side-panels.eqh>.qb-side-card{display:flex;align-items:center;}
+}
 /* ===== Quiz battle ⚔️ (battle.js) ===== */
 .qb-stage{max-width:980px;margin:0 auto;}
 .qb-stage .panel{text-align:center;min-height:0;}
@@ -3262,6 +3269,65 @@ body.biz.in-lesson .topbar-controls>*{zoom:.84;}
 .bzpl-row .bzp-lvb{width:38px;height:38px;font-size:13px;border-radius:10px;box-shadow:none;}
 /* tablet + PC home (level already chosen): no Business card in the middle; the left menu has Business (user asked 2026-11-30) */
 @media (min-width:1024px){.course-main .bz-homecard{display:none!important;}}
+/* ---- Placement test: deeper card with Leogrow navy + gold (user 2026-12-09: "looks plain") ---- */
+.bz-page .bzx-card.bzpl-card,.bzx-card.bzpl-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf7 0%,#fbf6ea 100%);border:1.5px solid rgba(201,163,65,.55);border-top:4px solid var(--bzx-gold);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 0 rgba(201,163,65,.35),0 18px 40px rgba(6,10,40,.45),inset 0 1px 0 #fff;}
+.bzx-card.bzpl-card:before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:radial-gradient(420px 120px at 0% 0%,rgba(236,184,58,.16),transparent 70%);pointer-events:none;}
+.bzpl-card .bzx-q{position:relative;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(201,163,65,.35);}
+.bzpl-card .bzx-q b{color:#0e1647;}
+.bzpl-card .bzx-qn{flex:0 0 30px;height:30px;font-size:13px;background:linear-gradient(180deg,#24307a,#0e1647);color:#f7d77a;box-shadow:0 0 0 2px rgba(236,184,58,.7),0 3px 6px rgba(14,22,71,.35);}
+.bzpl-card .bzx-opts{gap:10px;}
+.bzpl-card .bzx-opt{position:relative;background:#fff;border:1.5px solid #dfe3ee;border-bottom:3px solid #c9cfe0;border-radius:12px;padding:13px 14px;color:#141a33;font-weight:500;box-shadow:0 4px 10px rgba(14,22,71,.06);transition:transform .12s,border-color .12s,box-shadow .12s,background .12s;}
+.bzpl-card .bzx-opt:hover:not([disabled]){border-color:var(--bzx-gold);border-bottom-color:#b5891f;background:#fffaf0;transform:translateY(-1px);box-shadow:0 8px 16px rgba(201,163,65,.22);}
+.bzpl-card .bzx-opt:active:not([disabled]){transform:translateY(2px);border-bottom-width:1.5px;}
+.bzpl-card .bzx-let{flex:0 0 30px;height:30px;border-radius:9px;font-size:12.5px;background:linear-gradient(180deg,#24307a,#0e1647);color:#f7d77a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 0 0 1px rgba(236,184,58,.45);}
+.bzpl-card .bzx-opt.ok{background:linear-gradient(180deg,#effaf3,#e3f4ea);border-color:var(--bzx-ok);border-bottom-color:#14532d;}
+.bzpl-card .bzx-opt.ok .bzx-let{background:var(--bzx-ok);color:#fff;box-shadow:none;}
+.bzpl-card .bzx-opt.no{background:linear-gradient(180deg,#fdf1f0,#fae4e2);border-color:var(--bzx-no);border-bottom-color:#7f1d1d;}
+.bzpl-card .bzx-opt.no .bzx-let{background:var(--bzx-no);color:#fff;box-shadow:none;}
+.bzpl-card .bzpl-foot{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(201,163,65,.45);}
+.bzpl-card .bzpl-foot .bzx-btn{background:transparent;border:1.5px solid #0e1647;color:#0e1647;border-radius:12px;box-shadow:0 3px 0 rgba(201,163,65,.6);}
+.bzpl-card .bzpl-foot .bzx-btn:hover:not([disabled]){background:#0e1647;color:#f7d77a;}
+.bzpl-prog i{height:8px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.35);}
+.bzpl-prog em{background:linear-gradient(90deg,#c9a341,#f7d77a);box-shadow:0 0 10px rgba(236,184,58,.55);}
+@media (max-width:600px){.bzx-card.bzpl-card{padding:16px 14px 14px;}.bzpl-card .bzx-opt{padding:12px 12px;}}
+/* ---------- Daily review (dailyreview.js) ---------- */
+.dr-card{display:flex;align-items:center;gap:12px;margin:0 0 14px;cursor:pointer;background:linear-gradient(135deg,#fffaf0,#fff3d6);border:2px solid var(--gold);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #b5891f;position:relative;}
+.dr-card:active{transform:translateY(2px);box-shadow:0 2px 0 #b5891f;}
+.dr-card .dr-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.2);}
+.dr-card .dr-txt{flex:1;min-width:0;}
+.dr-card small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#a07614;}
+.dr-card b{display:block;font-family:'Baloo 2',sans-serif;font-size:18px;line-height:1.2;color:var(--navy);}
+.dr-card p{margin:2px 0 0;font-size:13.5px;color:#4a4a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dr-card .dr-go{flex:none;margin:0;padding:10px 18px;min-height:44px;}
+.dr-card.done{background:linear-gradient(135deg,#f3fbf4,#e4f5e7);border-color:#58b26a;box-shadow:0 4px 0 #3d8a4e;}
+.dr-card.done .dr-ic{background:#2f7d43;}
+.dr-card.done small{color:#2f7d43;}
+.dr-card.empty{cursor:default;border-style:dashed;box-shadow:none;background:var(--cream,#fffaf0);}
+.dr-card.empty:active{transform:none;}
+/* last 7 days */
+.dr-week{display:flex;gap:5px;flex:none;}
+.dr-day{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.dr-day i{width:22px;height:22px;border-radius:50%;border:2px solid #d9cfae;background:#fff;font-style:normal;font-size:12px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;line-height:1;}
+.dr-day.on i{background:var(--gold);border-color:#b5891f;color:var(--navy);}
+.dr-day.today i{box-shadow:0 0 0 2px rgba(236,184,58,.45);}
+.dr-day small{font-size:10px;font-weight:800;letter-spacing:0;color:#8b8ba0;}
+.dr-card.done .dr-day.on i{background:#58b26a;border-color:#3d8a4e;color:#fff;}
+@media (max-width:720px){
+  .dr-card{flex-wrap:wrap;}
+  .dr-card .dr-txt{flex:1 1 0;}
+  .dr-card .dr-week{order:5;flex:1 1 100%;justify-content:space-between;padding:8px 4px 0;border-top:1px dashed #e3d6ae;}
+  .dr-card .dr-go{padding:8px 14px;}
+}
+@media (max-width:380px){.dr-card .dr-ic{width:40px;height:40px;font-size:22px;}.dr-card b{font-size:16px;}}
+/* lesson screens */
+.dr-plan{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 6px;}
+.dr-plan>div{background:#fff;border:2px solid var(--navy-light,#2a2f6b);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--navy);box-shadow:0 2px 0 var(--gold);}
+.dr-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0;}
+.dr-chip{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e9e7f2;color:var(--navy-light,#2a2f6b);}
+.dr-chip.due{background:#fff1c9;color:#7a5600;border:1.5px solid var(--gold);}
+.certif .dr-week,.panel .dr-week{justify-content:center;margin:10px auto 6px;}
+.dr-bonus{font-weight:800;font-size:17px;margin:8px 0 0;}
+body.adult .dr-plan>div{box-shadow:none;}
 
 body:not(.in-lesson) .lemur-corner{display:none;}
 
@@ -13490,36 +13556,56 @@ function progressHtml(){
   });
   return h;
 }
-/* ---------- Placement test: find the right level ---------- */
-const PLACEMENT=[
- {lv:"A0",q:"Hello! What's your ___?",opts:["name","old","from"],c:0},
- {lv:"A0",q:"I ___ a student.",opts:["am","is","are"],c:0},
- {lv:"A0",q:"🍎 This is an ___.",opts:["apple","banana","pear"],c:0},
- {lv:"A1",q:"She ___ to school every day.",opts:["goes","go","going"],c:0},
- {lv:"A1",q:"There ___ some milk in the fridge.",opts:["is","are","be"],c:0},
- {lv:"A1",q:"___ you like coffee?",opts:["Do","Are","Does"],c:0},
- {lv:"A2",q:"Yesterday I ___ to the cinema.",opts:["went","go","have gone"],c:0},
- {lv:"A2",q:"My brother is ___ than me.",opts:["taller","more tall","tallest"],c:0},
- {lv:"A2",q:"We ___ TV when the phone rang.",opts:["were watching","watched","are watching"],c:0},
- {lv:"B1",q:"I've lived here ___ 2015.",opts:["since","for","from"],c:0},
- {lv:"B1",q:"If it rains tomorrow, we ___ at home.",opts:["will stay","stay","would stay"],c:0},
- {lv:"B1",q:"You ___ smoke in a hospital. It's forbidden.",opts:["mustn't","don't have to","shouldn't to"],c:0},
- {lv:"B2",q:"This bridge ___ in 1890.",opts:["was built","built","has built"],c:0},
- {lv:"B2",q:"If I had known, I ___ you.",opts:["would have told","would tell","had told"],c:0},
- {lv:"B2",q:"She told me she ___ tired.",opts:["was","is being","will"],c:0},
- {lv:"C1",q:"Never ___ such a beautiful view.",opts:["have I seen","I have seen","I saw"],c:0},
- {lv:"C1",q:"___ we need is more time.",opts:["What","That","It"],c:0},
- {lv:"C1",q:"The new policy is likely to ___ the problem rather than solve it.",opts:["exacerbate","alleviate","tackle"],c:0},
+/* ---------- Placement test: find the right level ----------
+   Two separate tests (user asked 2026-12-08): Kids (A0–A2, 4 picture questions per level, 3 answers, pass 3/4)
+   and Teens & Adults (A0–C1, 3 questions per level, 4 answers, pass 2/3).
+   Wrong answers are always close to the right one (same word family / same kind of thing), never obviously unrelated. */
+const PLACEMENT_KIDS=[
+ {lv:"A0",q:"🐶 It's a ___.",opts:["dog","cat","duck"],c:0},
+ {lv:"A0",q:"🍌 It's a ___.",opts:["banana","apple","orange"],c:0},
+ {lv:"A0",q:"🔵 What colour is it? It's ___.",opts:["blue","green","purple"],c:0},
+ {lv:"A0",q:"⭐⭐⭐ How many stars? ___.",opts:["Three","Two","Four"],c:0},
+ {lv:"A1",q:"How old are you?",opts:["I'm seven.","I have seven.","I'm seven years."],c:0},
+ {lv:"A1",q:"She ___ a cat. 🐱",opts:["has","have","is"],c:0},
+ {lv:"A1",q:"🐟 Fish can ___.",opts:["swim","fly","climb"],c:0},
+ {lv:"A1",q:"___ is your name?",opts:["What","Who","Where"],c:0},
+ {lv:"A2",q:"Yesterday I ___ football. ⚽",opts:["played","play","playing"],c:0},
+ {lv:"A2",q:"🐘 An elephant is ___ than a cat.",opts:["bigger","big","biggest"],c:0},
+ {lv:"A2",q:"There are three ___ in the garden. 🌳",opts:["children","childs","childrens"],c:0},
+ {lv:"A2",q:"Shh! The baby ___. 👶",opts:["is sleeping","sleeps","sleep"],c:0},
 ];
+const PLACEMENT_ADULTS=[
+ {lv:"A0",q:"Hi, I'm Anna. What's ___ name?",opts:["your","you","you're","yours"],c:0},
+ {lv:"A0",q:"I ___ a student.",opts:["am","is","are","be"],c:0},
+ {lv:"A0",q:"I have two ___.",opts:["brothers","brother","brother's","brotheres"],c:0},
+ {lv:"A1",q:"She ___ to school every day.",opts:["goes","go","going","is go"],c:0},
+ {lv:"A1",q:"There ___ some milk in the fridge.",opts:["is","are","am","be"],c:0},
+ {lv:"A1",q:"___ you like coffee?",opts:["Do","Does","Are","Is"],c:0},
+ {lv:"A2",q:"Yesterday I ___ to the cinema.",opts:["went","go","have gone","was go"],c:0},
+ {lv:"A2",q:"My brother is ___ than me.",opts:["taller","more tall","tallest","more taller"],c:0},
+ {lv:"A2",q:"We ___ TV when the phone rang.",opts:["were watching","watched","are watching","was watching"],c:0},
+ {lv:"B1",q:"I've lived here ___ 2015.",opts:["since","for","from","ago"],c:0},
+ {lv:"B1",q:"If it rains tomorrow, we ___ at home.",opts:["will stay","stay","would stay","stayed"],c:0},
+ {lv:"B1",q:"You ___ smoke in a hospital. It's forbidden.",opts:["mustn't","don't have to","needn't","shouldn't to"],c:0},
+ {lv:"B2",q:"This bridge ___ in 1890.",opts:["was built","built","has been built","is built"],c:0},
+ {lv:"B2",q:"If I had known, I ___ you.",opts:["would have told","would tell","had told","will have told"],c:0},
+ {lv:"B2",q:"I'm not used to ___ up so early.",opts:["getting","get","got","be getting"],c:0},
+ {lv:"C1",q:"Never ___ such a beautiful view.",opts:["have I seen","I have seen","I saw","did I saw"],c:0},
+ {lv:"C1",q:"___ we need is more time.",opts:["What","That","Which","It"],c:0},
+ {lv:"C1",q:"The new policy is likely to ___ the problem rather than solve it.",opts:["exacerbate","alleviate","mitigate","eradicate"],c:0},
+];
+const PL_SET={kids:{qs:PLACEMENT_KIDS,levels:["A0","A1","A2"],pass:3},adults:{qs:PLACEMENT_ADULTS,levels:["A0","A1","A2","B1","B2","C1"],pass:2}};
 const PL_LV=["A0","A1","A2","B1","B2","C1"];
 let PT=null;
+function plBuild(who){
+  return PL_SET[who].qs.map(q=>{const o=q.opts.map((x,k)=>({o:x,ok:k===q.c}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {...q,cur:o};});
+}
 function startPlacement(){
   sfxWhoosh();
-  const qs=PLACEMENT.map(q=>{const o=q.opts.map((x,k)=>({o:x,ok:k===q.c}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {...q,cur:o};});
-  PT={qs,i:0,right:{},who:null};
+  PT={qs:null,i:0,right:{},who:null};
   renderPlacement(); window.scrollTo({top:0,behavior:'smooth'});
 }
-function plWho(w){PT.who=w;renderPlacement();}
+function plWho(w){PT.who=w;PT.qs=null;PT.i=0;PT.right={};renderPlacement();}
 function plPick(k,el){
   if(PT.lock) return; PT.lock=true;
   const q=PT.qs[PT.i], ok=q.cur[k].ok;
@@ -13529,30 +13615,30 @@ function plPick(k,el){
 }
 function plSkip(){PT.i++;renderPlacement();}
 function plResult(){
-  // the first level where you got fewer than 2 of 3 right is where you start
-  let lv="C1"; for(const L of PL_LV){ if((PT.right[L]||0)<2){lv=L;break;} }
-  const track=PT.who==='kids'?'kids':'adults';
-  const t=TRACKS.find(x=>x.id===track);
-  const place=t.levels.includes(lv)?lv:t.levels[t.levels.length-1];
-  return {lv,place,track};
+  // the first level where you did not pass (kids: under 3 of 4, teens & adults: under 2 of 3) is where you start
+  const track=PT.who==='kids'?'kids':'adults', S=PL_SET[track];
+  let lv=S.levels[S.levels.length-1]; for(const L of S.levels){ if((PT.right[L]||0)<S.pass){lv=L;break;} }
+  return {lv,place:lv,track};
 }
 function renderPlacement(){
   document.body.classList.toggle('adult',PT.who==='adults');
+  if(PT.who&&!PT.qs) PT.qs=plBuild(PT.who==='kids'?'kids':'adults');
   let h=crumbs().replace('</div>','<span>›</span><b>Placement test</b></div>');
   if(!PT.who){
-    h+=`<div class="panel placement"><div style="text-align:center;">${zoneTag('PLACEMENT TEST')}<h2 class="title">Find your level</h2><p class="sub">18 quick questions, about 3 minutes. They get harder as you go — just skip the ones you don't know.</p><p class="sub" style="font-weight:800;">First: who is learning?</p></div>
+    h+=`<div class="panel placement"><div style="text-align:center;">${zoneTag('PLACEMENT TEST')}<h2 class="title">Find your level</h2><p class="sub">Quick questions that get harder as you go — just skip the ones you don't know.</p><p class="sub" style="font-weight:800;">First: who is learning?</p></div>
       <div class="opts"><div class="opt" onclick="plWho('kids')">🧒 A kid (3–12)</div><div class="opt" onclick="plWho('adults')">🧑‍💼 A teen or adult</div></div></div>`;
   } else if(PT.i<PT.qs.length){
-    const q=PT.qs[PT.i];
-    h+=`<div class="panel placement">${zoneTag('PLACEMENT TEST')}<div class="unit-progress" style="margin:10px 0 14px;"><div style="width:${PT.i/PT.qs.length*100}%"></div></div>
-      <h2 class="title">Question ${PT.i+1} / ${PT.qs.length}</h2><p class="sub" style="font-size:18px;font-weight:700;color:var(--navy);">${q.q}</p>
+    const q=PT.qs[PT.i], kid=PT.who==='kids';
+    h+=`<div class="panel placement ${kid?'pl-kids':'pl-adults'}">${zoneTag(kid?'PLACEMENT TEST · KIDS':'PLACEMENT TEST · TEENS & ADULTS')}<div class="unit-progress" style="margin:10px 0 14px;"><div style="width:${PT.i/PT.qs.length*100}%"></div></div>
+      <h2 class="title">Question ${PT.i+1} / ${PT.qs.length}</h2><p class="sub" style="font-size:${kid?22:18}px;font-weight:700;color:var(--navy);">${q.q}</p>
       <div class="opts">${q.cur.map((x,k)=>`<div class="opt" onclick="plPick(${k},this)">${x.o}</div>`).join('')}</div>
       <p style="text-align:center;margin-top:14px;"><button class="btn secondary lesson-btn" onclick="plSkip()">I don't know → skip</button></p></div>`;
   } else {
     const r=plResult(), L=LEVELS.find(x=>x.id===r.place), t=TRACKS.find(x=>x.id===r.track);
     const total=Object.values(PT.right).reduce((a,b)=>a+b,0);
     C.placed=C.placed||{}; C.placed[r.track]=r.place; saveProgress();
-    const note=r.place!==r.lv?`<p class="sub">You're already above A2 — the Kids section ends at A2. The <a href="#" onclick="nav('adults','${r.lv}');return false;">Teens &amp; Adults ${r.lv}</a> level would challenge you more.</p>`:'';
+    const top=r.track==='kids'&&r.place==='A2'&&(PT.right.A2||0)>=PL_SET.kids.pass;
+    const note=top?`<p class="sub">Wow, you know all of Kids A2! When you finish it, the <a href="#" onclick="PT=null;nav('adults','B1');return false;">Teens &amp; Adults</a> course goes up to C1.</p>`:'';
     h+=`<div class="panel placement" style="text-align:center;">${zoneTag('YOUR RESULT')}
       <div style="text-align:center;">${renderLemur('big',r.track==='adults'?['Nicely done.','Here is your level.']:['Great job! 🎉','Here is your level!'],r.track==='adults'?100:150,r.track==='adults'?'idle':'cheer')}</div>
       <div class="level-code" style="margin:6px auto 10px;width:80px;height:80px;font-size:34px;">${r.place}</div>
@@ -13630,7 +13716,7 @@ const PL_UI={
  "Talk about habits, past events and plans.":"Mów o nawykach, przeszłości i planach.",
  "Start →":"Start →","Continue →":"Kontynuuj →","↻ Play again":"↻ Zagraj jeszcze raz","All levels":"Wszystkie poziomy",
  "Find your level":"Znajdź swój poziom","First: who is learning?":"Najpierw: kto się uczy?","🧒 A kid (3–12)":"🧒 Dziecko (3–12)","🧑‍💼 A teen or adult":"🧑‍💼 Nastolatek lub dorosły",
- "18 quick questions, about 3 minutes. They get harder as you go — just skip the ones you don't know.":"18 szybkich pytań, ok. 3 minuty. Są coraz trudniejsze — pomiń te, których nie wiesz.",
+ "Quick questions that get harder as you go — just skip the ones you don't know.":"Szybkie pytania, coraz trudniejsze — pomiń te, których nie wiesz.","PLACEMENT TEST · KIDS":"TEST POZIOMUJĄCY · DZIECI","PLACEMENT TEST · TEENS & ADULTS":"TEST POZIOMUJĄCY · MŁODZIEŻ I DOROŚLI",
  "I don't know → skip":"Nie wiem → pomiń","Placement test":"Test poziomujący","PLACEMENT TEST":"TEST POZIOMUJĄCY","YOUR RESULT":"TWÓJ WYNIK","↻ Try again":"↻ Spróbuj ponownie",
  "Start":"Start","Finish!":"Koniec!","Let's start! 🚀":"Zaczynamy! 🚀","Ready? 🚀":"Gotowy? 🚀","← Back":"← Wstecz","Next →":"Dalej →",
  "Click the card to see the translation.":"Kliknij kartę, aby zobaczyć tłumaczenie.","Find the pairs 🧠":"Znajdź pary 🧠","Flip two cards — the picture and the word must match.":"Odwróć dwie karty — obrazek i słowo muszą pasować.",
@@ -15935,7 +16021,7 @@ function obHtml(){
     const n=zones.length, pct=Math.round(100*Math.max(0,current)/Math.max(1,n-1));
     const h=document.createElement('div'); h.className='trail-head';
     h.innerHTML=`<div class="th-leo">${st?`<img src="${st.rig.h}" alt="">`:''}</div>
-      <div class="th-txt"><small>${u.level?u.level+' · ':''}${l.bonus_lesson?(pl?'Lekcja bonusowa':'Bonus lesson'):l.unit&&l.unit.extra?(pl?'Lekcja dodatkowa':'Extra lesson'):(pl?'Lekcja':'Lesson')+' '+(l.num||'')}</small><b>${l.title||''}</b>
+      <div class="th-txt"><small>${u.level?u.level+' · ':''}${l.daily?(pl?'Powtórka dnia · 5 min':'Daily review · 5 min'):l.bonus_lesson?(pl?'Lekcja bonusowa':'Bonus lesson'):l.unit&&l.unit.extra?(pl?'Lekcja dodatkowa':'Extra lesson'):(pl?'Lekcja':'Lesson')+' '+(l.num||'')}</small><b>${l.title||''}</b>
       <span>${pl?'Krok':'Step'} ${current+1} ${pl?'z':'of'} ${n}${stars?` · ⭐ ${stars}`:''}</span></div>
       <div class="th-bar"><i style="width:${pct}%"></i></div>`;
     t.insertBefore(h,t.firstChild);
@@ -16328,8 +16414,12 @@ function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope
 function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side-panels');if(!sp)return;
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
   if(getComputedStyle(sp).display==='none'){sp.querySelectorAll(':scope>*').forEach(c=>c.style.minHeight='');return;}
-  lgEqualize(sp);}catch(e){}}
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
+  lgEqualize(sp);
+  /* the right column ends level with the left menu: if it is shorter (e.g. Premium accounts have no Premium card),
+     its boxes grow evenly until both columns end at the same line (user asked 2026-12-09) */
+  if(nav&&getComputedStyle(nav).display!=='none'){const nh=nav.getBoundingClientRect().height,sh=sp.getBoundingClientRect().height;
+    if(nh>sh+8){sp.style.minHeight=nh+'px';sp.classList.add('eqh');}}}catch(e){}}
+(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');const s0=document.querySelector('.course-layout>.side-panels');if(s0){s0.style.minHeight='';s0.classList.remove('eqh');}}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
 
 /* tablet + PC: the whole left menu (Home ... Settings) must fit on screen without scrolling (user asked 2026-11-30).
@@ -16337,7 +16427,8 @@ function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side
 function fitSideNav(){const n=document.querySelector('#courseView .course-layout>.side-nav');if(!n||getComputedStyle(n).display==='none')return;
   const steps=['snfit1','snfit2','snfit3','snfit4'];n.classList.remove(...steps);
   const top=parseFloat(getComputedStyle(n).top)||88,room=()=>window.innerHeight-top-12;
-  for(const c of steps){if(n.offsetHeight<=room())break;n.classList.add(c);}}
+  for(const c of steps){if(n.offsetHeight<=room())break;n.classList.add(c);}
+  if(typeof lgEqualCols==='function')lgEqualCols();}
 (function(){const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);try{fitSideNav();}catch(e){}requestAnimationFrame(fitSideNav);setTimeout(fitSideNav,700);return r;};
   window.addEventListener('resize',()=>requestAnimationFrame(fitSideNav));})();
 
@@ -20821,46 +20912,53 @@ bz30l3:{w:["Have you ever faced an ethical dilemma at work?","Is it OK to accept
  wr:{h:"Declaration to compliance",s:"Write Adam's email to compliance declaring the offer, explaining that he will decline, and asking how to reply to the supplier.",to:"compliance@company.com",su:"Declaration: hospitality offer from supplier",min:110}}
 });
 
-/* ---------- Business English placement test (free, ~10 min) ----------
-   30 questions, 10 per level (B1 → B2 → C1). Grammar for work, the right
-   phrase for a situation, tone/register and business vocabulary.
-   Result = the first level you haven't mastered (under 7/10), saved to C.placed.business. */
+/* ---------- Business English placement test (free, ~12 min) ----------
+   36 questions, 12 per level (B1 → B2 → C1). Grammar for work, the right
+   phrase for a situation, tone/register and business vocabulary (4 per level).
+   Wrong answers are always close to the right one (same form or meaning).
+   Result = the first level you haven't mastered (under 8/12), saved to C.placed.business. */
 const BZP_Q=[
  /* ---- B1 ---- */
  {lv:'B1',k:'Grammar',q:'Our sales ___ by 12% last quarter.',o:['rose','have risen','are rising','rise'],c:0},
- {lv:'B1',k:'Phrase',q:'You want to start a meeting. What do you say?',o:["Right, let's get started.","Let's finish here.","Any other business?","I'll keep it short, bye."],c:0},
- {lv:'B1',k:'Email',q:'The best opening for a reply to a customer:',o:['Thank you for your email.','Hey, what do you want?','I got your thing.','Dear Sir, yo.'],c:0},
- {lv:'B1',k:'Vocabulary',q:'The money a company receives from sales is its…',o:['revenue','salary','invoice','budget cut'],c:0},
+ {lv:'B1',k:'Phrase',q:'You want to start a meeting. What do you say?',o:["Right, let's get started.","Right, let's wrap up.","Right, let's move on.","Right, let's take a break."],c:0},
+ {lv:'B1',k:'Email',q:"The best first line of a reply to a customer's email:",o:['Thank you for your email.','Thank you in advance.','I look forward to your email.','Further to my email,'],c:0},
+ {lv:'B1',k:'Vocabulary',q:'All the money a company receives from sales, before costs, is its…',o:['revenue','profit','margin','budget'],c:0},
  {lv:'B1',k:'Grammar',q:'I ___ for this company since 2019.',o:['have worked','work','am working','worked'],c:0},
- {lv:'B1',k:'Phrase',q:'You did not understand a number on the call. You say:',o:['Sorry, could you repeat that figure?','What? Say it again.','No.','I understand everything.'],c:0},
- {lv:'B1',k:'Vocabulary',q:'A document asking a client to pay for work is an…',o:['invoice','agenda','offer letter','minutes'],c:0},
- {lv:'B1',k:'Grammar',q:'Our new model is ___ than the old one.',o:['cheaper','more cheap','cheapest','the cheaper'],c:0},
- {lv:'B1',k:'Meetings',q:'"Let\'s move on to the next point on the ___."',o:['agenda','minutes','deadline','chart'],c:0},
- {lv:'B1',k:'Phrase',q:'In a presentation, you want to show a chart. You say:',o:['If you look at this chart, you can see…','Chart. Look.','I hope you like charts.','This is a chart, finished.'],c:0},
+ {lv:'B1',k:'Phrase',q:'You did not understand a number on the call. You say:',o:['Sorry, could you repeat that figure?','Sorry, could you repeat me that figure?','Sorry, could you say again that figure?','Sorry, could you tell that figure again?'],c:0},
+ {lv:'B1',k:'Vocabulary',q:'A document asking a client to pay for work you have done is an…',o:['invoice','receipt','quote','order form'],c:0},
+ {lv:'B1',k:'Grammar',q:'Our new model is ___ than the old one.',o:['cheaper','more cheap','more cheaper','cheapest'],c:0},
+ {lv:'B1',k:'Meetings',q:'"Let\'s move on to the next point on the ___."',o:['agenda','minutes','memo','timetable'],c:0},
+ {lv:'B1',k:'Phrase',q:'In a presentation, you want to show a chart. You say:',o:['If you look at this chart, you can see…','If you look to this chart, you can see…','If you see at this chart, you can look…','If you watch this chart, you can see…'],c:0},
+ {lv:'B1',k:'Vocabulary',q:'A company that sells you the materials or goods you need is your…',o:['supplier','client','competitor','consumer'],c:0},
+ {lv:'B1',k:'Vocabulary',q:'The final date by which a piece of work must be finished is the…',o:['deadline','timeline','milestone','schedule'],c:0},
  /* ---- B2 ---- */
- {lv:'B2',k:'Grammar',q:'If we ___ the price, we would lose our margin.',o:['lowered','lower','had lowered','will lower'],c:0},
- {lv:'B2',k:'Negotiating',q:'You want to offer something only on a condition. Best phrase:',o:["We could agree to that, provided that you sign for two years.","OK, fine, whatever you want.","No way.","Maybe yes, maybe no."],c:0},
- {lv:'B2',k:'Tone',q:'Which sentence is the most polite way to disagree?',o:["I see your point, but I'm not sure that would work.","That's wrong.","You don't understand.","No, that's a bad idea."],c:0},
- {lv:'B2',k:'Vocabulary',q:'The amount of the market a company controls is its market…',o:['share','part','piece','stake price'],c:0},
- {lv:'B2',k:'Grammar',q:'The report ___ by the finance team before Friday.',o:['will be checked','will check','checks','is checking'],c:0},
+ {lv:'B2',k:'Grammar',q:'If we ___ the price, we would lose our margin.',o:['lowered','lower','had lowered','would lower'],c:0},
+ {lv:'B2',k:'Negotiating',q:'You want to offer something only on a condition. Best phrase:',o:["We could agree to that, provided that you sign for two years.","We could agree to that, unless you sign for two years.","We could agree to that, even if you sign for two years.","We could agree to that, so that you sign for two years."],c:0},
+ {lv:'B2',k:'Tone',q:'Which sentence is the most polite way to disagree?',o:["I see your point, but I'm not sure that would work.","I see your point, but that simply won't work.","I see your point, but you're wrong about this.","I see your point, and that's why it won't work."],c:0},
+ {lv:'B2',k:'Vocabulary',q:'The part of a market that a company controls is its market…',o:['share','stake','quota','portion'],c:0},
+ {lv:'B2',k:'Grammar',q:'The report ___ by the finance team before Friday.',o:['will be checked','will check','will have checked','will be checking'],c:0},
  {lv:'B2',k:'Trends',q:'Sales went up quickly and suddenly. They…',o:['soared','levelled off','dipped','stagnated'],c:0},
- {lv:'B2',k:'Email',q:'A good way to remind someone politely:',o:['Just a quick reminder that the report is due on Friday.','You forgot the report again.','Where is my report???','Report. Friday. Now.'],c:0},
- {lv:'B2',k:'Grammar',q:'By the end of the year, we ___ three new offices.',o:['will have opened','will open','are opening','have opened'],c:0},
- {lv:'B2',k:'Problem-solving',q:'"We need to get to the ___ of the problem before we fix it."',o:['root','floor','surface','edge'],c:0},
- {lv:'B2',k:'Vocabulary',q:'A person who invests in a company and owns part of it is a…',o:['shareholder','customer','supplier','contractor'],c:0},
+ {lv:'B2',k:'Email',q:'A good way to remind someone politely:',o:['Just a quick reminder that the report is due on Friday.','I must remind you that the report is due on Friday.',"Don't forget, the report is due on Friday!",'You are reminded that the report was due on Friday.'],c:0},
+ {lv:'B2',k:'Grammar',q:'By the end of the year, we ___ three new offices.',o:['will have opened','will open','will be opening','have opened'],c:0},
+ {lv:'B2',k:'Problem-solving',q:'"We need to find the ___ cause of the problem, not just fix the symptoms."',o:['root','ground','base','stem'],c:0},
+ {lv:'B2',k:'Vocabulary',q:'A person who owns shares in a company is a…',o:['shareholder','stakeholder','stockbroker','trustee'],c:0},
+ {lv:'B2',k:'Vocabulary',q:'The regular costs of running a business, like rent, electricity and insurance, are…',o:['overheads','assets','turnover','dividends'],c:0},
+ {lv:'B2',k:'Vocabulary',q:'A company cuts jobs to reduce costs. It is…',o:['downsizing','upselling','onboarding','benchmarking'],c:0},
  /* ---- C1 ---- */
  {lv:'C1',k:'Grammar',q:'___ we known about the delay, we would have informed the client.',o:['Had','If','Should','Were'],c:0},
- {lv:'C1',k:'Tone',q:'The most diplomatic way to say "Your plan won\'t work":',o:['I wonder whether the plan might need a little more work on the timeline.',"Your plan won't work.",'This plan is a disaster.',"I don't like it."],c:0},
+ {lv:'C1',k:'Tone',q:'The most diplomatic way to say "Your plan won\'t work":',o:['I wonder whether the plan might need a little more work on the timeline.',"I'm afraid the plan will need much more work on the timeline.",'Frankly, the plan needs a lot more work on the timeline.','Obviously, the plan needs more work on the timeline.'],c:0},
  {lv:'C1',k:'Grammar',q:'Not only ___ the target, but we also cut costs.',o:['did we meet','we met','we did meet','met we'],c:0},
- {lv:'C1',k:'Vocabulary',q:'"The merger will create ___ that save us €2m a year."',o:['synergies','benefits packages','overheads','liabilities'],c:0},
- {lv:'C1',k:'Leadership',q:'You give feedback on weak work. Which is best?',o:["The structure works well; the data section could be stronger if we add sources.","This is bad. Do it again.","Good job!! (it isn't)","Whatever, it's fine."],c:0},
- {lv:'C1',k:'Idiom',q:'"We need to ___ on this decision now; waiting costs money."',o:['pull the trigger','hit the roof','cut corners','miss the boat'],c:0},
- {lv:'C1',k:'Grammar',q:'It is essential that every manager ___ the new policy.',o:['follow','follows','will follow','is following'],c:0},
- {lv:'C1',k:'Crisis',q:'A public apology after a data leak should start with:',o:['We sincerely apologise and take full responsibility.','Mistakes happen to everyone.','It was not really our fault.','No comment.'],c:0},
- {lv:'C1',k:'Hedging',q:'Which sentence sounds most cautious and professional?',o:['The figures would appear to suggest a slight slowdown.','The figures prove we are failing.','Sales are dead.','Numbers are bad, for sure.'],c:0},
- {lv:'C1',k:'Vocabulary',q:'Thinking about the long-term future of the business, not just this quarter:',o:['strategic','short-sighted','day-to-day','last-minute'],c:0}
+ {lv:'C1',k:'Vocabulary',q:'"The merger will create ___ that save us €2m a year."',o:['synergies','liabilities','overheads','write-offs'],c:0},
+ {lv:'C1',k:'Leadership',q:'You give feedback on weak work. Which is best?',o:["The structure works well; the data section could be stronger if we add sources.","The structure works well, but the data section is weak and must be redone.","The data section is weak, but I suppose the structure is fine.","Great work overall! The data section is fine as it is."],c:0},
+ {lv:'C1',k:'Idiom',q:'"We need to ___ on this decision now; waiting costs money."',o:['pull the trigger','pull the plug','pull our weight','pull strings'],c:0},
+ {lv:'C1',k:'Grammar',q:'It is essential that every manager ___ the new policy.',o:['follow','follows','followed','is following'],c:0},
+ {lv:'C1',k:'Crisis',q:'A public apology after a data leak should start with:',o:['We sincerely apologise and take full responsibility.','We sincerely apologise if anyone felt affected.','We apologise, although the fault lies with our provider.','We regret that some customers have chosen to complain.'],c:0},
+ {lv:'C1',k:'Hedging',q:'Which sentence sounds most cautious and professional?',o:['The figures would appear to suggest a slight slowdown.','The figures clearly show a slight slowdown.','The figures prove that there is a slowdown.','The figures definitely suggest a slowdown.'],c:0},
+ {lv:'C1',k:'Vocabulary',q:'Thinking about the long-term future of the business, not just this quarter:',o:['strategic','tactical','operational','logistical'],c:0},
+ {lv:'C1',k:'Vocabulary',q:'Careful checks on a company before you buy it or invest in it are called due…',o:['diligence','process','care','caution'],c:0},
+ {lv:'C1',k:'Vocabulary',q:'A company that cannot pay its debts when they are due is facing…',o:['insolvency','liquidity','solvency','leverage'],c:0}
 ];
-const BZP_PASS=7;
+const BZP_PASS=8, BZP_STOP=6;
 let BZP=null;   // {q:[shuffled per level], i, ans:{idx:true/false/null}, done}
 function bzpShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function bzpStart(){
@@ -20885,7 +20983,7 @@ function bzpNext(){
   BZP.pick=null;
   const cur=BZP.q[BZP.i],nxt=BZP.q[BZP.i+1];
   // end of a level block: if this level was clearly too hard, stop here
-  if(nxt&&nxt.x.lv!==cur.x.lv&&bzpScore(cur.x.lv).ok<5){BZP.stop=true;bzpFinish();return;}
+  if(nxt&&nxt.x.lv!==cur.x.lv&&bzpScore(cur.x.lv).ok<BZP_STOP){BZP.stop=true;bzpFinish();return;}
   if(!nxt){bzpFinish();return;}
   BZP.i++;renderCourse();
 }
@@ -20906,7 +21004,7 @@ function bzpGo(){
 function bzpHomeBtn(){
   const r=C.placed&&C.placed.business;
   return r?`<button class="bzx-btn outw" onclick="bzpStart()">🎯 ${bzT('Your level','Twój poziom')}: ${r} · ${bzT('RETAKE TEST','POWTÓRZ TEST')}</button>`
-          :`<button class="bzx-btn outw" onclick="bzpStart()">🎯 ${bzT('FIND YOUR LEVEL · 10 MIN','SPRAWDŹ SWÓJ POZIOM · 10 MIN')}</button>`;
+          :`<button class="bzx-btn outw" onclick="bzpStart()">🎯 ${bzT('FIND YOUR LEVEL · 12 MIN','SPRAWDŹ SWÓJ POZIOM · 12 MIN')}</button>`;
 }
 function bzPlaceHtml(){
   const back=`<button class="bz-backlink" onclick="BZP=null;nav('business')">← Business English</button>`;
@@ -20924,26 +21022,26 @@ function bzPlaceHtml(){
 function bzpIntroHtml(){
   return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">🎯</span><b>${bzT('PLACEMENT TEST','TEST POZIOMUJĄCY')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Free','Za darmo')}</span></div>
     <h1>${bzT('Find your Business English level','Sprawdź swój poziom Business English')}</h1>
-    <p>${bzT('30 short questions from B1 to C1: grammar for work, the right phrase for a situation, polite tone and business vocabulary. About 10 minutes. If you don\'t know an answer, just skip it.','30 krótkich pytań od B1 do C1: gramatyka w pracy, właściwy zwrot do sytuacji, uprzejmy ton i słownictwo biznesowe. Około 10 minut. Jeśli nie znasz odpowiedzi, po prostu pomiń.')}</p>
+    <p>${bzT('36 short questions from B1 to C1: grammar for work, the right phrase for a situation, polite tone and business vocabulary. About 12 minutes. If you don\'t know an answer, just skip it.','36 krótkich pytań od B1 do C1: gramatyka w pracy, właściwy zwrot do sytuacji, uprzejmy ton i słownictwo biznesowe. Około 12 minut. Jeśli nie znasz odpowiedzi, po prostu pomiń.')}</p>
     <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpStart()">${bzT('START THE TEST','ZACZNIJ TEST')} ${BZ_ICON.arrow}</button></div></div></section>`;
 }
 function bzpResultHtml(){
   const r=bzpLevel(),lv=r==='C1+'?'C1':r;
   const u=BZ_UNITS.filter(x=>x.level===lv).find(x=>x.lessons.some(l=>!lessonDone(l.id)))||BZ_UNITS.find(x=>x.level===lv);
   const msg={
-    'B1':[bzpScore('B1').ok<5?'Start with B1. Business English is easiest after general English at about B1, so the Teens & Adults course can help too.':'Start with B1: you know the basics, now make them sound professional.',
-          bzpScore('B1').ok<5?'Zacznij od B1. Business English najlepiej idzie po ogólnym angielskim na poziomie około B1, więc pomocny może być też kurs Teens & Adults.':'Zacznij od B1: znasz podstawy, teraz nadaj im profesjonalny ton.'],
+    'B1':[bzpScore('B1').ok<BZP_STOP?'Start with B1. Business English is easiest after general English at about B1, so the Teens & Adults course can help too.':'Start with B1: you know the basics, now make them sound professional.',
+          bzpScore('B1').ok<BZP_STOP?'Zacznij od B1. Business English najlepiej idzie po ogólnym angielskim na poziomie około B1, więc pomocny może być też kurs Teens & Adults.':'Zacznij od B1: znasz podstawy, teraz nadaj im profesjonalny ton.'],
     'B2':['Start with B2: you handle everyday work English, now negotiate, persuade and write with confidence.','Zacznij od B2: radzisz sobie z codziennym angielskim w pracy, teraz negocjuj, przekonuj i pisz pewnie.'],
     'C1':['Start with C1: lead, influence and handle difficult conversations with nuance.','Zacznij od C1: prowadź, wpływaj na innych i prowadź trudne rozmowy z wyczuciem.'],
     'C1+':['Excellent! You passed every level. Go to C1 for the most advanced lessons and case studies.','Świetnie! Wszystkie poziomy zaliczone. Wybierz C1, gdzie są najbardziej zaawansowane lekcje i studia przypadków.']}[r];
   const rows=['B1','B2','C1'].map(l=>{const s=bzpScore(l),asked=BZP.q.some((it,k)=>it.x.lv===l&&k<=BZP.i);
-    return `<div class="bzpl-row ${s.ok>=BZP_PASS?'pass':''}"><span class="bzp-lvb">${l}</span><i><em style="width:${asked?10*s.ok:0}%"></em></i><b>${asked?`${s.ok} / ${s.n}`:bzT('not tested','nie sprawdzono')}</b></div>`;}).join('');
+    return `<div class="bzpl-row ${s.ok>=BZP_PASS?'pass':''}"><span class="bzp-lvb">${l}</span><i><em style="width:${asked?Math.round(100*s.ok/s.n):0}%"></em></i><b>${asked?`${s.ok} / ${s.n}`:bzT('not tested','nie sprawdzono')}</b></div>`;}).join('');
   return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">🎯</span><b>${bzT('YOUR RESULT','TWÓJ WYNIK')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Saved','Zapisano')}</span></div>
     <div class="bzpl-big"><span>${bzT('Your Business English level','Twój poziom Business English')}</span><b>${r==='C1+'?'C1':r}</b></div>
     <p>${bzT(msg[0],msg[1])}</p>
     <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpGo()">${bzT('START','ZACZNIJ')}: ${lv}${u?` · ${u.title}`:''} ${BZ_ICON.arrow}</button><button class="bzx-btn outw" onclick="bzpStart()">${bzT('RETAKE','POWTÓRZ')}</button></div></div></section>
    <section class="bzx-card"><div class="bzx-ct"><span>📊</span>${bzT('Score by level','Wynik na poziomach')}</div><div class="bzpl-rows">${rows}</div>
-    <p class="bzpl-note">${bzT(`You pass a level with ${BZP_PASS} of 10. ${BZP.stop?'The test stopped early because the next level would be too hard for now.':''}`,`Poziom zaliczasz przy ${BZP_PASS} z 10. ${BZP.stop?'Test zakończył się wcześniej, bo kolejny poziom byłby na razie za trudny.':''}`)}</p></section>`;
+    <p class="bzpl-note">${bzT(`You pass a level with ${BZP_PASS} of 12. ${BZP.stop?'The test stopped early because the next level would be too hard for now.':''}`,`Poziom zaliczasz przy ${BZP_PASS} z 12. ${BZP.stop?'Test zakończył się wcześniej, bo kolejny poziom byłby na razie za trudny.':''}`)}</p></section>`;
 }
 
 /* ---------- Leogrow Business: a premium Business English section ----------
@@ -21660,6 +21758,205 @@ const css=document.createElement('style');css.textContent=`
 `;document.head.appendChild(css);
 })();
 
+
+/* ---------- Daily review: a short (~5 min) session every day from the learner's own mistakes ----------
+   Builds on the tricky-word list (C.review) and adds:
+   - spaced repetition for words: C.review[en] = {n, t, b:box 0-2, d:'YYYY-MM-DD' due day}.
+     Right in a daily review -> next box (due in 2, then 4 days); right in box 2 -> mastered (removed).
+     Wrong -> box 0, due tomorrow. A word missed in a normal lesson has no d, so it is due at once.
+   - wrong grammar answers (quiz, fill-the-gap, find-the-mistake) saved in C.rq[key] =
+     {y:'q'|'fix', q, o:[options], c:correct index, s, ok, t:track, n, b, d}, same boxes.
+   - C.dr = {days:[days a daily review was finished], last:{w,m,q}} (synced, merged as a union).
+   If the learner has few mistakes, the session is topped up with words from lessons they finished,
+   so there is always something to refresh. Free for everybody: no energy, not counted in the free daily limit. */
+const DR_MAX_WORDS=8, DR_MIN_WORDS=6, DR_MAX_QS=5, DR_RQ_CAP=80, DR_GAP=[2,4];
+let DR_RUN=null; // {tid, words:[en], due:Set, qs:{key:ok}}
+const _drTomorrow=()=>_dayShift(localDay(),1);
+function DRS(){C.dr=C.dr||{};C.dr.days=C.dr.days||[];return C.dr;}
+const drDoneToday=()=>DRS().days.includes(localDay());
+function _drKey(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'q'+(h>>>0).toString(36);}
+function _drDue(r){return !r.d||r.d<=localDay();}
+function _drSort(a,b){return (a.d||'')<(b.d||'')?-1:(a.d||'')>(b.d||'')?1:(b.n||0)-(a.n||0);}
+
+/* what is waiting today */
+function drDueWords(tid){const r=C.review||{};
+  return Object.keys(r).filter(en=>r[en].t===tid&&_drDue(r[en])&&WORD_IDX.en[en.toLowerCase()]&&WORD_IDX.en[en.toLowerCase()].pl)
+    .sort((a,b)=>_drSort(r[a],r[b])).map(en=>WORD_IDX.en[en.toLowerCase()]);}
+function drDueQs(tid){const q=C.rq||{};return Object.keys(q).filter(k=>q[k].t===tid&&_drDue(q[k])).sort((a,b)=>_drSort(q[a],q[b]));}
+function drRefreshWords(tid,skip,n){
+  if(n<=0)return [];
+  const done=trackLessons(tid).filter(l=>lessonDone(l.id)).slice(-6), seen=new Set(skip.map(w=>w.en.toLowerCase())), out=[];
+  done.reverse().forEach(l=>(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).forEach(w=>{
+    if(w&&w.en&&w.pl&&!seen.has(w.en.toLowerCase())){seen.add(w.en.toLowerCase());out.push(w);}}));
+  return shuffle(out.slice(0,40)).slice(0,n);
+}
+function drPlan(tid){
+  const due=drDueWords(tid).slice(0,DR_MAX_WORDS), qs=drDueQs(tid).slice(0,DR_MAX_QS);
+  const extra=drRefreshWords(tid,due,DR_MIN_WORDS-due.length);
+  return {due,extra,words:due.concat(extra),qs};
+}
+function drTrack(){const p=PROF();return p&&TRACKS.find(t=>t.id===p.track)?p.track:null;}
+
+/* ---------- open the session ---------- */
+function openDailyReview(again){
+  const tid=drTrack(); if(!tid)return;
+  const P=drPlan(tid);
+  if(P.words.length<4&&!P.qs.length){_comboToastText(T2('Finish a lesson first — your daily review grows from it 🌱','Najpierw skończ lekcję — z niej powstaje codzienna powtórka 🌱'));return;}
+  const ws=P.words, rq=C.rq||{}, zs=[];
+  if(ws.length>=4){
+    zs.push({type:"find",label:T2('Recognise','Rozpoznaj'),cards:ws,rounds:Math.min(ws.length,8),title:T2('Which one is it? 🔎','Które to słowo? 🔎')});
+    zs.push({type:"match",label:T2('Match','Połącz'),pairs:ws.slice(0,8)});
+    zs.push({type:"typed",label:T2('Write','Napisz'),tag:T2('TYPE IT','NAPISZ'),title:T2('Write it in English ✍️','Napisz po angielsku ✍️'),
+      blocks:[{id:'dr-'+tid,label:"🇵🇱 → 🇬🇧 "+T2('Write the English word or phrase','Napisz angielskie słowo lub zwrot'),items:ws.slice(0,6).map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
+  }
+  if(P.qs.length) zs.push({type:"quiz",label:T2('Your answers','Twoje odpowiedzi'),tag:T2('FIX IT','POPRAW'),done:T2('Answers fixed! 🎯','Odpowiedzi poprawione! 🎯'),
+    qs:P.qs.map(k=>{const x=rq[k];return x.y==='fix'?{q:T2('Which sentence is correct?','Które zdanie jest poprawne?'),opts:[x.ok,x.s],correct:0,_rk:k}:{q:x.q,opts:x.o.slice(),correct:x.c,_rk:k};})});
+  const t=TRACKS.find(x=>x.id===tid), p=PROF();
+  const l={id:'daily-'+tid,review:true,daily:true,again:!!again,num:T2('Daily review','Powtórka dnia'),title:T2('Daily review','Codzienna powtórka'),emoji:'🔁',
+    intro:'',bonus:ws.length>=4?ws:(ws.length?ws.concat(U1A):U1A),zones:zs,unit:{track:tid,level:(p&&p.level)||t.levels[0],lessons:[],badge:''}};
+  REVIEW_RUN={track:tid,words:new Set(P.due.map(w=>w.en)),missed:new Set(),daily:true};
+  DR_RUN={tid,plan:P,words:ws.map(w=>w.en),qs:{}};
+  C.active=null;
+  /* free plan: the daily review never uses up one of the free lessons of the day */
+  let dl=null;try{dl=localStorage.getItem('leogrowDaily');const d=JSON.parse(dl||'null')||{d:_todayKey(),ids:[]};if(d.d!==_todayKey()){d.d=_todayKey();d.ids=[];}
+    if(!d.ids.includes('review-'+tid)){d.ids.push('review-'+tid);localStorage.setItem('leogrowDaily',JSON.stringify(d));}else dl=undefined;}catch(e){dl=undefined;}
+  openLesson(l);
+  if(dl!==undefined){try{if(dl===null)localStorage.removeItem('leogrowDaily');else localStorage.setItem('leogrowDaily',dl);}catch(e){}}
+  REVIEW_RUN=REVIEW_RUN||{track:tid,words:new Set(P.due.map(w=>w.en)),missed:new Set(),daily:true};
+  const tp=$('timerPill'); if(tp&&activeLesson&&activeLesson.daily) tp.textContent='🔁 '+T2('Daily review','Powtórka dnia');
+}
+
+/* ---------- welcome + finish screens ---------- */
+function drWeekHtml(){
+  const days=new Set(DRS().days), names=LANG==='pl'?['Nd','Pn','Wt','Śr','Cz','Pt','So']:['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let h='';for(let i=6;i>=0;i--){const k=_dayShift(localDay(),-i),[y,m,d]=k.split('-').map(Number),wd=new Date(y,m-1,d).getDay();
+    h+=`<span class="dr-day ${days.has(k)?'on':''} ${i===0?'today':''}"><i>${days.has(k)?'✓':''}</i><small>${names[wd]}</small></span>`;}
+  return `<div class="dr-week" title="${T2('Daily reviews this week','Powtórki w tym tygodniu')}">${h}</div>`;
+}
+function drWelcome(){
+  const l=activeLesson, P=DR_RUN&&DR_RUN.plan||{due:[],extra:[],qs:[]};
+  const chips=P.words.slice(0,8).map(w=>`<span class="dr-chip ${P.due.includes(w)?'due':''}">${w.en}</span>`).join('');
+  const parts=[];
+  if(P.due.length)parts.push(T2(`<b>${P.due.length}</b> word${P.due.length>1?'s':''} you got wrong`,`<b>${P.due.length}</b> ${P.due.length===1?'słowo':'słów'} z Twoich błędów`));
+  if(P.extra.length)parts.push(T2(`<b>${P.extra.length}</b> to refresh from your lessons`,`<b>${P.extra.length}</b> do odświeżenia z Twoich lekcji`));
+  if(P.qs.length)parts.push(T2(`<b>${P.qs.length}</b> answer${P.qs.length>1?'s':''} to fix`,`<b>${P.qs.length}</b> ${P.qs.length===1?'odpowiedź':'odpowiedzi'} do poprawy`));
+  return `${zoneTag(T2('DAILY REVIEW · ABOUT 5 MIN','POWTÓRKA DNIA · OKOŁO 5 MIN'))}<h2 class="title">${T2('Your daily review','Twoja codzienna powtórka')} 🔁</h2>
+  <p class="sub">${T2('A few minutes on the things you found hard. Get them right and they come back less often, until they are yours.','Kilka minut z tym, co sprawiło Ci trudność. Odpowiadaj dobrze, a wrócą rzadziej — aż zostaną z Tobą na stałe.')}</p>
+  <div class="dr-plan">${parts.map(p=>`<div>${p}</div>`).join('')}</div>
+  ${chips?`<div class="dr-chips">${chips}</div>`:''}
+  <div style="text-align:center;">${renderLemur('big',isAdult()?['A few minutes a day adds up.','Small steps, every day.']:['Practice makes perfect!','You can do it! 💪','A little every day! 🌱'],isAdult()?100:160)}</div>
+  ${drWeekHtml()}
+  ${navRow(false,T2("Let's start! 🚀",'Zaczynamy! 🚀'))}`;
+}
+function drFinishSummary(r){
+  const bits=[];
+  if(r.up)bits.push(T2(`<b>${r.up}</b> moved up — they come back in a few days`,`<b>${r.up}</b> awansowało — wrócą za kilka dni`));
+  if(r.m)bits.push(T2(`<b>${r.m}</b> mastered and off your list 🎉`,`<b>${r.m}</b> opanowane i usunięte z listy 🎉`));
+  if(r.miss)bits.push(T2(`<b>${r.miss}</b> to practise again tomorrow`,`<b>${r.miss}</b> do powtórki jutro`));
+  if(!bits.length)bits.push(T2('Everything refreshed — nice and steady.','Wszystko odświeżone — tak trzymaj.'));
+  return `<h1>${T2('Daily review done!','Powtórka dnia zrobiona!')}</h1><p class="sub">${bits.join(' · ')}</p>${drWeekHtml()}
+    ${r.coins?`<p class="dr-bonus">🪙 +${r.coins} ${T2('daily review bonus','bonus za powtórkę dnia')}</p>`:''}`;
+}
+let _DR_RES=null;
+(function(){
+  const _w=rLessonWelcome;rLessonWelcome=function(){return activeLesson&&activeLesson.daily?drWelcome():_w.apply(this,arguments);};
+  /* the daily run: move words and answers between boxes instead of deleting them on the first good try */
+  const _fr=finishReview;finishReview=function(){
+    if(!REVIEW_RUN||!REVIEW_RUN.daily||!DR_RUN)return _fr();
+    const R=C.review=C.review||{}, Q=C.rq=C.rq||{}, tm=_drTomorrow(), res={up:0,m:0,miss:0};
+    const step=(o,del)=>{o.b=(o.b||0)+1;if(o.b>DR_GAP.length){del();res.m++;}else{o.d=_dayShift(localDay(),DR_GAP[o.b-1]);res.up++;}};
+    DR_RUN.words.forEach(en=>{const o=R[en];if(REVIEW_RUN.missed.has(en)){if(o){o.b=0;o.d=tm;}res.miss++;}else if(o&&REVIEW_RUN.words.has(en))step(o,()=>delete R[en]);});
+    Object.entries(DR_RUN.qs).forEach(([k,ok])=>{const o=Q[k];if(!o)return;if(ok)step(o,()=>delete Q[k]);else{o.n=(o.n||0)+1;o.b=0;o.d=tm;res.miss++;}});
+    const first=!activeLesson.again&&!drDoneToday(), d=DRS();
+    if(!d.days.includes(localDay()))d.days.push(localDay());
+    d.days=d.days.filter(k=>k>=_dayShift(localDay(),-120)).sort(); d.last={w:DR_RUN.words.length,m:res.m,q:Object.keys(DR_RUN.qs).length};
+    res.coins=first&&typeof shopEarn==='function'?shopEarn(10,'DR:'+localDay()):0;
+    _DR_RES=res; REVIEW_RUN=null; DR_RUN=null; saveProgress(); return res.m;
+  };
+  const _fin=rLessonFinish;rLessonFinish=function(){
+    const daily=activeLesson&&activeLesson.daily; let h=_fin.apply(this,arguments);
+    if(daily&&_DR_RES){h=h.replace(/<h1>[\s\S]*?<\/h1><p class="sub">[\s\S]*?<\/p>/,drFinishSummary(_DR_RES));
+      h=h.replace(/<p style="font-weight:800;font-size:18px;margin-top:10px;">[\s\S]*?<\/p>/,'');}
+    return h;};
+  /* a word missed again in a normal lesson is due again at once */
+  const _mw=missWord;missWord=function(w){const r=_mw.apply(this,arguments);try{if(!DR_RUN&&w&&w.en){const k=(WORD_IDX.en[w.en.toLowerCase()]||w).en,o=C.review&&C.review[k];if(o){o.b=0;delete o.d;}}}catch(e){}return r;};
+  /* remember which saved answers were right or wrong in this run */
+  const _qp=quizPick;quizPick=function(id,k,el){const st=QS[id],q=st&&st.qs&&st.qs[st.i];
+    if(q&&st.cur&&st.cur[k]){
+      if(DR_RUN&&q._rk&&!(q._rk in DR_RUN.qs))DR_RUN.qs[q._rk]=!!st.cur[k].ok;
+      else if(!st.cur[k].ok)drSaveQuiz(q);}
+    return _qp.apply(this,arguments);};
+  const _fb=fbPick;fbPick=function(k){if(FB.filled===null&&FB.bank&&FB.bank[k]){const it=FB.items[FB.idx];if(it&&FB.bank[k].w!==it.blank)drSaveFill(it);}return _fb.apply(this,arguments);};
+  const _eh=ehPick;ehPick=function(j){if(!EH.ans){const it=EH.items[EH.idx];if(it&&j!==it.wrong)drSaveFix(it);}return _eh.apply(this,arguments);};
+})();
+
+/* ---------- saving wrong grammar answers from normal lessons ---------- */
+function _drCanSave(){const l=activeLesson,z=zones&&zones[current];
+  return !!(l&&!l.review&&!l.daily&&l.unit&&TRACKS.find(t=>t.id===l.unit.track)&&z&&!/READ|LISTEN|STORY|TEXT|DIALOG|VIDEO/i.test(z.tag||'')&&z.label!=='Questions');}
+const _drTxt=s=>String(s==null?'':s).replace(/<[^>]*>/g,'').trim();
+function drStore(key,o){
+  const Q=C.rq=C.rq||{}, x=Q[key];
+  if(x){x.n=(x.n||0)+1;x.b=0;delete x.d;}else Q[key]=Object.assign(o,{t:activeLesson.unit.track,n:1,b:0});
+  const ks=Object.keys(Q); if(ks.length>DR_RQ_CAP){ks.sort((a,b)=>(Q[a].n||0)-(Q[b].n||0)).slice(0,ks.length-DR_RQ_CAP).forEach(k=>delete Q[k]);}
+  saveProgress();
+}
+function drSaveQuiz(q){
+  if(!_drCanSave()||!q||!q.q||!q.opts)return;
+  const qt=_drTxt(q.q); if(/^'(.+)' =$/.test(qt)||/means…$/.test(qt)||qt.length>140)return;
+  const o=q.opts.map(_drTxt); if(o.length<2||o.length>4||o.some(x=>!x||x.length>60)||q.correct==null||!o[q.correct])return;
+  drStore(_drKey(qt+'|'+o[q.correct]),{y:'q',q:qt,o,c:q.correct});
+}
+function drSaveFill(it){
+  if(!_drCanSave()||!it||!it.blank)return;
+  const o=[...new Set((it.bank||[]).map(_drTxt).filter(x=>/[a-z]/i.test(x)))]; if(!o.includes(it.blank))o.unshift(it.blank);
+  if(o.length<2)return; const q=`${_drTxt(it.before)} ___ ${_drTxt(it.after)}`.trim();
+  drStore(_drKey(q+'|'+it.blank),{y:'q',q,o:o.slice(0,4),c:o.slice(0,4).indexOf(it.blank)});
+}
+function drSaveFix(it){
+  if(!_drCanSave()||!it||!it.s||!it.ok)return;
+  drStore(_drKey(it.s+'|'+it.ok),{y:'fix',s:_drTxt(it.s),ok:_drTxt(it.ok)});
+}
+
+/* ---------- home card (phone, tablet and PC calm home) ---------- */
+function drCardHtml(){
+  const tid=drTrack(); if(!tid)return '';
+  const P=drPlan(tid), done=drDoneToday(), ready=P.words.length>=4||P.qs.length;
+  if(!ready&&!done)return `<div class="dr-card empty"><span class="dr-ic">🔁</span><div class="dr-txt"><small>${T2('DAILY REVIEW','POWTÓRKA DNIA')}</small><b>${T2('Starts after your first lesson','Ruszy po pierwszej lekcji')}</b><p>${T2('Words and answers you get wrong come back here for 5 minutes a day.','Słowa i odpowiedzi, w których się pomylisz, wrócą tu na 5 minut dziennie.')}</p></div></div>`;
+  const n=P.due.length, q=P.qs.length;
+  let line;
+  if(done)line=T2('Done for today — see you tomorrow!','Zrobione na dziś — do jutra!');
+  else if(n||q)line=[n?T2(`${n} word${n>1?'s':''} to review`,`${n} ${n===1?'słowo':n<5?'słowa':'słów'} do powtórki`):'',q?T2(`${q} answer${q>1?'s':''} to fix`,`${q} ${q===1?'odpowiedź':'odpowiedzi'} do poprawy`):''].filter(Boolean).join(' · ');
+  else line=T2('A quick refresh of your recent words','Szybkie odświeżenie ostatnich słówek');
+  const words=(n?P.due:P.words).slice(0,4).map(w=>w.en).join(', ');
+  return `<div class="dr-card ${done?'done':''}" onclick="openDailyReview(${done})">
+    <span class="dr-ic">${done?'✅':'🔁'}</span>
+    <div class="dr-txt"><small>${T2('DAILY REVIEW · 5 MIN','POWTÓRKA DNIA · 5 MIN')}</small><b>${line}</b>${!done&&words?`<p>${words}${(n?n:P.words.length)>4?'…':''}</p>`:''}</div>
+    ${drWeekHtml()}
+    <button class="btn ${done?'secondary':'btn-gold'} dr-go" onclick="event.stopPropagation();openDailyReview(${done})">${done?T2('Again','Jeszcze raz'):T2('Start','Start')} →</button>
+  </div>`;
+}
+function drDecorate(){
+  const main=document.querySelector('#courseView .course-main.mh'); if(!main||main.querySelector('.dr-card'))return;
+  const h=drCardHtml(); if(!h)return;
+  const at=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero'); if(!at)return;
+  at.insertAdjacentHTML('afterend',h);
+  /* the round Review shortcut opens the daily review too, so there is one way in */
+  const tile=[...main.querySelectorAll('.mh-dock .mh-tile')].find(b=>/mhReview|Words you get wrong/.test(b.getAttribute('onclick')||''));
+  if(tile&&!main.querySelector('.dr-card.empty'))tile.setAttribute('onclick',`openDailyReview(${drDoneToday()})`);
+  if(typeof applyLang==='function'&&LANG==='pl')applyLang(main);
+}
+(function(){
+  const _rc=renderCourse;renderCourse=function(){const r=_rc.apply(this,arguments);try{drDecorate();}catch(e){console.warn('Leogrow daily review:',e);}return r;};
+  /* keep the new fields on this device and across devices */
+  const _lp=loadProgress;loadProgress=function(){_lp.apply(this,arguments);try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(d&&d.C){if(d.C.dr)C.dr=d.C.dr;if(d.C.rq)C.rq=d.C.rq;}}catch(e){}};
+  const _mp=mergeProgress;mergeProgress=function(a,b){const o=_mp(a,b),ca=a.C||{},cb=b.C||{};
+    o.C.dr={days:[...new Set([...((ca.dr&&ca.dr.days)||[]),...((cb.dr&&cb.dr.days)||[])])].sort(),last:(ca.dr&&ca.dr.last)||(cb.dr&&cb.dr.last)||null};
+    const rq={};[cb.rq||{},ca.rq||{}].forEach(Q=>Object.entries(Q).forEach(([k,x])=>{const y=rq[k];rq[k]=!y||(x.n||0)>=(y.n||0)?Object.assign({},x):y;}));o.C.rq=rq;
+    /* the base merge keeps only {n,t} for words both devices know: bring the review box and due day back */
+    Object.keys(o.C.review||{}).forEach(en=>{const x=(ca.review||{})[en],y=(cb.review||{})[en],s=x&&y?((x.n||0)>=(y.n||0)?x:y):(x||y);
+      if(s){if(s.b!=null)o.C.review[en].b=s.b;if(s.d)o.C.review[en].d=s.d;}});
+    return o;};
+})();
 
 document.getElementById('lemurCornerSlot').innerHTML=renderLemur('corner',lemurCornerMsgs,118);
 (function initSparkleField(){
