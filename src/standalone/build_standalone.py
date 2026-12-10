@@ -49,6 +49,12 @@ html = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '', html)
 html = html.replace('href="lingrow-icon-192.png"', 'href="%s"' % b64(os.path.join(SITE, 'lingrow-icon-192.png'), 'image/png'))
 html = html.replace('<script src="lingrow-config.js"></script>', '')  # no accounts in the standalone lesson
 
+XMAS = os.environ.get('XMAS_THEME')
+if XMAS:   # Christmas lessons: no branding, no lemur, own colours (xmas_plain.py)
+    sys.path.insert(0, HERE); import xmas_plain
+    html = xmas_plain.transform(html, XMAS, _u.group(1), os.environ.get('XMAS_TRACK', 'Kids'), _u.group(2))
+    lesson = lesson + xmas_plain.JS
+
 # ---- the lesson + open it straight away
 boot = lesson + r'''
 /* ---------- standalone mode: one lesson, every step open ---------- */
