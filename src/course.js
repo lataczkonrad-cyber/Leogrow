@@ -2563,19 +2563,7 @@ function resultsBreakdownHtml(){
 
 /* ---------- open / close lessons ---------- */
 /* ---------- grown-up mode for B1–C1 ---------- */
-// calm lo-fi chords for B1+, the original playful tune elsewhere
-const ADULT_CHORDS=[[220,277.18,329.63],[0],[196,246.94,293.66],[0],[174.61,220,261.63],[0],[164.81,207.65,246.94],[0]];
-function _musicTick(){
-  if(!musicOn||!soundOn) return;
-  if(document.body.classList.contains('adult')){
-    if(musicStep%4===0){const ch=ADULT_CHORDS[(musicStep/4)%ADULT_CHORDS.length];ch.forEach(f=>{if(f)_tone(f,0,1.6,'sine',0.03);});}
-    if(musicStep%8===6){_tone(ADULT_CHORDS[0][2]*2,0,0.5,'sine',0.015);}
-    musicStep++; return;
-  }
-  const freq=MUSIC_PATTERN[musicStep%MUSIC_PATTERN.length];
-  if(freq) _tone(freq,0,0.16,'triangle',0.045);
-  musicStep++;
-}
+// background music lives in music.js
 function openLesson(id){
   const l=typeof id==='object'?id:ALL_LESSONS.find(x=>x.id===id);
   if(!l||(!l.review&&!lessonUnlocked(l.id))) return;
