@@ -2,7 +2,7 @@
 /* Collect every line the app reads aloud with speak() and add the ones that have no clip yet to
    src/voice/lines.json, so tools/voice_gen.py can make them.  Run after building the site:
      cd src && python3 assemble.py && cd .. && node tools/voice_lines.js
-   Covers the course (word cards, "Listen and choose", "Say it") and Business English (dialogue lines,
+   Covers the course and Shop bonus lessons (word cards, "Listen and choose", "Say it") and Business English (dialogue lines,
    phrase tables, model emails, dictation / listening items, flashcards). Needs Playwright. */
 const path = require('path'), fs = require('fs');
 const {chromium} = require('playwright');
@@ -14,8 +14,10 @@ const LINES = path.join(ROOT, 'src', 'voice', 'lines.json');
   await p.waitForFunction(() => typeof ALL_LESSONS !== 'undefined' && typeof BZ_LESSONS !== 'undefined');
   const all = await p.evaluate(() => {
     const out = [], add = (t, pr = 0) => { if (t && String(t).trim()) out.push([String(t).trim(), pr]); };
-    for (const l of ALL_LESSONS) {
-      let zs = l.zones; try { openLesson(l.id); zs = zones; } catch (e) {}
+    // course lessons + every Shop bonus lesson (all levels of each)
+    const bonus = typeof BONUS_LESSONS !== 'undefined' ? BONUS_LESSONS : [];
+    for (const l of ALL_LESSONS.concat(bonus)) {
+      let zs = l.zones; if (!bonus.includes(l)) try { openLesson(l.id); zs = zones; } catch (e) {}
       (zs || []).forEach(z => {
         if (z.type === 'cards') (z.cards || []).forEach(c => add(c.say || c.en));
         if (z.type === 'listen') (z.items || []).forEach(c => add(c.word));
