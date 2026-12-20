@@ -16,7 +16,7 @@ body.in-lesson .trail{flex:0 0 auto;}
   body.in-lesson #lessonView{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;}
   body.in-lesson #lessonView>.xp-bar-row,body.in-lesson #lessonView>.rw-bar{grid-column:1/-1;}
   body.in-lesson #lessonView>.xp-bar-row{margin-top:2px;}
-  body.in-lesson .trail{grid-column:1;align-self:start;position:sticky;top:14px;flex-direction:column;gap:6px;margin:14px 0 0;padding:10px;max-height:calc(100vh - 320px);overflow-x:hidden;overflow-y:auto;background:rgba(5,10,48,.88);border:2px solid rgba(236,184,58,.55);border-radius:20px;box-sizing:border-box;}
+  body.in-lesson .trail{grid-column:1;align-self:start;position:sticky;top:14px;flex-direction:column;gap:6px;margin:14px 0 0;padding:10px;max-height:calc(100vh - 190px);overflow-x:hidden;overflow-y:auto;background:rgba(5,10,48,.88);border:2px solid rgba(236,184,58,.55);border-radius:20px;box-sizing:border-box;}
   body.in-lesson .trail-dot{justify-content:space-between;gap:8px;padding:10px 14px;font-size:15px;border-radius:12px;white-space:normal;text-align:left;}
   body.in-lesson .trail-dot .trail-stars{margin:0;font-size:10px;flex:0 0 auto;}
   body.in-lesson .trail-dot.current{animation:none;box-shadow:0 3px 0 #b5891f;}
@@ -57,10 +57,10 @@ body.in-lesson .trail{flex:0 0 auto;}
   .trail-head span{font-size:12px;font-weight:700;color:#aab0d6;}
   .trail-head .th-bar{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px;}
   .trail-head .th-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ffd873);transition:width .4s;}
-  body.in-lesson .trail-dot{position:relative;justify-content:flex-start;padding:8px 12px 8px 46px;font-size:15px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.72);box-shadow:0 3px 0 rgba(0,0,0,.35);}
+  body.in-lesson .trail-dot{position:relative;justify-content:flex-start;padding:8px 12px 8px 46px;font-size:15px;background:linear-gradient(180deg,#26337f,#1c2770);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.35);}
   body.in-lesson .trail-dot>span{flex:1;min-width:0;}
   body.in-lesson .trail-dot::before{content:attr(data-n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:800;color:#ffd873;background:#060b33;border:2px solid rgba(236,184,58,.6);box-sizing:border-box;}
+    font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:800;color:#ffd873;background:#060b33;border:2px solid var(--gold);box-sizing:border-box;}
   body.in-lesson .trail-dot.done{background:linear-gradient(180deg,#ffe596,#f4cd62);color:var(--navy);border-color:#fff3c4;box-shadow:0 3px 0 #b5891f;}
   body.in-lesson .trail-dot.done::before{content:"✓";color:var(--gold-light);background:var(--navy);border-color:var(--navy);}
   body.in-lesson .trail-dot.current{background:linear-gradient(180deg,#f7c948,#e2a92a);color:var(--navy);border-color:#ffe596;box-shadow:0 4px 0 #9c7414,0 0 0 3px rgba(236,184,58,.28),0 8px 18px rgba(236,184,58,.25);}
@@ -77,26 +77,26 @@ body.in-lesson .trail{flex:0 0 auto;}
 /* ---------- PC: everything bigger so the lesson fills the screen ---------- */
 @media(min-width:1280px) and (min-height:700px){
   body.in-lesson #lessonView>.panel{zoom:1.15;}
-  body.in-lesson .trail{zoom:1.08;max-height:calc((100vh - 330px)/1.08);}
+  body.in-lesson .trail{zoom:1.08;max-height:calc((100vh - 200px)/1.08);}
   body.in-lesson .topbar{zoom:1.06;}
   body.in-lesson .xp-bar-wrap{height:14px;}
 }
 @media(min-width:1500px) and (min-height:820px){
   body.in-lesson #lessonView>.panel{zoom:1.25;}
-  body.in-lesson .trail{zoom:1;max-height:calc(100vh - 320px);}
+  body.in-lesson .trail{zoom:1;max-height:calc(100vh - 205px);}
   body.in-lesson .topbar{zoom:1.1;}
   body.in-lesson #lessonView{grid-template-columns:280px minmax(0,1fr);}
   body.in-lesson .trail-dot{font-size:16px;}
 }
 @media(min-width:1500px) and (min-height:1000px){
   body.in-lesson #lessonView>.panel{zoom:1.38;}
-  body.in-lesson .trail{zoom:1.12;max-height:calc((100vh - 360px)/1.12);}
+  body.in-lesson .trail{zoom:1.12;max-height:calc((100vh - 220px)/1.12);}
   body.in-lesson #lessonView{grid-template-columns:310px minmax(0,1fr);}
   body.in-lesson .lemur-corner{zoom:1.15;}
 }
 @media(min-width:2100px) and (min-height:1100px){
   body.in-lesson #lessonView>.panel{zoom:1.55;}
-  body.in-lesson .trail{zoom:1.35;max-height:calc((100vh - 400px)/1.35);}
+  body.in-lesson .trail{zoom:1.35;max-height:calc((100vh - 260px)/1.35);}
   body.in-lesson .topbar{zoom:1.3;}
   body.in-lesson #lessonView{grid-template-columns:360px minmax(0,1fr);}
   body.in-lesson .lemur-corner{zoom:1.35;}
@@ -112,4 +112,5 @@ body.in-lesson .trail{flex:0 0 auto;}
 /* corner Leo keeps the same size whichever Leo it is */
 .lemur-corner .lemur-wrap{--leo-s:1!important;}
 /* Teens & Adults lessons get their own Leo in the corner too (tablet and PC; phones show Leo in the card) */
-@media(min-width:561px){body.adult.in-lesson .lemur-corner{display:block;}}
+/* 2026-12-21: no Leo in the lesson corner any more (user asked); the start page shows his profile card */
+body.in-lesson .lemur-corner{display:none!important;}

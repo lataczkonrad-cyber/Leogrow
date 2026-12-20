@@ -32,3 +32,8 @@
 #lemurWrap-big .lemur-stage{overflow:hidden;}
 #lemurWrap-big .lemur-stage img.lemur-img{border-radius:0!important;}
 .lt-leo img,.lh-leo img{border-radius:18px!important;}
+/* lesson start page */
+.leo-card.lcd-lesson{width:100%;max-width:460px;margin:6px auto 4px;cursor:default;}
+.leo-card.lcd-lesson:hover{transform:none;}
+@media (max-width:700px){.leo-card.lcd-lesson{height:170px;}.leo-card.lcd-lesson .lcd-name{font-size:26px;}}
+.lcd-hidden{display:none!important;}

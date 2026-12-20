@@ -18,7 +18,7 @@ function leoCardHtml(track,level,cls){
   const I=leoCardInfo(track,level);if(!I)return '';const {s,lvls,pct,next}=I;
   const range=lvls.length>1?lvls[0]+'–'+lvls[lvls.length-1]:lvls[0];
   const goal=next?T2(`${pct}% to ${next.name}`,`${pct}% do: ${next.name}`):T2('Top level · all grown up','Najwyższy poziom · Leo jest dorosły');
-  return `<div class="leo-card ${cls||''}" style="--acc:${LEO_ACC[s.key]||'#e8b43a'};--lk:${LEO_SIZE[s.key]||1}" onclick="nav('${track}','${level}')" role="button" tabindex="0">
+  return `<div class="leo-card ${cls||''}" style="--acc:${LEO_ACC[s.key]||'#e8b43a'};--lk:${LEO_SIZE[s.key]||1}" ${/lcd-lesson/.test(cls||'')?'':`onclick="nav('${track}','${level}')" role="button" tabindex="0"`}>
     <div class="lcd-txt"><span class="lcd-chip"><i></i>${range} · ${T2(`${LEO_N[s.key]||1} OF 5`,`${LEO_N[s.key]||1} Z 5`)}</span>
       <b class="lcd-name">${s.name}</b>
       <div class="lcd-bar"><i style="width:${next?pct:100}%"></i></div><small class="lcd-goal">${goal}</small></div>
@@ -35,3 +35,8 @@ function _divSpan(h,from){const a=h.indexOf(from);if(a<0)return null;let d=0,i=a
   const _sp=sidePanels;sidePanels=function(){let h=_sp.apply(this,arguments);const p=PROF(),sp=p&&_divSpan(h,'<div class="sp-card sp-leo"');
     if(sp)h=h.slice(0,sp[0])+leoCardHtml(p.track,p.level,'sm sp-lcd')+h.slice(sp[1]);return h;};
 })();
+/* lessons: the start page shows the same profile card instead of Leo's small square (user asked 2026-12-21).
+   The moving Leo stays in the page but hidden, so anything that talks to him keeps working. */
+(function(){const _rl=renderLemur;renderLemur=function(id){const h=_rl.apply(this,arguments);
+  const u=id==='big'&&typeof activeLesson!=='undefined'&&activeLesson&&activeLesson.unit;if(!u)return h;
+  const card=leoCardHtml(u.track,u.level,'lcd-lesson');return card?card+`<div class="lcd-hidden" hidden>${h}</div>`:h;};})();
