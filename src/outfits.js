@@ -158,8 +158,8 @@ function leoDressedSrc(rig,kind,eq){const head=kind==='h';const o=head?rig.oh:ri
   let body;
   if(head) body=`<clipPath id="cHead"><circle cx="50" cy="50" r="50"/></clipPath><image href="${rig.h}" x="0" y="0" width="100" height="100"/>
     <g clip-path="url(#cHead)">${outfitSvg(o,eq,['neck'])}</g>${outfitSvg(o,eq,['face','head'])}`;
-  else if(eq.back&&rig.t&&rig.f) body=`<rect x="-50" y="-50" width="300" height="300" fill="#000b3b"/>${outfitSvg(o,eq,['back'])}<image href="${rig.t}" width="100" height="100"/><image href="${rig.f}" width="100" height="100"/>${outfitSvg(o,eq,['neck','face','head'])}`;
-  else body=`<rect x="-50" y="-50" width="300" height="300" fill="#000b3b"/><image href="${rig.w}" width="100" height="100"/>${outfitSvg(o,eq,['neck','face','head'])}`;
+  else if(eq.back&&rig.t&&rig.f) body=`${outfitSvg(o,eq,['back'])}<image href="${rig.t}" width="100" height="100"/><image href="${rig.f}" width="100" height="100"/>${outfitSvg(o,eq,['neck','face','head'])}`;
+  else body=`<image href="${rig.w}" width="100" height="100"/>${outfitSvg(o,eq,['neck','face','head'])}`;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${head?160:512}" height="${head?160:512}">${OUTFIT_DEFS}${body}</svg>`;
   return _dressCache[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
 
