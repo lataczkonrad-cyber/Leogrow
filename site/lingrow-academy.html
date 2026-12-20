@@ -2524,7 +2524,7 @@ body.qb-side .course-main .qb-homecard{display:none;}
 
 /* ===== Quiz battle 2 (2026-12-20): modes, power-ups, Leo race, spelling + listening ===== */
 .qb-feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.qb-feats span{background:#fff3d6;border:1.5px solid #ecd28f;color:#7a4d00;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;}
+.qb-feats>span{background:#fff3d6;border:1.5px solid #ecd28f;color:#7a4d00;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;}
 .qb-feats span img{width:16px;height:16px;vertical-align:-3px;}
 .qb-modepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .qb-mp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid #e2ddcd;background:#fbf9f4;border-radius:14px;padding:8px 10px;cursor:pointer;font-family:inherit;color:var(--navy);transition:transform .1s;}
@@ -2616,7 +2616,7 @@ body.qb-side .course-main .qb-homecard{display:none;}
 .qb-lane-txt{min-width:0;display:flex;flex-direction:column;}
 .qb-lane-txt b{color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;}
 .qb-lane-txt b small{color:#6b6f8e;}
-.qb-lane-txt span{display:flex;align-items:center;gap:6px;}
+.qb-lane-txt>span{display:flex;align-items:center;gap:6px;}
 .qb-lane-txt i{font-style:normal;font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--navy);font-size:17px;}
 .qb-lane .qb-hearts img{width:13px;height:13px;}
 /* get-ready screen */
@@ -16558,7 +16558,7 @@ function fitSideNav(){const n=document.querySelector('#courseView .course-layout
   window.addEventListener('resize',()=>requestAnimationFrame(fitSideNav));})();
 
 /* =====================================================================
-   Quiz battle ⚔️ — play live against other learners (added 2026-11-28).
+   Leo Race 🏁 (was "Quiz battle", renamed 2026-12-20) — play live against other learners (added 2026-11-28).
    Rooms run over Supabase Realtime (broadcast + presence, no tables or SQL needed):
    channel 'lgqb-<PIN>'. The host's browser makes the questions from the words of the
    chosen level, sends them one by one, collects the answers, scores them and sends the
@@ -16948,8 +16948,8 @@ function qbKeepName(){const i=document.getElementById('qbName');if(i)QB._typed=i
 function qbHomeHtml(){
   const nm=QB._typed!=null?QB._typed:qbName(),pin=QB._pin!=null?QB._pin:(QB.joinPin||'');
   const test=!(typeof cloudOn==='function'&&cloudOn());
-  return `<div class="panel qb-hero">${zoneTag(T2('QUIZ BATTLE','BITWA QUIZOWA'))}
-    <div class="qb-hero-top"><div class="qb-hero-txt"><h2 class="title">${T2('Quiz battle','Bitwa quizowa')} ⚔️</h2>
+  return `<div class="panel qb-hero">${zoneTag(T2('LEO RACE','WYŚCIG LEO'))}
+    <div class="qb-hero-top"><div class="qb-hero-txt"><h2 class="title">${T2('Leo Race','Wyścig Leo')} 🏁</h2>
       <p class="sub">${T2('Play live against other learners. Same questions, same timer — the fastest right answer gets the most points!','Graj na żywo z innymi uczniami. Te same pytania, ten sam czas — najszybsza dobra odpowiedź daje najwięcej punktów!')}</p>
       <div class="qb-feats"><span>🏆 ${T2('Classic','Klasyczny')}</span><span>❤️ ${T2('Survival','Przetrwanie')}</span><span>⚡ Turbo</span><span>🔤 ${T2('Spelling','Pisownia')}</span><span>🎧 ${T2('Listening','Słuchanie')}</span><span>✂️ 50:50</span><span>🛡️ ${T2('Shield','Tarcza')}</span></div></div>
       <div class="qb-hero-leo">${qbLeoFull(qbMyLeo())}<span class="qb-vs">VS</span>${qbLeoFull(qbMyLeo()==='adult'?'teen':'adult')}</div></div>
@@ -16974,10 +16974,10 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
   if(QB.conn)return `<div class="panel qb-lobby"><div class="qb-wait">⏳ ${QB.host?T2('Making your game…','Tworzę grę…'):T2('Joining the game…','Dołączam do gry…')}</div>
     <button class="btn secondary" onclick="qbLeave()">${T2('Cancel','Anuluj')}</button></div>`;
   if(QB.quick)return `<div class="panel qb-lobby">${zoneTag(T2('QUICK MATCH','SZYBKI MECZ'))}<h2 class="title">${n>=2?T2('Player found!','Mamy gracza!'):T2('Connecting…','Łączę…')} ⚡</h2>
-    ${qbPlayersHtml(list)}<p class="sub">${T2('The battle starts in a moment…','Bitwa zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
+    ${qbPlayersHtml(list)}<p class="sub">${T2('The race starts in a moment…','Wyścig zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
   const s=QB.set||QB_SET;
   let h=`<div class="panel qb-lobby">${zoneTag(QB.host?T2('YOUR GAME','TWOJA GRA'):T2('WAITING ROOM','POCZEKALNIA'))}`;
-  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Quiz battle → Join a game, with this PIN:','Gracze dołączają na leogrow.netlify.app → Bitwa quizowa → Dołącz do gry, z tym PIN-em:')}</p>
+  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join a game, with this PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz do gry, z tym PIN-em:')}</p>
     <div class="qb-bigpin" onclick="qbCopy('${QB.pin}')">${qbFmtPin(QB.pin)}</div>
     <div class="fr-btns"><button class="btn btn-gold" onclick="qbShare()">📨 ${T2('Send invite link','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="qbCopy('${QB.pin}')">📋 ${T2('Copy PIN','Kopiuj PIN')}</button></div>`;
   else h+=`<h2 class="title">${T2("You're in!","Jesteś w grze!")} 🎉</h2><p class="sub">${T2('Waiting for the host to start the game…','Czekamy, aż gospodarz zacznie grę…')}</p><div class="qb-pinsm">PIN ${qbFmtPin(QB.pin)}</div>`;
@@ -16985,7 +16985,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
   h+=`<div class="qb-info"><span class="qb-modepill m-${s.mode||'classic'}">${M[0]} ${T2(M[1],M[2])}</span><span>📚 ${qbLvlLabel(s)}</span>${(QB.host?qbTopicName(s):s.topic)?`<span>🏷️ ${_qe(QB.host?qbTopicName(s):s.topic)}</span>`:''}<span>❓ ${s.n} ${T2('questions','pytań')}</span><span>⏱️ ${s.mode==='turbo'?Math.max(5,s.sec/2):s.sec}s</span>${s.pu!==false?'<span>✨ '+T2('Power-ups','Bonusy')+'</span>':''}</div>
     <h3 class="qb-h3">${T2('Players','Gracze')} · ${n}</h3>${qbPlayersHtml(list)}`;
   if(QB.msg)h+=`<p class="qb-msg">${_qe(QB.msg)}</p>`;
-  if(QB.host)h+=`<div class="fr-btns qb-start"><button class="btn btn-gold big" onclick="qbStart()" ${n<2?'disabled':''}>▶ ${T2('Start the battle','Zacznij bitwę')}</button>
+  if(QB.host)h+=`<div class="fr-btns qb-start"><button class="btn btn-gold big" onclick="qbStart()" ${n<2?'disabled':''}>▶ ${T2('Start the race','Zacznij wyścig')}</button>
     ${n<4?`<button class="btn secondary" onclick="qbAddBot()">🤖 ${T2('Add a Leo bot','Dodaj bota Leo')}</button>`:''}<button class="btn secondary" onclick="qbLeave()">${T2('Close game','Zamknij grę')}</button></div>
     ${n<2?`<p class="fr-note">${T2('You need at least 2 players.','Potrzeba co najmniej 2 graczy.')}</p>`:''}`;
   else h+=`<button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button>`;
@@ -17053,17 +17053,17 @@ function qbEndHtml(){const b=QB.board||[],rk=QB.place||qbRank(b,QB_ID),top=b.sli
   const pod=`<div class="fr-podium qb-podium">${[1,0,2].map(i=>{const r=top[i];if(!r)return `<div class="fr-step s${i+1} empty"><div class="fr-block"><span>${i+1}</span></div></div>`;
     return `<div class="fr-step s${i+1} ${r.id===QB_ID?'me':''}"><div class="fr-stand">${i===0?'<span class="fr-crown">👑</span>':''}${qbLeoFull(r.leo)}</div><b>${_qe(r.name)}${r.id===QB_ID?` <small>(${T2('you','ty')})</small>`:''}</b><em>${r.score} ${T2('pts','pkt')}</em><div class="fr-block"><span>${['🥇','🥈','🥉'][i]}</span></div></div>`;}).join('')}</div>`;
   const last=rk>=b.length&&b.length>1,sv=QB.set&&QB.set.mode==='survival';
-  const head=rk===1?(sv?T2('Last one standing!','Ostatni na placu boju!'):T2('You won the battle!','Wygrałeś bitwę!'))+' 🏆':rk<=3&&!last?T2(`Great game — you came #${rk}!`,`Świetna gra — jesteś na ${rk}. miejscu!`):T2(`You came #${rk}. Play again and climb up!`,`Jesteś na ${rk}. miejscu. Zagraj jeszcze raz i idź w górę!`);
+  const head=rk===1?(sv?T2('Last one standing!','Ostatni na placu boju!'):T2('You won the race!','Wygrałeś wyścig!'))+' 🏆':rk<=3&&!last?T2(`Great game — you came #${rk}!`,`Świetna gra — jesteś na ${rk}. miejscu!`):T2(`You came #${rk}. Play again and climb up!`,`Jesteś na ${rk}. miejscu. Zagraj jeszcze raz i idź w górę!`);
   const M=QB.me||{},n=(QB.set&&QB.set.n)||0,meB=b.find(p=>p.id===QB_ID);
   const stats=`<div class="qb-stats"><div><span>🎯</span><b>${M.right||0}/${n}</b><small>${T2('right','dobrze')}</small></div><div><span>🔥</span><b>${M.best||0}</b><small>${T2('best streak','najdłuższa seria')}</small></div>
     <div><span>⚡</span><b>${M.fast?(M.fast/1000).toFixed(1)+'s':'–'}</b><small>${T2('fastest answer','najszybsza odpowiedź')}</small></div><div><span>⭐</span><b>${meB?meB.score:0}</b><small>${T2('points','punkty')}</small></div></div>`;
-  let h=`<div class="panel qb-end">${zoneTag(T2('BATTLE OVER','KONIEC BITWY'))}<h2 class="title">${head}</h2>${pod}
+  let h=`<div class="panel qb-end">${zoneTag(T2('RACE OVER','KONIEC WYŚCIGU'))}<h2 class="title">${head}</h2>${pod}
     ${QB.coins?`<p class="qb-coins">+${QB.coins} 🪙</p>`:''}${stats}<h3 class="qb-h3">${T2('Final ranking','Ranking końcowy')}</h3>${qbBoardHtml(b,10)}<div class="fr-btns qb-start">`;
   if(QB.host&&!QB.quick)h+=`<button class="btn btn-gold big" onclick="qbAgain()">🔁 ${T2('Play again','Zagraj jeszcze raz')}</button>`;
   else if(QB.host&&QB.bots)h+=`<button class="btn btn-gold big" onclick="qbBotGame()">🔁 ${T2('Play again','Zagraj jeszcze raz')}</button>`;
   else if(QB.quick)h+=`<button class="btn btn-gold big" onclick="qbQuick()">⚡ ${T2('Find another player','Znajdź kolejnego gracza')}</button>`;
   else h+=`<p class="sub">${T2('Stay here — the host can start another round.','Zostań tutaj — gospodarz może zacząć kolejną rundę.')}</p>`;
-  return h+`<button class="btn secondary" onclick="qbLeave()">${T2('Back to Quiz battle','Wróć do bitwy quizowej')}</button></div></div>`;}
+  return h+`<button class="btn secondary" onclick="qbLeave()">${T2('Back to Leo Race','Wróć do Wyścigu Leo')}</button></div></div>`;}
 function qbHtml(){return QB.scr==='lobby'?qbLobbyHtml():QB.scr==='match'?qbMatchHtml():QB.scr==='play'?qbPlayHtml():QB.scr==='end'?qbEndHtml():qbHomeHtml();}
 
 /* ---------- drawing ---------- */
@@ -17086,7 +17086,7 @@ function qbDraw(part){
   if(!live)return;}
 function qbCopy(t){const done=()=>_comboToastText(T2('📋 Copied','📋 Skopiowano'));
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});}
-async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my Leogrow quiz battle! PIN: ${qbFmtPin(QB.pin)}`,`Dołącz do mojej bitwy quizowej w Leogrow! PIN: ${qbFmtPin(QB.pin)}`);
+async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my Leo Race on Leogrow! PIN: ${qbFmtPin(QB.pin)}`,`Dołącz do mojego Wyścigu Leo w Leogrow! PIN: ${qbFmtPin(QB.pin)}`);
   if(navigator.share){try{await navigator.share({title:'Leogrow',text:txt,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   qbCopy(txt+' '+url);}
 
@@ -17095,13 +17095,13 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
   if(p.length===6){QB.joinPin=p;q.delete('battle');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);VIEW={track:'battle',level:null};}}catch(e){}})();
 
 /* ---------- page, menu and home shortcut ---------- */
-function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('battle');return false;"><span class="qb-hc-ic">⚔️</span>
-  <span class="qb-hc-txt"><small>${T2('NEW · PLAY LIVE','NOWE · GRA NA ŻYWO')}</small><b>${T2('Quiz battle','Bitwa quizowa')}</b><em>${T2('Play a quiz against other learners, friends or Leo bots','Zagraj w quiz z innymi uczniami, znajomymi albo botami Leo')}</em></span><span class="qb-hc-go">›</span></a>`;}
+function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('battle');return false;"><span class="qb-hc-ic">🏁</span>
+  <span class="qb-hc-txt"><small>${T2('NEW · PLAY LIVE','NOWE · GRA NA ŻYWO')}</small><b>${T2('Leo Race','Wyścig Leo')}</b><em>${T2('Play a quiz against other learners, friends or Leo bots','Zagraj w quiz z innymi uczniami, znajomymi albo botami Leo')}</em></span><span class="qb-hc-go">›</span></a>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){
     if(VIEW.track==='battle'){document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
       if(QB.scr==='home')qbKeepName();
-      QB._drawn=QB.scr;$('courseView').innerHTML=courseShell(testerBar()+`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 Home</a><span>›</span><b>⚔️ ${T2('Quiz battle','Bitwa quizowa')}</b></div><div id="qbStage" class="qb-stage scr-${QB.scr}">${qbHtml()}</div>`);
+      QB._drawn=QB.scr;$('courseView').innerHTML=courseShell(testerBar()+`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 Home</a><span>›</span><b>🏁 ${T2('Leo Race','Wyścig Leo')}</b></div><div id="qbStage" class="qb-stage scr-${QB.scr}">${qbHtml()}</div>`);
       qbFit(document.getElementById('qbStage'));
       if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
@@ -17121,10 +17121,10 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
           if(LANG==='pl'&&typeof applyLang==='function')applyLang(sp);}}}catch(e){console.warn('quiz battle card',e);}};
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
-    const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>⚔️</span><b>${T2('Quiz battle','Bitwa quizowa')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
+    const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>🏁</span><b>${T2('Leo Race','Wyścig Leo')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
     const i=h.indexOf(`<b>${T2('Friends','Znajomi')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
   if(typeof mhDockHtml==='function'){const _dk=mhDockHtml;mhDockHtml=function(main){const h=_dk(main);
-    const t=`<button class="mh-tile qb-tile" onclick="nav('battle')"><span class="mh-ic">⚔️</span><small>${T2('Battle','Bitwa')}</small></button>`;
+    const t=`<button class="mh-tile qb-tile" onclick="nav('battle')"><span class="mh-ic">🏁</span><small>${T2('Race','Wyścig')}</small></button>`;
     const n=(h.match(/class="mh-tile/g)||[]).length+1;
     return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<button class="mh-tile[^"]*" onclick="nav\('shop'\)")/,t+'$1');};}
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
@@ -17134,7 +17134,7 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
   const sp=document.querySelector('#courseView .side-panels');
   document.body.classList.toggle('qb-side',!!(sp&&getComputedStyle(sp).display!=='none'&&sp.querySelector('.qb-side-card')));
   return _f.apply(this,arguments);};})();
-Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa"});
+Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa","🏁 Leo Race":"🏁 Wyścig Leo"});
 
 /* ---------- Leogrow Business · B1 units (content for biz.js) ----------
    Lesson: t, intro, sample {h,text with [[TAG|phrase]]}, groups [[heading,[[TAG,English,note,Polish],…]],…],
