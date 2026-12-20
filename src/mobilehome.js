@@ -81,10 +81,9 @@ function lgEqualCols(){try{const sp=document.querySelector('.course-layout>.side
   const nav=document.querySelector('.course-layout>.side-nav');if(nav)nav.style.minHeight='';sp.style.height='';sp.style.minHeight='';sp.classList.remove('eqh');
   if(getComputedStyle(sp).display==='none'){sp.querySelectorAll(':scope>*').forEach(c=>c.style.minHeight='');return;}
   lgEqualize(sp);
-  /* the right column ends level with the left menu: if it is shorter (e.g. Premium accounts have no Premium card),
-     its boxes grow evenly until both columns end at the same line (user asked 2026-12-09) */
-  if(nav&&getComputedStyle(nav).display!=='none'){const nh=nav.getBoundingClientRect().height,sh=sp.getBoundingClientRect().height;
-    if(nh>sh+8){sp.style.minHeight=nh+'px';sp.classList.add('eqh');}}}catch(e){}}
+  /* 2026-12-20: user found the stretched boxes too tall, so the right column keeps its natural height
+     (it no longer grows to end level with the left menu, as asked on 2026-12-09) */
+  }catch(e){}}
 (function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){try{document.querySelectorAll('.course-layout>.side-panels>.sp-card').forEach(c=>c.style.minHeight='');const s0=document.querySelector('.course-layout>.side-panels');if(s0){s0.style.minHeight='';s0.classList.remove('eqh');}}catch(e){}const r=_f.apply(this,arguments);lgEqualCols();return r;};
   window.addEventListener('resize',()=>setTimeout(fitSidePanels,60));})();
 

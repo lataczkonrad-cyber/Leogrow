@@ -1,0 +1,44 @@
+
+/* ===== Smoother motion (2026-12-20) =====
+   Endless glows used to animate box-shadow / left / bottom, which makes the browser repaint
+   (and on phones, re-raster the whole screen) every frame. Here they move with transform and
+   opacity only, which the graphics chip does on its own, so they stay at a steady 60 fps. */
+
+/* quick taps never trigger double-tap zoom (games, answer buttons) */
+button,.btn,.opt,.tile,.chip,.lesson-card,.trail-dot,.balloon,.memory-card,.match-item,.mole,.wd-key,.lang-btn{touch-action:manipulation;}
+html{-webkit-tap-highlight-color:transparent;}
+
+/* current step in the lesson trail (phone/tablet): soft ring that fades in and out */
+@media (max-width:1023px){
+  .trail-dot.current{position:relative;animation:none;box-shadow:0 0 0 3px rgba(236,184,58,.32);}
+  .trail-dot.current::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:0 0 0 6px rgba(236,184,58,.18);opacity:0;animation:smRing 1.8s ease-in-out infinite;will-change:opacity;}
+}
+/* next lesson card on a level page: same ring, and it keeps its drop shadow */
+.lesson-card.next{position:relative;animation:pop .45s cubic-bezier(.22,1.1,.36,1);}
+.lesson-card.next::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(236,184,58,.38);opacity:.25;animation:smRing 1.8s ease-in-out infinite;will-change:opacity;}
+@keyframes smRing{0%,100%{opacity:.25;}50%{opacity:1;}}
+
+/* "your turn" / recording glows: a ring that grows and fades */
+.duel-p.turn,.sp-mic.on{position:relative;animation:none;}
+.duel-p.turn::after,.sp-mic.on::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(236,184,58,.5);animation:smPing 1.3s ease-out infinite;will-change:transform,opacity;}
+.sp-mic.on::after{box-shadow:0 0 0 4px rgba(192,57,43,.45);}
+@keyframes smPing{0%{transform:scale(1);opacity:.9;}70%,100%{transform:scale(1.12,1.3);opacity:0;}}
+
+/* shine across gold buttons: slides with transform instead of moving `left` (no layout each frame) */
+.btn-gold::after{left:-60%;will-change:transform;}
+@keyframes btnShine{0%,30%{transform:translateX(0) skewX(-20deg);}70%,100%{transform:translateX(543%) skewX(-20deg);}}
+
+/* balloons rise with translate (field is 360px tall: from -90px to 112% = 493px) */
+@keyframes balloonFloat{0%{translate:0 0;}100%{translate:0 -494px;}}
+.balloon{will-change:translate;}
+
+/* smaller tweaks */
+.lang-btn{transition:opacity .15s,filter .15s,background-color .15s,transform .15s;}
+.lemur-img,.leo-rig{backface-visibility:hidden;}
+
+@media (prefers-reduced-motion: reduce){
+  .trail-dot.current::after,.lesson-card.next::after,.duel-p.turn::after,.sp-mic.on::after{animation:none;opacity:.6;}
+}

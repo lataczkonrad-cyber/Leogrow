@@ -3236,7 +3236,12 @@ function applyLang(root){
   todo.forEach(([n,v])=>{if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=v;});
 }
 let _langQueued=false;
-const _langObs=new MutationObserver(()=>{if(LANG!=='pl'||_langQueued)return;_langQueued=true;requestAnimationFrame(()=>{_langQueued=false;applyLang();});});
+// only the parts of the page that changed are translated (walking the whole page on every change made big pages stutter)
+const _langRoots=new Set();
+const _langObs=new MutationObserver(recs=>{if(LANG!=='pl')return;
+  recs.forEach(r=>r.addedNodes.forEach(n=>{const el=n.nodeType===1?n:n.parentElement;if(el)_langRoots.add(el);}));
+  if(_langQueued||!_langRoots.size)return;_langQueued=true;requestAnimationFrame(()=>{_langQueued=false;const rs=[..._langRoots];_langRoots.clear();
+    rs.forEach(el=>{if(el.isConnected&&!rs.some(o=>o!==el&&o.isConnected&&o.contains(el)))applyLang(el);});});});
 function markLang(){document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));}
 function restoreLang(){document.querySelectorAll('span.ej').forEach(sp=>{if(sp._en!==undefined){emojiFill(sp,sp._en);delete sp._en;}});const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n._en!==undefined){n.nodeValue=n._en;delete n._en;}}}
 function setLang(l){LANG=l;if(l==='en')restoreLang();try{localStorage.setItem('lingrowLang',l);}catch(e){}
@@ -3651,9 +3656,17 @@ initCloud();
   }
   function fitAll(root){(root||document).querySelectorAll(SEL).forEach(el=>{if(el.offsetWidth||el.closest('.memory-card'))fit(el);});}
   window.fitText=fitAll;
-  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>fitAll());};
+  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;roots.clear();fitAll();});};
+  // after a small change only the changed part is re-fitted (a full pass on every change forced many layouts)
+  const roots=new Set();
+  const changed=recs=>{if(raf)return;recs.forEach(r=>r.addedNodes.forEach(n=>{const el=n.nodeType===1?n:n.parentElement;if(el)roots.add(el);}));
+    if(!roots.size||changed.q)return;changed.q=requestAnimationFrame(()=>{changed.q=0;const rs=[...roots];roots.clear();
+      rs.forEach(el=>{if(!el.isConnected||rs.some(o=>o!==el&&o.isConnected&&o.contains(el)))return;
+        const host=el.closest(SEL);if(host){if(host.offsetWidth||host.closest('.memory-card'))fit(host);}
+        else if(el.matches&&el.matches(SEL)){if(el.offsetWidth||el.closest('.memory-card'))fit(el);}
+        fitAll(el);});});};
   document.addEventListener('DOMContentLoaded',()=>{
-    new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+    new MutationObserver(changed).observe(document.body,{childList:true,subtree:true});
     window.addEventListener('resize',later);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
     later();
