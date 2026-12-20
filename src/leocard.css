@@ -1,0 +1,34 @@
+/* ===== Leo profile card + gold-outlined navy card for every Leo picture (2026-12-21) ===== */
+.leo-card{position:relative;display:block;background:#0b1240;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px,transparent 1.6px);background-size:16px 16px;
+  border:2px solid #e8b43a;border-radius:24px;box-shadow:0 5px 0 #b8862d;color:#fff;overflow:hidden;height:200px;cursor:pointer;text-align:left;}
+.leo-card .lcd-txt{position:absolute;left:18px;top:18px;width:54%;z-index:2;}
+.lcd-chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.06em;color:#0b1240;background:#f5d77a;padding:3px 10px;border-radius:99px;}
+.lcd-chip i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #0b1240;flex:none;}
+.lcd-name{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:32px;line-height:1;margin:10px 0 12px;color:#fff;}
+.lcd-bar{height:11px;border-radius:99px;background:#232c78;overflow:hidden;}
+.lcd-bar i{display:block;height:100%;background:#e8b43a;border-radius:99px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);}
+.lcd-goal{display:block;font-size:12.5px;font-weight:700;color:#aab1d8;margin-top:6px;}
+/* Leo stands on the bottom edge, fully inside the card; younger Leos are smaller */
+.leo-card .lcd-leo{position:absolute;right:6px;bottom:0;height:calc((100% - 8px)*var(--lk,1));width:auto;aspect-ratio:1;z-index:1;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));pointer-events:none;}
+.leo-card:hover{transform:translateY(-1px);}
+.leo-card.sm{height:160px;border-radius:20px;}
+.leo-card.sm .lcd-txt{left:14px;top:14px;width:56%;}
+.leo-card.sm .lcd-name{font-size:25px;margin:8px 0 9px;}
+.leo-card.sm .lcd-chip{font-size:10px;padding:3px 8px;}
+.leo-card.sm .lcd-goal{font-size:11.5px;}
+/* shop hero: the card takes the place of the old Leo picture */
+.rw-hero-leo.lcd-wrap{flex:1 1 300px;min-width:260px;max-width:420px;}
+@media (max-width:700px){.rw-hero-leo.lcd-wrap{flex-basis:100%;max-width:none;}.rw-hero-row{flex-wrap:wrap;}}
+/* right column */
+.side-panels .leo-card.sp-lcd{margin:0;flex:0 0 auto;}
+.side-panels.fit4 .leo-card.sp-lcd{height:130px;}
+.side-panels.fit4 .leo-card.sp-lcd .lcd-goal{display:none;}
+
+/* every other Leo picture: Leo fully inside a navy card with a thin gold outline (no plain navy square) */
+#lemurWrap-big .lemur-stage,.lt-leo img,.lh-leo img,.ow-big,.leo-lineup img{
+  background:#0b1240;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px,transparent 1.6px);background-size:12px 12px;
+  border-radius:20px!important;box-shadow:0 0 0 2px #e8b43a,0 4px 0 2px #b8862d!important;border:0!important;}
+#lemurWrap-big .lemur-stage{overflow:hidden;}
+#lemurWrap-big .lemur-stage img.lemur-img{border-radius:0!important;}
+.lt-leo img,.lh-leo img{border-radius:18px!important;}

@@ -19,6 +19,10 @@ POSES={
  'waving-tall':  dict(cap=(180,42,112,-3),neck=(178,208,105,0),back=(178,226,150,400),side=1,line=[(250,302),(470,302),(520,306),(560,312),(620,318),(650,318)],rows=(250,645),pivot=(315,600),frame=1.08,eyes=[(136,118,15,12),(208,120,20,16)]),
  'hand-on-hip':  dict(cap=(122,36,96,8),neck=(118,182,100,3),back=(118,202,150,390),side=1,line=[(360,205),(600,203),(640,200)],rows=(360,645),pivot=(205,605),frame=1.08,eyes=[(72,100,13,8),(135,112,16,9)]),
 }
+def load(pose):
+    """a cut-out with its outermost pixel ring removed (that ring still held a little navy from the old tile)"""
+    cut=Image.open(os.path.join(D,pose+'.png')).convert('RGBA')
+    a=cut.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.6)); cut.putalpha(a); return cut
 def _tailmask(al,cfg,grow=0):
     H,W=al.shape; ys=np.arange(H)
     ly=[p[0] for p in cfg['line']]; lx=[p[1] for p in cfg['line']]
@@ -27,7 +31,7 @@ def _tailmask(al,cfg,grow=0):
     r0,r1=cfg['rows']; m&=((ys>=r0-grow)&(ys<=r1+grow))[:,None]
     return m.astype(np.float32)
 def make(pose,size=512):
-    cut=Image.open(os.path.join(D,pose+'.png')).convert('RGBA'); cfg=POSES[pose]
+    cut=load(pose); cfg=POSES[pose]
     w,h=cut.size; S=int(max(h*cfg.get('frame',1.1),w*1.12)); ox=(S-w)//2
     oy=S-h-int(S*0.035) if S>=h*1.05 else int(S*0.045)   # tall Leos are framed from the cap down to the shins
     def place(arr):
@@ -38,8 +42,7 @@ def make(pose,size=512):
     tm=np.asarray(Image.fromarray((_tailmask(a[...,3],cfg)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))).astype(np.float32)/255.
     body=a.copy(); body[...,3]*=1-tm
     tail=a.copy(); tail[...,3]*=_tailmask(a[...,3],cfg,grow=16)
-    navy=Image.new('RGBA',(S,S),BG+(255,))
-    def on_navy(layer): c=navy.copy(); c.alpha_composite(layer); return c
+    def on_navy(layer): return layer   # 2026-12: no navy box behind Leo any more (w and b are clear cut-outs)
     full,bodyL,tailL=place(a),place(body),place(tail)
     k=size/S; res=lambda im:im.resize((size,size),Image.LANCZOS)
     pct=lambda x,y:(round((x+ox)/S*100,2),round((y+oy)/S*100,2))
@@ -82,14 +85,14 @@ if __name__=='__main__':
 
 def full(pose,height=420):
     """the whole Leo, head to toes (nothing cropped), on a clear background, for the welcome stage"""
-    cut=Image.open(os.path.join(D,pose+'.png')).convert('RGBA'); cut=cut.crop(cut.getbbox())
+    cut=load(pose); cut=cut.crop(cut.getbbox())
     k=height/cut.height; return cut.resize((max(1,int(cut.width*k)),height),Image.LANCZOS)
 def lineup(height=300):
     """all five Leos side by side, smallest to biggest, on navy (sizes as drawn)"""
-    cuts=[Image.open(os.path.join(D,p+'.png')).convert('RGBA') for p in POSES]
+    cuts=[load(p) for p in POSES]
     H=max(c.height for c in cuts); k=height/H; gap=int(14*k)
     cuts=[c.resize((max(1,int(c.width*k)),max(1,int(c.height*k))),Image.LANCZOS) for c in cuts]
     pad=int(40*k); W=sum(c.width for c in cuts)+gap*(len(cuts)-1)+2*pad
-    out=Image.new('RGBA',(W,height+pad),BG+(255,)); x=pad   # on Leo's navy (edges were un-mixed from it)
+    out=Image.new('RGBA',(W,height+pad),(0,0,0,0)); x=pad   # clear background (no navy box)
     for c in cuts: out.alpha_composite(c,(x,height+pad//2-c.height)); x+=c.width+gap
     return out
