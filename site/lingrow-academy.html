@@ -3329,6 +3329,50 @@ body.biz.in-lesson .topbar-controls>*{zoom:.84;}
 .dr-bonus{font-weight:800;font-size:17px;margin:8px 0 0;}
 body.adult .dr-plan>div{box-shadow:none;}
 
+/* ===== Smoother motion (2026-12-20) =====
+   Endless glows used to animate box-shadow / left / bottom, which makes the browser repaint
+   (and on phones, re-raster the whole screen) every frame. Here they move with transform and
+   opacity only, which the graphics chip does on its own, so they stay at a steady 60 fps. */
+
+/* quick taps never trigger double-tap zoom (games, answer buttons) */
+button,.btn,.opt,.tile,.chip,.lesson-card,.trail-dot,.balloon,.memory-card,.match-item,.mole,.wd-key,.lang-btn{touch-action:manipulation;}
+html{-webkit-tap-highlight-color:transparent;}
+
+/* current step in the lesson trail (phone/tablet): soft ring that fades in and out */
+@media (max-width:1023px){
+  .trail-dot.current{position:relative;animation:none;box-shadow:0 0 0 3px rgba(236,184,58,.32);}
+  .trail-dot.current::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:0 0 0 6px rgba(236,184,58,.18);opacity:0;animation:smRing 1.8s ease-in-out infinite;will-change:opacity;}
+}
+/* next lesson card on a level page: same ring, and it keeps its drop shadow */
+.lesson-card.next{position:relative;animation:pop .45s cubic-bezier(.22,1.1,.36,1);}
+.lesson-card.next::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(236,184,58,.38);opacity:.25;animation:smRing 1.8s ease-in-out infinite;will-change:opacity;}
+@keyframes smRing{0%,100%{opacity:.25;}50%{opacity:1;}}
+
+/* "your turn" / recording glows: a ring that grows and fades */
+.duel-p.turn,.sp-mic.on{position:relative;animation:none;}
+.duel-p.turn::after,.sp-mic.on::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(236,184,58,.5);animation:smPing 1.3s ease-out infinite;will-change:transform,opacity;}
+.sp-mic.on::after{box-shadow:0 0 0 4px rgba(192,57,43,.45);}
+@keyframes smPing{0%{transform:scale(1);opacity:.9;}70%,100%{transform:scale(1.12,1.3);opacity:0;}}
+
+/* shine across gold buttons: slides with transform instead of moving `left` (no layout each frame) */
+.btn-gold::after{left:-60%;will-change:transform;}
+@keyframes btnShine{0%,30%{transform:translateX(0) skewX(-20deg);}70%,100%{transform:translateX(543%) skewX(-20deg);}}
+
+/* balloons rise with translate (field is 360px tall: from -90px to 112% = 493px) */
+@keyframes balloonFloat{0%{translate:0 0;}100%{translate:0 -494px;}}
+.balloon{will-change:translate;}
+
+/* smaller tweaks */
+.lang-btn{transition:opacity .15s,filter .15s,background-color .15s,transform .15s;}
+.lemur-img,.leo-rig{backface-visibility:hidden;}
+
+@media (prefers-reduced-motion: reduce){
+  .trail-dot.current::after,.lesson-card.next::after,.duel-p.turn::after,.sp-mic.on::after{animation:none;opacity:.6;}
+}
+
 body:not(.in-lesson) .lemur-corner{display:none;}
 
 .install-card{display:flex;align-items:center;gap:14px;margin:0 0 16px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:20px;padding:12px 16px;color:var(--navy);box-shadow:0 5px 0 #b5891f;}
@@ -13750,7 +13794,12 @@ function applyLang(root){
   todo.forEach(([n,v])=>{if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=v;});
 }
 let _langQueued=false;
-const _langObs=new MutationObserver(()=>{if(LANG!=='pl'||_langQueued)return;_langQueued=true;requestAnimationFrame(()=>{_langQueued=false;applyLang();});});
+// only the parts of the page that changed are translated (walking the whole page on every change made big pages stutter)
+const _langRoots=new Set();
+const _langObs=new MutationObserver(recs=>{if(LANG!=='pl')return;
+  recs.forEach(r=>r.addedNodes.forEach(n=>{const el=n.nodeType===1?n:n.parentElement;if(el)_langRoots.add(el);}));
+  if(_langQueued||!_langRoots.size)return;_langQueued=true;requestAnimationFrame(()=>{_langQueued=false;const rs=[..._langRoots];_langRoots.clear();
+    rs.forEach(el=>{if(el.isConnected&&!rs.some(o=>o!==el&&o.isConnected&&o.contains(el)))applyLang(el);});});});
 function markLang(){document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));}
 function restoreLang(){document.querySelectorAll('span.ej').forEach(sp=>{if(sp._en!==undefined){emojiFill(sp,sp._en);delete sp._en;}});const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n._en!==undefined){n.nodeValue=n._en;delete n._en;}}}
 function setLang(l){LANG=l;if(l==='en')restoreLang();try{localStorage.setItem('lingrowLang',l);}catch(e){}
@@ -14165,9 +14214,17 @@ initCloud();
   }
   function fitAll(root){(root||document).querySelectorAll(SEL).forEach(el=>{if(el.offsetWidth||el.closest('.memory-card'))fit(el);});}
   window.fitText=fitAll;
-  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>fitAll());};
+  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;roots.clear();fitAll();});};
+  // after a small change only the changed part is re-fitted (a full pass on every change forced many layouts)
+  const roots=new Set();
+  const changed=recs=>{if(raf)return;recs.forEach(r=>r.addedNodes.forEach(n=>{const el=n.nodeType===1?n:n.parentElement;if(el)roots.add(el);}));
+    if(!roots.size||changed.q)return;changed.q=requestAnimationFrame(()=>{changed.q=0;const rs=[...roots];roots.clear();
+      rs.forEach(el=>{if(!el.isConnected||rs.some(o=>o!==el&&o.isConnected&&o.contains(el)))return;
+        const host=el.closest(SEL);if(host){if(host.offsetWidth||host.closest('.memory-card'))fit(host);}
+        else if(el.matches&&el.matches(SEL)){if(el.offsetWidth||el.closest('.memory-card'))fit(el);}
+        fitAll(el);});});};
   document.addEventListener('DOMContentLoaded',()=>{
-    new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+    new MutationObserver(changed).observe(document.body,{childList:true,subtree:true});
     window.addEventListener('resize',later);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
     later();
@@ -22078,6 +22135,58 @@ function toggleSound(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&musicOn&&soundOn)_wakeActx();});
 window.addEventListener('pageshow',()=>{if(musicOn&&soundOn)_wakeActx();});
 setTimeout(_musicSession,0);
+
+
+/* ===== Smoother motion (2026-12-20) =====
+   - each new lesson step and each new course page glides in (short fade + small rise)
+   - a popped balloon stays where it was tapped instead of jumping off the field */
+(function(){
+  const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  const EASE='cubic-bezier(.2,.8,.2,1)';
+  function enter(el,dy,ms){
+    if(!el||RM.matches||!el.animate)return;
+    try{
+      if(el._lgEnter)el._lgEnter.cancel();
+      const kf=dy?[{opacity:0,transform:'translateY('+dy+'px)'},{opacity:1,transform:'none'}]:[{opacity:0},{opacity:1}];
+      el._lgEnter=el.animate(kf,{duration:ms||260,easing:EASE});
+      el._lgEnter.onfinish=()=>{el._lgEnter=null;};
+    }catch(e){}
+  }
+  window.lgEnter=enter;
+
+  // lesson steps
+  if(typeof go==='function'){
+    const _go=go;
+    go=function(i){const before=current;const r=_go.apply(this,arguments);
+      if(current!==before)enter(document.getElementById('panel'),12,280);return r;};
+  }
+
+  // course pages: animate only when the page really changes (not on small refreshes)
+  if(typeof renderCourse==='function'){
+    const _rc=renderCourse;let lastKey=null;
+    renderCourse=function(){const r=_rc.apply(this,arguments);
+      try{
+        const v=(typeof VIEW!=='undefined'&&VIEW)||{};
+        const key=[v.track,v.level,v.tab,v.unit,document.body.className.indexOf('in-lesson')>=0].join('|');
+        if(key!==lastKey){
+          if(lastKey!==null){const m=document.querySelector('#courseView .course-main')||document.getElementById('courseView');enter(m,8,240);}
+          lastKey=key;
+        }
+      }catch(e){}
+      return r;};
+    const _sc=showCourse;
+    showCourse=function(){const r=_sc.apply(this,arguments);
+      enter(document.querySelector('#courseView .course-main')||document.getElementById('courseView'),8,260);return r;};
+  }
+
+  // balloon pop: freeze the balloon at its current height before the pop animation replaces the rise
+  if(typeof bpPick==='function'){
+    const _bp=bpPick;
+    bpPick=function(idx,el){
+      try{if(el&&!(typeof BP!=='undefined'&&BP.answered)){const t=getComputedStyle(el).translate;if(t&&t!=='none')el.style.translate=t;}}catch(e){}
+      return _bp.apply(this,arguments);};
+  }
+})();
 
 document.getElementById('lemurCornerSlot').innerHTML=renderLemur('corner',lemurCornerMsgs,118);
 (function initSparkleField(){
