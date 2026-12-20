@@ -23,6 +23,15 @@ const OUTFIT_DEFS=`<defs>
 <linearGradient id="lgGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee07a"/><stop offset="1" stop-color="#2f8f3c"/></linearGradient>
 <radialGradient id="rgMedal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#9c6510"/></radialGradient>
 <radialGradient id="rgPom" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2c2"/></radialGradient>
+<linearGradient id="lgBrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9925a"/><stop offset=".55" stop-color="#9a6436"/><stop offset="1" stop-color="#5e3a1c"/></linearGradient>
+<linearGradient id="lgSilver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d99ad"/><stop offset=".35" stop-color="#f4f7fb"/><stop offset=".6" stop-color="#c3ccd9"/><stop offset="1" stop-color="#7d889c"/></linearGradient>
+<linearGradient id="lgOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="lgTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ef0e0"/><stop offset="1" stop-color="#138a80"/></linearGradient>
+<linearGradient id="lgGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8f9c"/><stop offset="1" stop-color="#3e424d"/></linearGradient>
+<linearGradient id="lgWing" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd8ec"/></linearGradient>
+<linearGradient id="lgBfly" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1f0"/><stop offset=".5" stop-color="#ff7fc8"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+<linearGradient id="lgDragon" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff08a"/><stop offset="1" stop-color="#1f7a3e"/></linearGradient>
+<linearGradient id="lgBat" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a78"/><stop offset="1" stop-color="#16121f"/></linearGradient>
 </defs>`;
 const _OL='stroke="rgba(20,10,30,.45)" stroke-width="1.6" stroke-linejoin="round"';
 const _SH='fill="#fff" opacity=".28"';
@@ -197,7 +206,7 @@ function leoPickKey(){const c=leoContext(),st=c&&LEO_STAGES[c.track]&&LEO_STAGES
 /* ---------- the wardrobe in the shop ---------- */
 const _PIC_BOX={head:'-82 -112 164 164',face:'-128 -62 256 124',neck:'-66 -24 132 132',back:'-110 -30 220 230'};
 function outfitPic(id){const it=SHOP_BY[id],a=OUTFIT_ART[id];if(!a)return '';
-  let vb=_PIC_BOX[it.slot];if(it.slot==='head'){const t=Math.min(-46,a.top-6);vb=`-84 ${t} 168 ${Math.max(84,40-t)}`;}
+  let vb=a.box||_PIC_BOX[it.slot];if(it.slot==='head'){const t=Math.min(-46,a.top-6);vb=`-84 ${t} 168 ${Math.max(84,40-t)}`;}
   return `<svg class="rw-outfit" viewBox="${vb}" aria-hidden="true">${a.svg({L:180})}${a.front?`<g transform="translate(0,-12)">${a.front()}</g>`:''}</svg>`;}
 function tryOutfit(id){OUTFIT_TRY=OUTFIT_TRY===id?null:id;sfxPop();
   const y=window.scrollY,g=document.querySelector('.rw-grid'),gy=g&&g.getBoundingClientRect().top;renderCourse();
