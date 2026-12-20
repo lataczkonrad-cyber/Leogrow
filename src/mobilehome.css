@@ -227,3 +227,10 @@
   .side-panels.eqc .sp-goal .wk-day small{font-size:10px;}
   .side-panels.eqc>.sp-goal .sp-row{margin-top:4px;}
 }
+
+/* right column stretched to the left menu's height (lgEqualCols adds .eqh): boxes share the extra space evenly */
+@media (min-width:1024px){
+  .side-panels.eqh>.sp-goal,.side-panels.eqh>.fr-sp,.side-panels.eqh>.sp-prem-big,.side-panels.eqh>.qb-side-card{flex:1 1 0;}
+  .side-panels.eqh>.sp-goal{justify-content:space-between;}
+  .side-panels.eqh>.qb-side-card{display:flex;align-items:center;}
+}
