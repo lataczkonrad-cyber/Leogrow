@@ -429,8 +429,8 @@ Object.keys(BONUS_VERSIONS).forEach(shop=>{const base=BONUS_LESSONS.find(l=>l.sh
   if(typeof BONUS_KIDS!=='undefined'&&BONUS_KIDS[shop]){base.zones=BONUS_KIDS[shop].zones;base.intro=BONUS_KIDS[shop].intro;}
   const at=BONUS_LESSONS.indexOf(base)+1;
   BONUS_LESSONS.splice(at,0,...BONUS_VERSIONS[shop].map(v=>({id:v.id,shop,title:base.title,emoji:base.emoji,intro:v.intro,zones:v.zones,lv:v})));});
-BONUS_NEW.forEach(b=>b.versions.forEach(v=>BONUS_LESSONS.push({id:v.id,shop:b.shop.id,title:b.title,emoji:b.emoji,intro:v.intro,zones:v.zones,lv:v})));
-BONUS_LESSONS.forEach(l=>{l.bonus_lesson=true;l.num='Bonus';l.bonus=l.zones[0].cards||U1A;l.unit={track:'kids',level:'A1',lessons:[{id:'__bonus'}],badge:'',title:'Bonus'};});
+BONUS_NEW.forEach(b=>b.versions.forEach(v=>BONUS_LESSONS.push({id:v.id,shop:b.shop.id,title:v.title||b.title,emoji:b.emoji,intro:v.intro,zones:v.zones,bonus:v.bonus,xmas:v.xmas,lv:v})));
+BONUS_LESSONS.forEach(l=>{l.bonus_lesson=true;l.num='Bonus';l.bonus=l.bonus||l.zones[0].cards||U1A;l.unit={track:'kids',level:'A1',lessons:[{id:'__bonus'}],badge:'',title:'Bonus'};});
 BONUS_LESSONS.filter(l=>l.lv).forEach(l=>{l.unit.track=l.lv.track;l.unit.level=l.lv.level;});
 /* every level of a bonus lesson is its own purchase; higher level = higher price (first level keeps the old item id) */
 SHOP_ITEMS.filter(i=>i.cat==='lesson').forEach(it=>{const ls=BONUS_LESSONS.filter(l=>l.shop===it.id);it.levels=ls;
