@@ -264,7 +264,7 @@ function s2Home(){
       <span class="s2-tile-pics">${pics}</span><small>${n?T2(`${n.own} of ${n.all} owned`,`${n.own} z ${n.all}`):T2(`${items.length} items`,`${items.length} rzeczy`)} · ${T2('from','od')} 🪙 ${from}</small>${n?`<div class="ch-bar sm"><i style="width:${n.all?n.own/n.all*100:0}%"></i></div>`:''}</button>`;}).join('')}</div></div>`;
   /* new in the shop */
   const fresh=SHOP_ITEMS.filter(i=>i.isNew&&!_repeatable(i)&&!owned(i.id)&&!dealPrice(i.id));
-  const pick=[...fresh].sort((a,b)=>_dayHash(localDay()+a.id)-_dayHash(localDay()+b.id)).slice(0,6);
+  const pick=[...fresh].sort((a,b)=>(b.feat?1:0)-(a.feat?1:0)||_dayHash(localDay()+a.id)-_dayHash(localDay()+b.id)).slice(0,6);
   if(pick.length)h+=`<div class="s2-block"><div class="s2-head"><h3>✨ ${T2('New in the shop','Nowości w sklepie')}</h3><small>${T2(`${fresh.length} new things to find`,`${fresh.length} nowych rzeczy do odkrycia`)}</small></div><div class="rw-grid">${pick.map(shopItemCard).join('')}</div></div>`;
   return h;
 }
