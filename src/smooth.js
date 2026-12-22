@@ -20,7 +20,8 @@
   if(typeof go==='function'){
     const _go=go;
     go=function(i){const before=current;const r=_go.apply(this,arguments);
-      if(current!==before)enter(document.getElementById('panel'),12,280);return r;};
+      const biz=typeof bzOn==='function'&&bzOn();   // Business lessons bring in their own cards (biz.js), the tabs stay still
+      if(current!==before&&!biz)enter(document.getElementById('panel'),12,280);return r;};
   }
 
   // course pages: animate only when the page really changes (not on small refreshes)
@@ -31,7 +32,7 @@
         const v=(typeof VIEW!=='undefined'&&VIEW)||{};
         const key=[v.track,v.level,v.tab,v.unit,document.body.className.indexOf('in-lesson')>=0].join('|');
         if(key!==lastKey){
-          if(lastKey!==null){const m=document.querySelector('#courseView .course-main')||document.getElementById('courseView');enter(m,8,240);}
+          if(lastKey!==null&&v.track!=='business'){const m=document.querySelector('#courseView .course-main')||document.getElementById('courseView');enter(m,8,240);}
           lastKey=key;
         }
       }catch(e){}

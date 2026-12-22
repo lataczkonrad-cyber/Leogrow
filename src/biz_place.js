@@ -50,18 +50,20 @@ function bzpShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function bzpStart(){
   const q=[];['B1','B2','C1'].forEach(lv=>bzpShuf(BZP_Q.filter(x=>x.lv===lv)).forEach(x=>{const ord=bzpShuf(x.o.map((t,k)=>k));q.push({x,ord});}));
   BZP={q,i:0,ans:{},pick:null,done:false,stop:false};
-  nav('business','placement');try{window.scrollTo(0,0);}catch(e){}
+  BZ_PAGE='';nav('business','placement');try{window.scrollTo(0,0);}catch(e){}
 }
 function bzpScore(lv){let ok=0,n=0;BZP.q.forEach((it,k)=>{if(it.x.lv!==lv)return;n++;if(BZP.ans[k]===true)ok++;});return {ok,n};}
 function bzpLevel(){
   for(const lv of ['B1','B2','C1']){if(bzpScore(lv).ok<BZP_PASS)return lv;}
   return 'C1+';
 }
-function bzpPick(k){
-  if(!BZP||BZP.pick!==null)return;
-  const it=BZP.q[BZP.i];BZP.pick=k;BZP.ans[BZP.i]=(it.ord[k]===it.x.c);
-  renderCourse();
-  setTimeout(bzpNext,750);
+function bzpPick(k){   // the answer lights up in place, then the next card slides in
+  if(!BZP||BZP.done||BZP.pick!==null)return;
+  const it=BZP.q[BZP.i],good=it.ord[k]===it.x.c;BZP.pick=k;BZP.ans[BZP.i]=good;
+  const c=document.getElementById('bzplCard');if(!c){renderCourse();}
+  else c.querySelectorAll('.bzx-opt').forEach((b,x)=>{const l=b.querySelector('.bzx-let');b.disabled=true;
+    if(it.ord[x]===it.x.c){b.classList.add('ok');l.innerHTML=bzI('check',15);bzPop(l);}else if(x===k){b.classList.add('no');l.innerHTML=bzI('cross',15);bzNudge(b);}else b.classList.add('dim');});
+  const at=BZP;setTimeout(()=>{if(BZP===at&&BZP.pick!==null)bzpNext();},good?650:1100);
 }
 function bzpSkip(){if(!BZP||BZP.pick!==null)return;BZP.ans[BZP.i]=null;bzpNext();}
 function bzpNext(){
@@ -71,8 +73,20 @@ function bzpNext(){
   // end of a level block: if this level was clearly too hard, stop here
   if(nxt&&nxt.x.lv!==cur.x.lv&&bzpScore(cur.x.lv).ok<BZP_STOP){BZP.stop=true;bzpFinish();return;}
   if(!nxt){bzpFinish();return;}
-  BZP.i++;renderCourse();
+  BZP.i++;
+  const c=document.getElementById('bzplCard');if(!c){renderCourse();return;}
+  const show=()=>{const it=BZP.q[BZP.i];c.innerHTML=bzpCardHtml(it);const n=BZP.q.length;
+    const pill=document.getElementById('bzplPill'),em=document.querySelector('.bzpl-prog em'),sm=document.querySelector('.bzpl-prog small');
+    if(pill)pill.textContent=it.x.lv+' · '+it.x.k;if(em)em.style.transform=`scaleX(${BZP.i/n})`;if(sm)sm.textContent=`${BZP.i+1} / ${n}`;
+    [...c.querySelectorAll('.bzx-q,.bzx-opt,.bzpl-foot')].forEach((x,k)=>bzRise(x,k*35,0,34));};
+  const a=bzAnim(c.firstElementChild,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-34px)'}],170,{fill:'forwards',easing:'ease-in'});
+  if(a){c.inert=true;a.onfinish=()=>{c.inert=false;show();};}else show();
 }
+/* A–D or 1–4 on a keyboard */
+document.addEventListener('keydown',ev=>{
+  if(!BZP||BZP.done||ev.ctrlKey||ev.metaKey||ev.altKey||!document.getElementById('bzplCard')||document.getElementById('bzplCard').inert||/INPUT|TEXTAREA/.test((ev.target&&ev.target.tagName)||'')||document.getElementById('authModal'))return;
+  const k='abcd'.indexOf(ev.key.toLowerCase()),n='1234'.indexOf(ev.key),x=k>-1?k:n;if(ev.key.length===1&&x>-1)bzpPick(x);
+});
 function bzpFinish(){
   BZP.done=true;
   const lv=bzpLevel();
@@ -80,6 +94,7 @@ function bzpFinish(){
   try{saveProgress();}catch(e){}
   BZ_F=lv==='C1+'?'C1':lv;
   renderCourse();try{window.scrollTo(0,0);}catch(e){}
+  const p=document.querySelector('.bz-page');bzReveal(p,'.bzp-hero,.bzx-card');if(p){bzAnim(p.querySelector('.bzpl-big b'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],620,{delay:260});bzBarsIn(p);}
 }
 function bzpGo(){
   const r=(C.placed&&C.placed.business)||'B1',lv=r==='C1+'?'C1':r;
@@ -89,27 +104,29 @@ function bzpGo(){
 }
 function bzpHomeBtn(){
   const r=C.placed&&C.placed.business;
-  return r?`<button class="bzx-btn outw" onclick="bzpStart()">🎯 ${bzT('Your level','Twój poziom')}: ${r} · ${bzT('RETAKE TEST','POWTÓRZ TEST')}</button>`
-          :`<button class="bzx-btn outw" onclick="bzpStart()">🎯 ${bzT('FIND YOUR LEVEL · 12 MIN','SPRAWDŹ SWÓJ POZIOM · 12 MIN')}</button>`;
+  return `<button class="bzx-btn outw" onclick="bzpStart()">${bzI('target',16)}<span>${r?`${bzT('Your level','Twój poziom')}: ${r} · ${bzT('retake the test','powtórz test')}`:bzT('Find your level · 12 min','Sprawdź swój poziom · 12 min')}</span></button>`;
+}
+function bzpCardHtml(it){
+  return `<div class="bzpl-in"><div class="bzx-q"><span class="bzx-qn">${BZP.i+1}</span><b>${it.x.q}</b></div>
+     <div class="bzx-opts">${it.ord.map((oi,k)=>`<button class="bzx-opt" onclick="bzpPick(${k})"><span class="bzx-let">${'ABCD'[k]}</span><span>${it.x.o[oi]}</span></button>`).join('')}</div>
+     <div class="bzpl-foot"><button class="bzx-btn sm out" onclick="bzpSkip()">${bzT("I don't know, skip","Nie wiem, pomiń")}</button></div></div>`;
 }
 function bzPlaceHtml(){
-  const back=`<button class="bz-backlink" onclick="BZP=null;nav('business')">← Business English</button>`;
+  const back=`<button class="bz-backlink" onclick="BZP=null;nav('business')">${BZ_ICON.back}<span>Business English</span></button>`;
   if(!BZP||!BZP.q)return back+bzpIntroHtml();
   if(BZP.done)return back+bzpResultHtml();
-  const it=BZP.q[BZP.i],n=BZP.q.length,L='ABCD',p=Math.round(100*BZP.i/n);
-  const opts=it.ord.map((oi,k)=>{let cls='';if(BZP.pick!==null){if(oi===it.x.c)cls='ok';else if(k===BZP.pick)cls='no';else cls='dim';}
-    return `<button class="bzx-opt ${cls}" ${BZP.pick!==null?'disabled':''} onclick="bzpPick(${k})"><span class="bzx-let">${L[k]}</span><span>${it.x.o[oi]}</span></button>`;}).join('');
-  return back+`<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">🎯</span><b>${bzT('PLACEMENT TEST','TEST POZIOMUJĄCY')}</b></div><span class="bzp-pill">${it.x.lv} · ${it.x.k}</span></div>
-     <div class="bzpl-prog"><i><em style="width:${p}%"></em></i><small>${BZP.i+1} / ${n}</small></div></div></section>
-   <section class="bzx-card bzpl-card"><div class="bzx-q"><span class="bzx-qn">${BZP.i+1}</span><b>${it.x.q}</b></div>
-     <div class="bzx-opts">${opts}</div>
-     <div class="bzpl-foot"><button class="bzx-btn sm out" ${BZP.pick!==null?'disabled':''} onclick="bzpSkip()">${bzT("I don't know · skip","Nie wiem · pomiń")}</button></div></section>`;
+  if(BZP.pick!==null){BZP.pick=null;delete BZP.ans[BZP.i];}   // the page was redrawn (language switch) in the middle of an answer
+  const it=BZP.q[BZP.i],n=BZP.q.length;
+  return back+`<section class="bzp-hero bzpl-hero run"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${bzI('target',26)}</span><b>${bzT('Placement test','Test poziomujący')}</b></div><span class="bzp-pill" id="bzplPill">${it.x.lv} · ${it.x.k}</span></div>
+     <div class="bzpl-prog"><i><em style="transform:scaleX(${BZP.i/n})"></em></i><small>${BZP.i+1} / ${n}</small></div></div></section>
+   <section class="bzx-card bzpl-card" id="bzplCard">${bzpCardHtml(it)}</section>`;
 }
 function bzpIntroHtml(){
-  return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">🎯</span><b>${bzT('PLACEMENT TEST','TEST POZIOMUJĄCY')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Free','Za darmo')}</span></div>
+  return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${bzI('target',26)}</span><b>${bzT('Placement test','Test poziomujący')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Free','Za darmo')}</span></div>
     <h1>${bzT('Find your Business English level','Sprawdź swój poziom Business English')}</h1>
-    <p>${bzT('36 short questions from B1 to C1: grammar for work, the right phrase for a situation, polite tone and business vocabulary. About 12 minutes. If you don\'t know an answer, just skip it.','36 krótkich pytań od B1 do C1: gramatyka w pracy, właściwy zwrot do sytuacji, uprzejmy ton i słownictwo biznesowe. Około 12 minut. Jeśli nie znasz odpowiedzi, po prostu pomiń.')}</p>
-    <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpStart()">${bzT('START THE TEST','ZACZNIJ TEST')} ${BZ_ICON.arrow}</button></div></div></section>`;
+    <p>${bzT('Grammar for work, the right phrase for a situation, polite tone and business vocabulary. If you don\'t know an answer, just skip it.','Gramatyka w pracy, właściwy zwrot do sytuacji, uprzejmy ton i słownictwo biznesowe. Jeśli nie znasz odpowiedzi, po prostu pomiń.')}</p>
+    <div class="bzp-facts">${bzFact('checks',36,bzT('short questions','krótkich pytań'))}${bzFact('clock','12 min','')}${bzFact('chart','B1 – C1','')}</div>
+    <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpStart()"><span>${bzT('Start the test','Zacznij test')}</span>${BZ_ICON.arrow}</button></div></div></section>`;
 }
 function bzpResultHtml(){
   const r=bzpLevel(),lv=r==='C1+'?'C1':r;
@@ -122,10 +139,10 @@ function bzpResultHtml(){
     'C1+':['Excellent! You passed every level. Go to C1 for the most advanced lessons and case studies.','Świetnie! Wszystkie poziomy zaliczone. Wybierz C1, gdzie są najbardziej zaawansowane lekcje i studia przypadków.']}[r];
   const rows=['B1','B2','C1'].map(l=>{const s=bzpScore(l),asked=BZP.q.some((it,k)=>it.x.lv===l&&k<=BZP.i);
     return `<div class="bzpl-row ${s.ok>=BZP_PASS?'pass':''}"><span class="bzp-lvb">${l}</span><i><em style="width:${asked?Math.round(100*s.ok/s.n):0}%"></em></i><b>${asked?`${s.ok} / ${s.n}`:bzT('not tested','nie sprawdzono')}</b></div>`;}).join('');
-  return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">🎯</span><b>${bzT('YOUR RESULT','TWÓJ WYNIK')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Saved','Zapisano')}</span></div>
+  return `<section class="bzp-hero bzpl-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${bzI('flag',26)}</span><b>${bzT('Your result','Twój wynik')}</b></div><span class="bzp-pill on">${BZ_ICON.check}${bzT('Saved','Zapisano')}</span></div>
     <div class="bzpl-big"><span>${bzT('Your Business English level','Twój poziom Business English')}</span><b>${r==='C1+'?'C1':r}</b></div>
     <p>${bzT(msg[0],msg[1])}</p>
-    <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpGo()">${bzT('START','ZACZNIJ')}: ${lv}${u?` · ${u.title}`:''} ${BZ_ICON.arrow}</button><button class="bzx-btn outw" onclick="bzpStart()">${bzT('RETAKE','POWTÓRZ')}</button></div></div></section>
-   <section class="bzx-card"><div class="bzx-ct"><span>📊</span>${bzT('Score by level','Wynik na poziomach')}</div><div class="bzpl-rows">${rows}</div>
+    <div class="bzp-cta"><button class="bzx-btn gold big" onclick="bzpGo()"><span>${bzT('Start','Zacznij')}: ${lv}${u?` · ${u.title}`:''}</span>${BZ_ICON.arrow}</button><button class="bzx-btn outw" onclick="bzpStart()">${bzI('redo',15)}<span>${bzT('Retake','Powtórz')}</span></button></div></div></section>
+   <section class="bzx-card"><div class="bzx-ct"><span class="bzx-ki">${bzI('chart',16)}</span><b>${bzT('Score by level','Wynik na poziomach')}</b></div><div class="bzpl-rows">${rows}</div>
     <p class="bzpl-note">${bzT(`You pass a level with ${BZP_PASS} of 12. ${BZP.stop?'The test stopped early because the next level would be too hard for now.':''}`,`Poziom zaliczasz przy ${BZP_PASS} z 12. ${BZP.stop?'Test zakończył się wcześniej, bo kolejny poziom byłby na razie za trudny.':''}`)}</p></section>`;
 }
