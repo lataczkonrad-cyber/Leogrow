@@ -30,9 +30,9 @@ function tcN(n,en1,en2,pl1,pl2,pl5){const d=n%10,h=n%100;return n+' '+(LANG==='p
 const tcDate=(d,o)=>{try{return new Date(typeof d==='number'?d:d+'T12:00:00').toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',o||{weekday:'short',day:'numeric',month:'short'});}catch(e){return String(d);}};
 const tcLesson=id=>ALL_LESSONS.find(l=>l.id===id&&!l.unit.extra)||bzLesson(id)||null;
 /* also grammar, extra and bonus lessons: they can't be homework, but their results are shown */
-const tcAnyLesson=id=>tcLesson(id)||(/^gr-/.test(id)&&(GC_BY[id.slice(3)]||{}).l)||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||null;
+const tcAnyLesson=id=>tcLesson(id)||(/^gr-/.test(id)&&(GC_BY[id.slice(3)]||{}).l)||EX_BY[id]||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||null;
 const tcTitle=l=>`${l.emoji?l.emoji+' ':''}${tcRaw(l.title)}`;
-const tcPlace=l=>l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
+const tcPlace=l=>l.exam?`${T2('Exam prep','Egzaminy')} · ${l.unit.level}`:l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
 const tcCode=c=>{c=String(c||'');return c.length===6?c.slice(0,3)+'-'+c.slice(3):c;};
 const tcClean=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,12);
 const tcClass=()=>TC_ME&&(TC_ME.classes||[]).find(c=>c.id===TC.cid);

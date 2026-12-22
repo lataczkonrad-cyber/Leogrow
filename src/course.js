@@ -2429,7 +2429,7 @@ function _ownerCloud(){const c=window.LINGROW_CONFIG||{};return !TESTER_SITE&&lo
 function _hasSession(){const k=_sbTokenKey();try{return !!(k&&localStorage.getItem(k));}catch(e){return false;}}
 function clearAccountData(owner){
   try{ACCOUNT_KEYS.forEach(k=>localStorage.removeItem(k));
-    Object.keys(localStorage).filter(k=>k.startsWith('bzw:')).forEach(k=>localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k=>/^(bzw|exm):/.test(k)).forEach(k=>localStorage.removeItem(k));
     if(owner)localStorage.setItem(OWNER_KEY,owner);else localStorage.removeItem(OWNER_KEY);}catch(e){}
 }
 function markGuest(){if(!_ownerCloud()||_hasSession())return;try{if(!localStorage.getItem(OWNER_KEY))localStorage.setItem(OWNER_KEY,'guest');}catch(e){}}
