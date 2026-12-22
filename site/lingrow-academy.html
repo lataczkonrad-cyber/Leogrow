@@ -5924,12 +5924,12 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
   {type:"cards",label:"Jobs",title:"Jobs",cards:B1J},
   {type:"find",label:"Find it",cards:B1J,rounds:10,title:"Which job is it? 🔎"},
   {type:"quiz",label:"Who am I?",tag:"WHO AM I?",qs:[
-   {q:"I look after sick animals.",opts:["vet","nurse","🧑‍⚕️🐕"],correct:0},
+   {q:"I look after sick animals.",opts:["vet","nurse","doctor"],correct:0},
    {q:"I fix pipes and taps.",opts:["plumber","engineer","pilot"],correct:0},
    {q:"I write articles for a newspaper.",opts:["journalist","lawyer","accountant"],correct:0},
-   {q:"I help people in court.",opts:["lawyer","firefighter","🧑‍💼⚖️"],correct:0},
-   {q:"I write code and build apps.",opts:["software developer","accountant","🧑‍💻"],correct:0},
-   {q:"I cut and style hair.",opts:["hairdresser","chef","💇✂️"],correct:0},
+   {q:"I help people in court.",opts:["lawyer","firefighter","journalist"],correct:0},
+   {q:"I write code and build apps.",opts:["software developer","accountant","engineer"],correct:0},
+   {q:"I cut and style hair.",opts:["hairdresser","chef","nurse"],correct:0},
    {q:"I look after a company's money.",opts:["accountant","pilot","plumber"],correct:0},
    {q:"I fly planes.",opts:["pilot","engineer","vet"],correct:0},
   ]},
@@ -33616,6 +33616,37 @@ window.mtPage=function(m){if(!m||FX.still||mtBiz())return;let k=[...m.children].
   mk(o,'a');mk(n,'b');
   setTimeout(()=>{if(!el.isConnected||el.classList.contains('lg-end'))return;const [x,y,b]=mtMid(el.querySelector('.lg-stage'));FX.flash(x,y,{to:b.width*.9,life:.6});FX.sparks(x,y,{n:46,pow:980,life:1.5});FX.fan(x,y,{n:46,spread:360,pow:900,cols:['#ffd873','#ecb83a','#ffffff','#3c4bc0'],ribbons:6,life:1.2});},1560);
   return r;};})();
+
+/* ---------- Free trial lesson from the parents page (site/parents.html) ----------
+   leogrow…/?try=kids | start | b1 opens that lesson straight away: no account, no welcome steps first.
+   A new learner gets the matching course and, when the lesson closes, carries on with the welcome (daily goal → ready).
+   Someone who already learns here keeps their own course and level.
+   ?lang=pl|en (sent by the same page) sets the menus' language for a device that has never picked one. */
+const TRY_LESSONS={kids:['kids','A0','a0l1'],start:['adults','A0','aa0l1'],b1:['adults','B1','b1l1']};
+let TRY=null;   // the trial being done: {id, keep: the learner's own profile and opened levels}
+(function(){
+  let want=null;
+  try{
+    const q=new URLSearchParams(location.search),lang=q.get('lang');want=TRY_LESSONS[q.get('try')]||null;
+    if((lang==='pl'||lang==='en')&&!localStorage.getItem('lingrowLang')){localStorage.setItem('lingrowLang',lang);LANG=lang;}
+    if(q.has('try')||q.has('lang')){q.delete('try');q.delete('lang');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+  }catch(e){}
+  window.addEventListener('DOMContentLoaded',()=>{if(typeof markLang==='function') markLang();});   // the flag switch was drawn before ?lang= was read
+  if(!want) return;
+  const _lu=lessonUnlocked;lessonUnlocked=function(id){return !!(TRY&&TRY.id===id)||_lu.apply(this,arguments);};
+  const _sc=showCourse;showCourse=function(){
+    const t=TRY&&activeLesson&&activeLesson.id===TRY.id?TRY:null,r=_sc.apply(this,arguments);
+    if(t){TRY=null;if(t.keep){C.profile=t.keep.profile;C.placed=t.keep.placed;saveProgress(true);renderCourse();}}
+    return r;
+  };
+  window.addEventListener('DOMContentLoaded',()=>{
+    const [track,level,id]=want,known=!!PROF()||Object.values(C.lessons||{}).some(r=>r&&r.done);
+    TRY={id,keep:known&&PROF()?JSON.parse(JSON.stringify({profile:PROF(),placed:C.placed||{}})):null};
+    if(!known){OB.track=track;setProfile(track,level,true);OB.step='goal';OB.started=true;OB.done=false;obSave();}
+    openLesson(id);
+    if(!activeLesson) TRY=null;   // e.g. today's free lessons are used up: the app has said so
+  });
+})();
 
 document.getElementById('lemurCornerSlot').innerHTML=renderLemur('corner',lemurCornerMsgs,118);
 (function initSparkleField(){
