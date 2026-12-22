@@ -16,7 +16,7 @@ function wrTime(min){const h=Math.floor(min/60),m=min%60;return h?`${h} ${T2('h'
 function wrDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12);}
 function wrRange(ws){const a=wrDate(ws),b=wrDate(_dayShift(ws,6)),loc=LANG==='pl'?'pl-PL':'en-GB',full={day:'numeric',month:'long'};
   return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.toLocaleDateString(loc,full)}`:`${a.toLocaleDateString(loc,full)} – ${b.toLocaleDateString(loc,full)}`;}
-function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||null);}
+function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||bzLesson(id)||null);}
 function wrWordsOf(l){return l&&!l.test?(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).filter(w=>w&&w.en&&w.pl):[];}
 const wrWord=en=>WORD_IDX.en[String(en).toLowerCase()];
 
@@ -89,6 +89,7 @@ function wrTips(R){
 }
 function wrChips(list,cls){return `<div class="wr-words ${cls||''}">${list.map(en=>{const w=wrWord(en);return `<span class="wr-en"><b>${_fe(w.en)}</b> ${_fe(w.pl)}</span>`;}).join('')}</div>`;}
 function wrSheet(R){
+  exNames(); // exam lessons are named in the language of the report
   const st=typeof leoStage==='function'&&R.lv&&leoStage(R.t,R.lv),lessons=R.ls.map(([id,s])=>[wrLesson(id),s]).filter(x=>x[0]);
   const tile=(v,label,sub)=>`<div class="wr-tile"><b>${v}</b><span>${label}</span>${sub?`<small>${sub}</small>`:''}</div>`;
   const more=R.nw-R.nl.length;

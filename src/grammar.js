@@ -171,10 +171,10 @@ function gcLeave(id){showCourse();nav('grammar/'+id);}
     const r=_ol.call(this,l);
     if(activeLesson===l){bonusShown=true;$('timerPill').textContent=T2('Grammar','Gramatyka')+' · '+t.lv;}
     return r;};
-  // leaving practice goes back to the grammar page and never changes the learner's level or what is unlocked
+  // leaving practice goes back to the grammar page (or the student's page, when it was done with a student) and never changes the learner's level or what is unlocked
   const _sc=showCourse;showCourse=function(){const l=activeLesson,g=l&&l.gram;if(!g)return _sc.apply(this,arguments);
     const keep=JSON.stringify([C.profile||null,C.placed||{}]);const r=_sc.apply(this,arguments);[C.profile,C.placed]=JSON.parse(keep);saveProgress();
-    VIEW={track:g.mix?'grammar':'grammar/'+g.id,level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();return r;};
+    if(VIEW.track!=='class'){VIEW={track:g.mix?'grammar':'grammar/'+g.id,level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();}return r;};
   const _rw=rLessonWelcome;rLessonWelcome=function(){let h=_rw.apply(this,arguments);if(activeLesson&&activeLesson.gram)h=h.replace('BONUS LESSON',T2('GRAMMAR','GRAMATYKA'));return h;};
   const _fin=rLessonFinish;rLessonFinish=function(){const l=activeLesson,g=l&&l.gram;let h=_fin.apply(this,arguments);if(!g)return h;
     const G=GC_GROUPS.find(x=>x.id===g.g),n=G&&G.topics[G.topics.indexOf(g)+1];

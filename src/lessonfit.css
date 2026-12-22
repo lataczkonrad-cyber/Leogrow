@@ -39,6 +39,7 @@ body.in-lesson .trail{flex:0 0 auto;}
   body.in-lesson .topbar-controls{gap:4px;}
   body.in-lesson .topbar-controls .app-back,body.in-lesson .topbar-controls .back-course{padding:7px 9px;font-size:12px;}
   body.in-lesson .topbar-controls .sound-toggle{width:31px;height:31px;font-size:14px;}
+  body.in-lesson .topbar-controls .account-btn{display:none;}   /* the account is on every other page; here it pushed the controls onto a second row */
 }
 /* ---------- PC step menu with some depth: gold frame, Leo on top, numbered gold steps ---------- */
 .trail-head{display:none;}

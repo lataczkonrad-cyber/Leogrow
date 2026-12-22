@@ -1950,6 +1950,7 @@ body.in-lesson .trail{flex:0 0 auto;}
   body.in-lesson .topbar-controls{gap:4px;}
   body.in-lesson .topbar-controls .app-back,body.in-lesson .topbar-controls .back-course{padding:7px 9px;font-size:12px;}
   body.in-lesson .topbar-controls .sound-toggle{width:31px;height:31px;font-size:14px;}
+  body.in-lesson .topbar-controls .account-btn{display:none;}   /* the account is on every other page; here it pushed the controls onto a second row */
 }
 /* ---------- PC step menu with some depth: gold frame, Leo on top, numbered gold steps ---------- */
 .trail-head{display:none;}
@@ -17181,7 +17182,7 @@ window.addEventListener('online',()=>{if(USER)pullAndMerge();});
 function renderAccountBtn(){
   let b=document.getElementById('accountBtn');
   if(!cloudOn()){if(b)b.remove();return;}
-  if(!b){b=document.createElement('button');b.id='accountBtn';b.className='account-btn';b.onclick=()=>USER?openAccount():openAuth('in');const ctl=document.querySelector('.topbar-controls');ctl.insertBefore(b,ctl.firstChild);}
+  if(!b){b=document.createElement('button');b.id='accountBtn';b.className='account-btn';b.onclick=()=>USER?openAccount():openAuth('in');const ctl=document.querySelector('.topbar-controls');const bk=document.getElementById('appBack');ctl.insertBefore(b,bk?bk.nextSibling:ctl.firstChild);}   // always after ← Back, whichever is drawn first
   b.textContent=USER?'👤 '+userName():'👤 Log in';
   b.title=USER?'Your account':'Log in or create an account';
 }
@@ -31762,13 +31763,14 @@ const tlWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function tlPlace(drop){if(!TL.stu||!activeLesson||activeLesson.biz)return;const m=tlRead(TC_AT,{}),k=TL.stu+'|'+activeLesson.id,at=zones[current];
   delete m[k];if(!drop&&current>0&&at&&at.type!=='finish')m[k]={c:current,z:zoneStars,p:Math.max(0,score-lessonStartScore),t:Date.now(),h:_HL?[_HL.ok,_HL.bad,[..._HL.w],Math.max(0,(todayRec().s||0)-_HL.s0)]:null};
   Object.keys(m).sort((a,b)=>m[b].t-m[a].t).slice(60).forEach(x=>delete m[x]);tlWrite(TC_AT,m);}
-function tlRestore(){const s=TL.snap&&JSON.parse(TL.snap);TL.stu=null;if(s){score=s.score;maxCombo=s.maxCombo;C=s.C;}saveProgress();renderWallet();}
+function tlRestore(){const s=TL.snap&&JSON.parse(TL.snap);TL.stu=null;if(s){score=s.score;maxCombo=s.maxCombo;C=s.C;}
+  const l=activeLesson;activeLesson=null;saveProgress();activeLesson=l;renderWallet();}   // saved without the open lesson: it is the student's, not my "continue here"
 /* open a lesson for a student */
 function tcTeach(id,stu){const l=tcAnyLesson(id);if(!l)return;TL_NEXT=TC.cid+'|'+stu;const back=VIEW.level;
   if(l.biz)bzOpen(id);else openLesson(id);TL_NEXT=null;if(activeLesson&&TL.stu)TL.back=back;}
 function tlPick(v){v=v||null;const l=activeLesson;if(!l||v===TL.stu)return;
   const fin=zones[current]&&zones[current].type==='finish',fresh=!fin&&current<=0&&!(l.biz&&Object.keys(BZR).length);
-  if(fresh){const back=TL.back;if(TL.stu)tlRestore();if(v){TL_NEXT=v;openLesson(l);TL_NEXT=null;TL.back=back;}else openLesson(l);return;}
+  if(fresh){const back=TL.back;if(TL.stu||v)tlRestore();if(v){TL_NEXT=v;openLesson(l);TL_NEXT=null;TL.back=back;}else openLesson(l);return;}
   /* in the middle or at the end: what was done so far moves to the chosen person */
   if(fin&&TL.stu)tlSend(TL.stu,null);
   if(l.biz)bzRunDrop(l.id);else tlPlace(true);
@@ -32908,10 +32910,10 @@ function gcLeave(id){showCourse();nav('grammar/'+id);}
     const r=_ol.call(this,l);
     if(activeLesson===l){bonusShown=true;$('timerPill').textContent=T2('Grammar','Gramatyka')+' · '+t.lv;}
     return r;};
-  // leaving practice goes back to the grammar page and never changes the learner's level or what is unlocked
+  // leaving practice goes back to the grammar page (or the student's page, when it was done with a student) and never changes the learner's level or what is unlocked
   const _sc=showCourse;showCourse=function(){const l=activeLesson,g=l&&l.gram;if(!g)return _sc.apply(this,arguments);
     const keep=JSON.stringify([C.profile||null,C.placed||{}]);const r=_sc.apply(this,arguments);[C.profile,C.placed]=JSON.parse(keep);saveProgress();
-    VIEW={track:g.mix?'grammar':'grammar/'+g.id,level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();return r;};
+    if(VIEW.track!=='class'){VIEW={track:g.mix?'grammar':'grammar/'+g.id,level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();}return r;};
   const _rw=rLessonWelcome;rLessonWelcome=function(){let h=_rw.apply(this,arguments);if(activeLesson&&activeLesson.gram)h=h.replace('BONUS LESSON',T2('GRAMMAR','GRAMATYKA'));return h;};
   const _fin=rLessonFinish;rLessonFinish=function(){const l=activeLesson,g=l&&l.gram;let h=_fin.apply(this,arguments);if(!g)return h;
     const G=GC_GROUPS.find(x=>x.id===g.g),n=G&&G.topics[G.topics.indexOf(g)+1];
@@ -34199,7 +34201,7 @@ function exResHtml(){const E=activeLesson.exam,X=E.X,R=(()=>{const all=exTasks()
    <div class="ex-btns">${weak&&weak.p<90?`<button class="btn btn-gold" onclick="exLeave('ex-${X.id}-${weak.k}')">${T2('Practise','Poćwicz')}: ${gcL(weak.n)} →</button>`:''}<button class="btn secondary" onclick="exRestart()">🔁 ${T2('Take the test again','Rozwiąż test jeszcze raz')}</button></div></div>`;}
 /* a new attempt is a new entry in the learning log */
 function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
-function exLeave(id){showCourse();openLesson(id);}
+function exLeave(id){if(typeof TL==='undefined'||!TL.stu)showCourse();openLesson(id);}   // with a student chosen, openLesson keeps the student (teacher.js)
 
 /* ---------- lessons ---------- */
 const EX_BY={};
@@ -34767,7 +34769,7 @@ function wrTime(min){const h=Math.floor(min/60),m=min%60;return h?`${h} ${T2('h'
 function wrDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12);}
 function wrRange(ws){const a=wrDate(ws),b=wrDate(_dayShift(ws,6)),loc=LANG==='pl'?'pl-PL':'en-GB',full={day:'numeric',month:'long'};
   return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.toLocaleDateString(loc,full)}`:`${a.toLocaleDateString(loc,full)} – ${b.toLocaleDateString(loc,full)}`;}
-function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||null);}
+function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||bzLesson(id)||null);}
 function wrWordsOf(l){return l&&!l.test?(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).filter(w=>w&&w.en&&w.pl):[];}
 const wrWord=en=>WORD_IDX.en[String(en).toLowerCase()];
 
@@ -34840,6 +34842,7 @@ function wrTips(R){
 }
 function wrChips(list,cls){return `<div class="wr-words ${cls||''}">${list.map(en=>{const w=wrWord(en);return `<span class="wr-en"><b>${_fe(w.en)}</b> ${_fe(w.pl)}</span>`;}).join('')}</div>`;}
 function wrSheet(R){
+  exNames(); // exam lessons are named in the language of the report
   const st=typeof leoStage==='function'&&R.lv&&leoStage(R.t,R.lv),lessons=R.ls.map(([id,s])=>[wrLesson(id),s]).filter(x=>x[0]);
   const tile=(v,label,sub)=>`<div class="wr-tile"><b>${v}</b><span>${label}</span>${sub?`<small>${sub}</small>`:''}</div>`;
   const more=R.nw-R.nl.length;

@@ -392,7 +392,7 @@ function exResHtml(){const E=activeLesson.exam,X=E.X,R=(()=>{const all=exTasks()
    <div class="ex-btns">${weak&&weak.p<90?`<button class="btn btn-gold" onclick="exLeave('ex-${X.id}-${weak.k}')">${T2('Practise','Poćwicz')}: ${gcL(weak.n)} →</button>`:''}<button class="btn secondary" onclick="exRestart()">🔁 ${T2('Take the test again','Rozwiąż test jeszcze raz')}</button></div></div>`;}
 /* a new attempt is a new entry in the learning log */
 function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
-function exLeave(id){showCourse();openLesson(id);}
+function exLeave(id){if(typeof TL==='undefined'||!TL.stu)showCourse();openLesson(id);}   // with a student chosen, openLesson keeps the student (teacher.js)
 
 /* ---------- lessons ---------- */
 const EX_BY={};

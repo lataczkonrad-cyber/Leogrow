@@ -119,7 +119,7 @@ begin
   select * into c from classes where id = nm.class_id or code = upper(regexp_replace(coalesce(p_code, ''), '[^0-9A-Za-z]', '', 'g'));
   if c.id is null then return jsonb_build_object('ok', false, 'why', 'nocode'); end if;
   return jsonb_build_object('ok', true, 'name', c.name, 'teacher', c.teacher_name, 'me', nm.name,
-    'already', exists (select 1 from class_students where class_id = c.id and user_id = auth.uid()));
+    'already', nm.id is null and exists (select 1 from class_students where class_id = c.id and user_id = auth.uid()));
 end $$;
 
 create or replace function public.class_join(p_code text, p_name text, p_agree boolean) returns jsonb
