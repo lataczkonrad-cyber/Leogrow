@@ -198,7 +198,7 @@ function bzTestZones(S){
   });
 })();
 const bzLesson=id=>BZ_LESSONS.find(l=>l.id===id);
-const bzFreeLesson=l=>BZ_LESSONS.indexOf(l)>-1&&BZ_LESSONS.indexOf(l)<BZ_FREE;
+const bzFreeLesson=l=>(typeof hwOpen==='function'&&!!l&&hwOpen(l.id))||BZ_LESSONS.indexOf(l)>-1&&BZ_LESSONS.indexOf(l)<BZ_FREE;
 const bzPrem=()=>typeof isPremium!=='function'||isPremium();
 function bzMinutes(l){return (l.warm?l.warm.min:0)+l.zones.reduce((s,z)=>s+(z.min||0),0);}
 function bzHM(m){return m>=60?`${Math.floor(m/60)} h${m%60?' '+(m%60)+' min':''}`:m+' min';}

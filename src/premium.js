@@ -39,7 +39,7 @@ const freeLeftToday=()=>Math.max(0,PREMIUM.dailyFree-dailyOpened().length);
 const _openLessonFree=openLesson;
 openLesson=function(id){
   const l=typeof id==='object'?id:ALL_LESSONS.find(x=>x.id===id);
-  if(l&&!isPremium()){
+  if(l&&!isPremium()&&!(typeof hwOpen==='function'&&hwOpen(l.id))){   // homework from a teacher is always open
     if(!freeLesson(l)){openPremium('lesson');return;}
     const key=l.review?'review-'+l.unit.track:l.id, resume=C.active&&C.active.id===l.id;
     if(!resume&&!dailyOpened().includes(key)&&freeLeftToday()<=0){openPremium('daily');return;}
