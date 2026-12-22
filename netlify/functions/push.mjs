@@ -33,14 +33,16 @@ export default async req => {
     try { new Intl.DateTimeFormat('en', { timeZone: tz }); } catch (_) { return json({ error: 'bad time zone' }, 400); }
     const user = await userFromToken(bearer(req)).catch(() => null);
 
-    const old = (await supa('GET', `push_subs?endpoint=eq.${enc(sub.endpoint)}&select=done_day,active_day,streak`))[0] || {};
+    let old = (await supa('GET', `push_subs?endpoint=eq.${enc(sub.endpoint)}&select=user_id,done_day,active_day,streak`))[0] || {};
+    // someone else logged in on this device: their days have nothing to do with the last learner's
+    if (user && old.user_id && old.user_id !== user.id) old = {};
     const active = clean(st.active_day, DAY);
     const newer = active && (!old.active_day || active >= old.active_day);
     const row = {
       endpoint: sub.endpoint, p256dh: keys.p256dh, auth: keys.auth,
       enabled: st.on !== false,
       remind_at: clean(st.time, HM) || '18:00', tz,
-      lang: st.lang === 'pl' ? 'pl' : 'en',
+      lang: (st.lang === 'pl' ? 'pl' : 'en') + (st.shield ? '+shield' : ''), // see dueReminder in lib/webpush.mjs
       goal: Math.max(1, Math.min(120, parseInt(st.goal, 10) || 10)),
       // never go backwards: an older report from this device must not undo a newer one
       streak: newer || old.streak == null ? Math.max(0, Math.min(100000, parseInt(st.streak, 10) || 0)) : old.streak,
@@ -53,10 +55,10 @@ export default async req => {
 
     // logged in: tell this learner's other devices too, so you aren't reminded about a goal you already reached
     if (user && row.active_day) {
-      const others = await supa('GET', `push_subs?user_id=eq.${user.id}&endpoint=neq.${enc(sub.endpoint)}&select=endpoint,active_day,done_day`);
+      const others = await supa('GET', `push_subs?user_id=eq.${user.id}&endpoint=neq.${enc(sub.endpoint)}&select=endpoint,lang,active_day,done_day`);
       for (const o of others) {
         const patch = {};
-        if (!o.active_day || row.active_day >= o.active_day) Object.assign(patch, { active_day: row.active_day, streak: row.streak });
+        if (!o.active_day || row.active_day >= o.active_day) Object.assign(patch, { active_day: row.active_day, streak: row.streak, lang: o.lang.split('+')[0] + (st.shield ? '+shield' : '') });
         if (row.done_day && (!o.done_day || row.done_day > o.done_day)) patch.done_day = row.done_day;
         if (Object.keys(patch).length) await supa('PATCH', 'push_subs?endpoint=eq.' + enc(o.endpoint), patch, 'return=minimal');
       }
@@ -64,13 +66,14 @@ export default async req => {
 
     let test = null;
     if (body.test) {
-      const pl = row.lang === 'pl';
+      const pl = row.lang.startsWith('pl');
       test = await sendPush(row, {
         t: pl ? '🔔 Przypomnienia włączone' : '🔔 Reminders are on',
         b: pl ? `Leo przypomni Ci o ${row.remind_at}, jeśli cel nie będzie jeszcze zrobiony.` : `Leo will remind you at ${row.remind_at} if your goal isn't done yet.`,
         tag: 'leogrow-test',
       }, await vapidKeys(), { ttl: 600 });
-      if (test === 404 || test === 410) await supa('DELETE', 'push_subs?endpoint=eq.' + enc(sub.endpoint), undefined, 'return=minimal');
+      // refused for good (not just busy): forget this address, the app then makes a new one
+      if (test >= 400 && test < 500 && test !== 429) await supa('DELETE', 'push_subs?endpoint=eq.' + enc(sub.endpoint), undefined, 'return=minimal');
     }
     return json({ ok: true, test, today: localNow(tz).day });
   } catch (e) {
