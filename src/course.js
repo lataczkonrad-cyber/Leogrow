@@ -2423,7 +2423,7 @@ const SAVE_KEY=TESTER_SITE?'leogrowTesterProgress_v1':'lingrowCourse_dailyRoutin
    untagged progress) clears it, so the welcome screen starts fresh. Guest progress stays until the guest
    logs in, then it is added to their account. Log out clears it too. Tester copies (file / ?tester) skip all this. */
 const OWNER_KEY='leogrowOwner';
-const ACCOUNT_KEYS=[SAVE_KEY,'leogrowOnboard','lingrowView','leogrowPremium','leogrowDaily'];
+const ACCOUNT_KEYS=[SAVE_KEY,'leogrowOnboard','lingrowView','leogrowPremium','leogrowDaily',"leogrowReportName","leogrowReportSeen"];
 function _sbTokenKey(){try{const c=window.LINGROW_CONFIG||{};return c.supabaseUrl?'sb-'+new URL(c.supabaseUrl).hostname.split('.')[0]+'-auth-token':null;}catch(e){return null;}}
 function _ownerCloud(){const c=window.LINGROW_CONFIG||{};return !TESTER_SITE&&location.protocol!=='file:'&&!!(c.supabaseUrl&&c.supabaseAnonKey);}
 function _hasSession(){const k=_sbTokenKey();try{return !!(k&&localStorage.getItem(k));}catch(e){return false;}}
@@ -3236,7 +3236,7 @@ let PL_CAPS=null;
 function plCaps(t){if(!PL_CAPS){PL_CAPS={};[PL_UI,PL_HEAD].forEach(d=>{for(const k in d)PL_CAPS[k.toUpperCase()]=d[k].toUpperCase();});}
   const m=t.match(/^([ABC]\d) · (.+)$/),r=PL_CAPS[m?m[2]:t];return r?(m?m[1]+' · ':'')+r:null;}
 function plText(t,p){if(PL_UI[t]) return PL_UI[t];if(p){if(PL_HEAD[t]&&p.closest(HEAD_PL)) return PL_HEAD[t];if(p.closest('.zone-tag')){const r=plCaps(t);if(r) return r;}}if(t.length>320) return null;for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
-const SKIP_PL='.shd-bub,.sht-opts,.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,input,textarea';
+const SKIP_PL='.shd-bub,.sht-opts,.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,.wr-en,input,textarea';
 function applyLang(root){
   if(LANG!=='pl') return;
   (root||document.body).querySelectorAll('span.ej').forEach(sp=>{if(sp.closest(SKIP_PL))return;const raw=sp.dataset.t,t=raw.trim(),r=plText(t);
