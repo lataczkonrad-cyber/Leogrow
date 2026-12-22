@@ -1,0 +1,352 @@
+
+/* =====================================================================
+   Teacher mode: a teacher makes a class, students join with its code, the teacher sets
+   lessons as homework and sees each student's scores and weak words.
+   Supabase (supabase-teacher.sql): the website only calls functions, never the tables.
+     my_school()   → the classes I teach + the classes I joined, with homework
+     class_view(id)→ for the teacher of that class: a short fixed list per student
+   Homework counts as done when the learning log (C.hist, learnlog.js) has that lesson after the
+   homework was set. Homework lessons open for the student even if they are locked or Premium,
+   and cost no energy (hwOpen()).
+   Copies without an account (file, ?tester) show an example class so the pages can be tried.
+   ===================================================================== */
+const TC_KEY='leogrowSchool', TC_DAYS=60;
+ACCOUNT_KEYS.push(TC_KEY);
+let TC={at:0,busy:false,err:'',setup:false,cid:null,tab:'students',sid:null,form:null,hw:null,view:{},peek:null,code:'',msg:'',rn:0,asStudent:false};
+let TC_ME=null;            // my_school(): {teacher, classes, joined}
+let TC_RUN=null;           // the homework lesson being done: {id, profile, placed}
+const _te=s=>_fe(s);
+const tcRaw=s=>`<span class="tc-raw">${_te(s)}</span>`; // names, words and titles: the Polish translator leaves them alone
+const tcDemo=()=>TESTER_ALLOWED&&!cloudOn();
+const tcOn=()=>cloudOn()||tcDemo();
+/* Polish number forms: 1 uczeń, 2 uczniów… */
+function tcN(n,en1,en2,pl1,pl2,pl5){const d=n%10,h=n%100;return n+' '+(LANG==='pl'?(n===1?pl1:d>1&&d<5&&!(h>11&&h<15)?pl2:pl5):(n===1?en1:en2));}
+const tcDate=(d,o)=>{try{return new Date(typeof d==='number'?d:d+'T12:00:00').toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',o||{weekday:'short',day:'numeric',month:'short'});}catch(e){return String(d);}};
+const tcLesson=id=>ALL_LESSONS.find(l=>l.id===id&&!l.unit.extra)||bzLesson(id)||null;
+const tcTitle=l=>`${l.emoji?l.emoji+' ':''}${tcRaw(l.title)}`;
+const tcPlace=l=>`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
+const tcCode=c=>{c=String(c||'');return c.length===6?c.slice(0,3)+'-'+c.slice(3):c;};
+const tcClean=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,12);
+const tcClass=()=>TC_ME&&(TC_ME.classes||[]).find(c=>c.id===TC.cid);
+
+/* ---------- talking to the server ---------- */
+async function tcCall(fn,args){
+  if(tcDemo())return tcDemoCall(fn,args||{});
+  if(!SUPA||!USER)return {ok:false,why:'login'};
+  try{const {data,error}=await SUPA.rpc(fn,args||{});if(error)throw error;return data||{ok:true};}
+  catch(e){const m=(e&&e.message)||String(e);if(/schema cache|could not find the function|does not exist/i.test(m)){TC.setup=true;return {ok:false,why:'setup'};}
+    return {ok:false,why:'net',m};}
+}
+function tcWhy(r){const w=r&&r.why;
+  return w==='nocode'?T2('No class has this code. Check it and try again.','Nie ma klasy z takim kodem. Sprawdź go i spróbuj jeszcze raz.'):
+    w==='own'?T2('This is your own class 🙂','To Twoja własna klasa 🙂'):
+    w==='full'?T2('This is full. Remove something first.','Limit jest pełny. Najpierw coś usuń.'):
+    w==='name'?T2('Fill in the name first.','Najpierw wpisz nazwę lub imię.'):
+    w==='agree'?T2('Tick the box first.','Najpierw zaznacz zgodę.'):
+    w==='lessons'?T2('Pick at least one lesson (20 at most).','Wybierz co najmniej jedną lekcję (najwyżej 20).'):
+    w==='login'?T2('Log in first.','Najpierw zaloguj się.'):
+    w==='setup'?T2('Classes are not switched on yet.','Klasy nie są jeszcze włączone.'):
+    w==='net'?T2('That didn\'t work. Check your internet and try again.','Nie udało się. Sprawdź internet i spróbuj ponownie.'):
+    T2('You can\'t do that here.','Nie można tego tutaj zrobić.');}
+function tcKeep(){if(!cloudOn()||!USER)return;try{localStorage.setItem(TC_KEY,JSON.stringify({u:USER.id,d:TC_ME}));}catch(e){}}
+/* the last known homework is kept on the device, so it also opens offline */
+function tcRestore(){if(TC_ME||!USER)return;try{const x=JSON.parse(localStorage.getItem(TC_KEY)||'null');if(x&&x.u===USER.id)TC_ME=x.d;}catch(e){}}
+async function tcLoad(force){
+  if(!tcOn()||TC.busy||(!tcDemo()&&(!SUPA||!USER)))return;
+  if(!force&&TC_ME&&Date.now()-TC.at<60000)return;
+  TC.busy=true;const had=JSON.stringify(TC_ME),who=USER&&USER.id,r=await tcCall('my_school');TC.busy=false;
+  if((USER&&USER.id)!==who)return;           // logged out or switched account meanwhile
+  TC.at=Date.now();
+  if(r.ok){TC_ME={teacher:!!r.teacher,classes:r.classes||[],joined:r.joined||[]};TC.err='';TC.setup=false;tcKeep();}
+  else TC.err=tcWhy(r);
+  if(!activeLesson&&(had!==JSON.stringify(TC_ME)||TC.err)&&!tcTyping())renderCourse();
+}
+/* don't redraw the page under somebody who is typing */
+function tcTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.tc')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));}
+async function tcLoadClass(id,force){
+  const v=TC.view[id];if(v&&(v.busy||(!force&&Date.now()-v.at<60000)))return;
+  TC.view[id]=Object.assign(v||{},{busy:true});
+  const r=await tcCall('class_view',{p_class:id}),x=TC.view[id];x.busy=false;x.at=Date.now();
+  if(r.ok){x.st=(r.students||[]).map(tcStu);x.err='';}else x.err=tcWhy(r);
+  if(!activeLesson&&VIEW.track==='class'&&TC.cid===id&&!tcTyping())renderCourse();
+}
+/* student data comes from the student's own app, so nothing in it is trusted: numbers are numbers, text is text */
+function tcStu(s){const n=x=>Number(x)||0,t=x=>String(x==null?'':x);
+  const o={id:t(s.id).replace(/[^\w-]/g,''),name:t(s.name)||'—',joined:n(s.joined),seen:n(s.seen),track:t(s.track),level:/^[ABC]\d$/.test(s.level)?s.level:'',done:s.done||{},days:{},log:[],words:[],fix:[]};
+  Object.entries(s.days||{}).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k))o.days[k]=n(v);});
+  o.log=(Array.isArray(s.log)?s.log:[]).filter(e=>e&&typeof e==='object').map(e=>({l:t(e.l),k:t(e.k),d:/^\d{4}-\d\d-\d\d$/.test(e.d)?e.d:localDay(new Date(n(e.t))),t:n(e.t),s:Math.min(3,n(e.s)),p:e.p==null?null:Math.min(100,n(e.p)),m:n(e.m),
+    w:(Array.isArray(e.w)?e.w:[]).filter(Array.isArray).slice(0,12).map(w=>[t(w[0]).slice(0,90),t(w[1]).slice(0,120)])}));
+  const m={};(Array.isArray(s.words)?s.words:[]).filter(Array.isArray).forEach(w=>{const en=t(w[0]),x=WORD_IDX.en[en.toLowerCase()];if(en)m[en.toLowerCase()]={en,pl:x?x.pl:'',n:n(w[1])||1};});
+  o.log.filter(e=>e.k==='B').forEach(e=>e.w.forEach(([en,pl])=>{const x=m[en.toLowerCase()]||(m[en.toLowerCase()]={en,pl,n:0});x.n++;}));
+  o.words=Object.values(m).sort((a,b)=>b.n-a.n);
+  o.fix=(Array.isArray(s.fix)?s.fix:[]).filter(q=>q&&typeof q==='object').map(q=>q.y==='fix'?{q:t(q.s),a:t(q.ok)}:{q:t(q.q),a:t((Array.isArray(q.o)?q.o:[])[n(q.c)])}).filter(q=>q.q&&q.a);
+  return o;}
+
+/* ---------- homework: is it done? ---------- */
+function tcHwLesson(who,hw,id){ // who = {log, done}
+  const since=hw.at-3e5,es=who.log.filter(e=>e.l===id&&e.t>=since);
+  if(!es.length)return {ok:false,before:who.done[id]!==undefined};
+  const first=es.reduce((a,b)=>a.t<b.t?a:b),best=es.reduce((a,b)=>((b.p==null?b.s*33:b.p)>(a.p==null?a.s*33:a.p)?b:a));
+  return {ok:true,p:best.p,s:best.s,t:first.t,late:!!(hw.due&&localDay(new Date(first.t))>hw.due)};}
+function tcHwState(who,hw){const ls=hw.lessons.filter(tcLesson),rs=ls.map(id=>tcHwLesson(who,hw,id)),n=rs.filter(r=>r.ok).length;
+  return {ls,rs,n,of:ls.length,all:ls.length>0&&n===ls.length,late:rs.some(r=>r.late),over:!!(hw.due&&localDay()>hw.due)};}
+const tcFresh=hws=>(hws||[]).filter(h=>h.at>Date.now()-TC_DAYS*864e5);
+const tcMeWho=()=>({log:histList(),done:Object.fromEntries(Object.keys(C.lessons||{}).filter(lessonDone).map(k=>[k,1]))});
+/* my open homework (as a student), soonest first */
+function tcMyOpen(){if(!TC_ME)return [];const me=tcMeWho(),out=[];
+  (TC_ME.joined||[]).forEach(c=>tcFresh(c.homework).forEach(h=>{const s=tcHwState(me,h);if(s.of&&!s.all)out.push({c,h,s});}));
+  return out.sort((a,b)=>(a.h.due||'9')<(b.h.due||'9')?-1:1);}
+function hwOpen(id){return !!(TC_ME&&(TC_ME.joined||[]).some(c=>tcFresh(c.homework).some(h=>h.lessons.includes(id))));}
+const tcScore=r=>r.p!=null?r.p+'%':'⭐'.repeat(r.s||1);
+function tcDue(h){if(!h.due)return T2('no deadline','bez terminu');const t=localDay();
+  return h.due===t?T2('for today','na dziś'):h.due===_dayShift(t,1)?T2('for tomorrow','na jutro'):h.due<t?T2('was due ','termin minął: ')+tcDate(h.due):T2('for ','na ')+tcDate(h.due);}
+
+/* ---------- doing homework ---------- */
+function tcDo(id){const l=tcLesson(id);if(!l)return;
+  const run={id,profile:C.profile?JSON.parse(JSON.stringify(C.profile)):null,placed:Object.assign({},C.placed)};
+  if(l.biz)bzOpen(id);else openLesson(id);
+  if(activeLesson&&activeLesson.id===id)TC_RUN=run;}
+(function(){
+  /* the teacher chose the lesson, so it opens even when it is locked or Premium */
+  const _lu=lessonUnlocked;lessonUnlocked=function(id){return hwOpen(id)||_lu.apply(this,arguments);};
+  const _fl=freeLesson;freeLesson=function(l){return !!(l&&hwOpen(l.id))||_fl.apply(this,arguments);};
+  /* homework from another level must not move the learner's own course to that level */
+  const _sc=showCourse;showCourse=function(){const R=TC_RUN,mine=R&&activeLesson&&activeLesson.id===R.id;TC_RUN=null;
+    const r=_sc.apply(this,arguments);
+    if(mine){C.profile=R.profile;C.placed=R.placed;saveProgress();VIEW={track:'class',level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();window.scrollTo({top:0});}
+    return r;};
+  const strip=()=>{const l=activeLesson;if(!l||!hwOpen(l.id))return '';const left=tcMyOpen().reduce((a,x)=>a+x.s.of-x.s.n,0);
+    return `<div class="tc-fin"><span>📌</span><div><b>${T2('Homework done!','Praca domowa zrobiona!')}</b><small>${left?T2(`Your teacher can see your result. Still to do: ${left}`,`Nauczyciel widzi Twój wynik. Zostało do zrobienia: ${left}`):T2('Your teacher can see your result. Nothing left to do 🎉','Nauczyciel widzi Twój wynik. Wszystko zrobione 🎉')}</small></div></div>`;};
+  const _fin=rLessonFinish;rLessonFinish=function(){const h=_fin.apply(this,arguments);return h.replace('<div class="nav-row" style="justify-content:center',()=>strip()+'<div class="nav-row" style="justify-content:center');};
+  const _bf=bzFinish;bzFinish=function(){const h=_bf.apply(this,arguments);return h.replace('<div class="bzx-nav">',()=>strip()+'<div class="bzx-nav">');};
+})();
+
+/* ---------- joining a class ---------- */
+(function(){try{const q=new URLSearchParams(location.search),c=tcClean(q.get('class'));
+  if(c){localStorage.setItem('lg_class_pending',c);q.delete('class');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+  const p=localStorage.getItem('lg_class_pending');if(p&&tcOn()){TC.code=p;VIEW={track:'class',level:null};}}catch(e){}})();
+function tcForget(){TC.peek=null;TC.code='';TC.msg='';try{localStorage.removeItem('lg_class_pending');}catch(e){}}
+async function tcPeek(code){
+  TC.code=tcClean(code);if(!TC.code){TC.msg=T2('Type the class code first.','Najpierw wpisz kod klasy.');renderCourse();return;}
+  if(!tcDemo()&&(!SUPA||!USER)){try{localStorage.setItem('lg_class_pending',TC.code);}catch(e){}openAuth('up');return;}
+  TC.msg='⏳';renderCourse();const r=await tcCall('class_peek',{p_code:TC.code});
+  if(r.ok&&r.already){tcForget();TC.msg=T2('You are already in this class.','Jesteś już w tej klasie.');}
+  else if(r.ok){TC.peek={name:r.name,teacher:r.teacher};TC.msg='';}else{const m=tcWhy(r);if(r.why==='nocode')tcForget();TC.msg=m;}
+  renderCourse();}
+async function tcJoin(){const n=($('tcMyName')||{}).value||'',a=!!($('tcAgree')||{}).checked,err=m=>{const e=$('tcJoinMsg');if(e)e.textContent=m;};
+  if(!n.trim())return err(T2('Type your name first.','Najpierw wpisz swoje imię.'));if(!a)return err(tcWhy({why:'agree'}));
+  if(cloudOn())await pushNow();
+  const r=await tcCall('class_join',{p_code:TC.code,p_name:n,p_agree:a});if(!r.ok)return err(tcWhy(r));
+  tcForget();sfxPop();_comboToastText(T2(`🎓 You joined ${r.name}!`,`🎓 Dołączono do klasy ${r.name}!`));if(typeof burstConfetti==='function')burstConfetti();await tcLoad(true);renderCourse();}
+async function tcLeave(id){const c=(TC_ME.joined||[]).find(x=>x.id===id);if(!c||!confirm(T2(`Leave ${c.name}? Your teacher will stop seeing your results.`,`Opuścić klasę ${c.name}? Nauczyciel przestanie widzieć Twoje wyniki.`)))return;
+  const r=await tcCall('class_leave',{p_class:id});if(r&&r.why){_comboToastText(tcWhy(r));return;}await tcLoad(true);renderCourse();}
+
+/* ---------- what the teacher does ---------- */
+/* the open class and student live in VIEW.level ('class' or 'class/student'), so the phone's back button works */
+function tcGo(cid,tab,sid){TC.tab=tab||'students';TC.form=null;TC.msg='';nav('class',cid?cid+(sid?'/'+sid:''):null);}
+async function tcAct(fn,args,ok){const r=await tcCall(fn,args);if(!r.ok){_comboToastText(tcWhy(r));return null;}if(ok)_comboToastText(ok);return r;}
+async function tcSaveClass(id){const n=$('tcName').value.trim(),t=$('tcTeacher').value.trim();if(!n||!t){$('tcFormMsg').textContent=T2('Fill in both boxes.','Wypełnij oba pola.');return;}
+  const r=await tcAct('class_save',{p_class:id||null,p_name:n,p_teacher:t});if(!r)return;TC.form=null;await tcLoad(true);if(id)renderCourse();else tcGo(r.id,'invite');}
+async function tcNewCode(){if(!confirm(T2('Make a new code? The old code and link will stop working. Students already in the class stay.','Utworzyć nowy kod? Stary kod i link przestaną działać. Uczniowie, którzy już są w klasie, zostają.')))return;
+  if(await tcAct('class_new_code',{p_class:TC.cid},T2('🔑 New code ready','🔑 Nowy kod gotowy'))){await tcLoad(true);renderCourse();}}
+async function tcDelClass(){const c=tcClass();if(!c||!confirm(T2(`Delete ${c.name} and its homework? Students keep their own progress.`,`Usunąć klasę ${c.name} i jej prace domowe? Uczniowie zachowają swój postęp.`)))return;
+  if(await tcAct('class_delete',{p_class:c.id})){await tcLoad(true);tcGo(null);}}
+async function tcKick(sid){const v=TC.view[TC.cid],s=v&&(v.st||[]).find(x=>x.id===sid);if(!s||!confirm(T2(`Remove ${s.name} from this class?`,`Usunąć z klasy: ${s.name}?`)))return;
+  if(await tcAct('class_remove_student',{p_class:TC.cid,p_student:sid})){const id=TC.cid;await tcLoadClass(id,true);await tcLoad(true);tcGo(id);}}
+function tcInvite(c){return siteUrl()+'?class='+c.code;}
+function tcInviteText(c){return T2(`Join my English class "${c.name}" on Leogrow. Open this link and make a free account: ${tcInvite(c)} (class code: ${tcCode(c.code)})`,`Dołącz do mojej klasy angielskiego „${c.name}” w Leogrow. Otwórz link i załóż darmowe konto: ${tcInvite(c)} (kod klasy: ${tcCode(c.code)})`);}
+async function tcShare(){const c=tcClass();if(!c)return;if(navigator.share){try{await navigator.share({title:'Leogrow',text:tcInviteText(c)});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  frCopy(tcInviteText(c),T2('📋 Invite copied. Paste it to your student.','📋 Zaproszenie skopiowane. Wklej je uczniowi.'));}
+
+/* setting homework */
+function tcHwNew(sid){const v=TC.view[TC.cid],st=(v&&v.st)||[],s=st.find(x=>x.id===sid)||st.find(x=>x.level)||{};
+  TC.hw=TC.hw||{track:TRACKS.some(t=>t.id===s.track)?s.track:'kids',level:s.level||'A0',sel:[],note:'',due:_dayShift(localDay(),7)};
+  tcHwFix();TC.form='hw';TC.tab='homework';VIEW.level=TC.cid;renderCourse();window.scrollTo({top:0,behavior:'smooth'});}
+const tcLevels=t=>t==='business'?['B1','B2','C1']:(TRACKS.find(x=>x.id===t)||TRACKS[0]).levels;
+function tcHwFix(){const L=tcLevels(TC.hw.track);if(!L.includes(TC.hw.level))TC.hw.level=L[0];}
+function tcHwSet(k,v){TC.hw[k]=v;tcHwFix();if(k==='track'||k==='level')renderCourse();}
+const tcUnits=()=>TC.hw.track==='business'?BZ_UNITS.filter(u=>u.level===TC.hw.level):COURSE.units.filter(u=>u.track===TC.hw.track&&u.level===TC.hw.level&&!u.extra);
+function tcPick(id){const s=TC.hw.sel,i=s.indexOf(id);if(i>=0)s.splice(i,1);else if(s.length>=20){_comboToastText(tcWhy({why:'lessons'}));return;}else s.push(id);
+  document.querySelectorAll(`.tc-pick[data-l="${id}"]`).forEach(b=>{b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);});
+  const x=$('tcSel');if(x)x.innerHTML=tcSelHtml();}
+function tcSelHtml(){const s=TC.hw.sel;return s.length?`<b>${T2('Chosen','Wybrane')} (${s.length})</b>`+s.map(id=>{const l=tcLesson(id);return `<button class="tc-chip" onclick="tcPick('${id}')" title="${T2('Remove','Usuń')}">${l.unit.level} ${tcTitle(l)} ✕</button>`;}).join(''):`<span>${T2('Tap the lessons below to choose them.','Dotknij lekcji poniżej, aby je wybrać.')}</span>`;}
+async function tcHwSend(b){const h=TC.hw;h.note=$('tcNote').value;h.due=$('tcDue').value;if(!h.sel.length){_comboToastText(tcWhy({why:'lessons'}));return;}
+  b.disabled=true;const r=await tcAct('homework_add',{p_class:TC.cid,p_lessons:h.sel,p_note:h.note,p_due:h.due||null},T2('📌 Homework set','📌 Praca domowa zadana'));b.disabled=false;
+  if(r){TC.hw=null;TC.form=null;await tcLoad(true);renderCourse();window.scrollTo({top:0,behavior:'smooth'});}}
+async function tcHwDel(id){if(!confirm(T2('Delete this homework for the whole class?','Usunąć tę pracę domową dla całej klasy?')))return;if(await tcAct('homework_delete',{p_homework:id})){await tcLoad(true);renderCourse();}}
+
+/* ---------- numbers about a student ---------- */
+function tcStats(s){const t=localDay(),w=_dayShift(t,-6);
+  const min=Math.round(Object.entries(s.days).filter(([d])=>d>=w&&d<=t).reduce((a,[,v])=>a+v,0)/60),
+    wk=s.log.filter(e=>e.d>=w&&e.k!=='R'),ps=s.log.filter(e=>e.p!=null&&e.k!=='R').slice(0,10),
+    last=[...s.log.map(e=>e.d),...Object.keys(s.days).filter(d=>s.days[d]>0)].sort().pop()||null;
+  const ago=last?Math.max(0,Math.round((Date.parse(t)-Date.parse(last))/864e5)):null;
+  return {min,wk:wk.length,avg:ps.length?Math.round(ps.reduce((a,e)=>a+e.p,0)/ps.length):null,last,ago,total:Object.keys(s.done).length};}
+const tcAgo=x=>x.ago===null?T2('not started yet','jeszcze bez nauki'):x.ago===0?T2('learned today','nauka dzisiaj'):x.ago===1?T2('learned yesterday','nauka wczoraj'):T2(`last learned ${x.ago} days ago`,`ostatnia nauka ${x.ago} dni temu`);
+function tcHwCount(s,c){const hs=tcFresh(c.homework).map(h=>tcHwState(s,h)).filter(x=>x.of);return {n:hs.filter(x=>x.all).length,of:hs.length,miss:hs.filter(x=>!x.all&&x.over).length};}
+
+/* ---------- pages ---------- */
+const tcBack=(lbl,js)=>`<button class="tc-back" onclick="${js}">← ${lbl}</button>`;
+const tcTile=(v,l,cls)=>`<div class="tc-tile ${cls||''}"><b>${v}</b><small>${l}</small></div>`;
+const tcEmpty=(t,btn)=>`<div class="tc-empty">${frLeoImg('kid','big')}<p>${t}</p>${btn||''}</div>`;
+function tcHero(tag,title,sub,inner){return `<div class="panel tc-hero">${zoneTag(tag)}<h2 class="title">${title}</h2>${sub?`<p class="sub">${sub}</p>`:''}${inner||''}</div>`;}
+const tcSees=()=>`<ul class="tc-sees"><li>✅ ${T2('the name you type here, your level and when you learn','imię, które tu wpiszesz, poziom i to, kiedy się uczysz')}</li><li>✅ ${T2('your lessons, scores and minutes','lekcje, wyniki i minuty nauki')}</li><li>✅ ${T2('words and answers you get wrong','słowa i odpowiedzi, w których są błędy')}</li><li>🔒 ${T2('never your e-mail, your password or your messages. Other students see nothing.','nigdy Twój e-mail, hasło ani wiadomości. Inni uczniowie nie widzą niczego.')}</li></ul>`;
+
+function classPageHtml(){
+  if(!tcOn())return tcHero(T2('CLASS','KLASA'),T2('Classes','Klasy')+' 🎓','',tcEmpty(T2('Classes work on the Leogrow website when you are logged in.','Klasy działają na stronie Leogrow po zalogowaniu.')));
+  if(!tcDemo()&&!USER)return tcHero(T2('CLASS','KLASA'),T2('Join your class','Dołącz do klasy')+' 🎓','',tcEmpty(`<b>${TC.code?T2('Your class is waiting','Twoja klasa czeka'):T2('Log in to join a class','Zaloguj się, by dołączyć do klasy')}</b><br>${T2('Make a free account or log in, and then you can join.','Załóż darmowe konto albo zaloguj się, a potem dołączysz.')}`,
+    `<div class="fr-btns"><button class="btn btn-gold" onclick="openAuth('up')">${T2('Create an account','Załóż konto')}</button><button class="btn secondary" onclick="openAuth('in')">${T2('Log in','Zaloguj się')}</button></div>`));
+  if(TC.setup)return tcHero(T2('CLASS','KLASA'),T2('Classes','Klasy')+' 🎓','',tcEmpty(T2('Classes are almost ready. They will switch on soon.','Klasy są prawie gotowe. Wkrótce się włączą.')));
+  tcLoad();
+  if(!TC_ME)return tcHero(T2('CLASS','KLASA'),T2('Classes','Klasy')+' 🎓','',tcEmpty(TC.err?_te(TC.err):'⏳ '+T2('Loading…','Wczytuję…'),TC.err?`<button class="btn btn-gold" onclick="tcLoad(true)">${T2('Try again','Spróbuj ponownie')}</button>`:''));
+  if(TC.code&&!TC.peek&&!TC.msg){const c=TC.code;setTimeout(()=>{if(TC.code===c&&!TC.peek&&!TC.msg)tcPeek(c);},0);}
+  if(TC_ME.teacher&&!TC.asStudent&&!TC.code)return tcTeacherHtml();
+  return tcStudentHtml();}
+
+/* the student's side */
+function tcStudentHtml(){
+  const J=TC_ME.joined||[],me=tcMeWho();let h='';
+  if(TC_ME.teacher)h+=tcBack(T2('My classes as a teacher','Moje klasy (nauczyciel)'),"tcForget();TC.asStudent=false;renderCourse()");
+  if(TC.peek)return h+tcHero(T2('JOIN A CLASS','DOŁĄCZ DO KLASY'),tcRaw(TC.peek.name),T2('Teacher: ','Nauczyciel: ')+tcRaw(TC.peek.teacher),
+    `<div class="tc-join"><label for="tcMyName">${T2('Your name (so your teacher knows it\'s you)','Twoje imię (żeby nauczyciel wiedział, że to Ty)')}</label><input id="tcMyName" class="auth-in" maxlength="30" value="${tcDemo()?'':_te(frMyName())}" autocomplete="off">
+     <b>${T2('Your teacher will see:','Nauczyciel zobaczy:')}</b>${tcSees()}
+     <label class="tc-agree"><input type="checkbox" id="tcAgree"><span>${T2('I agree to share this with my teacher. If I am under 16, my parent or guardian agrees too. I can leave the class at any time.','Zgadzam się udostępnić te dane nauczycielowi. Jeśli nie mam 16 lat, zgadza się też mój rodzic lub opiekun. Mogę opuścić klasę w każdej chwili.')}</span></label>
+     <p class="fr-msg" id="tcJoinMsg" role="alert"></p><div class="fr-btns"><button class="btn btn-gold" onclick="tcJoin()">${T2('Join the class','Dołącz do klasy')}</button><button class="btn secondary" onclick="tcForget();renderCourse()">${T2('Not now','Nie teraz')}</button></div></div>`);
+  J.forEach(c=>{const hs=tcFresh(c.homework).map(x=>({x,s:tcHwState(me,x)})).filter(o=>o.s.of),open=hs.filter(o=>!o.s.all),done=hs.filter(o=>o.s.all).slice(0,5);
+    h+=tcHero(T2('MY CLASS','MOJA KLASA'),tcRaw(c.name)+' 🎓',T2('Teacher: ','Nauczyciel: ')+tcRaw(c.teacher),
+      `<h3 class="tc-h">📌 ${T2('Homework','Praca domowa')}</h3>${open.length?open.map(o=>tcMyHw(o.x,o.s)).join(''):`<p class="tc-none">🎉 ${T2('No homework to do right now.','Teraz nie ma nic do zrobienia.')}</p>`}
+      ${done.length?`<details class="tc-more"><summary>${T2('Done','Zrobione')} (${done.length})</summary>${done.map(o=>tcMyHw(o.x,o.s)).join('')}</details>`:''}
+      <details class="tc-more"><summary>🔒 ${T2('What my teacher can see','Co widzi mój nauczyciel')}</summary>${tcSees()}<button class="btn secondary tc-small" onclick="tcLeave('${c.id}')">${T2('Leave this class','Opuść klasę')}</button></details>`);});
+  h+=`<div class="panel tc-card">${zoneTag(T2('JOIN A CLASS','DOŁĄCZ DO KLASY'))}<h3 class="tc-h">${J.length?T2('Got a code for another class?','Masz kod do innej klasy?'):T2('Got a code from your teacher?','Masz kod od nauczyciela?')}</h3>
+    <div class="fr-add-row"><input id="tcCode" class="auth-in" maxlength="9" placeholder="ABC-234" value="${_te(TC.code)}" aria-label="${T2('Class code','Kod klasy')}" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')tcPeek(this.value)"><button class="btn btn-gold" onclick="tcPeek($('tcCode').value)">${T2('Next','Dalej')}</button></div>${TC.msg?`<p class="fr-msg">${_te(TC.msg)}</p>`:''}</div>`;
+  return h;}
+function tcMyHw(h,s){return `<div class="tc-hw ${s.all?'done':s.over?'over':''}"><div class="tc-hw-top"><b>${s.all?'✅ '+T2('Done','Zrobione'):(s.over?'⏰ ':'📅 ')+tcDue(h)}</b><span>${s.n}/${s.of}</span></div>${h.note?`<p class="tc-note">💬 ${tcRaw(h.note)}</p>`:''}
+  ${s.ls.map((id,i)=>{const l=tcLesson(id),r=s.rs[i];return `<div class="tc-les"><div><b>${tcTitle(l)}</b><small>${tcPlace(l)}${!r.ok&&r.before?' · '+T2('done before, do it once more','była już robiona, zrób ją jeszcze raz'):''}</small></div>${r.ok?`<span class="tc-ok">✓ ${tcScore(r)}</span>`:''}<button class="btn ${r.ok?'secondary':'btn-gold'} tc-small" onclick="tcDo('${id}')">${r.ok?T2('Again','Jeszcze raz'):T2('Start','Start')+' →'}</button></div>`;}).join('')}</div>`;}
+
+/* the teacher's side */
+function tcClassForm(c){return `<div class="tc-form"><label for="tcName">${T2('Class name','Nazwa klasy')}</label><input id="tcName" class="auth-in" maxlength="40" placeholder="${T2('e.g. Tuesday group','np. Grupa wtorkowa')}" value="${c?_te(c.name):''}">
+  <label for="tcTeacher">${T2('Your name, as students will see it','Twoje imię, tak jak zobaczą je uczniowie')}</label><input id="tcTeacher" class="auth-in" maxlength="40" value="${_te(c?c.teacher:((TC_ME.classes||[])[0]||{}).teacher||(USER?frMyName():''))}">
+  <p class="fr-msg" id="tcFormMsg" role="alert"></p><div class="fr-btns"><button class="btn btn-gold" onclick="tcSaveClass(${c?`'${c.id}'`:'null'})">${c?T2('Save','Zapisz'):T2('Make the class','Utwórz klasę')}</button><button class="btn secondary" onclick="TC.form=null;renderCourse()">${T2('Cancel','Anuluj')}</button></div></div>`;}
+function tcTeacherHtml(){
+  const c=tcClass();if(!c)TC.cid=VIEW.level=null;
+  if(c)return tcClassHtml(c);
+  const L=TC_ME.classes||[];
+  return tcHero(T2('TEACHER','NAUCZYCIEL'),T2('My classes','Moje klasy')+' 🎓',T2('Set homework and see how each student is doing.','Zadawaj prace domowe i sprawdzaj, jak idzie każdemu uczniowi.'),
+    (TC.form==='class'?tcClassForm():`<button class="btn btn-gold" onclick="TC.form='class';renderCourse();setTimeout(()=>$('tcName').focus(),50)">＋ ${T2('New class','Nowa klasa')}</button>`)
+    +(L.length?`<div class="tc-classes">${L.map(x=>`<button class="tc-class" onclick="tcGo('${x.id}')"><b>${tcRaw(x.name)}</b><span>👥 ${tcN(x.students,'student','students','uczeń','uczniów','uczniów')}</span><span>📌 ${tcN(tcFresh(x.homework).length,'homework task','homework tasks','praca domowa','prace domowe','prac domowych')}</span><i>›</i></button>`).join('')}</div>`
+      :TC.form==='class'?'':`<ol class="tc-steps"><li>${T2('Make a class and give it a name.','Utwórz klasę i nadaj jej nazwę.')}</li><li>${T2('Send the invite link to your students.','Wyślij uczniom link z zaproszeniem.')}</li><li>${T2('Set homework and watch the results come in.','Zadaj pracę domową i obserwuj wyniki.')}</li></ol>`))
+    +`<button class="tc-back" onclick="TC.asStudent=true;TC.msg='';renderCourse()">${T2('Join a class as a student','Dołącz do klasy jako uczeń')} →</button>`;}
+function tcClassHtml(c){
+  tcLoadClass(c.id);const v=TC.view[c.id]||{},st=v.st;
+  if(TC.sid&&st){const s=st.find(x=>x.id===TC.sid);if(s)return tcStudentPage(c,s);TC.sid=null;VIEW.level=c.id;}
+  const tab=(k,ic,l)=>`<button class="tc-tab ${TC.tab===k?'on':''}" role="tab" aria-selected="${TC.tab===k}" onclick="TC.tab='${k}';TC.form=null;renderCourse()">${ic} ${l}</button>`;
+  let body='';
+  if(TC.tab==='invite')body=tcInviteHtml(c);
+  else if(!st)body=tcEmpty(v.err?_te(v.err):'⏳ '+T2('Loading your students…','Wczytuję uczniów…'),v.err?`<button class="btn btn-gold" onclick="tcLoadClass('${c.id}',true)">${T2('Try again','Spróbuj ponownie')}</button>`:'');
+  else if(TC.tab==='homework')body=TC.form==='hw'&&TC.hw?tcHwForm():tcHwList(c,st);
+  else if(!st.length)body=tcEmpty(T2('No students yet. Send them the invite link.','Nie ma jeszcze uczniów. Wyślij im link z zaproszeniem.'),`<button class="btn btn-gold" onclick="TC.tab='invite';renderCourse()">📨 ${T2('Invite students','Zaproś uczniów')}</button>`);
+  else if(TC.tab==='words')body=tcWordsHtml(st);
+  else body=tcStudentList(c,st);
+  return tcBack(T2('All classes','Wszystkie klasy'),"tcGo(null)")+`<div class="panel tc-hero tc-cls">${zoneTag(T2('CLASS','KLASA'))}<div class="tc-title"><h2 class="title">${tcRaw(c.name)}</h2><button class="tc-ref" aria-label="${T2('Refresh','Odśwież')}" title="${T2('Refresh','Odśwież')}" onclick="tcLoad(true);tcLoadClass('${c.id}',true);this.classList.add('spin')">↻</button></div>
+    <div class="tc-tabs" role="tablist">${tab('students','🧑‍🎓',T2('Students','Uczniowie'))}${tab('homework','📌',T2('Homework','Prace domowe'))}${tab('words','🔁',T2('Weak words','Trudne słowa'))}${tab('invite','📨',T2('Invite','Zaproś'))}</div>${body}</div>`;}
+function tcStudentList(c,st){return `<div class="tc-list">${st.map(s=>{const x=tcStats(s),h=tcHwCount(s,c),quiet=x.ago===null||x.ago>=7;
+  return `<button class="tc-stu ${quiet?'quiet':''}" onclick="tcGo('${c.id}','students','${s.id}')"><span class="tc-who"><b>${tcRaw(s.name)}</b><small>${s.level?s.level+' · ':''}${quiet?'⚠️ ':''}${tcAgo(x)}</small></span>
+   <span class="tc-n"><b>${x.min}</b><small>${T2('min, 7 days','min, 7 dni')}</small></span><span class="tc-n"><b>${x.wk}</b><small>${T2('lessons, 7 days','lekcje, 7 dni')}</small></span><span class="tc-n"><b>${x.avg==null?'–':x.avg+'%'}</b><small>${T2('average score','średni wynik')}</small></span>
+   <span class="tc-n ${h.miss?'bad':''}"><b>${h.of?h.n+'/'+h.of:'–'}</b><small>${T2('homework','prace dom.')}</small></span><i>›</i></button>`;}).join('')}</div>
+  <p class="fr-note">${T2('Average score comes from the last 10 lessons. Results arrive a few seconds after a student finishes a lesson online.','Średni wynik jest z ostatnich 10 lekcji. Wyniki pojawiają się kilka sekund po ukończeniu lekcji online.')}</p>`;}
+const tcWordList=(ws,who)=>`<div class="tc-words">${ws.map(w=>`<div><b>${tcRaw(w.en)}</b><span>${w.pl?tcRaw(w.pl):''}</span><em>${who?T2(`${w.who.length} of ${who}`,`${w.who.length} z ${who}`):w.n+'×'}</em></div>`).join('')}</div>`;
+let TC_COPY=[];
+const tcCopyBtn=ws=>{TC_COPY=ws;return `<button class="btn secondary tc-small" onclick="frCopy(TC_COPY.map(w=>w.en+(w.pl?' – '+w.pl:'')).join('\\n'),T2('📋 Words copied','📋 Słowa skopiowane'))">📋 ${T2('Copy for my lesson','Kopiuj na lekcję')}</button>`;};
+function tcWordsHtml(st){const m={};st.forEach(s=>s.words.forEach(w=>{const k=w.en.toLowerCase(),x=m[k]||(m[k]={en:w.en,pl:w.pl,n:0,who:[]});x.n+=w.n;x.who.push(s.name);}));
+  const ws=Object.values(m).sort((a,b)=>b.who.length-a.who.length||b.n-a.n).slice(0,40);
+  if(!ws.length)return tcEmpty(T2('No weak words yet. Words appear here when students get them wrong.','Nie ma jeszcze trudnych słów. Pojawią się tu, gdy uczniowie popełnią w nich błąd.'));
+  return `<div class="tc-row"><p class="sub">${T2('Words your students get wrong, most common first. The number shows how many students.','Słowa, w których uczniowie robią błędy, od najczęstszych. Liczba pokazuje, ilu uczniów to dotyczy.')}</p>${tcCopyBtn(ws)}</div>${tcWordList(ws,st.length)}`;}
+function tcInviteHtml(c){
+  if(TC.form==='edit')return tcClassForm(c);
+  return `<div class="tc-inv"><small>${T2('Class code','Kod klasy')}</small><b class="fr-code tc-raw">${tcCode(c.code)}</b><div class="fr-btns"><button class="btn btn-gold" onclick="tcShare()">📨 ${T2('Send the invite','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="frCopy(tcInvite(tcClass()),T2('📋 Link copied','📋 Link skopiowany'))">🔗 ${T2('Copy the link','Kopiuj link')}</button></div></div>
+   <ol class="tc-steps"><li>${T2('Send the link to a student, or to a parent.','Wyślij link uczniowi albo rodzicowi.')}</li><li>${T2('They make a free account and type their name.','Uczeń zakłada darmowe konto i wpisuje imię.')}</li><li>${T2('They agree to share their results, and then they appear in your class. Students under 16 need a parent\'s agreement.','Zgadza się udostępnić wyniki i pojawia się w klasie. Uczeń poniżej 16 lat potrzebuje zgody rodzica.')}</li></ol>
+   <div class="tc-foot"><button onclick="TC.form='edit';renderCourse()">✏️ ${T2('Change the name','Zmień nazwę')}</button><button onclick="tcNewCode()">🔑 ${T2('Make a new code','Utwórz nowy kod')}</button><button class="bad" onclick="tcDelClass()">🗑️ ${T2('Delete the class','Usuń klasę')}</button></div>`;}
+function tcHwForm(){const h=TC.hw,opt=(v,l,c)=>`<option value="${v}" ${v===c?'selected':''}>${l}</option>`;
+  return `<div class="tc-form"><h3 class="tc-h">📌 ${T2('New homework','Nowa praca domowa')}</h3>
+   <div class="tc-sel" id="tcSel" aria-live="polite">${tcSelHtml()}</div>
+   <div class="tc-two"><div><label for="tcTr">${T2('Course','Kurs')}</label><select id="tcTr" class="auth-in" onchange="tcHwSet('track',this.value)">${TRACKS.map(t=>opt(t.id,t.id==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli'),h.track)).join('')}${opt('business','Business',h.track)}</select></div>
+    <div><label for="tcLv">${T2('Level','Poziom')}</label><select id="tcLv" class="auth-in" onchange="tcHwSet('level',this.value)">${tcLevels(h.track).map(l=>opt(l,l,h.level)).join('')}</select></div></div>
+   <div class="tc-units">${tcUnits().map((u,i)=>`<details ${i===0||u.lessons.some(l=>h.sel.includes(l.id))?'open':''}><summary>${tcRaw(u.title)}</summary><div>${u.lessons.map(l=>`<button class="tc-pick ${h.sel.includes(l.id)?'on':''}" data-l="${l.id}" aria-pressed="${h.sel.includes(l.id)}" onclick="tcPick('${l.id}')"><span>${tcTitle(l)}</span><small>~${l.biz?bzMinutes(l):zoneMinutes(l)} min</small></button>`).join('')}</div></details>`).join('')}</div>
+   <div class="tc-two"><div><label for="tcDue">${T2('Do it by','Termin')}</label><input id="tcDue" type="date" class="auth-in" min="${localDay()}" value="${_te(h.due||'')}" onchange="TC.hw.due=this.value"></div>
+    <div><label for="tcNote">${T2('Message to students (optional)','Wiadomość dla uczniów (opcjonalnie)')}</label><input id="tcNote" class="auth-in" maxlength="300" value="${_te(h.note)}" oninput="TC.hw.note=this.value"></div></div>
+   <div class="fr-btns"><button class="btn btn-gold" onclick="tcHwSend(this)">${T2('Set the homework','Zadaj pracę domową')}</button><button class="btn secondary" onclick="TC.form=null;TC.hw=null;renderCourse()">${T2('Cancel','Anuluj')}</button></div>
+   <p class="fr-note">${T2('The whole class gets it. These lessons open for your students even if they are locked or Premium.','Dostanie ją cała klasa. Te lekcje otworzą się uczniom, nawet jeśli są zablokowane albo Premium.')}</p></div>`;}
+function tcHwList(c,st){const hs=tcFresh(c.homework);
+  return `<div class="tc-row"><p class="sub">${T2('Tap a homework to see who has done it.','Dotknij pracy domowej, aby zobaczyć, kto ją zrobił.')}</p><button class="btn btn-gold tc-small" onclick="tcHwNew()">＋ ${T2('New homework','Nowa praca domowa')}</button></div>
+   ${hs.length?hs.map((h,i)=>{const R=st.map(s=>({s,x:tcHwState(s,h)})),n=R.filter(r=>r.x.all).length,ls=h.lessons.map(tcLesson).filter(Boolean);
+    return `<details class="tc-hwt" ${i===0?'open':''}><summary><span><b>${ls.length?ls.slice(0,2).map(tcTitle).join(', ')+(ls.length>2?` +${ls.length-2}`:''):T2('Old lesson','Stara lekcja')}</b><small>${tcDue(h)}</small></span><em class="${st.length&&n===st.length?'all':''}">${n}/${st.length} ✓</em></summary>
+     ${h.note?`<p class="tc-note">💬 ${tcRaw(h.note)}</p>`:''}<div class="tc-grid">${R.map(({s,x})=>`<div class="tc-gr"><b>${tcRaw(s.name)}</b><span>${x.ls.map((id,k)=>{const r=x.rs[k];return `<i class="${r.ok?r.late?'late':'ok':x.over?'bad':''}" title="${_te(tcLesson(id).title)}">${r.ok?'✓ '+tcScore(r)+(r.late?' '+T2('late','po terminie'):''):x.over?'✗ '+T2('not done','brak'):T2('to do','do zrobienia')}</i>`;}).join('')}</span></div>`).join('')}</div>
+     <div class="tc-foot"><button class="bad" onclick="tcHwDel('${h.id}')">🗑️ ${T2('Delete','Usuń')}</button></div></details>`;}).join('')
+    :tcEmpty(T2('No homework yet.','Nie ma jeszcze prac domowych.'))}`;}
+function tcStudentPage(c,s){
+  const x=tcStats(s),t=localDay(),ds=[...Array(14)].map((_,i)=>_dayShift(t,i-13)),mins=ds.map(d=>Math.round((s.days[d]||0)/60)),mx=Math.max(10,...mins);
+  const hs=tcFresh(c.homework).map(h=>({h,x:tcHwState(s,h)})).filter(o=>o.x.of),log=s.log.filter(e=>e.k!=='R'&&tcLesson(e.l)).slice(0,12),ws=s.words.slice(0,24);
+  return tcBack(tcRaw(c.name),`tcGo('${c.id}')`)+`<div class="panel tc-hero">${zoneTag(T2('STUDENT','UCZEŃ'))}<h2 class="title">${tcRaw(s.name)}</h2><p class="sub">${s.level?(s.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli'))+' · '+s.level+' · ':''}${tcAgo(x)}</p>
+    <div class="tc-tiles">${tcTile(x.min+' min',T2('last 7 days','ostatnie 7 dni'))}${tcTile(x.wk,T2('lessons in 7 days','lekcje w 7 dni'))}${tcTile(x.avg==null?'–':x.avg+'%',T2('average of last 10','średnia z 10 lekcji'))}${tcTile(x.total,T2('lessons in total','lekcje łącznie'))}</div>
+    <h3 class="tc-h">${T2('Minutes a day, last 14 days','Minuty dziennie, ostatnie 14 dni')}</h3><div class="tc-bars" role="img" aria-label="${ds.map((d,i)=>tcDate(d)+': '+mins[i]+' min').join(', ')}">${ds.map((d,i)=>`<div title="${tcDate(d)}: ${mins[i]} min"><em>${mins[i]||''}</em><i style="height:${Math.round(mins[i]/mx*64)}px"></i><small>${tcDate(d,{day:'numeric'})}</small></div>`).join('')}</div></div>
+   <div class="tc-cols"><div class="panel tc-card">${zoneTag(T2('HOMEWORK','PRACE DOMOWE'))}${hs.length?hs.map(o=>`<div class="tc-line"><span><b>${o.x.ls.slice(0,2).map(id=>tcTitle(tcLesson(id))).join(', ')}${o.x.of>2?` +${o.x.of-2}`:''}</b><small>${tcDue(o.h)}</small></span><em class="${o.x.all?o.x.late?'late':'ok':o.x.over?'bad':''}">${o.x.all?'✓ '+(o.x.late?T2('late','po terminie'):T2('done','zrobione')):o.x.over?'✗ '+o.x.n+'/'+o.x.of:o.x.n+'/'+o.x.of}</em></div>`).join(''):`<p class="tc-none">${T2('Nothing set in the last 60 days.','Nic nie zadano w ostatnich 60 dniach.')}</p>`}<button class="btn secondary tc-small" onclick="tcHwNew('${s.id}')">＋ ${T2('Homework for the class','Zadaj całej klasie')}</button></div>
+   <div class="panel tc-card">${zoneTag(T2('LATEST LESSONS','OSTATNIE LEKCJE'))}${log.length?log.map(e=>{const l=tcLesson(e.l);return `<div class="tc-line"><span><b>${tcTitle(l)}</b><small>${tcDate(e.d)} · ${tcPlace(l)}${e.m>=60?' · '+Math.round(e.m/60)+' min':''}</small></span><em class="${e.p!=null&&e.p<60?'late':''}">${tcScore(e)}</em></div>`;}).join(''):`<p class="tc-none">${T2('No finished lessons yet. Lessons done before this update show only in the total.','Nie ma jeszcze ukończonych lekcji. Lekcje sprzed tej aktualizacji widać tylko w sumie.')}</p>`}</div>
+   <div class="panel tc-card">${zoneTag(T2('WEAK WORDS','TRUDNE SŁOWA'))}${ws.length?tcWordList(ws)+tcCopyBtn(ws):`<p class="tc-none">${T2('No weak words right now.','Teraz nie ma trudnych słów.')}</p>`}</div>
+   <div class="panel tc-card">${zoneTag(T2('ANSWERS TO PRACTISE','ODPOWIEDZI DO POĆWICZENIA'))}${s.fix.length?s.fix.slice(0,10).map(q=>`<div class="tc-fix"><span>${tcRaw(q.q)}</span><b>✓ ${tcRaw(q.a)}</b></div>`).join(''):`<p class="tc-none">${T2('No wrong grammar answers saved.','Nie ma zapisanych błędów gramatycznych.')}</p>`}</div></div>
+   <div class="tc-foot dark"><button onclick="tcKick('${s.id}')">${T2('Remove from this class','Usuń z tej klasy')}</button></div>`;}
+
+/* ---------- where it shows: menu, phone shortcuts, home card, settings ---------- */
+const tcShown=()=>!!(TC_ME&&(TC_ME.teacher||(TC_ME.joined||[]).length));
+const tcLabel=()=>TC_ME&&TC_ME.teacher?T2('My classes','Moje klasy'):T2('My class','Moja klasa');
+const tcOpenPage=()=>{TC.form=null;TC.msg='';nav('class');};
+function tcHomeCard(){const o=tcMyOpen()[0];if(!o)return '';const i=o.s.rs.findIndex(r=>!r.ok),l=tcLesson(o.s.ls[i]),all=tcMyOpen().reduce((a,x)=>a+x.s.of-x.s.n,0);
+  return `<div class="dr-card tc-home ${o.s.over?'over':''}" onclick="tcOpenPage()"><span class="dr-ic">📌</span><div class="dr-txt"><small>${T2('HOMEWORK','PRACA DOMOWA')} · ${tcDue(o.h)}</small><b>${tcTitle(l)}</b>${all>1?`<p>${T2(`and ${all-1} more`,`i jeszcze ${all-1}`)}</p>`:''}</div><button class="btn btn-gold dr-go" onclick="event.stopPropagation();tcDo('${l.id}')">${T2('Start','Start')} →</button></div>`;}
+(function(){
+  const _rc=renderCourse;renderCourse=function(){
+    if(VIEW.track==='class'){const at=String(VIEW.level||'').split('/');TC.cid=at[0]||null;TC.sid=at[1]||null;if(typeof PT!=='undefined')PT=null;document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
+      $('courseView').innerHTML=courseShell(testerBar()+`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 Home</a><span>›</span><b>🎓 ${tcLabel()}</b></div><div class="tc">${tcDemo()?`<p class="tc-demo">🧪 ${T2('Example class. The students here are made up.','Przykładowa klasa. Uczniowie są wymyśleni.')}</p>`:''}${classPageHtml()}</div>`);
+      if(LANG==='pl')applyLang();renderWallet();try{fitSideNav();}catch(e){}return;}
+    const r=_rc.apply(this,arguments);
+    try{const m=document.querySelector('#courseView .course-main.mh');if(m&&!m.querySelector('.tc-home')){const h=tcHomeCard(),at=m.querySelector('.my-hero');if(h&&at)at.insertAdjacentHTML('afterend',h);}}catch(e){console.warn('homework card',e);}
+    return r;};
+  const _sn=sideNav;sideNav=function(){const h=_sn.apply(this,arguments);if(!tcShown())return h;const n=tcMyOpen().length;
+    const it=`<a href="#" class="sn-item ${VIEW.track==='class'?'on':''}" onclick="tcOpenPage();return false;"><span>🎓</span><b>${tcLabel()}</b>${n?`<small>📌 ${n}</small>`:''}</a>`,k=h.indexOf('</a>');
+    return k<0?h:h.slice(0,k+4)+it+h.slice(k+4);};
+  const _dk=mhDockHtml;mhDockHtml=function(){const h=_dk.apply(this,arguments);if(!tcShown())return h;const n=(h.match(/class="mh-tile/g)||[]).length+1,o=tcMyOpen().length;
+    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace('class="mh-dock"',n>6?'class="mh-dock two-rows"':'class="mh-dock"').replace(/(<div class="mh-dock[^>]*>)/,`$1<button class="mh-tile ${o?'hot':''}" onclick="tcOpenPage()"><span class="mh-ic">🎓${o?`<i>${o}</i>`:''}</span><small>${TC_ME.teacher?T2('Classes','Klasy'):T2('Class','Klasa')}</small></button>`);};
+  const _os=openSettings;openSettings=function(){const r=_os.apply(this,arguments);
+    if(tcOn()&&!TC.setup){const l=document.querySelector('#authModal .set-list .set-row.danger');if(l)l.insertAdjacentHTML('beforebegin',`<div class="set-row"><b>🎓 ${T2('Class','Klasa')}</b><div class="set-ctl"><button class="seg" onclick="closeAuth();tcOpenPage()">${tcShown()?tcLabel():T2('Join with a code','Dołącz z kodem')}</button></div></div>`);}
+    return r;};
+  /* load after logging in; forget everything after logging out */
+  const _ab=renderAccountBtn;renderAccountBtn=function(){const r=_ab.apply(this,arguments);
+    if(cloudOn()){if(USER&&SUPA){if(TC.who!==USER.id){TC.who=USER.id;TC_ME=null;TC.view={};TC.at=0;tcRestore();setTimeout(()=>tcLoad(true),500);}}
+      else if(TC.who){TC.who=null;TC_ME=null;TC.view={};}}
+    return r;};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-TC.at>12e4){tcLoad(true);if(TC.cid&&VIEW.track==='class')tcLoadClass(TC.cid,true);}});
+  if(tcDemo())setTimeout(()=>tcLoad(true),0);
+})();
+Object.assign(PL_UI,{"🎓 My class":"🎓 Moja klasa","🎓 My classes":"🎓 Moje klasy"});
+
+/* ---------- the example class (file copy and ?tester only) ---------- */
+let TC_D=null;
+function tcDemoData(){if(TC_D)return TC_D;
+  const now=Date.now(),day=n=>_dayShift(localDay(),-n),A=trackLessons('kids').filter(l=>!l.unit.extra&&l.unit.level==='A1'),W=[...new Set(A.slice(0,6).flatMap(l=>(l.bonus||[]).map(w=>w.en)))];
+  const stu=(i,name,lv,mins,scores,quiet)=>{const s={id:'demo-'+i,name,track:'kids',level:lv,seen:now,done:{},days:{},log:[],words:W.slice(i*3,i*3+8).concat(W.slice(0,3)).map((w,k)=>[w,5-Math.min(4,k)]),
+      fix:[{y:'q',q:'She ___ to school every day.',o:['go','goes'],c:1},{y:'fix',s:'He have a dog.',ok:'has'}].slice(0,i%3)};
+    mins.forEach((m,k)=>{if(m)s.days[day(k+quiet)]=m*60;});scores.forEach((p,k)=>{const l=A[k],d=quiet+k;s.done[l.id]=2;s.log.push({l:l.id,k:'L',d:day(d),t:now-d*864e5-36e5,s:p>85?3:p>60?2:1,p,m:420,w:[]});});return s;};
+  const me=[stu(0,'Zosia','A1',[12,0,15,9,0,20,11,6,0,14],[92,88,75],0),stu(1,'Janek','A1',[8,5,0,0,10],[64,71],1),stu(2,'Maja','A1',[18,22,0,16,12,9,0,0,15],[97,90,95,83],0),stu(3,'Olek','A1',[6],[52],9)];
+  return TC_D={teacher:true,joined:[],classes:[{id:'demo',name:T2('Tuesday group','Grupa wtorkowa'),teacher:'Anna',code:'ABC234',st:me,homework:[{id:'h1',lessons:[A[0].id,A[1].id],note:T2('Say the new words out loud, please.','Proszę, powtarzaj nowe słowa na głos.'),due:day(-3),at:now-6*864e5},{id:'h0',lessons:[A[2].id],note:'',due:day(1),at:now-12*864e5}]}]};}
+async function tcDemoCall(fn,a){const D=tcDemoData(),c=D.classes.find(x=>x.id===a.p_class);
+  if(fn==='my_school')return JSON.parse(JSON.stringify({ok:true,teacher:true,joined:D.joined,classes:D.classes.map(x=>Object.assign({},x,{students:x.st.length,st:undefined}))}));
+  if(fn==='class_view')return {ok:true,students:c?c.st:[]};
+  if(fn==='class_save'){if(c){c.name=a.p_name;c.teacher=a.p_teacher;return {ok:true,id:c.id};}const id='demo'+D.classes.length;D.classes.push({id,name:a.p_name,teacher:a.p_teacher,code:'XYZ'+(234+D.classes.length),st:[],homework:[]});return {ok:true,id};}
+  if(fn==='class_new_code'){c.code='NEW'+(200+Math.floor(Math.random()*700));return {ok:true};}
+  if(fn==='class_delete'){D.classes=D.classes.filter(x=>x!==c);return {ok:true};}
+  if(fn==='class_remove_student'){c.st=c.st.filter(s=>s.id!==a.p_student);return {ok:true};}
+  if(fn==='homework_add'){c.homework.unshift({id:'h'+Date.now(),lessons:a.p_lessons.slice(),note:a.p_note,due:a.p_due,at:Date.now()});const j=D.joined.find(x=>x.id===c.id);if(j)j.homework=c.homework;return {ok:true};}
+  if(fn==='homework_delete'){D.classes.forEach(x=>{const i=x.homework.findIndex(h=>h.id===a.p_homework);if(i>=0)x.homework.splice(i,1);});return {ok:true};}
+  const k=D.classes.find(x=>x.code===tcClean(a.p_code));
+  if(fn==='class_peek')return k?{ok:true,name:k.name,teacher:k.teacher,already:D.joined.some(j=>j.id===k.id)}:{ok:false,why:'nocode'};
+  if(fn==='class_join'){D.joined.push({id:k.id,name:k.name,teacher:k.teacher,me:a.p_name,homework:k.homework});return {ok:true,name:k.name};}
+  if(fn==='class_leave'){D.joined=D.joined.filter(j=>j.id!==a.p_class);return {ok:true};}
+  return {ok:false,why:'net'};}

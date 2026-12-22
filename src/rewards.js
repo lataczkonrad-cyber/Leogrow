@@ -97,7 +97,7 @@ function energyNow(){const w=W(),now=Date.now();let en=w.en;if(!en||typeof en.v!
   return en.v;}
 function energyNextMs(){const v=energyNow();if(v>=EN_MAX)return 0;return Math.max(0,EN_MS-(Date.now()-W().en.t));}
 function energySet(v){energyNow();const en=W().en,now=Date.now();if(en.v>=EN_MAX&&v<EN_MAX)en.t=now;en.v=Math.max(0,Math.min(EN_MAX,v));en.s=now;saveProgress();renderWallet();}
-const energyCounts=()=>!!(activeLesson&&!activeLesson.review)&&!energyFree();
+const energyCounts=()=>!!(activeLesson&&!activeLesson.review)&&!energyFree()&&!(typeof hwOpen==='function'&&hwOpen(activeLesson.id)); // homework costs no energy
 let _lastSpend=0;
 function spendEnergy(){
   if(!energyCounts())return;const now=Date.now();if(now-_lastSpend<300)return;_lastSpend=now;
@@ -264,7 +264,7 @@ let _RUN=null;
 (function(){
   const _ol=openLesson;openLesson=function(id){
     const l=typeof id==='object'?id:(ALL_LESSONS.find(x=>x.id===id)||BONUS_LESSONS.find(x=>x.id===id));
-    if(l&&!l.review&&!energyFree()&&energyNow()<=0&&(l.bonus_lesson||lessonUnlocked(l.id))){showNoEnergy(l);return;}
+    if(l&&!l.review&&!energyFree()&&energyNow()<=0&&!(typeof hwOpen==='function'&&hwOpen(l.id))&&(l.bonus_lesson||lessonUnlocked(l.id))){showNoEnergy(l);return;}
     TRIES={};if(typeof FW!=='undefined'){FW.spins=0;FW.extra=false;}
     if(l&&l.bonus_lesson&&!l.lv){const p=PROF()||{track:'kids',level:'A1'};l.unit.track=p.track;l.unit.level=p.level;}
     if(l&&l.lv){l.unit.track=l.lv.track;l.unit.level=l.lv.level;} // bonus lessons with levels keep their own level and Leo
