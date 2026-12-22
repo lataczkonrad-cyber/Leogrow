@@ -260,7 +260,7 @@ function closeChest(){_reelStop();const m=document.getElementById('chestOpen');i
 /* ---------- the chest picture (drawn here so it is Leogrow's own) ---------- */
 let _chSvgN=0;
 function chestSvg(k,size,cls,paws){
-  const t=CH_TIERS[k]||CH_TIERS.wood,g='chg'+k,cid='chc'+(++_chSvgN);
+  const t=CH_TIERS[k]||CH_TIERS.wood,n=++_chSvgN,g='chg'+n,cid='chc'+n; /* own colours per picture: a shared id breaks when its first owner is hidden */
   let body='',lid='';
   if(k==='gold')body=`<circle cx="30" cy="70" r="4" fill="#5fd3ff"/><circle cx="90" cy="70" r="4" fill="#5fd3ff"/>`;
   if(k==='crystal'){body=`<path d="M44 70 l6 -8 l6 8 l-6 12z M64 76 l5 -7 l5 7 l-5 10z" fill="#fff" opacity=".55"/><path d="M18 96 L40 58 M98 92 L80 60" stroke="#fff" stroke-width="2" opacity=".35"/>`;
