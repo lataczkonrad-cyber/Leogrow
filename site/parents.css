@@ -73,6 +73,7 @@ section h2{font-size:clamp(28px,6.5vw,40px);color:var(--navy)}
 .faq h2,.steps-h{margin-bottom:22px}
 
 .contact{border-top:1px solid var(--line)}
+.ways li{max-width:100%}.ways .go{font-size:clamp(15px,4.6vw,19px);padding-inline:18px;overflow-wrap:anywhere}
 .ways{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0;padding:0}
 .soon{margin-top:22px;max-width:720px;padding:18px;border:2px dashed #b9b4a4;border-radius:16px;color:var(--soft)}
 
