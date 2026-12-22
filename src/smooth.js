@@ -26,7 +26,8 @@
         const v=(typeof VIEW!=='undefined'&&VIEW)||{};
         const key=[v.track,v.level,v.tab,v.unit,document.body.className.indexOf('in-lesson')>=0].join('|');
         if(key!==lastKey){
-          if(lastKey!==null){const m=document.querySelector('#courseView .course-main')||document.getElementById('courseView');enter(m,0,220);if(window.mtPage)mtPage(m);}
+          if(lastKey!==null&&v.track!=='business'){   // Business pages bring themselves in (biz.js)
+            const m=document.querySelector('#courseView .course-main')||document.getElementById('courseView');enter(m,0,220);if(window.mtPage)mtPage(m);}
           lastKey=key;
         }
       }catch(e){}

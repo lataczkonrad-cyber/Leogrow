@@ -3230,7 +3230,7 @@ const PL_RX=[
  [/^(\d+) tricky words? to review$/,"Słowa do powtórki: $1"],[/^🔥 (\d+) day streak · (\d+) lessons done$/,"🔥 $1 dni z rzędu · ukończone lekcje: $2"],
 ];
 function plText(t){if(PL_UI[t]) return PL_UI[t];for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
-const SKIP_PL='.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,input,textarea';
+const SKIP_PL='.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,input,textarea';
 function applyLang(root){
   if(LANG!=='pl') return;
   (root||document.body).querySelectorAll('span.ej').forEach(sp=>{if(sp.closest(SKIP_PL))return;const raw=sp.dataset.t,t=raw.trim(),r=plText(t);

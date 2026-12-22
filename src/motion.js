@@ -160,7 +160,7 @@ flyLemurToScore=function(hud){
     if(newStep){dir=cur>=step?1:-1;step=cur;mm=wd=null;}
     /* things that were already right do not jump again on every redraw */
     if(!newStep){names(p);p.querySelectorAll(DONE).forEach(e=>{if(seen.has(e._mk))e.style.animation='none';});}
-    if(mtBiz()){if(newStep)mtAnim(p,[{opacity:0,translate:'0px 10px'},{opacity:1,translate:'0px 0px'}],{duration:300});return;}
+    if(mtBiz())return;   // Business lessons slide in their own cards (biz.js) while the tabs stay still
     const pieces=[...p.querySelectorAll(PIECES)].filter(e=>!e.parentElement.closest(PIECES));
     if(newStep){
       mtAnim(p,[{opacity:0,translate:`${dir*26}px 0px`,scale:'.985'},{opacity:1,translate:'0px 0px',scale:'1'}],{duration:420});
