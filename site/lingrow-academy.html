@@ -4100,7 +4100,7 @@ body.theme-autumn{--navy:#2e140a;--navy2:#47200f;--navy-light:#6b3116;--gold:#ff
 .lw-stage .leo-age{display:none!important;}
 .lw-stage .leo-rig{filter:drop-shadow(0 12px 12px rgba(11,18,64,.16));}
 /* soft warm light behind him */
-.lw-glow{position:absolute;left:50%;bottom:calc(var(--pw)*.12);width:calc(var(--lw)*1.5);height:calc(var(--lw)*1.15);transform:translateX(-50%);border-radius:50%;
+.lw-glow{position:absolute;left:50%;max-width:100%;bottom:calc(var(--pw)*.12);width:calc(var(--lw)*1.5);height:calc(var(--lw)*1.15);transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,rgba(245,205,95,.30),rgba(245,205,95,.10) 60%,rgba(245,205,95,0));z-index:0;pointer-events:none;}
 /* the pedestal: a round gold base (side band + cream top + soft contact shadow) */
 .lw-floor{position:absolute;left:50%;bottom:0;width:var(--pw);height:calc(var(--pw)*.26);transform:translateX(-50%);border-radius:50%;z-index:1;
@@ -4128,7 +4128,7 @@ body.theme-autumn{--navy:#2e140a;--navy2:#47200f;--navy-light:#6b3116;--gold:#ff
   #panel[data-zone="welcome"]:has(.lw-spot)>.zone-tag{grid-row:2;justify-self:start;}
   #panel[data-zone="welcome"]:has(.lw-spot)>.title{grid-row:3;font-size:52px!important;line-height:1.08;margin:16px 0 8px;}
   #panel[data-zone="welcome"]:has(.lw-spot)>.sub{grid-row:4;font-size:21px;line-height:1.45;margin:0 0 6px;}
-  #panel[data-zone="welcome"]>div:has(>.lw-spot){grid-column:2;grid-row:1/8;align-self:center;margin:0;}
+  #panel[data-zone="welcome"]>div:has(>.lw-spot){min-width:0;overflow-x:clip;grid-column:2;grid-row:1/8;align-self:center;margin:0;}
   #panel[data-zone="welcome"]:has(.lw-spot)>.lesson-chips{grid-row:5;justify-content:flex-start!important;gap:8px;margin:18px 0 6px!important;}
   #panel[data-zone="welcome"]:has(.lw-spot)>.lesson-chips .lesson-chip{font-size:16px;padding:6px 14px;border-radius:12px;}
   #panel[data-zone="welcome"]:has(.lw-spot)>p:not(.sub){grid-row:6;text-align:left!important;font-size:16px!important;margin-top:10px;}
@@ -4137,6 +4137,7 @@ body.theme-autumn{--navy:#2e140a;--navy2:#47200f;--navy-light:#6b3116;--gold:#ff
   .lw-name{margin-top:20px;padding:5px 8px 5px 20px;}.lw-name b{font-size:22px;}.lw-lv{font-size:12.5px;padding:3px 10px;}
   .lw-prog{width:230px;margin-top:12px;}.lw-bar{height:9px;}.lw-prog small{font-size:13px;}
 }
+@media (min-width:768px) and (max-width:1023px){.lw-spot{--lw:210px;--pw:230px;}}
 @media (min-width:1280px){.lw-spot{--lw:250px;--pw:270px;}}
 @media (min-width:1280px) and (max-height:860px){.lw-spot{--lw:220px;--pw:240px;}}
 /* ---------- Weekly parent report ---------- */
