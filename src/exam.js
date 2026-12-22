@@ -1,6 +1,6 @@
 /* =====================================================================
-   EXAM PREP (Teens & Adults): egzamin ósmoklasisty and matura podstawowa.
-   Content: exam_data_e8.js, exam_data_mp.js (original tasks in the format of the official papers).
+   EXAM PREP (Teens & Adults): egzamin ósmoklasisty and matura (podstawowa and rozszerzona).
+   Content: exam_data_e8.js, exam_data_mp.js, exam_data_mr.js (original tasks in the format of the official papers).
    Pages:   nav('exam') = choose the exam, nav('exam/e8') / nav('exam/mp') = practice and mock tests.
    Lessons: 'ex-<exam>-<part>' = practice, checked task by task with the reason for every answer;
             'ex-<exam>-M1' / 'M2' = mock tests with a clock. A mock test is saved on the device ('exm:' keys)
@@ -45,8 +45,25 @@ const EXAMS={
    ["t11","G",3,"Say it another way","Finish the second sentence so it means the same. Use the word in capitals and don't change it. Write up to four words.¦Dokończ drugie zdanie tak, żeby znaczyło to samo. Użyj wyrazu zapisanego wielkimi literami, bez zmian. Wpisz najwyżej cztery wyrazy."],
    ["t12","W",12,"E-mail or blog post","Write 100 to 150 words in English and develop all four points. The words you are given at the start don't count.¦Napisz po angielsku od 100 do 150 wyrazów i rozwiń wszystkie cztery podpunkty. Podany początek nie wlicza się do limitu."],
   ]},
+ mr:{id:'mr',lv:'B2',min:150,date:'2027-05-07',e:'🏅',data:EX_MR,words:[200,250],low:160,abc:4,
+  name:"Matura, extended level¦Matura rozszerzona",sub:"The extended written exam in English, level B2¦Rozszerzony egzamin pisemny z angielskiego, poziom B2",
+  crit:[["Following the task¦Zgodność z poleceniem",5],["Order and logic¦Spójność i logika",2],["Range of language¦Zakres środków językowych",3],["Correct language¦Poprawność językowa",3]],
+  tips:["Do everything the task asks for and keep to the form: an essay needs a thesis, an article needs a title.¦Zrealizuj wszystkie części polecenia i trzymaj się formy: rozprawka ma tezę, a artykuł tytuł.","One idea in each paragraph. Link them with furthermore, however, as a result.¦Jedna myśl w każdym akapicie. Łącz je wyrażeniami furthermore, however, as a result.","Use B2 structures: conditionals, the passive, participles, and precise words.¦Używaj konstrukcji z poziomu B2: trybów warunkowych, strony biernej, imiesłowów, oraz dokładnych słów.","Leave five minutes to check tenses, he/she + s, articles and spelling.¦Zostaw pięć minut na sprawdzenie czasów, końcówek czasowników, przedimków i pisowni."],
+  parts:[["L","Listening¦Rozumienie ze słuchu","🎧"],["R","Reading¦Rozumienie tekstów","📖"],["G","Grammar and vocabulary¦Środki językowe","🧩"],["W","Writing¦Wypowiedź pisemna","✍️"]],
+  tasks:[
+   ["t1","L",6,"Three recordings","You will hear three recordings. Choose the right answer to each question.¦Usłyszysz trzy nagrania. Do każdego pytania wybierz właściwą odpowiedź."],
+   ["t2","L",5,"Who says it?","You will hear five people. Match a sentence to each of them. One sentence is extra.¦Usłyszysz pięć osób. Do każdej wypowiedzi dopasuj zdanie. Jedno zdanie jest dodatkowe."],
+   ["t3","L",4,"Complete the note","Listen and complete the notes in English.¦Posłuchaj nagrania i uzupełnij notatkę po angielsku."],
+   ["t4","R",5,"Which paragraph?","Read the text and match a paragraph to each question. One paragraph answers two questions.¦Przeczytaj tekst i do każdego pytania dopasuj właściwą część. W jednej części są odpowiedzi na dwa pytania."],
+   ["t5","R",5,"Missing sentences","Five sentences are missing from the text. Choose the right one for each gap. One sentence is extra.¦Z tekstu usunięto pięć zdań. Dopasuj zdanie do każdej luki. Jedno zdanie jest dodatkowe."],
+   ["t6","R",8,"Two longer texts","Read text 1 and choose the right answers. Then read text 2 and complete the summary.¦Przeczytaj tekst 1 i wybierz właściwe odpowiedzi. Potem przeczytaj tekst 2 i uzupełnij streszczenie."],
+   ["t7","G",6,"Choose the missing words","Choose the right words for each gap.¦Do każdej luki wybierz właściwe wyrazy."],
+   ["t8","G",4,"Make a new word","Change the word in brackets so that it fits the gap. Write one word. The spelling must be correct.¦Przekształć wyraz podany w nawiasie tak, aby pasował do luki. Wpisz jeden wyraz. Pisownia musi być poprawna."],
+   ["t9","G",4,"Complete the sentences","Write up to five words in each gap. Use the words in brackets in the right form and keep their order. If there is a word in capitals, make the second sentence mean the same and don't change that word.¦W każdą lukę wpisz najwyżej pięć wyrazów. Użyj wyrazów z nawiasu w odpowiedniej formie i zachowaj ich kolejność. Jeśli podano wyraz wielkimi literami, drugie zdanie ma znaczyć to samo, a tego wyrazu nie zmieniaj."],
+   ["t10","W",13,"Essay, article or letter","Write 200 to 250 words in English in the form you are asked for.¦Napisz po angielsku od 200 do 250 wyrazów w formie podanej w poleceniu."],
+  ]},
 };
-Object.assign(PL_UI,{"Short recordings":"Krótkie nagrania","Who says it?":"Kto to mówi?","What do you answer?":"Co odpowiesz?","Complete the note":"Uzupełnij notatkę","What do you say in this situation?":"Co powiesz w tej sytuacji?","Finish the dialogue":"Dokończ dialog","Headings":"Nagłówki","Missing sentences":"Brakujące zdania","Three texts, four questions":"Trzy teksty, cztery pytania","Notes in Polish":"Notatka po polsku","Words in a text":"Wyrazy w tekście","Choose the translation":"Wybierz tłumaczenie","Put it in the right form":"Wpisz właściwą formę","E-mail or blog post":"E-mail lub wpis na blogu","Three recordings":"Trzy nagrania","Four texts and a message":"Cztery teksty i wiadomość","A longer story":"Dłuższy tekst","Short dialogues":"Krótkie dialogi","Same meaning":"To samo znaczenie","Words in the right form":"Wyrazy we właściwej formie","Mock test":"Próbny egzamin","How it is marked":"Jak to jest oceniane"});
+Object.assign(PL_UI,{"Which paragraph?":"Która część tekstu?","Two longer texts":"Dwa dłuższe teksty","Choose the missing words":"Wybierz brakujące wyrazy","Make a new word":"Słowotwórstwo","Complete the sentences":"Uzupełnij zdania","Essay, article or letter":"Rozprawka, artykuł lub list","Short recordings":"Krótkie nagrania","Who says it?":"Kto to mówi?","What do you answer?":"Co odpowiesz?","Complete the note":"Uzupełnij notatkę","What do you say in this situation?":"Co powiesz w tej sytuacji?","Finish the dialogue":"Dokończ dialog","Headings":"Nagłówki","Missing sentences":"Brakujące zdania","Three texts, four questions":"Trzy teksty, cztery pytania","Notes in Polish":"Notatka po polsku","Words in a text":"Wyrazy w tekście","Choose the translation":"Wybierz tłumaczenie","Put it in the right form":"Wpisz właściwą formę","E-mail or blog post":"E-mail lub wpis na blogu","Three recordings":"Trzy nagrania","Four texts and a message":"Cztery teksty i wiadomość","A longer story":"Dłuższy tekst","Short dialogues":"Krótkie dialogi","Same meaning":"To samo znaczenie","Words in the right form":"Wyrazy we właściwej formie","Mock test":"Próbny egzamin","How it is marked":"Jak to jest oceniane"});
 EXAMS.e8.tasks[4][3]="What do you say in this situation?";
 
 /* ---------- turning the data into tasks: every task has items (= points) and the page mixes the options the same way each time ---------- */
@@ -56,20 +73,26 @@ const exLines=r=>r.map(s=>({v:s[0],t:s.slice(3)}));
 function exGaps(text){const g=[];return {html:text.replace(/\[([^\]]+)\]/g,(m,a)=>{g.push(a);return `{{${g.length-1}}}`;}),g};}
 function exTask(X,paper,row,n){
   const [id,part,pts,label,ins]=row,d=X.data[paper][id],seed=X.id+paper+id,T={id,part,label,ins,n,items:[],d};
-  const mc=(s,i,rec)=>{const f=s.split('|'),o=f.slice(1,4),mx=exMix(3,seed+i);T.items.push({k:'c',q:f[0],o:mx.map(j=>o[j]),a:mx.indexOf(0),w:f[4],rec});};
+  const mc=(s,i,rec)=>{const f=s.split('|'),o=f.slice(1,-1),mx=exMix(o.length,seed+i);T.items.push({k:'c',q:f[0],o:mx.map(j=>o[j]),a:mx.indexOf(0),w:f[f.length-1],rec});};
   const list=(L,count,w,get)=>{const mx=exMix(L.length,seed);T.L=mx.map(j=>L[j]);for(let i=0;i<count;i++)T.items.push(Object.assign({k:'s',a:mx.indexOf(i),w:w[i]},get?get(i):{}));};
   const key=X.id+'.'+id;
   if(key==='e8.t1')d.forEach((x,i)=>mc(x.q,i,exLines(x.r)));
-  else if(key==='e8.t2'||key==='e8.t3'||key==='mp.t1')list(d.L,d.r.length,d.w,i=>({rec:exLines(d.r[i])}));
-  else if(key==='mp.t2')d.forEach((x,i)=>x.qs.forEach((q,j)=>mc(q,i+'-'+j,j?null:exLines(x.r))));
-  else if(key==='e8.t4'||key==='mp.t3'){T.rec=exLines(d.r);const g=exGaps(d.text);T.note=g.html;g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.w[i],open:1}));}
+  else if(key==='e8.t2'||key==='e8.t3'||key==='mp.t1'||key==='mr.t2'){T.lead=d.lead;list(d.L,d.r.length,d.w,i=>({rec:exLines(d.r[i])}));}
+  else if(key==='mp.t2'||key==='mr.t1')d.forEach((x,i)=>x.qs.forEach((q,j)=>mc(q,i+'-'+j,j?null:exLines(x.r))));
+  else if(key==='e8.t4'||key==='mp.t3'||key==='mr.t3'){if(d.ins)T.ins=d.ins;T.rec=exLines(d.r);const g=exGaps(d.text);T.note=g.html;g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.w[i],open:1}));}
   else if(key==='e8.t5'||key==='e8.t12'||key==='mp.t8'||key==='mp.t9')d.forEach((s,i)=>mc(s,i));
   else if(key==='e8.t6'||key==='e8.t13')d.forEach(s=>{const f=s.split('|');T.items.push({k:'x',q:f[0],a:f[1],w:f[2]});});
   else if(key==='mp.t11')d.forEach(s=>{const f=s.split('|');T.items.push({k:'x',first:f[0],key:f[1],q:f[2],a:f[3],w:f[4]});});
   else if(key==='e8.t7'||key==='mp.t4'){T.title=d.title;list(d.L,d.p.length,d.w,i=>({para:d.p[i]}));}
-  else if(key==='e8.t8'||key==='mp.t7'||key==='e8.t11'){T.title=d.title;T.text=d.text.replace(/\[(\d)\]/g,(m,k)=>`{{${k-1}}}`);list(d.L,d.w.length,d.w);T.words=key==='e8.t11';}
+  else if(key==='e8.t8'||key==='mp.t7'||key==='mr.t5'||key==='e8.t11'){T.title=d.title;T.text=d.text.replace(/\[(\d)\]/g,(m,k)=>`{{${k-1}}}`);list(d.L,d.w.length,d.w);T.words=key==='e8.t11';}
   else if(key==='e8.t9'){T.cards=d.texts.map((x,i)=>['ABC'[i]+'. '+x[0],x[1]]);T.letters=3;d.items.forEach(s=>{const f=s.split('|');T.items.push({k:'s',q:f[0],a:+f[1],w:f[2]});});}
   else if(key==='e8.t10'){T.title=d.title;T.text=d.text;const g=exGaps(d.note);T.note=g.html;g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.w[i],open:1,pl:1}));}
+  else if(key==='mr.t4'){T.title=d.title;T.lead=d.lead;T.cards=d.texts;T.letters=4;d.items.forEach(s=>{const f=s.split('|');T.items.push({k:'s',q:'… '+f[0],a:+f[1],w:f[2]});});}
+  else if(key==='mr.t6'){T.title=d.a.title;T.text=d.a.p.map(p=>`<p>${p}</p>`).join('');d.a.qs.forEach((s,i)=>mc(s,i));T.title2=d.b.title;T.text2=d.b.p.map(p=>`<p>${p}</p>`).join('');T.noteIns=d.b.sumi;
+    const g=exGaps(d.b.sum),n0=T.items.length;T.note=g.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>`{{${+k+n0}}}`);g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.b.w[i],open:1}));}
+  else if(key==='mr.t7'){T.title=d.title;T.text=d.text.replace(/\[(\d)\]/g,(m,k)=>`{{${k-1}}}`);d.g.forEach((s,i)=>mc('|'+s,i));}
+  else if(key==='mr.t8'){T.title=d.title;const g=exGaps(d.text.replace(/\(([A-Z]+)\)/g,'<b class="ex-w">($1)</b>'));T.text=g.html;g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.w[i]}));}
+  else if(key==='mr.t9')d.forEach(s=>{const f=s.split('|');T.items.push(f.length>3?{k:'x',first:f[0],key:f[1],q:f[2],a:f[3],w:f[4]}:{k:'x',q:f[0],a:f[1],w:f[2]});});
   else if(key==='mp.t5'){T.cards=d.texts;T.letters=4;d.items.forEach(s=>{const f=s.split('|');T.items.push({k:'s',q:f[0],a:+f[1],w:f[2]});});
     const g=exGaps(d.msg),n0=T.items.length;T.note=g.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>`{{${+k+n0}}}`);T.noteIns=d.msgi;g.g.forEach((a,i)=>T.items.push({k:'x',a,w:d.w[i],open:1}));}
   else if(key==='mp.t6'){T.title=d.title;T.text=d.p.map(p=>`<p>${p}</p>`).join('');d.qs.forEach((s,i)=>mc(s,i));}
@@ -78,8 +101,9 @@ function exTask(X,paper,row,n){
   return T;
 }
 /* a writing task */
-const exWrite=(X,row,n,d)=>({id:row[0],part:'W',label:row[3],ins:row[4],n,items:[],pts:row[2],d,wr:X});
-function exPaper(X,paper){return X.tasks.map((row,i)=>row[1]==='W'?exWrite(X,row,i+1,X.data[paper][row[0]][0]):exTask(X,paper,row,i+1));}
+const exWrite=(X,row,n,d)=>({id:row[0],part:'W',label:row[3],ins:row[4],n,items:[],pts:row[2],alts:Array.isArray(d)?d:null,get d(){return this.alts?this.alts[(EXS.ch&&EXS.ch[this.id])||0]:d;},wr:X});
+const exEls=d=>d.el||d.p;
+function exPaper(X,paper){return X.tasks.map((row,i)=>row[1]==='W'?exWrite(X,row,i+1,X.abc?X.data[paper][row[0]]:X.data[paper][row[0]][0]):exTask(X,paper,row,i+1));}
 
 /* ---------- checking ---------- */
 function exForms(a){return a.split('/').flatMap(s=>{let o=[s];while(o.some(x=>x.includes('(')))o=o.flatMap(x=>/\(/.test(x)?[x.replace(/\(([^)]*)\)/,'$1'),x.replace(/\([^)]*\)/,'')]:[x]);return o.map(x=>x.replace(/\s+/g,' ').trim());});}
@@ -153,7 +177,7 @@ function exPlay(id){
   const fail=()=>{if(EX_PLAY!==P)return;exStop();if(P.began)return;const b=$('exNo-'+id.replace('.','_'));if(b)b.innerHTML=`<p>${T2('This device can\'t play the recording. Read it instead.','To urządzenie nie odtwarza nagrania. Przeczytaj je.')}</p>${exScript(lines)}`;};
   const next=()=>{if(EX_PLAY!==P)return;const x=q.shift();if(!x){exStop();return;}if(P.began){P.k=P.n-q.length-1;exPaintPlay();}
     if(x.c){const a=_vGet(x.c);P.au=a;try{a.currentTime=0;}catch(e){}a.onended=()=>{a.onended=null;setTimeout(next,250);};a.onplaying=began;const p=a.play();if(p&&p.catch)p.catch(fail);return;}
-    try{const u=P.u=new SpeechSynthesisUtterance(x.t);u.lang='en-GB';u.rate=activeLesson.exam.X.id==='e8'?.86:.92;u.pitch=EX_PITCH[x.v]||1;const v=exVoice(x.v);if(v)u.voice=v;
+    try{const u=P.u=new SpeechSynthesisUtterance(x.t);u.lang='en-GB';u.rate=({e8:.86,mr:.98})[activeLesson.exam.X.id]||.92;u.pitch=EX_PITCH[x.v]||1;const v=exVoice(x.v);if(v)u.voice=v;
       u.onstart=began;u.onend=next;u.onerror=fail;speechSynthesis.speak(u);}catch(e){fail();}};
   P.watch=setTimeout(fail,6000);exPaintPlay();next();
 }
@@ -167,21 +191,22 @@ function exWhy(T,i){const it=T.items[i],ok=exOk(T,i),v=EXS.a[exId(T,i)],mine=it.
   const flip=it.open&&mine&&v&&String(v).trim()?`<button class="ex-flip" onclick="exFlip('${T.id}',${i})">${EXS.ov[exId(T,i)]?T2('Undo: my answer is wrong','Cofnij: moja odpowiedź jest błędna'):T2('My answer means the same. Count it.','Moja odpowiedź znaczy to samo. Zalicz ją.')}</button>`:'';
   return `<div class="ex-why ${ok?'ok':'no'}"><b>${ok?'✅':'❌'}</b><div>${ok&&!mine?'':`<p>${T2('Answer','Odpowiedź')}: <b class="tc-raw">${right}</b></p>`}<p>${gcL(it.w)}</p>${flip}</div></div>`;}
 function exChoice(T,i,done){const it=T.items[i],v=EXS.a[exId(T,i)];
-  return `<div class="ex-opts tc-raw" role="group">${it.o.map((o,j)=>`<button class="ex-opt ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" onclick="exPick(this,'${T.id}',${i},${j})"><i>${'ABC'[j]}</i><span>${o}</span></button>`).join('')}</div>`;}
+  return `<div class="ex-opts tc-raw" role="group">${it.o.map((o,j)=>`<button class="ex-opt ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" onclick="exPick(this,'${T.id}',${i},${j})"><i>${'ABCD'[j]}</i><span>${o}</span></button>`).join('')}</div>`;}
 function exLetters(T,i,done){const it=T.items[i],v=EXS.a[exId(T,i)];
   if(T.L)return `<button class="ex-pick2 ${v!=null?'set':''} ${done?(exOk(T,i)?'good':'miss'):''}" id="exS-${T.id}-${i}" ${done?'disabled':''} aria-haspopup="dialog" onclick="exOpen('${T.id}',${i})">${exPicked(T,i)}</button>`;
   return `<div class="ex-let" role="group">${[...Array(T.letters).keys()].map(j=>`<button class="ex-l ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" aria-label="${T2('Answer','Odpowiedź')} ${'ABCDEF'[j]}" onclick="exPick(this,'${T.id}',${i},${j})">${'ABCDEF'[j]}</button>`).join('')}</div><p class="ex-chosen tc-raw">${v!=null?exChosen(T,v):''}</p>`;}
 const exInText=(T,i)=>!!((T.text&&T.text.includes(`{{${i}}}`))||(T.note&&T.note.includes(`{{${i}}}`)));
 function exPicked(T,i){const v=EXS.a[exId(T,i)],inl=exInText(T,i);
+  if(T.items[i].k==='c')return `<i>${i+1}</i><span class="${v==null?'':'tc-raw'}">${v==null?T2('choose','wybierz'):T.items[i].o[v]}</span>`;
   if(v==null)return inl?`<i>${i+1}</i><span>${T.words?T2('word','wyraz'):T2('choose a sentence','wybierz zdanie')}</span>`:`<span>${T2('Choose the answer','Wybierz odpowiedź')}</span>`;
   return `<i>${T.words?i+1:'ABCDEF'[v]}</i><span class="tc-raw">${T.L[v]}</span>`;}
-function exOpen(t,i){const T=exT(t),v=EXS.a[exId(T,i)],by={};T.items.forEach((x,k)=>{const a=EXS.a[exId(T,k)];if(k!==i&&a!=null&&x.k==='s')by[a]=k+1;});
-  exSheet(`${exInText(T,i)?T2('Gap','Luka'):T2('Number','Numer')} ${i+1}`,`<div class="ex-pks ${T.words?'w':''}">${T.L.map((x,j)=>`<button class="ex-pk ${v===j?'on':''} ${by[j]?'used':''}" aria-pressed="${v===j}" onclick="exTake('${t}',${i},${j})">${T.words?'':`<i>${'ABCDEF'[j]}</i>`}<span class="tc-raw">${x}</span>${by[j]?`<small>${T2('used in','użyte w')} ${by[j]}</small>`:''}</button>`).join('')}</div>${v!=null?`<button class="ex-flip" onclick="exTake('${t}',${i},null)">${T2('Clear this answer','Usuń odpowiedź')}</button>`:''}`);}
+function exOpen(t,i){const T=exT(t),own=T.items[i].k==='c',opts=own?T.items[i].o:T.L,v=EXS.a[exId(T,i)],by={};T.items.forEach((x,k)=>{const a=EXS.a[exId(T,k)];if(k!==i&&a!=null&&x.k==='s')by[a]=k+1;});
+  exSheet(`${exInText(T,i)?T2('Gap','Luka'):T2('Number','Numer')} ${i+1}`,`<div class="ex-pks ${T.words?'w':''}">${opts.map((x,j)=>`<button class="ex-pk ${v===j?'on':''} ${by[j]?'used':''}" aria-pressed="${v===j}" onclick="exTake('${t}',${i},${j})">${T.words?'':`<i>${'ABCDEF'[j]}</i>`}<span class="tc-raw">${x}</span>${by[j]?`<small>${T2('used in','użyte w')} ${by[j]}</small>`:''}</button>`).join('')}</div>${v!=null?`<button class="ex-flip" onclick="exTake('${t}',${i},null)">${T2('Clear this answer','Usuń odpowiedź')}</button>`:''}`);}
 function exTake(t,i,j){const T=exT(t);if(j===null)delete EXS.a[t+'.'+i];else EXS.a[t+'.'+i]=j;exSheetOff();const b=$(`exS-${t}-${i}`);if(b){b.innerHTML=exPicked(T,i);b.classList.toggle('set',j!==null);exAnim(b,[{opacity:.2},{opacity:1}],{duration:260});}
   exUsed(T);try{sfxPop();}catch(e){}exTouch(T);}
 /* sentences and words that are already used turn pale in the list */
 function exUsed(T){document.querySelectorAll(`.ex-list[data-t="${T.id}"] li`).forEach((l,j)=>l.classList.toggle('used',T.items.some((x,k)=>x.k==='s'&&EXS.a[exId(T,k)]===j)));}
-const exChosen=(T,j)=>'ABCDEF'[j]+'. '+(T.L?T.L[j]:T.cards[j][0].replace(/^[A-D]\. /,''));
+const exChosen=(T,j)=>T.cards&&T.cards[j][0].length<2?'':'ABCDEF'[j]+'. '+(T.L?T.L[j]:T.cards[j][0].replace(/^[A-D]\. /,''));
 function exInput(T,i,done){const v=EXS.a[exId(T,i)]||'',it=T.items[i];
   return `<input type="text" enterkeyhint="next" onkeydown="exEnter(event,this)" class="ex-in ${done?(exOk(T,i)?'good':'miss'):''}" value="${exEsc(v)}" ${done?'disabled':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T2('Gap','Luka')} ${i+1}" style="--w:${Math.min(26,Math.max(8,exForms(it.a)[0].length+4))}ch" oninput="exType('${T.id}',${i},this.value)">`;}
 function exSelect(T,i,done){return `<button class="ex-sel ${EXS.a[exId(T,i)]!=null?'set':''} ${done?(exOk(T,i)?'good':'miss'):''}" id="exS-${T.id}-${i}" ${done?'disabled':''} aria-haspopup="dialog" aria-label="${T2('Gap','Luka')} ${i+1}" onclick="exOpen('${T.id}',${i})">${exPicked(T,i)}</button>`;}
@@ -191,18 +216,20 @@ function exBody(T,done){
   if(T.wr)return exWriteBody(T,done);
   const why=i=>done?exWhy(T,i):'',nums=T.items.length>1;let h='';
   if(T.rec)h+=`<div class="ex-rec">${exPlayBtn(T.id+'.all')}</div>${done?exScript(T.rec):''}`;
+  if(T.cards&&T.title)h+=`<h4 class="tc-raw">${T.title}</h4>`;
   if(T.cards)h+=`<div class="ex-cards tc-raw">${T.cards.map(c=>`<div class="reading-box"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`;
   if(T.words)h+=exList(T).replace('ex-list','ex-list ex-box');
   if(T.box)h+=`<ul class="ex-list ex-box tc-raw">${T.box.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
   if(T.text)h+=`<div class="reading-box ex-text tc-raw" data-h="${T.id}-t">${T.title?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.text,done)}</div>`;
   const inText=i=>exInText(T,i);if(T.L&&!T.words&&!inText(0))h+=exList(T);
   /* a text with its questions: side by side on a wide screen */
-  const split=T.text&&!inText(0)||(T.text&&T.note&&!/\{\{/.test(T.text));if(split)h=`<div class="ex-split"><div class="ex-left">${h}</div><div class="ex-right">`;
+  const split=T.text&&!inText(0)||(T.text&&T.note&&!/\{\{/.test(T.text)),lead=T.lead?`<p class="ex-qt tc-raw">${T.lead}…</p>`:'';if(T.cards)h+=lead;else if(T.L&&lead)h=h.replace('<ul class="ex-list',lead+'<ul class="ex-list');if(split)h=`<div class="ex-split"><div class="ex-left">${h}</div><div class="ex-right">`;
   T.items.forEach((it,i)=>{if(inText(i))return;
     if(it.rec&&T.items[i-1]&&!T.items[i-1].rec)h+='<hr class="ex-hr">';
     if(it.first){h+=`<div class="ex-q" data-h="${T.id}-${i}"><p class="ex-qt tc-raw"><b>${i+1}.</b> ${it.first}</p><p class="gc-key"><span class="tc-raw">${it.key}</span></p><p class="ex-qt tc-raw">${it.q.replace('___',`<span class="ex-gap">${exInput(T,i,done)}</span>`)}</p>${why(i)}</div>`;return;}
     const q=it.q?`<p class="ex-qt ${T.id==='t5'&&!T.letters?'':'tc-raw'}">${nums?`<b>${i+1}.</b> `:''}${it.k==='x'?it.q.replace('___',`<span class="ex-gap">${exInput(T,i,done)}</span>`):gcL(it.q)}</p>`:'';
     h+=`<div class="ex-q" data-h="${T.id}-${i}">${it.rec?`<div class="ex-rec">${it.q?'':`<b>${i+1}.</b> `}${exPlayBtn(T.id+'.'+i)}</div>${done?exScript(it.rec):''}`:''}${it.para?`<div class="reading-box ex-para"><b>${i+1}.</b> <span class="tc-raw">${it.para}</span></div>`:''}${q}${it.k==='c'?exChoice(T,i,done):it.k==='s'?exLetters(T,i,done):''}${why(i)}</div>`;});
+  if(T.text2)h+=`</div></div><hr class="ex-hr"><div class="ex-split"><div class="ex-left"><div class="reading-box ex-text tc-raw" data-h="${T.id}-t2"><h4>${T.title2}</h4>${T.text2}</div></div><div class="ex-right">`;
   if(T.note)h+=`${T.noteIns?`<p class="sub ex-ins">${gcL(T.noteIns)}</p>`:''}<div class="reading-box ex-text ex-note tc-raw" data-h="${T.id}-n">${T.title&&!T.text&&T.box?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.note,done)}</div>`;
   if(done&&(T.text||T.note)){const k=T.items.map((x,i)=>i).filter(inText);if(k.length)h+=`<div class="ex-whys">${k.map(i=>`<div class="ex-wrow"><b>${i+1}.</b>${exWhy(T,i)}</div>`).join('')}</div>`;}
   return split?h+'</div></div>':h;
@@ -222,13 +249,15 @@ function exScore(ok,n){if(ok>0)addScore(ok*4);if(_HL){_HL.ok+=ok-(ok>0?1:0);_HL.
 
 /* ---------- writing ---------- */
 const exWords=s=>(String(s||'').trim().match(/[^\s]*[A-Za-z0-9À-ž][^\s]*/g)||[]).length;
-const EX_LINK=/\b(and|but|because|so|when|while|after|before|although|however|unfortunately|luckily|first|then|finally|if|also|that's why|in the end|in my opinion)\b/gi;
-function exWriteBody(T,done){const X=T.wr,d=T.d,v=EXS.a[T.id]||'';
-  let h=`<div class="reading-box ex-prompt"><p>${gcL(d.s)}</p><ul>${d.p.map(x=>`<li>${gcL(x)}</li>`).join('')}</ul></div>`;
-  if(!done)return h+`<div class="ex-paper"><p class="tc-raw">${d.start}</p><textarea id="exW" spellcheck="false" autocorrect="off" aria-label="${T2('Your text','Twój tekst')}" placeholder="${T2('Write here…','Pisz tutaj…')}" oninput="exWrote('${T.id}',this)">${exEsc(v)}</textarea></div><div class="word-count" id="exWc">${exCount(X,v)}</div>`;
-  h+=`<div class="ex-two"><div><h4>${T2('Your text','Twój tekst')} <small>${exWords(v)} ${T2('words','wyr.')}</small></h4><div class="reading-box ex-mine tc-raw"><p>${d.start}</p><p>${exEsc(v).replace(/\n/g,'<br>')||'…'}</p></div></div>
-   <div><h4>${T2('Example answer','Przykładowa odpowiedź')} <small>${exWords(d.m.map(x=>x[0].replace(/<[^>]+>/g,' ')).join(' ').replace('XYZ',''))} ${T2('words','wyr.')}</small></h4><div class="reading-box ex-model"><p class="tc-raw">${d.start}</p>${d.m.map(([t,k])=>`<p>${k?`<i title="${T2('Point','Podpunkt')} ${k}">${k}</i>`:''}<span class="tc-raw">${t}</span></p>`).join('')}</div></div></div>`;
+const EX_LINK=/\b(and|but|because|so|when|while|after|before|although|however|unfortunately|luckily|first|then|finally|if|also|that's why|in the end|in my opinion|moreover|furthermore|in addition|what is more|nevertheless|therefore|consequently|as a result|on the one hand|on the other hand|firstly|first of all|secondly|to begin with|whereas|since|in conclusion|to sum up|to conclude|all in all)\b/gi;
+function exWriteBody(T,done){const X=T.wr,d=T.d,v=EXS.a[T.id]||'',st=d.start?`<p class="tc-raw">${d.start}</p>`:'',pick=(EXS.ch&&EXS.ch[T.id])||0;
+  let h=T.alts&&!done?`<p class="sub ex-ins">${T2('Choose one of the two topics.','Wybierz jeden z dwóch tematów.')}</p><div class="ex-topics" id="exTop">${T.alts.map((x,j)=>`<button class="ex-topic ${j===pick?'on':''}" aria-pressed="${j===pick}" onclick="exTopic('${T.id}',${j})"><i>${j+1}</i><span><b>${gcL(x.form)}</b>${gcL(x.s)}</span></button>`).join('')}</div>`
+    :`<div class="reading-box ex-prompt"><p>${gcL(d.s)}</p>${d.p?`<ul>${d.p.map(x=>`<li>${gcL(x)}</li>`).join('')}</ul>`:''}</div>`;
+  if(!done)return h+`<div class="ex-paper">${st}<textarea id="exW" spellcheck="false" autocorrect="off" aria-label="${T2('Your text','Twój tekst')}" placeholder="${T2('Write here…','Pisz tutaj…')}" oninput="exWrote('${T.id}',this)">${exEsc(v)}</textarea></div><div class="word-count" id="exWc">${exCount(X,v)}</div>`;
+  h+=`<div class="ex-two"><div><h4>${T2('Your text','Twój tekst')} <small>${exWords(v)} ${T2('words','wyr.')}</small></h4><div class="reading-box ex-mine tc-raw">${st}<p>${exEsc(v).replace(/\n/g,'<br>')||'…'}</p></div></div>
+   <div><h4>${T2('Example answer','Przykładowa odpowiedź')} <small>${exWords(d.m.map(x=>x[0].replace(/<[^>]+>/g,' ')).join(' ').replace('XYZ',''))} ${T2('words','wyr.')}</small></h4><div class="reading-box ex-model">${st}${d.m.map(([t,k])=>`<p>${k?`<i title="${T2('Point','Podpunkt')} ${k}">${k}</i>`:''}<span class="tc-raw">${t}</span></p>`).join('')}</div></div></div>`;
   return h+(exWords(v)?exSelfHtml(T):`<p class="ex-tip">${T2('You left this task empty, so it gets 0 points. Read the example and try again later.','Zadanie jest puste, więc daje 0 punktów. Przeczytaj przykład i spróbuj później.')}</p>`);}
+function exTopic(id,j){(EXS.ch=EXS.ch||{})[id]=j;document.querySelectorAll('#exTop .ex-topic').forEach((b,k)=>{b.classList.toggle('on',k===j);b.setAttribute('aria-pressed',k===j);});try{sfxPop();}catch(e){}if(exIsMock())exSave();}
 function exCount(X,v){const n=exWords(v),[a,b]=X.words,ok=n>=a&&n<=b;return `<b>${n}</b> ${T2('words','wyr.')} · ${T2('goal','cel')}: ${a}–${b} ${ok?'✅':n>b?T2('· too long','· za długo'):''}`;}
 function exWrote(id,el){EXS.a[id]=el.value;const T=exT(id),w=$('exWc');if(w){w.innerHTML=exCount(T.wr,el.value);const n=exWords(el.value);w.classList.toggle('ok',n>=T.wr.words[0]&&n<=T.wr.words[1]);}exTouch(T);}
 const EX_LV={
@@ -236,8 +265,9 @@ const EX_LV={
  2:["Only very simple words, often repeated¦Tylko bardzo proste słowa, często powtarzane","Simple words, with a few more precise ones¦Proste słowa i kilka dokładniejszych","A good range of words and structures¦Różne słowa i konstrukcje"],
  3:["Mistakes make it hard to understand¦Błędy utrudniają zrozumienie","Some mistakes, but the meaning is clear¦Trochę błędów, ale sens jest jasny","Few mistakes¦Mało błędów"]};
 const EX_LV3=["Only very simple words, often repeated¦Tylko bardzo proste słowa, często powtarzane","Mostly simple words¦Głównie proste słowa","Some precise words and different structures¦Trochę dokładnych słów i różne konstrukcje","Many precise words and varied structures¦Dużo dokładnych słów i zróżnicowane konstrukcje"];
+const EX_LV33=["Mistakes often make it impossible to understand¦Błędy często uniemożliwiają zrozumienie","Many mistakes, sometimes they make it hard to understand¦Wiele błędów, czasem utrudniają zrozumienie","Some mistakes, but the meaning is always clear¦Trochę błędów, ale sens jest zawsze jasny","Few mistakes, and none of them disturb the reader¦Nieliczne błędy, które nie przeszkadzają w czytaniu"];
 /* the content points follow the idea of the official scale: how many points are mentioned and how many are developed */
-function exSelf(T){const s=EXS.self[T.id]||{},X=T.wr,n=T.d.p.length,v=EXS.a[T.id],full=[0,.5,1],low=exWords(v)<X.low;
+function exSelf(T){const s=EXS.self[T.id]||{},X=T.wr,n=exEls(T.d).length,v=EXS.a[T.id],full=[0,.5,1],low=exWords(v)<X.low;
   const pts=[...Array(n).keys()].map(i=>s['p'+i]),c=pts.every(x=>x!=null)?Math.floor(pts.reduce((a,x)=>a+full[x],0)/n*X.crit[0][1]+1e-9):null;
   const rest=[1,2,3].map(k=>low?0:s['c'+k]);const all=c!=null&&rest.every(x=>x!=null);
   return {c,rest,low,done:!exWords(v)||all,sum:exWords(v)?(c||0)+rest.reduce((a,x)=>a+(x||0),0):0};}
@@ -246,8 +276,8 @@ function exSelfHtml(T){const X=T.wr,s=EXS.self[T.id]||{},S=exSelf(T),v=EXS.a[T.i
   return `<div class="ex-self" id="exSelf" data-h="self"><h3>✍️ ${T2('Mark your text','Oceń swój tekst')}</h3><p class="sub">${T2('Compare it with the example and be honest. A teacher or examiner may see it a little differently.','Porównaj tekst z przykładem i oceń go uczciwie. Nauczyciel lub egzaminator może ocenić go trochę inaczej.')}</p>
    <ul class="ex-quick"><li>${n>=X.words[0]&&n<=X.words[1]?'✅':'⚠️'} ${T2('Length','Długość')}: ${n} (${X.words[0]}–${X.words[1]})</li><li>${links.length>3?'✅':'⚠️'} ${T2('Linking words','Słowa łączące')}: ${links.length?`<span class="tc-raw">${links.join(', ')}</span>`:T2('none found','brak')}</li></ul>
    <h4>${gcL(X.crit[0][0])} <b>${S.c==null?'…':S.c} / ${X.crit[0][1]}</b></h4>
-   ${T.d.p.map((p,i)=>`<div class="ex-srow"><span>${gcL(p)}</span>${seg('p'+i,[T2('Missing','Brak'),T2('Mentioned','Wspomniany'),T2('Developed','Rozwinięty')])}</div>`).join('')}
-   ${S.low?`<p class="ex-tip">${T2(`Your text has fewer than ${X.low} words, so on the exam only the content gets points.`,`Tekst ma mniej niż ${X.low} wyrazów, więc na egzaminie punkty daje tylko treść.`)}</p>`:[1,2,3].map(k=>{const mx=X.crit[k][1],o=mx===3?EX_LV3:EX_LV[k];return `<h4>${gcL(X.crit[k][0])} <b>${s['c'+k]==null?'…':s['c'+k]} / ${mx}</b></h4><div class="ex-lvs">${o.map((t,j)=>`<button class="seg ${s['c'+k]===j?'on':''}" aria-pressed="${s['c'+k]===j}" onclick="exMark('${T.id}','c${k}',${j})"><b>${j}</b> ${gcL(t)}</button>`).join('')}</div>`;}).join('')}
+   ${exEls(T.d).map((p,i)=>`<div class="ex-srow"><span>${gcL(p)}</span>${seg('p'+i,T.d.el?[T2('No','Nie'),T2('Partly','Częściowo'),T2('Yes','Tak')]:[T2('Missing','Brak'),T2('Mentioned','Wspomniany'),T2('Developed','Rozwinięty')])}</div>`).join('')}
+   ${S.low?`<p class="ex-tip">${T2(`Your text has fewer than ${X.low} words, so on the exam only the content gets points.`,`Tekst ma mniej niż ${X.low} wyrazów, więc na egzaminie punkty daje tylko treść.`)}</p>`:[1,2,3].map(k=>{const mx=X.crit[k][1],o=mx===3?(k===3?EX_LV33:EX_LV3):EX_LV[k];return `<h4>${gcL(X.crit[k][0])} <b>${s['c'+k]==null?'…':s['c'+k]} / ${mx}</b></h4><div class="ex-lvs">${o.map((t,j)=>`<button class="seg ${s['c'+k]===j?'on':''}" aria-pressed="${s['c'+k]===j}" onclick="exMark('${T.id}','c${k}',${j})"><b>${j}</b> ${gcL(t)}</button>`).join('')}</div>`;}).join('')}
    <p class="ex-sum">${T2('Together','Razem')}: <b>${S.sum} / ${T.pts}</b>${S.done?'':` <small>${T2('Mark every line to finish.','Oceń każdy wiersz, aby zakończyć.')}</small>`}</p></div>`;}
 function exMark(id,k,j){const s=EXS.self[id]=EXS.self[id]||{};s[k]=j;const T=exT(id),b=$('exSelf');
   if(b){const t=document.createElement('div');t.innerHTML=exSelfHtml(T);const n=t.firstElementChild;['.seg','h4 b','.ex-sum'].forEach(q=>{const a=b.querySelectorAll(q);n.querySelectorAll(q).forEach((x,i)=>{if(!a[i])return;if(q==='.seg'){a[i].className=x.className;a[i].setAttribute('aria-pressed',x.getAttribute('aria-pressed'));}else a[i].innerHTML=x.innerHTML;});});}
@@ -293,11 +323,18 @@ const EX_PHR=[
  ["Invite, suggest, advise¦Zaproszenie, propozycja, rada",["Would you like to come?¦Chcesz przyjechać?","How about going to…?¦A może pójdziemy do…?","Why don't we…?¦Może byśmy…?","If I were you, I'd…¦Na Twoim miejscu…","You should…¦Warto, żebyś…"]],
  ["Ask for something¦Prośby i pytania",["Could you help me with…?¦Czy możesz mi pomóc w…?","Can you give me some advice?¦Czy możesz mi coś poradzić?","What do you think about it?¦Co o tym myślisz?","Let me know if…¦Daj mi znać, czy…"]],
 ];
+const EX_PHR_MR=[
+ ["Essay: beginning and ending¦Rozprawka: początek i koniec",["It is often said that…¦Często mówi się, że…","This essay will look at both sides of the issue.¦W tej rozprawce przedstawię obie strony problemu.","In my view, …¦Moim zdaniem…","To sum up, …¦Podsumowując, …","I am convinced that…¦Jestem przekonany/przekonana, że…"]],
+ ["Arguments¦Argumenty",["On the one hand, … On the other hand, …¦Z jednej strony… Z drugiej strony…","Furthermore, … / Moreover, …¦Co więcej, …","As a result, …¦W rezultacie…","Although it is true that…, …¦Chociaż to prawda, że…, …","This is mainly because…¦Dzieje się tak głównie dlatego, że…"]],
+ ["Article¦Artykuł",["Have you ever wondered why…?¦Czy zastanawiało Cię kiedyś, dlaczego…?","Imagine a place where…¦Wyobraź sobie miejsce, w którym…","I will never forget the moment when…¦Nigdy nie zapomnę chwili, gdy…","The best thing about it is that…¦Najlepsze jest w tym to, że…","So why not give it a try?¦Może więc warto spróbować?"]],
+ ["Formal letter¦List formalny",["Dear Sir or Madam, … Yours faithfully,¦Szanowni Państwo… Z poważaniem","I am writing to complain about…¦Piszę, aby złożyć skargę na…","I would like to suggest that…¦Chciałbym/Chciałabym zaproponować, aby…","I would be grateful if you could…¦Będę wdzięczny/wdzięczna, jeśli…","I look forward to hearing from you.¦Czekam na Państwa odpowiedź."]],
+ ["B2 structures that impress¦Konstrukcje na poziomie B2",["If the library were closed, …¦Gdyby biblioteka została zamknięta, …","Not only does it…, but it also…¦Nie tylko…, ale także…","What worries me most is…¦Najbardziej martwi mnie…","It is high time we started…¦Najwyższy czas, żebyśmy zaczęli…","Having finished school, …¦Po ukończeniu szkoły…"]],
+];
 function exInfo(){const X=activeLesson.exam.X;
   return `<div class="ex">${zoneTag(gcUp('How it is marked'))}<h2 class="title">${T2('What do you get points for?','Za co są punkty?')}</h2><p class="sub">${T2(`${X.crit.reduce((a,c)=>a+c[1],0)} points in four groups`,`${X.crit.reduce((a,c)=>a+c[1],0)} punktów w czterech kategoriach`)}</p>
-   <div class="ex-crit">${X.crit.map(([n,p],i)=>`<div><b>${p}</b><span><strong>${gcL(n)}</strong>${[T2('Write about every point and add details: who, when, why, how.','Napisz o każdym podpunkcie i dodaj szczegóły: kto, kiedy, dlaczego, jak.'),T2('One paragraph for each point. Join sentences with because, so, but, when.','Jeden akapit na każdy podpunkt. Łącz zdania słowami because, so, but, when.'),T2('Use precise words: exhausted instead of very tired.','Używaj dokładnych słów: exhausted zamiast very tired.'),T2('Leave three minutes to check tenses, he/she + s, and articles.','Zostaw trzy minuty na sprawdzenie czasów, końcówki -s i przedimków.')][i]}</span></div>`).join('')}</div>
+   <div class="ex-crit">${X.crit.map(([n,p],i)=>`<div><b>${p}</b><span><strong>${gcL(n)}</strong>${X.tips?gcL(X.tips[i]):[T2('Write about every point and add details: who, when, why, how.','Napisz o każdym podpunkcie i dodaj szczegóły: kto, kiedy, dlaczego, jak.'),T2('One paragraph for each point. Join sentences with because, so, but, when.','Jeden akapit na każdy podpunkt. Łącz zdania słowami because, so, but, when.'),T2('Use precise words: exhausted instead of very tired.','Używaj dokładnych słów: exhausted zamiast very tired.'),T2('Leave three minutes to check tenses, he/she + s, and articles.','Zostaw trzy minuty na sprawdzenie czasów, końcówki -s i przedimków.')][i]}</span></div>`).join('')}</div>
    <p class="ex-tip">${T2(`Write ${X.words[0]} to ${X.words[1]} words. With fewer than ${X.low} words, only the content gets points.`,`Napisz od ${X.words[0]} do ${X.words[1]} wyrazów. Przy mniej niż ${X.low} wyrazach punkty daje tylko treść.`)}</p>
-   <h3 class="ex-h3">${T2('Useful phrases','Przydatne zwroty')}</h3><div class="ex-phr">${EX_PHR.map(([t,ps])=>`<div class="reading-box"><h4>${gcL(t)}</h4>${ps.map(p=>{const [a,b]=p.split('¦');return `<p><b class="tc-raw">${a}</b><small class="tc-raw">${b}</small></p>`;}).join('')}</div>`).join('')}</div>${navRow(true)}</div>`;}
+   <h3 class="ex-h3">${T2('Useful phrases','Przydatne zwroty')}</h3><div class="ex-phr">${(X.abc?EX_PHR_MR:EX_PHR).map(([t,ps])=>`<div class="reading-box"><h4>${gcL(t)}</h4>${ps.map(p=>{const [a,b]=p.split('¦');return `<p><b class="tc-raw">${a}</b><small class="tc-raw">${b}</small></p>`;}).join('')}</div>`).join('')}</div>${navRow(true)}</div>`;}
 
 /* ---------- the mock test ---------- */
 const exClock=()=>{const s=Math.max(0,Math.ceil(EXS.left)),h=Math.floor(s/3600);return (h?h+':':'')+String(Math.floor(s%3600/60)).padStart(h?2:1,'0')+':'+String(s%60).padStart(2,'0');};
@@ -363,19 +400,19 @@ Object.values(EXAMS).forEach(X=>{
   const unit={id:'ex-'+X.id,track:'adults',level:X.lv,topic:'Exam prep',title:X.name.split('¦')[0],badge:'Exam prep',extra:true,lessons:[]};X.lessons=unit.lessons;
   const add=(id,E,zs,e)=>{const l={id:'ex-'+X.id+'-'+id,exam:Object.assign({X,id},E),lv:{track:'adults',level:X.lv},bonus_lesson:true,num:'',title:'',emoji:e,zones:zs,bonus:null,unit};unit.lessons.push(l);EX_BY[l.id]=l;};
   X.parts.forEach(([p,n,e])=>{const rows=X.tasks.map((r,i)=>[r,i+1]).filter(([r])=>r[1]===p);
-    const tasks=p==='W'?X.data.P[rows[0][0][0]].map((d,i)=>Object.assign(exWrite(X,rows[0][0],rows[0][1],d),{id:'w'+i})):rows.map(([r,k])=>exTask(X,'P',r,k));
+    const tasks=p==='W'?X.data.P[rows[0][0][0]].map((d,i)=>{const T=exWrite(X,rows[0][0],rows[0][1],d);T.id='w'+i;if(d.form){T.label=d.form.split('¦')[0];PL_UI[T.label]=d.form.split('¦')[1];}return T;}):rows.map(([r,k])=>exTask(X,'P',r,k));
     add(p,{part:n,tasks},[...(p==='W'?[{type:'exinfo',label:'How it is marked'}]:[]),...tasks.map(T=>({type:'ext',label:T.label,task:T.id}))],e);});
   ['M1','M2'].forEach(m=>add(m,{mock:true,paper:m,tasks:exPaper(X,m)},[{type:'exmock',label:'Mock test'}],'📝'));
 });
 const exTitle=l=>{const E=l.exam;return E.mock?`${T2('Mock test','Próbny egzamin')} ${E.paper[1]}`:gcL(E.part);};
 function exNames(){Object.values(EX_BY).forEach(l=>{const E=l.exam;l.title=gcL(E.X.name)+': '+exTitle(l);
-  l.intro=E.mock?T2(`A full test in the format of the exam: ${E.X.min} minutes, then your result and the reason for every answer.`,`Cały test w formacie egzaminu: ${E.X.min} minut, a potem wynik i wyjaśnienie każdej odpowiedzi.`):E.id==='W'?T2('See what you get points for, write two texts and compare them with examples.','Zobacz, za co są punkty, napisz dwa teksty i porównaj je z przykładami.'):T2('Every type of task from this part of the exam. Check each one and read why.','Wszystkie typy zadań z tej części egzaminu. Sprawdź każde i przeczytaj wyjaśnienia.');});}
+  l.intro=E.mock?T2(`A full test in the format of the exam: ${E.X.min} minutes, then your result and the reason for every answer.`,`Cały test w formacie egzaminu: ${E.X.min} minut, a potem wynik i wyjaśnienie każdej odpowiedzi.`):E.id==='W'?T2('See what you get points for, write your texts and compare them with examples.','Zobacz, za co są punkty, napisz teksty i porównaj je z przykładami.'):T2('Every type of task from this part of the exam. Check each one and read why.','Wszystkie typy zadań z tej części egzaminu. Sprawdź każde i przeczytaj wyjaśnienia.');});}
 exNames();
 GRADED.add('ext');GRADED.add('exmock');
 (function(){
   const _rz=renderZone;renderZone=function(i){const z=zones[i];if(z){if(z.type==='ext')return exPractice(i);if(z.type==='exinfo')return exInfo();if(z.type==='exmock')return exMock(i);}return _rz.apply(this,arguments);};
   const _zt=zoneTasks;zoneTasks=function(z){if(z.type==='exinfo')return 10;if(z.type==='exmock')return Math.round((activeLesson&&activeLesson.exam?activeLesson.exam.X.min:115)*60/11);
-    if(z.type==='ext'){const l=Object.values(EX_BY).find(l=>l.zones.some(x=>x.task===z.task&&x.label===z.label)),T=l&&l.exam.tasks.find(t=>t.id===z.task);return !T?5:T.wr?(T.wr.id==='e8'?82:120):T.items.length*2+(T.text||T.cards?6:0)+(T.items.some(x=>x.rec)?T.items.length*2:T.rec?6:0);}return _zt(z);};
+    if(z.type==='ext'){const l=Object.values(EX_BY).find(l=>l.zones.some(x=>x.task===z.task&&x.label===z.label)),T=l&&l.exam.tasks.find(t=>t.id===z.task);return !T?5:T.wr?(({e8:82,mp:120,mr:220})[T.wr.id]):T.items.length*2+(T.text||T.cards?6:0)+(T.items.some(x=>x.rec)?T.items.length*2:T.rec?6:0);}return _zt(z);};
   const _lu=lessonUnlocked;lessonUnlocked=function(id){return EX_BY[id]?true:_lu(id);};
   const _ol=openLesson;openLesson=function(id){const l=typeof id==='object'?id:EX_BY[id];exStop();clearInterval(EX_TICK);
     if(!l||!l.exam)return _ol.apply(this,arguments);
@@ -414,7 +451,7 @@ function exTrend(X){const h=histList().filter(e=>e.p!=null&&EX_BY[e.l]&&EX_BY[e.
 function exRow(l){const E=l.exam,X=E.X,lock=typeof needsPremium==='function'&&needsPremium(l),r=C.lessons[l.id],bp=exBest(l.id);let note;
   if(E.mock){let s=null;try{s=JSON.parse(localStorage.getItem('exm::'+l.id)||'null');}catch(e){}const h=exLast(l.id);
     note=s&&s.ph==='run'?`⏸️ ${T2('In progress, time left','Rozpoczęty, zostało')}: ${Math.ceil(s.left/60)} min`:h&&h.p!=null?`${T2('Last result','Ostatni wynik')}: ${h.p}%`:`${E.tasks.reduce((a,t)=>a+t.pts,0)} ${T2('points','pkt')} · ${X.min} min`;}
-  else note=E.id==='W'?T2('2 texts, examples and phrases','2 teksty, przykłady i zwroty'):`${T2('Tasks','Zadania')}: ${E.tasks.length} · ${T2('questions','pytania')}: ${E.tasks.reduce((a,t)=>a+t.items.length,0)}`;
+  else note=E.id==='W'?T2(`${E.tasks.length} texts, examples and phrases`,`${E.tasks.length} teksty, przykłady i zwroty`):`${T2('Tasks','Zadania')}: ${E.tasks.length} · ${T2('questions','pytania')}: ${E.tasks.reduce((a,t)=>a+t.items.length,0)}`;
   return `<button class="gc-row ${r&&r.done?'done':''}" onclick="openLesson('${l.id}')"><span class="gc-e">${l.emoji}</span><span class="gc-n"><b>${exTitle(l)}</b><small>${note}</small>${bp>=0?exBar(bp):''}</span>${bp>=0?`<b class="ex-pct">${bp}%</b>`:''}${r&&r.done?`<span class="gc-coins" title="${r.stars}/3">${coinRow(r.stars,18)}</span>`:''}${lock?'<span class="lvl-pill">⭐ Premium</span>':''}</button>`;}
 function exHome(){return `<div class="panel gc-hero">${zoneTag(T2('EXAM PREP','EGZAMINY'))}<h2 class="title">${T2('Get ready for your exam','Przygotuj się do egzaminu')} 🎯</h2><p class="sub">${T2('Practise every type of task, then take a full mock test with a clock.','Przećwicz każdy typ zadania, a potem rozwiąż cały próbny egzamin na czas.')}</p></div>
   <div class="ex-pick">${Object.values(EXAMS).map(X=>{const d=X.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="ex-card" onclick="nav('exam/${X.id}')"><span class="ex-ce">${X.e}</span><b>${gcL(X.name)}</b><span>${gcL(X.sub)}</span>${exWhen(X)?`<small>${exWhen(X)}</small>`:''}${exBar(100*d/X.lessons.length)}<em>${T2(`${d} of ${X.lessons.length} done`,`Ukończone: ${d} z ${X.lessons.length}`)} →</em></button>`;}).join('')}</div>`;}
@@ -426,7 +463,7 @@ function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
   <section class="gc-group"><h3>🎯 ${T2('Practice by part','Ćwiczenia według części')}</h3><div class="gc-list">${X.lessons.filter(l=>!l.exam.mock).map(exRow).join('')}</div></section>
   <section class="gc-group"><h3>⏱️ ${T2('Mock tests','Próbne egzaminy')}</h3><div class="gc-list">${X.lessons.filter(l=>l.exam.mock).map(exRow).join('')}</div>${exTrend(X)}</section>
   <section class="gc-group"><h3>📋 ${T2('What is in the exam?','Co jest na egzaminie?')}</h3><div class="panel ex-what"><div class="gc-tw"><table class="gc-t"><tr><th>${T2('Part','Część')}</th><th>${T2('Tasks','Zadania')}</th><th>${T2('Points','Punkty')}</th></tr>${X.parts.map(([p,n,e])=>{const r=X.tasks.map((t,i)=>[t,i+1]).filter(([t])=>t[1]===p);return `<tr><td>${e} ${gcL(n)}</td><td>${r.map(([t,i])=>`${i}. ${LANG==='pl'?PL_UI[t[3]]||t[3]:t[3]}`).join('<br>')}</td><td><b>${r.reduce((a,[t])=>a+t[2],0)}</b></td></tr>`;}).join('')}</table></div>
-   <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}</p></div></section>`;}
+   <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}${X.id==='mr'?' '+T2('There is no minimum score at the extended level. Universities look at your result in percent.','Na poziomie rozszerzonym nie ma progu zdania. Dla uczelni liczy się wynik w procentach.'):''}</p></div></section>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){const m=VIEW&&/^exam(?:\/(.+))?$/.exec(VIEW.track||'');
     if(!m){const r=_rc.apply(this,arguments);try{exHomeLink();}catch(e){console.warn('exam',e);}return r;}
