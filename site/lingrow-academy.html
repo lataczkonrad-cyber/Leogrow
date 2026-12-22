@@ -682,7 +682,6 @@ body:not(.tester) .skip-btn{display:none;}
   #panel .lemur-stage{width:120px!important;}
   .course-hero .lemur-stage{width:96px!important;}
   .certif .lemur-stage{width:120px!important;}
-  .score-hud{bottom:8px;right:8px;padding:7px 12px;font-size:12px;}
   .lemur-bubble{width:150px!important;font-size:12.5px;}
 }
 /* ===== GROWN-UP MODE (B1–C1) ===== */
@@ -969,6 +968,10 @@ span.ej{display:inline;position:static!important;color:inherit!important;opacity
 @keyframes leoHello{0%,100%{transform:none;}20%{transform:translateY(-3%) rotate(-2deg);}40%{transform:translateY(0) rotate(1.5deg);}60%{transform:translateY(-1.5%) rotate(-1deg);}80%{transform:none;}}
 @media (prefers-reduced-motion: reduce){.leo-rig.waving{animation:none!important;}}
 .lemur-bubble{display:none!important;}
+
+/* the points sit next to the progress bar: floating in the corner they covered the Next button and answers */
+.xp-bar-row .score-hud{position:static;flex:0 0 auto;padding:3px 11px;border-radius:999px;font-size:12.5px;line-height:1.5;box-shadow:none;white-space:nowrap;}
+.result-stars.skip{letter-spacing:0;color:#8a8fae;}
 
 /* ---------- daily habit: streak, goal, reminders ---------- */
 .wk-day i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:var(--navy);}
@@ -3855,12 +3858,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
   </div>
   <div id="courseView"></div>
   <div id="lessonView" style="display:none">
-    <div class="xp-bar-row"><div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div><div class="xp-bar-label" id="xpBarLabel">0%</div></div>
+    <div class="xp-bar-row"><div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div><div class="xp-bar-label" id="xpBarLabel">0%</div><div class="score-hud" id="scoreHud">0 pts</div></div>
     <div class="trail" id="trail"></div>
     <div class="panel" id="panel"></div>
   </div>
 </div>
-<div class="score-hud" id="scoreHud">0 pts</div>
 <div class="confetti" id="confetti"></div>
 <div class="lemur-corner" id="lemurCornerSlot"></div>
 <script>
@@ -14873,7 +14875,7 @@ function rLessonFinish(){
   </div></div>`;
 }
 function resultsBreakdownHtml(){
-  const rows=zones.map((z,i)=>GRADED.has(z.type)?`<div class="result-row"><span>${z.label}</span><span class="result-stars">${zoneStars[i]!=null?'⭐'.repeat(zoneStars[i])+'☆'.repeat(3-zoneStars[i]):'— skipped'}</span></div>`:'').join('');
+  const rows=zones.map((z,i)=>GRADED.has(z.type)?`<div class="result-row"><span>${z.label}</span><span class="result-stars${zoneStars[i]!=null?'':' skip'}">${zoneStars[i]!=null?'⭐'.repeat(zoneStars[i])+'☆'.repeat(3-zoneStars[i]):'— skipped'}</span></div>`:'').join('');
   return rows?`<div class="results-breakdown"><h3>Your results</h3>${rows}</div>`:'';
 }
 
@@ -16232,7 +16234,7 @@ function goalRing(size){
 function goalStripHtml(onFinish){
   const g=goalMin(),m=todayMin(),done=todayRec().g,n=streakOf(C.days);
   const txt=done?T2(`Daily goal done · ${m} min today`,`Dzienny cel zrobiony · dziś ${m} min`):T2(`Today: ${m} / ${g} min`,`Dziś: ${m} / ${g} min`);
-  return `<div class="habit-strip ${onFinish?'on-finish':''}">${goalRing(46)}<div><b>${txt}</b><small>🔥 ${n} ${T2(n===1?'day streak':'day streak','dni z rzędu')}${shieldsLeft()?` · 🛡️ ${shieldsLeft()}`:''}</small></div></div>`;
+  return `<div class="habit-strip ${onFinish?'on-finish':''}">${goalRing(46)}<div><b>${txt}</b><small>🔥 ${n} ${T2('day streak',n===1?'dzień z rzędu':'dni z rzędu')}${shieldsLeft()?` · 🛡️ ${shieldsLeft()}`:''}</small></div></div>`;
 }
 function weekDots(){
   const set=activeSet(),fr=new Set(HAB().frozen),names=LANG==='pl'?['Nd','Pn','Wt','Śr','Cz','Pt','So']:['Su','Mo','Tu','We','Th','Fr','Sa'];
@@ -16247,7 +16249,7 @@ function dailyCardHtml(){
     :T2('Do one lesson today to start a streak.','Zrób dziś jedną lekcję, aby zacząć serię.');
   const rem=reminderCfg();
   return `<div class="daily-card"><div class="dc-ring">${goalRing(64)}</div><div class="dc-main">
-    <div class="dc-top"><b class="dc-streak ${n?'':'zero'}">🔥 ${n}</b><span>${T2('day streak','dni z rzędu')}</span>${shieldsLeft()?`<span class="dc-shield" title="${T2('Streak shields','Tarcze serii')}">🛡️ ${shieldsLeft()}</span>`:''}</div>
+    <div class="dc-top"><b class="dc-streak ${n?'':'zero'}">🔥 ${n}</b><span>${T2('day streak',n===1?'dzień z rzędu':'dni z rzędu')}</span>${shieldsLeft()?`<span class="dc-shield" title="${T2('Streak shields','Tarcze serii')}">🛡️ ${shieldsLeft()}</span>`:''}</div>
     <p>${msg}</p><div class="dc-week">${weekDots()}</div></div>
     <button class="chip-btn dc-set" onclick="openHabits()">${rem.on?'🔔 '+rem.time:'🎯 '+T2('Goal & reminder','Cel i przypomnienie')}</button></div>`;
 }
@@ -17860,7 +17862,8 @@ function obHtml(){
     // keep the current step in view when the menu scrolls (long lessons, short screens)
     const cur=t.querySelector('.trail-dot.current');
     // phone and tablet: the steps are one sideways row
-    if(cur&&t.scrollWidth>t.clientWidth){const a=cur.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
+    const mid=()=>{if(cur&&cur.isConnected&&t.scrollWidth>t.clientWidth){const a=cur.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}};
+    mid();requestAnimationFrame(()=>requestAnimationFrame(mid)); // again once the names are in Polish
     if(cur&&t.scrollHeight>t.clientHeight){const top=cur.offsetTop-h.offsetHeight-8,bot=cur.offsetTop+cur.offsetHeight+8-t.clientHeight;if(t.scrollTop>top)t.scrollTop=top;else if(t.scrollTop<bot)t.scrollTop=bot;}
   };
 })();

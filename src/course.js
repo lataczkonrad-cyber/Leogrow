@@ -2557,7 +2557,7 @@ function rLessonFinish(){
   </div></div>`;
 }
 function resultsBreakdownHtml(){
-  const rows=zones.map((z,i)=>GRADED.has(z.type)?`<div class="result-row"><span>${z.label}</span><span class="result-stars">${zoneStars[i]!=null?'⭐'.repeat(zoneStars[i])+'☆'.repeat(3-zoneStars[i]):'— skipped'}</span></div>`:'').join('');
+  const rows=zones.map((z,i)=>GRADED.has(z.type)?`<div class="result-row"><span>${z.label}</span><span class="result-stars${zoneStars[i]!=null?'':' skip'}">${zoneStars[i]!=null?'⭐'.repeat(zoneStars[i])+'☆'.repeat(3-zoneStars[i]):'— skipped'}</span></div>`:'').join('');
   return rows?`<div class="results-breakdown"><h3>Your results</h3>${rows}</div>`:'';
 }
 

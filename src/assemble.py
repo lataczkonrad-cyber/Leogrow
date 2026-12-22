@@ -66,12 +66,11 @@ body=f'''<body>
   </div>
   <div id="courseView"></div>
   <div id="lessonView" style="display:none">
-    <div class="xp-bar-row"><div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div><div class="xp-bar-label" id="xpBarLabel">0%</div></div>
+    <div class="xp-bar-row"><div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div><div class="xp-bar-label" id="xpBarLabel">0%</div><div class="score-hud" id="scoreHud">0 pts</div></div>
     <div class="trail" id="trail"></div>
     <div class="panel" id="panel"></div>
   </div>
 </div>
-<div class="score-hud" id="scoreHud">0 pts</div>
 <div class="confetti" id="confetti"></div>
 <div class="lemur-corner" id="lemurCornerSlot"></div>
 <script>

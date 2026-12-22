@@ -86,7 +86,7 @@ function goalRing(size){
 function goalStripHtml(onFinish){
   const g=goalMin(),m=todayMin(),done=todayRec().g,n=streakOf(C.days);
   const txt=done?T2(`Daily goal done · ${m} min today`,`Dzienny cel zrobiony · dziś ${m} min`):T2(`Today: ${m} / ${g} min`,`Dziś: ${m} / ${g} min`);
-  return `<div class="habit-strip ${onFinish?'on-finish':''}">${goalRing(46)}<div><b>${txt}</b><small>🔥 ${n} ${T2(n===1?'day streak':'day streak','dni z rzędu')}${shieldsLeft()?` · 🛡️ ${shieldsLeft()}`:''}</small></div></div>`;
+  return `<div class="habit-strip ${onFinish?'on-finish':''}">${goalRing(46)}<div><b>${txt}</b><small>🔥 ${n} ${T2('day streak',n===1?'dzień z rzędu':'dni z rzędu')}${shieldsLeft()?` · 🛡️ ${shieldsLeft()}`:''}</small></div></div>`;
 }
 function weekDots(){
   const set=activeSet(),fr=new Set(HAB().frozen),names=LANG==='pl'?['Nd','Pn','Wt','Śr','Cz','Pt','So']:['Su','Mo','Tu','We','Th','Fr','Sa'];
@@ -101,7 +101,7 @@ function dailyCardHtml(){
     :T2('Do one lesson today to start a streak.','Zrób dziś jedną lekcję, aby zacząć serię.');
   const rem=reminderCfg();
   return `<div class="daily-card"><div class="dc-ring">${goalRing(64)}</div><div class="dc-main">
-    <div class="dc-top"><b class="dc-streak ${n?'':'zero'}">🔥 ${n}</b><span>${T2('day streak','dni z rzędu')}</span>${shieldsLeft()?`<span class="dc-shield" title="${T2('Streak shields','Tarcze serii')}">🛡️ ${shieldsLeft()}</span>`:''}</div>
+    <div class="dc-top"><b class="dc-streak ${n?'':'zero'}">🔥 ${n}</b><span>${T2('day streak',n===1?'dzień z rzędu':'dni z rzędu')}</span>${shieldsLeft()?`<span class="dc-shield" title="${T2('Streak shields','Tarcze serii')}">🛡️ ${shieldsLeft()}</span>`:''}</div>
     <p>${msg}</p><div class="dc-week">${weekDots()}</div></div>
     <button class="chip-btn dc-set" onclick="openHabits()">${rem.on?'🔔 '+rem.time:'🎯 '+T2('Goal & reminder','Cel i przypomnienie')}</button></div>`;
 }
