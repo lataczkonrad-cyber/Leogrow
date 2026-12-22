@@ -32,6 +32,8 @@ const LINES = path.join(ROOT, 'src', 'voice', 'lines.json');
         if (e.items && ['dict', 'recall', 'listen'].includes(e.k)) e.items.forEach(x => s(x.en, 1));
       }));
     }
+    // exam prep recordings (practice and mock tests)
+    Object.values(EX_BY).forEach(l => l.exam.tasks.forEach(T => [T.rec].concat(T.items.map(x => x.rec)).forEach(r => (r || []).forEach(x => add(x.t, 1)))));
     return out;
   });
   await b.close();
