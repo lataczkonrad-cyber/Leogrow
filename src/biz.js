@@ -31,6 +31,7 @@ const BZ_PATH={
   ear:'<path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   check:'<path stroke-width="2.6" d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path stroke-width="2.6" d="M7 7l10 10M17 7L7 17"/>',
+  find:'<circle cx="10.500" cy="10.500" r="6.500"/><path stroke-width="2" d="M15.500 15.500L20.500 20.500"/>',
   lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   arrow:'<path stroke-width="2.2" d="M5 12h14M13 6l6 6-6 6"/>', back:'<path stroke-width="2.2" d="M19 12H5M11 6l-6 6 6 6"/>',
   warm:'<path d="M12 3c.6 3.2 5.5 5.3 5.5 10.2A5.6 5.6 0 0 1 12 20.500a5.600 5.600 0 0 1-5.500-7.300c.5-1.700 1.700-2.500 2.200-4 1 .5 1.600 1.300 1.900 2.300C11.700 9.700 12.600 6.500 12 3z"/>',
@@ -701,6 +702,7 @@ function bzHomeHtml(){
     ${bzNextCard(bzUpNext())}</div></div></section>
   <section class="bzp-flow"><div class="bzp-flow-h"><b>${bzT('Every lesson, about 60 minutes','Każda lekcja, około 60 minut')}</b><small>${bzT(`plus ${cases} case studies and ${BZ_UNITS.length} unit tests`,`oraz ${cases} studiów przypadku i ${BZ_UNITS.length} testów`)}</small></div>
    <div class="bzp-steps">${BZ_FLOW.map(k=>`<div><span>${bzI(k,19)}</span><b>${bzT(BZ_SEC[k][1],BZ_SEC[k][2])}</b></div>`).join('')}</div></section>
+  ${bzvCardHtml()}
   <div class="bzp-lvs" role="tablist">${['B1','B2','C1'].map(k=>{const st=bzStats(BZ_UNITS.filter(u=>u.level===k).flatMap(u=>u.lessons));
     return `<button class="bzp-lvt ${k===lv?'on':''}" role="tab" aria-selected="${k===lv}" data-lv="${k}" onclick="bzLevel('${k}')"><span class="bzp-lvr">${bzRing(st.p,21,3)}<b>${k}</b></span><span class="bzp-lvx"><b>${bzT(BZ_LV[k][0],BZ_LV[k][1])}</b><small>${st.d?`${st.d} / ${st.n} ${bzT('done','ukończone')}`:bzT('10 units','10 działów')}${pl&&(pl===k||(pl==='C1+'&&k==='C1'))?` · <i>${bzT('your level','Twój poziom')}</i>`:''}</small></span></button>`;}).join('')}</div>
   <div id="bzLvPanel">${bzLvHtml(lv)}</div>`;
@@ -726,7 +728,7 @@ function bzUnitHtml(u){
    <section class="bzp-hero unit"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${BZ_UICON[u.id]||'📘'}</span><b>${u.level} · ${bzT('Unit','Dział')} ${u.n}</b></div>${bzPremLine()}</div>
     <div class="bzp-split u"><div class="bzp-say"><h1>${u.title}</h1><p>${bzT(u.sub,u.subPl||u.sub)}</p><div class="bzp-facts">${bzFact('test',u.lessons.length,bzT('parts','części'))}${bzFact('clock',bzHM(m),bzT('in total','razem'))}</div></div>
      <div class="bzx-sring xl">${bzRing(s.p,44,5)}<b>${s.p}<i>%</i></b></div></div></div></section>
-   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div></section>`:''}
+   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div>${bzvUnitLink(u)}</section>`:''}
    <div class="bzp-lessons">`;
   u.lessons.forEach(l=>{const d=lessonDone(l.id),r=C.lessons[l.id],lock=!prem&&!bzFreeLesson(l),run=runs[l.id],secs=[l.warm].concat(l.zones),sec=run&&secs[run.cur];
     h+=`<button class="bzp-lesson ${d?'done':''} k-${l.kind} ${lock?'locked':''} ${act===l?'act':''}" onclick="bzOpen('${l.id}')">
@@ -751,11 +753,11 @@ function bzHomeCard(){
       if(typeof PT!=='undefined')PT=null;
       document.body.classList.remove('adult','mh-on');document.body.classList.add('biz','biz-page');
       const u=VIEW.level&&BZ_UNITS.find(x=>x.id===VIEW.level);
-      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
+      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():VIEW.level==='vocab'?bzvHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
       try{emojify($('courseView'));}catch(e){}
       try{if(LANG==='pl')applyLang($('courseView'));}catch(e){}
       // a page comes in piece by piece when it is opened, and stays still when it is only refreshed
-      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzp-lvt,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
+      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzv-link,.bzp-lvt,.bzv-bar,.bzv-sum,.bzv-g,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
       return;
     }
     if(!activeLesson)document.body.classList.remove('biz');
