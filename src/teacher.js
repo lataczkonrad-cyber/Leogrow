@@ -303,6 +303,34 @@ function tcStats(s){const t=localDay(),w=_dayShift(t,-6);
 const tcAgo=x=>x.ago===null?T2('not started yet','jeszcze bez nauki'):x.ago===0?T2('learned today','nauka dzisiaj'):x.ago===1?T2('learned yesterday','nauka wczoraj'):T2(`last learned ${x.ago} days ago`,`ostatnia nauka ${x.ago} dni temu`);
 function tcHwCount(s,c){const hs=tcFresh(c.homework).map(h=>tcHwState(s,h)).filter(x=>x.of);return {n:hs.filter(x=>x.all).length,of:hs.length,miss:hs.filter(x=>!x.all&&x.over).length};}
 
+/* ---------- homework messages on the phone (server: netlify/functions/homework-remind.mjs) ---------- */
+function tcMsgBox(){
+  if(!tcShown())return '';const T=TC_ME.teacher,stu=(TC_ME.joined||[]).length>0,ios=isIOS&&!isStandalone(),can=tcDemo()||(pushSupported()&&!ios),
+    den=can&&!tcDemo()&&Notification.permission==='denied',on=can&&!den&&(tcDemo()?!!TC.demoMsg:hwMsgOn()&&Notification.permission==='granted');
+  const what=T&&stu?T2('A message when a student finishes homework, and the day before your own is due.','Wiadomość, gdy uczeń skończy pracę domową, i dzień przed terminem Twojej.'):
+    T?T2('A message on this device when a student finishes homework.','Wiadomość na to urządzenie, gdy uczeń skończy pracę domową.'):
+    T2('A message on this device the day before homework is due, only if it isn\'t done yet.','Wiadomość na to urządzenie dzień przed terminem, tylko jeśli praca nie jest jeszcze zrobiona.');
+  const why=ios?T2('On iPhone and iPad this works once Leogrow is on your Home Screen: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b>, and open Leogrow from there.','Na iPhonie i iPadzie działa to, gdy Leogrow jest na ekranie początkowym: stuknij <b>Udostępnij</b> ⬆️, potem <b>Do ekranu początkowego</b>, i otwórz Leogrow stamtąd.'):
+    den?T2('Notifications are blocked for Leogrow. Allow them in your phone or browser settings.','Powiadomienia dla Leogrow są zablokowane. Włącz je w ustawieniach telefonu lub przeglądarki.'):
+    !can?T2('This browser can\'t show messages. Try Leogrow on your phone.','Ta przeglądarka nie pokaże wiadomości. Spróbuj na telefonie.'):'';
+  return `<div class="tc-msg ${on?'on':''}"><span>${on?'🔔':'🔕'}</span><div><b>${T2('Homework messages','Wiadomości o pracy domowej')}${on?' · '+T2('on','włączone'):''}</b><small>${what}${why?'<br>'+why:''}</small></div>${why?'':`<button class="btn ${on?'secondary':'btn-gold'} tc-small" onclick="tcMsgSet(${!on},this)">${on?T2('Turn off','Wyłącz'):T2('Turn on','Włącz')}</button>`}</div>`;}
+const tcMsgRedraw=()=>document.querySelectorAll('.tc-msg').forEach(b=>{b.outerHTML=tcMsgBox();});
+async function tcMsgSet(on,b){
+  if(tcDemo()){TC.demoMsg=on;tcMsgRedraw();return;}
+  const keep=v=>{try{localStorage.setItem(HW_MSG,v);}catch(e){}};if(b)b.disabled=true;
+  if(on){let p=Notification.permission;if(p==='default')try{p=await Notification.requestPermission();}catch(e){}   // straight from the tap, iPhone needs that
+    if(p==='granted'){keep('1');const ok=await pushSubscribe('hw');if(!ok)keep('0');
+      _comboToastText(ok?T2('🔔 On. A test message arrives in a few seconds.','🔔 Włączone. Za kilka sekund przyjdzie wiadomość testowa.'):T2('That didn\'t work. Try again in a moment.','Nie udało się. Spróbuj ponownie za chwilę.'));}}
+  else{keep('0');if(pushWanted())pushSync();else await pushOff();_comboToastText(T2('🔕 Homework messages are off','🔕 Wiadomości o pracy domowej wyłączone'));}
+  tcMsgRedraw();}
+/* a tapped message opens the class page: 'class' or 'class/<class id>' (then the homework tab) */
+function tcGoMsg(go){const m=/^class(?:\/([\w-]{1,40}))?$/.exec(go||'');if(!m||!tcOn()||activeLesson)return;TC.tab=m[1]?'homework':'students';TC.form=null;TC.msg='';TC.at=0;TC.view={};nav('class',m[1]||null);tcLoad(true);}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.leogrowGo)tcGoMsg(e.data.leogrowGo);});
+(function(){try{const q=new URLSearchParams(location.search),m=/^class(?:\/([\w-]{1,40}))?$/.exec(q.get('go')||'');if(!q.has('go'))return;
+  q.delete('go');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
+  if(m&&tcOn()){TC.tab=m[1]?'homework':'students';VIEW={track:'class',level:m[1]||null};}}catch(e){}})();
+(function(){const _oh=openHabits;openHabits=function(){const r=_oh.apply(this,arguments),n=document.querySelector('#authModal .rem-note'),h=n&&tcMsgBox();if(h)n.insertAdjacentHTML('afterend',`<h3 class="habit-h3">📌 ${T2('Homework','Praca domowa')}</h3>`+h);return r;};})();
+
 /* ---------- pages ---------- */
 const tcBack=(lbl,js)=>`<button class="tc-back" onclick="${js}">← ${lbl}</button>`;
 const tcTile=(v,l,cls)=>`<div class="tc-tile ${cls||''}"><b>${v}</b><small>${l}</small></div>`;
@@ -335,6 +363,7 @@ function tcStudentHtml(){
       `<h3 class="tc-h">📌 ${T2('Homework','Praca domowa')}</h3>${open.length?open.map(o=>tcMyHw(o.x,o.s)).join(''):`<p class="tc-none">🎉 ${T2('No homework to do right now.','Teraz nie ma nic do zrobienia.')}</p>`}
       ${done.length?`<details class="tc-more"><summary>${T2('Done','Zrobione')} (${done.length})</summary>${done.map(o=>tcMyHw(o.x,o.s)).join('')}</details>`:''}
       <details class="tc-more"><summary>🔒 ${T2('What my teacher can see','Co widzi mój nauczyciel')}</summary>${tcSees()}<button class="btn secondary tc-small" onclick="tcLeave('${c.id}')">${T2('Leave this class','Opuść klasę')}</button></details>`);});
+  if(J.length)h+=tcMsgBox();
   h+=`<div class="panel tc-card">${zoneTag(T2('JOIN A CLASS','DOŁĄCZ DO KLASY'))}<h3 class="tc-h">${J.length?T2('Got a code for another class?','Masz kod do innej klasy?'):T2('Got a code from your teacher?','Masz kod od nauczyciela?')}</h3>
     <div class="fr-add-row"><input id="tcCode" class="auth-in" maxlength="9" placeholder="ABC-234" value="${_te(TC.code)}" aria-label="${T2('Class code','Kod klasy')}" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')tcPeek(this.value)"><button class="btn btn-gold" onclick="tcPeek($('tcCode').value)">${T2('Next','Dalej')}</button></div>${TC.msg?`<p class="fr-msg">${_te(TC.msg)}</p>`:''}</div>`;
   return h;}
@@ -353,7 +382,7 @@ function tcTeacherHtml(){
     (TC.form==='class'?tcClassForm():`<button class="btn btn-gold" onclick="TC.form='class';renderCourse();setTimeout(()=>$('tcName').focus(),50)">＋ ${T2('New class','Nowa klasa')}</button>`)
     +(L.length?`<div class="tc-classes">${L.map(x=>`<button class="tc-class" onclick="tcGo('${x.id}')"><b>${tcRaw(x.name)}</b><span>👥 ${tcN(x.students,'student','students','uczeń','uczniów','uczniów')}</span><span>📌 ${tcN(tcFresh(x.homework).length,'homework task','homework tasks','praca domowa','prace domowe','prac domowych')}</span><i>›</i></button>`).join('')}</div>`
       :TC.form==='class'?'':`<ol class="tc-steps"><li>${T2('Make a class and give it a name.','Utwórz klasę i nadaj jej nazwę.')}</li><li>${T2('Type your students\' names, or send them the invite link.','Wpisz imiona uczniów albo wyślij im link z zaproszeniem.')}</li><li>${T2('Set homework and watch the results come in.','Zadaj pracę domową i obserwuj wyniki.')}</li></ol>`))
-    +`<button class="tc-back" onclick="TC.asStudent=true;TC.msg='';renderCourse()">${T2('Join a class as a student','Dołącz do klasy jako uczeń')} →</button>`;}
+    +(L.length?tcMsgBox():'')+`<button class="tc-back" onclick="TC.asStudent=true;TC.msg='';renderCourse()">${T2('Join a class as a student','Dołącz do klasy jako uczeń')} →</button>`;}
 function tcClassHtml(c){
   tcLoadClass(c.id);const v=TC.view[c.id]||{},st=v.st;
   if(TC.sid&&st){const s=st.find(x=>x.id===TC.sid);if(s)return tcStudentPage(c,s);TC.sid=null;VIEW.level=c.id;}

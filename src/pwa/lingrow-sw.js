@@ -51,9 +51,11 @@ async function maybeRemind() {
 self.addEventListener('periodicsync', e => { if (e.tag === 'leogrow-daily') e.waitUntil(maybeRemind()); });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const go = (e.notification.data || {}).go || ''; // the page to open, e.g. 'class' (homework messages)
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
     const w = ws.find(x => 'focus' in x);
-    return w ? w.focus() : self.clients.openWindow(self.registration.scope);
+    if (w) { if (go) w.postMessage({ leogrowGo: go }); return w.focus(); }
+    return self.clients.openWindow(self.registration.scope + (go ? '?go=' + encodeURIComponent(go) : ''));
   }));
 });
 
@@ -68,7 +70,7 @@ self.addEventListener('push', e => {
       try { const c = await caches.open('leogrow-state'), r = await c.match('./__reminder');
         if (r) { const st = await r.json(); st.notified = d.day || _day(new Date()); await c.put('./__reminder', new Response(JSON.stringify(st), { headers: { 'Content-Type': 'application/json' } })); } } catch (_) {}
     }
-    await self.registration.showNotification(title, { body: d.b || '', icon: 'lingrow-icon-192.png', badge: 'lingrow-icon-192.png', tag });
+    await self.registration.showNotification(title, { body: d.b || '', icon: 'lingrow-icon-192.png', badge: 'lingrow-icon-192.png', tag, data: { go: d.go || '' } });
   })());
 });
 /* the browser renewed this device's push address: tell the server the new one */
@@ -78,7 +80,7 @@ self.addEventListener('pushsubscriptionchange', e => {
       const old = e.oldSubscription, sub = e.newSubscription || await self.registration.pushManager.subscribe(old ? old.options : { userVisibleOnly: true, applicationServerKey: (await (await fetch('/.netlify/functions/push')).json()).key });
       let state = {};
       try { const r = await (await caches.open('leogrow-state')).match('./__reminder'); if (r) { const st = await r.json(); state = { on: st.on, time: st.time, lang: st.lang, shield: st.shield, goal: st.goal, streak: st.streak, tz: st.tz }; } } catch (_) {}
-      await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', sub: sub.toJSON(), state }) });
+      await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', sub: sub.toJSON(), state, old: old ? old.endpoint : '' }) });
       if (old) await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'off', endpoint: old.endpoint }) });
     } catch (_) {}
   })());
