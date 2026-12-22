@@ -93,7 +93,6 @@ body:not(.tester) .skip-btn{display:none;}
   #panel .lemur-stage{width:120px!important;}
   .course-hero .lemur-stage{width:96px!important;}
   .certif .lemur-stage{width:120px!important;}
-  .score-hud{bottom:8px;right:8px;padding:7px 12px;font-size:12px;}
   .lemur-bubble{width:150px!important;font-size:12.5px;}
 }
 /* ===== GROWN-UP MODE (B1–C1) ===== */
@@ -342,7 +341,8 @@ body.can-back .app-back{display:inline-block;}
 
 /* emoji pictures (self-hosted Fluent Emoji, see emoji_post.js) */
 img.emj{width:1em;height:1em;margin:0 .04em;vertical-align:-0.125em;display:inline-block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
-span.ej{display:inline;}
+/* .ej only wraps text that has a picture in it: rules like ".x span{…}" are meant for the real spans, not for it */
+span.ej{display:inline;position:static!important;color:inherit!important;opacity:1!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;background:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;animation:none!important;}
 .flash-emoji{font-size:44px;line-height:1;margin-bottom:6px;}
 
 /* Speaking practice ("Say it") */
@@ -379,3 +379,7 @@ span.ej{display:inline;}
 @keyframes leoHello{0%,100%{transform:none;}20%{transform:translateY(-3%) rotate(-2deg);}40%{transform:translateY(0) rotate(1.5deg);}60%{transform:translateY(-1.5%) rotate(-1deg);}80%{transform:none;}}
 @media (prefers-reduced-motion: reduce){.leo-rig.waving{animation:none!important;}}
 .lemur-bubble{display:none!important;}
+
+/* the points sit next to the progress bar: floating in the corner they covered the Next button and answers */
+.xp-bar-row .score-hud{position:static;flex:0 0 auto;padding:3px 11px;border-radius:999px;font-size:12.5px;line-height:1.5;box-shadow:none;white-space:nowrap;}
+.result-stars.skip{letter-spacing:0;color:#8a8fae;}

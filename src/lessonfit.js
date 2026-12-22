@@ -17,6 +17,9 @@
     [...t.querySelectorAll('.trail-dot')].forEach((d,i)=>d.setAttribute('data-n',i+1));
     // keep the current step in view when the menu scrolls (long lessons, short screens)
     const cur=t.querySelector('.trail-dot.current');
+    // phone and tablet: the steps are one sideways row
+    const mid=()=>{if(cur&&cur.isConnected&&t.scrollWidth>t.clientWidth){const a=cur.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}};
+    mid();requestAnimationFrame(()=>requestAnimationFrame(mid)); // again once the names are in Polish
     if(cur&&t.scrollHeight>t.clientHeight){const top=cur.offsetTop-h.offsetHeight-8,bot=cur.offsetTop+cur.offsetHeight+8-t.clientHeight;if(t.scrollTop>top)t.scrollTop=top;else if(t.scrollTop<bot)t.scrollTop=bot;}
   };
 })();

@@ -9,7 +9,7 @@ const PREMIUM={
   price:{month:'24,99 zł',year:'199 zł'},
   row:null, loadedFor:null,
 };
-const _todayKey=()=>new Date().toISOString().slice(0,10);
+const _todayKey=()=>localDay();
 function premiumUntil(){
   const r=PREMIUM.row; if(!r) return 0;
   return Math.max(r.sub_until?Date.parse(r.sub_until):0, r.paid_until?Date.parse(r.paid_until):0);

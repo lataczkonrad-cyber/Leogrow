@@ -222,3 +222,5 @@ body.adult .ch-modal.cheer .ch-hold{animation-iteration-count:1;}
 .ch-hold .ch-box{transition:top .35s ease;}
 .ch-hold .ch-box:has(.ch-svg.open){top:calc((var(--top) + .11) * 100%);}
 .ch-modal.spinning .ch-hold,.ch-modal.revealed .ch-hold,.ch-modal.spinning:has(.ch-hold) .ch-stage,.ch-modal.revealed:has(.ch-hold) .ch-stage{height:150px;}
+
+@media (max-width:420px){.ch-earn{flex-wrap:wrap;}.ch-earn>div{flex:1 1 150px;}.ch-earn>.btn{width:100%;}}
