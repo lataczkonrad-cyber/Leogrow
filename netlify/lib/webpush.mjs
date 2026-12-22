@@ -89,7 +89,7 @@ export async function sendPush(sub, data, keys, { ttl = 6 * 3600, subject = 'htt
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
       TTL: String(ttl),
-      Urgency: 'normal',
+      Urgency: 'high', // a timed reminder: 'normal' can wait for hours on a sleeping Android phone
     },
     body: encrypt(JSON.stringify(data), sub.p256dh, sub.auth),
   });
@@ -97,13 +97,43 @@ export async function sendPush(sub, data, keys, { ttl = 6 * 3600, subject = 'htt
   return r.status;
 }
 
-// ---- the reminder text (same words as the app's own reminder) ----
+// ---- which reminder is due right now ----
+// Two kinds: the daily one at the learner's chosen time, and "your streak ends tonight" at 21:00 when nothing
+// has been done all day and no shield would save the streak. A daily reminder set for 20:00 or later
+// carries the "ends tonight" words itself, so nobody gets two messages close together.
+// push_subs.sent_day remembers what went out: '2026-12-22' = the daily one, '2026-12-22!' = nothing more today.
+// push_subs.lang is 'en' or 'pl', plus '+shield' while the learner has a streak shield.
+const LATE = 3 * 60;                       // the daily one is never sent more than 3 hours late
+const EVENING = 20 * 60, LAST = 21 * 60, LAST_END = 22 * 60 + 30;
+export function dueReminder(row, now = new Date()) {
+  const L = localNow(row.tz, now), [h, m] = (row.remind_at || '18:00').split(':').map(Number), at = h * 60 + m;
+  const sent = row.sent_day || '', full = L.day + '!';
+  if (row.done_day === L.day || sent === full || L.min < at) return null;
+  const risk = row.active_day === L.yesterday && row.streak >= 2 && !/\+shield$/.test(row.lang || '');
+  if (sent !== L.day && L.min - at < LATE) {
+    const evening = L.min >= EVENING;
+    return { ...(evening && risk ? lastCallMessage(row) : reminderMessage(row, L.day, L.yesterday)), tag: 'leogrow-daily', day: L.day, mark: evening ? full : L.day };
+  }
+  // its own tag: a message with the same tag would silently replace an unread one instead of alerting
+  if (risk && L.min >= LAST && L.min < LAST_END) return { ...lastCallMessage(row), tag: 'leogrow-last', day: L.day, mark: full };
+  return null;
+}
+
+// ---- the reminder text ----
+const isPl = row => /^pl/.test(row.lang || '');
+export function lastCallMessage(row) {
+  const n = row.streak;
+  return isPl(row)
+    ? { t: '⏳ Twoja seria kończy się dziś o północy!', b: `Jedna krótka lekcja i Twoja seria ${n} dni jest bezpieczna.` }
+    : { t: '⏳ Your streak ends tonight!', b: `One short lesson keeps your ${n}-day streak safe.` };
+}
 export function reminderMessage(row, today, yesterday) {
-  const pl = row.lang === 'pl';
+  const pl = isPl(row);
   const n = row.active_day === today || row.active_day === yesterday ? row.streak || 0 : 0;
   const g = row.goal || 10;
+  if (n && row.active_day === today) return { t: pl ? '🎯 Dokończ dzisiejszy cel!' : "🎯 Finish today's goal!", b: pl ? `Seria jest bezpieczna. Jeszcze chwila i osiągniesz cel ${g} minut.` : `Your streak is safe. A little more and you reach your ${g}-minute goal.` };
   return n
-    ? { t: pl ? `🔥 Utrzymaj serię ${n} dni!` : `🔥 Keep your ${n}-day streak!`, b: pl ? `Tylko ${g} minut angielskiego i dzisiejszy cel zrobiony.` : `Just ${g} minutes of English and today's goal is done.` }
+    ? { t: pl ? `🔥 Utrzymaj serię ${n} ${n === 1 ? 'dnia' : 'dni'}!` : `🔥 Keep your ${n}-day streak!`, b: pl ? `Tylko ${g} minut angielskiego i dzisiejszy cel zrobiony.` : `Just ${g} minutes of English and today's goal is done.` }
     : { t: pl ? 'Czas na angielski z Leo! 🦁' : 'Time for English with Leo! 🦁', b: pl ? `Tylko ${g} minut dzisiaj. Do dzieła!` : `Just ${g} minutes today. Let's go!` };
 }
 

@@ -1,0 +1,42 @@
+# Keeps the free Supabase project (accounts + progress) from being paused for inactivity.
+# Free Supabase projects pause after about a week with little use, and then nobody can log in
+# (that happened on 2026-12-20). Twice a day this sends a tiny request that makes the database
+# run a query. It uses only the public key that is already in site/lingrow-config.js.
+# If Supabase doesn't answer, the run fails and GitHub emails you, so you know to open
+# supabase.com and press "Restore project".
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 5,17 * * *'   # 05:17 and 17:17 UTC every day
+  workflow_dispatch: {}        # "Run workflow" button for a manual check
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: site/lingrow-config.js
+          sparse-checkout-cone-mode: false
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' site/lingrow-config.js | head -1)
+          KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+' site/lingrow-config.js | head -1)
+          [ -n "$URL" ] && [ -n "$KEY" ] || { echo "Supabase address or key not found in lingrow-config.js"; exit 1; }
+          ok=0
+          for try in 1 2 3; do
+            auth=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL/auth/v1/health" -H "apikey: $KEY")
+            # a database query: logged-out visitors aren't allowed to read progress, so Postgres
+            # answers "permission denied" (401). Either way the database did real work.
+            db=$(curl -s -o /tmp/db.json -w '%{http_code}' --max-time 20 "$URL/rest/v1/progress?select=user_id&limit=1" -H "apikey: $KEY")
+            echo "try $try: auth=$auth database=$db $(head -c 200 /tmp/db.json)"
+            if [ "$auth" = 200 ] && { [ "$db" = 200 ] || grep -q '42501' /tmp/db.json; }; then ok=1; break; fi
+            sleep 30
+          done
+          if [ $ok = 1 ]; then echo "Supabase is awake."; else
+            echo "::error::Supabase did not answer. Open supabase.com, open the Leogrow project and press Restore project if it is paused."; exit 1; fi

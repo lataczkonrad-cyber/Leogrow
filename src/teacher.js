@@ -313,7 +313,7 @@ function tcHomeCard(){const o=tcMyOpen()[0];if(!o)return '';const i=o.s.rs.findI
     const it=`<a href="#" class="sn-item ${VIEW.track==='class'?'on':''}" onclick="tcOpenPage();return false;"><span>🎓</span><b>${tcLabel()}</b>${n?`<small>📌 ${n}</small>`:''}</a>`,k=h.indexOf('</a>');
     return k<0?h:h.slice(0,k+4)+it+h.slice(k+4);};
   const _dk=mhDockHtml;mhDockHtml=function(){const h=_dk.apply(this,arguments);if(!tcShown())return h;const n=(h.match(/class="mh-tile/g)||[]).length+1,o=tcMyOpen().length;
-    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<div class="mh-dock"[^>]*>)/,`$1<button class="mh-tile ${o?'hot':''}" onclick="tcOpenPage()"><span class="mh-ic">🎓${o?`<i>${o}</i>`:''}</span><small>${TC_ME.teacher?T2('Classes','Klasy'):T2('Class','Klasa')}</small></button>`);};
+    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace('class="mh-dock"',n>6?'class="mh-dock two-rows"':'class="mh-dock"').replace(/(<div class="mh-dock[^>]*>)/,`$1<button class="mh-tile ${o?'hot':''}" onclick="tcOpenPage()"><span class="mh-ic">🎓${o?`<i>${o}</i>`:''}</span><small>${TC_ME.teacher?T2('Classes','Klasy'):T2('Class','Klasa')}</small></button>`);};
   const _os=openSettings;openSettings=function(){const r=_os.apply(this,arguments);
     if(tcOn()&&!TC.setup){const l=document.querySelector('#authModal .set-list .set-row.danger');if(l)l.insertAdjacentHTML('beforebegin',`<div class="set-row"><b>🎓 ${T2('Class','Klasa')}</b><div class="set-ctl"><button class="seg" onclick="closeAuth();tcOpenPage()">${tcShown()?tcLabel():T2('Join with a code','Dołącz z kodem')}</button></div></div>`);}
     return r;};
