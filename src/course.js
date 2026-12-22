@@ -166,13 +166,13 @@ const COURSE={
    ]},
    {type:"quiz",label:"Big quiz",tag:"MORNING QUIZ",qs:[
     {q:"'brush my teeth' =",opts:["myć zęby","brać prysznic","ubierać się"],correct:0},
-    {q:"'ścielić łóżko' =",opts:["make my bed","do my bed","🛏️✨"],correct:0},
+    {q:"'ścielić łóżko' =",opts:["make my bed","do my bed","clean my bed"],correct:0},
     {q:"What does Leo eat for breakfast?",opts:["Toast and a banana","Cereal","Nothing"],correct:0},
     {q:"I ___ dressed at seven.",opts:["get","gets","getting"],correct:0},
     {q:"We go to school ___ bus.",opts:["by","on","at"],correct:0},
     {q:"8:45 =",opts:["quarter to nine","quarter past nine","quarter past eight"],correct:0},
     {q:"Which one do you put on your feet?",opts:["shoes","coat","pyjamas"],correct:0},
-    {q:"'spóźnić się' =",opts:["be late","be early","😰⏰"],correct:0},
+    {q:"'spóźnić się' =",opts:["be late","be early","be lazy"],correct:0},
    ]},
    {type:"wordle",label:"Wordle",words:[{word:"shower",emoji:"🚿"},{word:"teeth",emoji:"🪥"},{word:"school",emoji:"🏫"},{word:"juice",emoji:"🧃"},{word:"shoes",emoji:"👟"},{word:"alarm",emoji:"🔕"}]},
    {type:"wheel",label:"Fortune Wheel",items:U1A.concat(U1B)},
@@ -289,7 +289,7 @@ const COURSE={
     {q:"She ___ TV after dinner.",opts:["watches","watchs","watch"],correct:0},
     {q:"When does Mia go to sleep?",opts:["At nine","At ten","At five"],correct:0},
     {q:"Who washes the dishes?",opts:["Mia","Mum","Grandad"],correct:0},
-    {q:"'wyprowadzać psa' =",opts:["walk the dog","run the dog","🚶🐕"],correct:0},
+    {q:"'wyprowadzać psa' =",opts:["walk the dog","run the dog","feed the dog"],correct:0},
    ]},
    {type:"errors",label:"Find the error",items:[
     {s:"Mia come home at three.",wrong:1,ok:"Mia comes home at three."},
@@ -478,17 +478,17 @@ const COURSE={
 /* ---------- Unit tests (final quiz at the end of each unit) ---------- */
 COURSE.units[0].lessons.push({id:"u1test",test:true,title:"My Morning — Unit Test",emoji:"📝",intro:"The final test for Unit 1: vocabulary, grammar, mistakes and translation. Get 3 coins to become an Early Bird!",bonus:U1A.concat(U1B),zones:[
  {type:"quiz",label:"Vocabulary test",tag:"UNIT 1 TEST · VOCABULARY",done:"Vocabulary test done! 📝",qs:[
-  {q:"'budzić się' =",opts:["wake up","get up","🥱⏰"],correct:0},
+  {q:"'budzić się' =",opts:["wake up","get up","stay up"],correct:0},
   {q:"'wyłączyć budzik' =",opts:["turn off the alarm","open the alarm","close the alarm"],correct:0},
-  {q:"'ścielić łóżko' =",opts:["make my bed","do my bed","🛏️✨"],correct:0},
+  {q:"'ścielić łóżko' =",opts:["make my bed","do my bed","clean my bed"],correct:0},
   {q:"'czesać włosy' =",opts:["brush my hair","wash my hair","brush my teeth"],correct:0},
-  {q:"🧼 =",opts:["wash my face","have a shower","🧼😊"],correct:0},
-  {q:"🪟 =",opts:["open the curtains","open the door","🪟☀️"],correct:0},
-  {q:"'pakować plecak' =",opts:["pack my bag","put my bag","📚🎒"],correct:0},
+  {q:"🧼 =",opts:["wash my face","have a shower","brush my hair"],correct:0},
+  {q:"🪟 =",opts:["open the curtains","open the door","close the door"],correct:0},
+  {q:"'pakować plecak' =",opts:["pack my bag","put my bag","make my bag"],correct:0},
   {q:"🧥 =",opts:["put on my coat","put on my shoes","get dressed"],correct:0},
-  {q:"'wychodzić z domu' =",opts:["leave home","go home","🚪🚶"],correct:0},
-  {q:"'spóźnić się' =",opts:["be late","be early","😰⏰"],correct:0},
-  {q:"🚶🏫 =",opts:["walk to school","catch the bus","🚶🏫"],correct:0},
+  {q:"'wychodzić z domu' =",opts:["leave home","go home","come home"],correct:0},
+  {q:"'spóźnić się' =",opts:["be late","be early","be lazy"],correct:0},
+  {q:"🚶🏫 =",opts:["walk to school","catch the bus","go by bike"],correct:0},
   {q:"🧃 =",opts:["drink juice","have breakfast","drink milk"],correct:0},
  ]},
  {type:"quiz",label:"Grammar test",tag:"UNIT 1 TEST · GRAMMAR",done:"Grammar test done! 📝",qs:[
@@ -517,17 +517,17 @@ COURSE.units[0].lessons.push({id:"u1test",test:true,title:"My Morning — Unit T
 ]});
 COURSE.units[1].lessons.push({id:"u2test",test:true,title:"After School — Unit Test",emoji:"📝",intro:"The final test for Unit 2: afternoon & evening words, he/she/it, mistakes and translation. Get 3 coins to become a Busy Bee!",bonus:U2A.concat(U2B),zones:[
  {type:"quiz",label:"Vocabulary test",tag:"UNIT 2 TEST · VOCABULARY",done:"Vocabulary test done! 📝",qs:[
-  {q:"'odrabiać lekcje' =",opts:["do homework","make homework","✏️📓"],correct:0},
-  {q:"'wyprowadzać psa' =",opts:["walk the dog","run the dog","🚶🐕"],correct:0},
+  {q:"'odrabiać lekcje' =",opts:["do homework","make homework","have homework"],correct:0},
+  {q:"'wyprowadzać psa' =",opts:["walk the dog","run the dog","feed the dog"],correct:0},
   {q:"🎹 =",opts:["practise the piano","listen to music","play football"],correct:0},
   {q:"🚲 =",opts:["ride my bike","drive my bike","go my bike"],correct:0},
   {q:"'chodzić na basen' =",opts:["go swimming","go swim","do swimming"],correct:0},
-  {q:"'zmywać naczynia' =",opts:["wash the dishes","cook the dishes","🧽🍽️"],correct:0},
+  {q:"'zmywać naczynia' =",opts:["wash the dishes","cook the dishes","wash the clothes"],correct:0},
   {q:"🛁 =",opts:["take a bath","have a shower","wash my face"],correct:0},
-  {q:"'pomagać mamie' =",opts:["help my mum","meet my mum","🤝👩"],correct:0},
+  {q:"'pomagać mamie' =",opts:["help my mum","meet my mum","call my mum"],correct:0},
   {q:"🎧 =",opts:["listen to music","watch TV","read a book"],correct:0},
-  {q:"👘🌙 =",opts:["put on my pyjamas","get dressed","😴👕"],correct:0},
-  {q:"'wracać do domu' =",opts:["come home","leave home","🚶🏠"],correct:0},
+  {q:"👘🌙 =",opts:["put on my pyjamas","get dressed","put on my coat"],correct:0},
+  {q:"'wracać do domu' =",opts:["come home","leave home","stay at home"],correct:0},
   {q:"🍳 =",opts:["cook dinner","have dinner","wash the dishes"],correct:0},
  ]},
  {type:"quiz",label:"Grammar test",tag:"UNIT 2 TEST · GRAMMAR",done:"Grammar test done! 📝",qs:[
@@ -866,10 +866,10 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
  {id:"b1test",test:true,title:"B1 Unit Test",emoji:"📝",intro:"The final test for Jobs & Work: vocabulary, Present Perfect vs Past Simple, mistakes and translation.",bonus:B1J.concat(B1W),zones:[
   {type:"quiz",label:"Vocabulary test",tag:"B1 TEST · VOCABULARY",done:"Vocabulary test done! 📝",qs:[
    {q:"'księgowy' =",opts:["accountant","lawyer","engineer"],correct:0},{q:"'pensja' =",opts:["salary","deadline","CV"],correct:0},
-   {q:"'dostać awans' =",opts:["get promoted","get fired","📈💼"],correct:0},{q:"'współpracownik' =",opts:["colleague","boss","client"],correct:0},
-   {q:"Someone who fixes taps:",opts:["plumber","pilot","vet"],correct:0},{q:"'pracować po godzinach' =",opts:["work overtime","work part-time","💼🌃"],correct:0},
+   {q:"'dostać awans' =",opts:["get promoted","get fired","get a job"],correct:0},{q:"'współpracownik' =",opts:["colleague","boss","client"],correct:0},
+   {q:"Someone who fixes taps:",opts:["plumber","pilot","vet"],correct:0},{q:"'pracować po godzinach' =",opts:["work overtime","work part-time","work full-time"],correct:0},
    {q:"You ___ for a job.",opts:["apply","ask","make"],correct:0},{q:"'rzucić pracę' =",opts:["quit your job","throw your job","leave off"],correct:0},
-   {q:"20 hours a week =",opts:["part-time","full-time","overtime"],correct:0},{q:"'termin' (work) =",opts:["deadline","dateline","⏰📄"],correct:0},
+   {q:"20 hours a week =",opts:["part-time","full-time","overtime"],correct:0},{q:"'termin' (work) =",opts:["deadline","dateline","headline"],correct:0},
   ]},
   {type:"quiz",label:"Grammar test",tag:"B1 TEST · GRAMMAR",done:"Grammar test done! 📝",qs:[
    {q:"I ___ in London in 2021.",opts:["worked","have worked","work"],correct:0},
@@ -1052,8 +1052,8 @@ COURSE.units.push({id:"b2",level:"B2",topic:"Technology & Media",title:"Technolo
   {type:"quiz",label:"Vocabulary test",tag:"B2 TEST · VOCABULARY",done:"Vocabulary test done! 📝",qs:[
    {q:"'wiarygodny' =",opts:["reliable","biased","viral"],correct:0},{q:"'stronniczy' =",opts:["biased","reliable","addicted"],correct:0},
    {q:"'źródło' =",opts:["source","sauce","resource only"],correct:0},{q:"'nagłówek' =",opts:["headline","headset","heading off"],correct:0},
-   {q:"'zrobić kopię zapasową' =",opts:["back up","log in","keep up"],correct:0},{q:"'nadążać za' =",opts:["keep up with","catch on","🏃📱"],correct:0},
-   {q:"'cyberprzemoc' =",opts:["cyberbullying","cyber crime only","😢📱"],correct:0},{q:"A video spreads fast → it…",opts:["goes viral","goes live","goes off"],correct:0},
+   {q:"'zrobić kopię zapasową' =",opts:["back up","log in","keep up"],correct:0},{q:"'nadążać za' =",opts:["keep up with","catch on","put up with"],correct:0},
+   {q:"'cyberprzemoc' =",opts:["cyberbullying","cyber crime only","cybersecurity"],correct:0},{q:"A video spreads fast → it…",opts:["goes viral","goes live","goes off"],correct:0},
    {q:"'uzależniony od' =",opts:["addicted to","added to","attached by"],correct:0},{q:"'urządzenie' =",opts:["device","advice","devise"],correct:0},
   ]},
   {type:"quiz",label:"Grammar test",tag:"B2 TEST · GRAMMAR",done:"Grammar test done! 📝",qs:[
@@ -1231,11 +1231,11 @@ COURSE.units.push({id:"c1",level:"C1",topic:"Work–Life Balance",title:"Work–
  ]},
  {id:"c1test",test:true,title:"C1 Unit Test",emoji:"📝",intro:"The final test for Work–Life Balance: idioms, advanced vocabulary, inversion, conditionals and translation.",bonus:C1I.concat(C1V),zones:[
   {type:"quiz",label:"Vocabulary test",tag:"C1 TEST · VOCABULARY",done:"Vocabulary test done! 📝",qs:[
-   {q:"'wypalić się' =",opts:["burn out","burn up","🪫"],correct:0},{q:"'iść na skróty' =",opts:["cut corners","cut costs","take a shortcut road"],correct:0},
+   {q:"'wypalić się' =",opts:["burn out","burn up","burn down"],correct:0},{q:"'iść na skróty' =",opts:["cut corners","cut costs","take a shortcut road"],correct:0},
    {q:"'odłożony na później' =",opts:["on the back burner","on the front line","up to my eyes"],correct:0},{q:"'przytłoczony' =",opts:["overwhelmed","overjoyed","overtaken"],correct:0},
-   {q:"'zwlekać' =",opts:["procrastinate","prioritise","participate"],correct:0},{q:"'dojazd do pracy' =",opts:["commute","community","🚆🏢"],correct:0},
+   {q:"'zwlekać' =",opts:["procrastinate","prioritise","participate"],correct:0},{q:"'dojazd do pracy' =",opts:["commute","community","commuter"],correct:0},
    {q:"'dać z siebie więcej' =",opts:["go the extra mile","go the distance off","go over the top"],correct:0},{q:"'dobrostan' =",opts:["wellbeing","welfare state","wellness only"],correct:0},
-   {q:"'czasochłonny' =",opts:["time-consuming","time-wasting","⏳😩"],correct:0},{q:"'skończyć na dziś' =",opts:["call it a day","call it off","call it a night out"],correct:0},
+   {q:"'czasochłonny' =",opts:["time-consuming","time-wasting","time-saving"],correct:0},{q:"'skończyć na dziś' =",opts:["call it a day","call it off","call it a night out"],correct:0},
   ]},
   {type:"quiz",label:"Grammar test",tag:"C1 TEST · GRAMMAR",done:"Grammar test done! 📝",qs:[
    {q:"Never ___ such a demanding boss.",opts:["have I had","I have had","had I have"],correct:0},
@@ -1451,8 +1451,8 @@ mkUnit({id:"aa1",level:"A1",track:"adults",topic:"Food & Drink",title:"Food & Dr
    {q:"Italians cook it with tomato sauce.",opts:["pasta","soup","fruit"],correct:0},
    {q:"Hens give us these.",opts:["eggs","fish","salad"],correct:0},
    {q:"You eat it hot, with a spoon.",opts:["soup","bread","dessert"],correct:0},
-   {q:"Carrots, onions and broccoli are…",opts:["vegetables","fruit","🥕🥦"],correct:0},
-   {q:"Apples, bananas and pears are…",opts:["fruit","vegetables","🍎🍌"],correct:0},
+   {q:"Carrots, onions and broccoli are…",opts:["vegetables","fruit","meat"],correct:0},
+   {q:"Apples, bananas and pears are…",opts:["fruit","vegetables","meat"],correct:0},
    {q:"Cake or ice cream at the end of a meal:",opts:["dessert","salad","rice"],correct:0},
    {q:"It lives in water.",opts:["fish","chicken","cheese"],correct:0},
   ],
@@ -1578,7 +1578,7 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
    {q:"You wait for the train here.",opts:["platform","gate","reception"],correct:0},
    {q:"Your bags and suitcases =",opts:["luggage","ticket","delay"],correct:0},
    {q:"The train is 40 minutes late. There's a…",opts:["delay","return","platform"],correct:0},
-   {q:"A ticket there and back:",opts:["return ticket","single room","🎫🔁"],correct:0},
+   {q:"A ticket there and back:",opts:["return ticket","single room","single ticket"],correct:0},
    {q:"A yellow car that takes you anywhere — for money:",opts:["taxi","bus","ferry"],correct:0},
    {q:"The fastest way to go from Warsaw to Lisbon:",opts:["plane","bus","ferry"],correct:0},
   ],
@@ -1702,7 +1702,7 @@ mkUnit({id:"bb1",level:"B1",track:"adults",topic:"Health & Fitness",title:"Healt
  l1:{title:"I don't feel well",emoji:"🤒",intro:"Symptoms, illnesses and the language of a visit to the doctor's.",quizTag:"WHAT'S WRONG?",quizLabel:"What's wrong?",quiz:[
    {q:"Your head hurts. You've got a…",opts:["headache","sore throat","cough"],correct:0},
    {q:"It hurts when you swallow. You've got a…",opts:["sore throat","temperature","injury"],correct:0},
-   {q:"The doctor writes this for your medicine.",opts:["prescription","appointment","📝💊"],correct:0},
+   {q:"The doctor writes this for your medicine.",opts:["prescription","appointment","receipt"],correct:0},
    {q:"You buy medicine here.",opts:["pharmacy","reception","surgery bill"],correct:0},
    {q:"Your body is 39°C. You've got a high…",opts:["temperature","cold","injury"],correct:0},
    {q:"You broke your arm playing football. It's an…",opts:["injury","illness","appointment"],correct:0},
@@ -1834,11 +1834,11 @@ mkUnit({id:"bb2",level:"B2",track:"adults",topic:"Environment",title:"Our Planet
  l1:{title:"A planet under pressure",emoji:"🌡️",intro:"Precise vocabulary for the biggest environmental problems of our time.",quizTag:"DEFINE IT",quizLabel:"Definitions",quiz:[
    {q:"A long period with little or no rain:",opts:["drought","flood","emissions"],correct:0},
    {q:"Coal, oil and gas:",opts:["fossil fuels","renewable energy","greenhouse gases"],correct:0},
-   {q:"Cutting down large areas of forest:",opts:["deforestation","pollution","🪓🌲"],correct:0},
+   {q:"Cutting down large areas of forest:",opts:["deforestation","pollution","erosion"],correct:0},
    {q:"The total CO₂ your lifestyle produces:",opts:["carbon footprint","global warming","wind farm"],correct:0},
    {q:"Animals that could disappear forever:",opts:["endangered species","extreme weather","emissions"],correct:0},
-   {q:"Gases that trap heat in the atmosphere:",opts:["greenhouse gases","fossil fuels","🌍☁️"],correct:0},
-   {q:"When a river covers the streets with water:",opts:["flood","drought","🌊🏠"],correct:0},
+   {q:"Gases that trap heat in the atmosphere:",opts:["greenhouse gases","fossil fuels","heatwaves"],correct:0},
+   {q:"When a river covers the streets with water:",opts:["flood","drought","landslide"],correct:0},
    {q:"Dirty air, water or soil:",opts:["pollution","sustainable","compost"],correct:0},
   ],
   odd:[
@@ -1967,7 +1967,7 @@ mkUnit({id:"cc1",level:"C1",track:"adults",topic:"Cities & Society",title:"Citie
    {q:"Wealthier people move in, rents rise and locals are pushed out:",opts:["gentrification","urban sprawl","infrastructure"],correct:0},
    {q:"The city keeps spreading into the countryside:",opts:["urban sprawl","skyline","amenities"],correct:0},
    {q:"Shops, gyms, schools and clinics nearby:",opts:["amenities","stakeholders","policies"],correct:0},
-   {q:"Homes that ordinary people can pay for:",opts:["affordable housing","run-down housing","🏠💶"],correct:0},
+   {q:"Homes that ordinary people can pay for:",opts:["affordable housing","run-down housing","luxury housing"],correct:0},
    {q:"The trains are so full you can't move. They're…",opts:["overcrowded","vibrant","widespread"],correct:0},
    {q:"Roads, bridges, pipes and power lines:",opts:["infrastructure","skyline","commute"],correct:0},
    {q:"A neighbourhood full of energy, culture and nightlife is…",opts:["vibrant","run-down","marginalised"],correct:0},
@@ -2218,7 +2218,7 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
    ["ride a bike","jeździć na rowerze","🚲"],["go fishing","łowić ryby","🎣"],["play volleyball","grać w siatkówkę","🏐"],["visit a castle","zwiedzać zamek","🏯"],["sunbathe","opalać się","😎"],["sleep late","spać długo","😴☀️"]])},
  ],
  l1:{title:"Pack your bag!",emoji:"🧳",intro:"Beach or mountains? Twelve words for holiday places and things to pack.",quizTag:"WHAT DO YOU NEED?",quizLabel:"What do you need?",quiz:[
-   {q:"It's very sunny. You need…",opts:["sun cream","a tent","🧴☀️"],correct:0},
+   {q:"It's very sunny. You need…",opts:["sun cream","a tent","a raincoat"],correct:0},
    {q:"You want to swim. You need a…",opts:["swimsuit","postcard","suitcase"],correct:0},
    {q:"You sleep outside in a…",opts:["tent","lake","sea"],correct:0},
    {q:"You put your clothes in a…",opts:["suitcase","forest","beach"],correct:0},
@@ -2321,7 +2321,7 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
    {q:"We ___ at the lake.",opts:["were","was"],correct:0},{q:"It ___ sunny.",opts:["was","were"],correct:0},
    {q:"go →",opts:["went","goed","gone"],correct:0},{q:"swim →",opts:["swam","swimmed","swum"],correct:0},
    {q:"I ___ volleyball.",opts:["played","play","plaied"],correct:0},{q:"They ___ at home.",opts:["weren't","wasn't","isn't"],correct:0},
-   {q:"🏕️ =",opts:["go camping","go fishing","go hiking"],correct:0},{q:"🧴 =",opts:["sun cream","suitcase","🧴☀️"],correct:0}],
+   {q:"🏕️ =",opts:["go camping","go fishing","go hiking"],correct:0},{q:"🧴 =",opts:["sun cream","suitcase","sunglasses"],correct:0}],
   errors:[
    {s:"I were at the seaside.",wrong:1,ok:"I was at the seaside."},
    {s:"We eated pizza.",wrong:1,ok:"We ate pizza."},
