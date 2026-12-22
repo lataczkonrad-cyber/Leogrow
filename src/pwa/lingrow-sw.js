@@ -14,8 +14,8 @@ self.addEventListener('fetch', e => {
   // accounts, progress and Premium status must always be fresh: never serve them from the cache
   if (url.hostname.endsWith('.supabase.co') || url.hostname === 'accounts.google.com' || url.pathname.startsWith('/.netlify/')) return;
   // the app page: try the network first so updates arrive, fall back to the saved copy offline
-  // other pages (terms, privacy): network first, their own saved copy offline
-  if (url.origin === location.origin && /\/(terms|privacy)\.html$/.test(url.pathname)) {
+  // other pages (terms, privacy, parents): network first, their own saved copy offline
+  if (url.origin === location.origin && /\/((terms|privacy|parents)(\.html)?|rodzice)\/?$/.test(url.pathname)) {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; }).catch(() => caches.match(req)));
     return;
   }
