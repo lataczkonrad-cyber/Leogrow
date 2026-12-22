@@ -3685,9 +3685,12 @@ initCloud();
     if(el.classList.contains('big-opt')&&isTextual(el))el.classList.add('big-txt');
     let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
     const min=el.classList.contains('memory-front')?9:12;
+    // the shine sliding across a gold button is not text: park it while measuring, or it shrinks the label
+    const shine=el.classList.contains('btn-gold')&&el.scrollWidth>el.clientWidth+1;if(shine)el.classList.add('no-shine');
     while(n++<30&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
       fs-=1;el.style.fontSize=fs+'px';
     }
+    if(shine)el.classList.remove('no-shine');
   }
   function fitAll(root){(root||document).querySelectorAll(SEL).forEach(el=>{if(el.offsetWidth||el.closest('.memory-card'))fit(el);});}
   window.fitText=fitAll;

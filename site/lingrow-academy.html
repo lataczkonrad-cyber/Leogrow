@@ -2360,41 +2360,8 @@ body.lg-open{overflow:hidden}
 .qb-stage.still .panel{animation:none;}
 .qb-q.fresh{animation:qbIn .3s ease-out;}
 .qb-new{background:linear-gradient(180deg,#ffd873,#ecb83a);color:var(--navy)!important;font-weight:800;border-radius:8px;padding:1px 6px;font-size:10px!important;}
-.qb-hero-top{display:flex;align-items:center;gap:18px;justify-content:space-between;text-align:left;}
-.qb-hero-txt{flex:1;min-width:0;}
-.qb-hero-leo{display:flex;align-items:flex-end;gap:2px;flex:0 0 auto;}
-.qb-hero-leo .fr-full{height:110px;}
-.qb-hero-leo .fr-full:last-child{transform:scaleX(-1);}
-.qb-vs{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:#fff;background:linear-gradient(180deg,#1c2670,#050a30);border:3px solid var(--gold);
-  border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;margin:0 -6px 24px;position:relative;z-index:1;box-shadow:0 4px 10px rgba(5,10,48,.25);}
-.qb-name{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto 4px;max-width:520px;}
-.qb-name label{font-weight:800;color:var(--navy);font-size:14px;white-space:nowrap;}
-.qb-name input{max-width:240px;margin:0;}
 .qb-msg{background:#fff3d6;border:2px solid #ecb83a;color:#7a4d00;border-radius:12px;padding:8px 12px;font-weight:700;margin:10px auto;max-width:560px;}
 .qb-msg.soft{background:#f3f5ff;border-color:#c9cff2;color:#1c2670;}
-.qb-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 8px;text-align:left;}
-.qb-mode.host{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:18px;align-items:start;}
-.qb-mode.host>.qb-mode-ic,.qb-mode.host>b,.qb-mode.host>p{grid-column:1;}
-.qb-mode.host>.qb-set{grid-column:2;grid-row:1/span 4;}
-.qb-mode.host>.btn{grid-column:1;align-self:end;}
-.qb-mode{background:#fff;border:2px solid #e7e2d3;border-radius:18px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 #e7e2d3;}
-.qb-mode b{font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--navy);line-height:1.1;}
-.qb-mode p{margin:0;color:#5a5e7e;font-size:14px;line-height:1.35;flex:1;}
-.qb-mode .btn{width:100%;margin:2px 0 0;}
-.qb-mode-ic{font-size:30px;line-height:1;}
-.qb-mode.quick{border-color:#ecb83a;box-shadow:0 4px 0 #c88a12;background:linear-gradient(180deg,#fffaf0,#fff3d6);}
-.qb-pin-row{display:flex;gap:8px;}
-.qb-pin-row .btn{width:auto;flex:0 0 auto;}
-.qb-pin{margin:0!important;font-family:'Baloo 2',sans-serif;font-size:20px!important;font-weight:800;letter-spacing:2px;text-align:center;min-width:0;}
-.qb-set{display:flex;flex-direction:column;gap:8px;}
-.qb-set small{display:block;font-weight:800;color:#6b6f8e;font-size:12px;margin-bottom:3px;}
-.qb-set-row.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.qb-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
-.qb-chip{border:2px solid #e2ddcd;background:#fbf9f4;border-radius:10px;padding:4px 9px;font-weight:800;font-size:13px;color:var(--navy);cursor:pointer;font-family:inherit;}
-.qb-chip.on{background:var(--navy);border-color:var(--navy);color:#ffd873;}
-.qb-bot-row{margin-top:6px;}
-.qb-bot-row .btn{font-size:14px;}
-
 /* lobby */
 .qb-lobby .title{margin-top:6px;}
 .qb-bigpin{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:64px;letter-spacing:6px;color:var(--navy);background:linear-gradient(180deg,#fffaf0,#fff3d6);
@@ -2482,13 +2449,6 @@ body.lg-open{overflow:hidden}
 
 /* phones */
 @media (max-width:760px){
-  .qb-modes{grid-template-columns:1fr;}
-  .qb-mode.host{display:flex;}
-  .qb-hero-top{flex-direction:column-reverse;text-align:center;gap:6px;}
-  .qb-hero-leo .fr-full{height:84px;}
-  .qb-vs{width:42px;height:42px;font-size:20px;margin-bottom:16px;}
-  .qb-name{flex-direction:column;gap:4px;}
-  .qb-name input{max-width:none;width:100%;}
   .qb-bigpin{font-size:46px;letter-spacing:4px;padding:2px 18px;}
   .qb-q h2{font-size:27px;}.qb-q h2.long{font-size:19px;}
   .qb-em{font-size:52px;}.qb-em .ej img,.qb-em img{width:60px;height:60px;}
@@ -2530,27 +2490,6 @@ body.qb-side .course-main .qb-homecard{display:none;}
 .side-nav .sn-item[onclick^="nav('battle')"],.side-nav .sn-item[onclick^="openSettings"]{display:none;}
 
 /* ===== Quiz battle 2 (2026-12-20): modes, power-ups, Leo race, spelling + listening ===== */
-.qb-feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.qb-feats>span{background:#fff3d6;border:1.5px solid #ecd28f;color:#7a4d00;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;}
-.qb-feats span img{width:16px;height:16px;vertical-align:-3px;}
-.qb-modepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.qb-mp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid #e2ddcd;background:#fbf9f4;border-radius:14px;padding:8px 10px;cursor:pointer;font-family:inherit;color:var(--navy);transition:transform .1s;}
-.qb-mp:hover{transform:translateY(-1px);}
-.qb-mp-ic{font-size:22px;line-height:1;}.qb-mp-ic img{width:26px;height:26px;}
-.qb-mp b{font-family:'Baloo 2',sans-serif;font-size:16px;line-height:1.1;}
-.qb-mp em{font-style:normal;font-size:11.5px;color:#6b6f8e;line-height:1.25;}
-.qb-mp.on{background:linear-gradient(180deg,#1c2670,#050a30);border-color:#ecb83a;color:#fff;box-shadow:0 3px 0 #c88a12;}
-.qb-mp.on b{color:#ffd873;}.qb-mp.on em{color:#d8dcf5;}
-.qb-sel{width:100%;border:2px solid #e2ddcd;background:#fbf9f4;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px;color:var(--navy);font-family:inherit;}
-.qb-chip.tg:not(.on){opacity:.6;text-decoration:line-through;text-decoration-thickness:2px;}
-.qb-chip img{width:16px;height:16px;vertical-align:-3px;}
-.qb-pu-mini{display:inline-flex;gap:4px;align-items:center;margin-left:4px;font-size:16px;}
-.qb-pu-mini i{font-style:normal;}.qb-pu-mini img{width:20px;height:20px;}
-.qb-bot-row{display:flex;flex-direction:column;align-items:center;gap:6px;}
-.qb-bot-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;}
-.qb-bot-opts small{font-weight:800;color:#6b6f8e;font-size:12.5px;}
-.qb-bot-opts .qb-chips{margin:0;}
-.qb-bot-row .fr-note{margin:0;}
 .qb-modepill{border-radius:999px;font-weight:800;background:#f3f5ff;color:#1c2670;}
 .qb-info .qb-modepill{background:var(--navy);color:#ffd873;}
 .qb-modepill.sm{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;background:#fff3d6;flex:0 0 auto;}
@@ -2639,9 +2578,6 @@ body.qb-side .course-main .qb-homecard{display:none;}
 .qb-stats small{font-size:11.5px;color:#6b6f8e;font-weight:700;text-align:center;line-height:1.2;}
 .qb-mid b .qb-hearts img{width:13px;height:13px;}
 @media (max-width:760px){
-  .qb-modepick{grid-template-columns:1fr;}
-  .qb-mp{flex-direction:row;align-items:center;gap:8px;}
-  .qb-mp em{flex:1;}
   .qb-lane{grid-template-columns:22px minmax(0,1fr) 92px;gap:6px;}
   .qb-track{height:38px;}.qb-runner .fr-leo{width:32px;height:32px;}
   .qb-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -2651,20 +2587,133 @@ body.qb-side .course-main .qb-homecard{display:none;}
 }
 body.adult .qb-runner .fr-leo{animation:none!important;}
 @media (prefers-reduced-motion: reduce){.qb-runner,.qb-runner .fr-leo,.qb-plus,.qb-pu.on,.qb-hear.ping{animation:none!important;}}
-/* host card: text on top, all the options in two columns below (PC) */
-.qb-mode.host{display:flex;flex-direction:column;}
-.qb-mode.host>.qb-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:8px;margin-top:4px;}
-.qb-mode.host>.qb-set>.qb-set-row:first-child{grid-column:1/-1;}
-.qb-mode.host>.btn{max-width:420px;align-self:center;}
 .qb-myscore{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;}
 .qb-myscore img{width:20px;height:20px;}
 @media (max-width:760px){
-  .qb-mode.host>.qb-set{grid-template-columns:minmax(0,1fr);}
   .qb-top{gap:6px;}.qb-top .qb-modepill.sm{display:none;}
   .qb-qn{font-size:12.5px;line-height:1.15;}
   .qb-myscore{font-size:17px;padding:2px 10px;}
   .qb-top .qb-hearts img{width:18px;height:18px;}
 }
+
+/* ===== Leo Race main page (2026-12-22): banner, two quick ways in, one set-up card ===== */
+.qh{container-type:inline-size;display:flex;flex-direction:column;gap:16px;text-align:left;color:var(--navy);--qe:cubic-bezier(.3,.9,.3,1);}
+.qh-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.qh h1,.qh h2,.qh p{margin:0;}
+.qh button,.qh input,.qh select{font-family:inherit;}
+.qh :is(button,select,.qh-pin):focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+/* the shine stays on the main button only */
+.qh-two .btn-gold::after{display:none;}
+.qh .btn{margin:0;white-space:nowrap;font-family:'Baloo 2',sans-serif;font-size:17px;}
+
+.qh-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;border-radius:26px;border:2px solid var(--gold);color:#fff;
+  background:radial-gradient(90% 120% at 88% 100%,rgba(236,184,58,.2),transparent 62%),linear-gradient(150deg,#1a2473,#0a1046 70%);}
+.qh-txt{padding:26px 0 46px 30px;align-self:center;}
+.qh-eye{display:block;color:var(--gold-light);font-weight:800;font-size:14px;}
+.qh-hero h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:46px;line-height:1.05;color:#fff;}
+.qh-hero p{margin:8px 0 18px;max-width:44ch;color:#d5daf6;font-weight:600;font-size:15.5px;line-height:1.5;}
+.qh-name{display:flex;align-items:center;gap:12px;max-width:320px;padding:8px 16px 8px 8px;border-radius:18px;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.2);cursor:text;transition:border-color .2s,background-color .2s;}
+.qh-name:hover{background:rgba(255,255,255,.13);}
+.qh-name:focus-within{border-color:var(--gold-light);background:rgba(255,255,255,.13);}
+.qh-name .fr-leo{width:44px;height:44px;flex:none;}
+.qh-name>span{flex:1;min-width:0;}
+.qh-name small{display:block;color:#c3caf0;font-weight:700;font-size:12.5px;}
+.qh-name input{display:block;width:100%;padding:0;border:0;outline:0;background:none;color:#fff;font-weight:800;font-size:18px;line-height:1.35;}
+.qh-name input::placeholder{color:#fff;opacity:.62;}
+.qh-name .qh-ic{width:18px;height:18px;color:var(--gold-light);}
+.qh-art{position:relative;align-self:end;display:flex;align-items:flex-end;justify-content:center;padding:22px 30px 16px 0;}
+.qh-l{position:relative;z-index:1;margin:0 -9px;}
+.qh-l .fr-full{display:block;height:150px;width:auto;}
+.qh-l.me{z-index:2;}.qh-l.me .fr-full{height:196px;}
+.qh-l:last-of-type .fr-full{transform:scaleX(-1);}
+/* start line under their feet */
+.qh-line{position:absolute;left:0;right:0;bottom:0;height:20px;background:conic-gradient(#fff 25%,#141c5c 0 50%,#fff 0 75%,#141c5c 0) 0 0/20px 20px;}
+
+.qh-msg{margin:0;max-width:none;}
+.qh-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.qh-card{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:24px;background:var(--cream);box-shadow:0 10px 26px rgba(0,0,0,.26);}
+.qh-ch{display:flex;gap:14px;align-items:flex-start;}
+.qh-ch>div{min-width:0;}
+.qh-badge{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold-light);}
+.qh-card h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.15;color:var(--navy);}
+.qh-card .qh-ch p{margin-top:3px;color:#565b7d;font-weight:600;font-size:14.5px;line-height:1.45;}
+.qh-act{display:flex;align-items:center;gap:12px;margin-top:auto;}
+.qh-lv{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.3;}
+.qh-pin{flex:1;min-width:0;height:48px;box-sizing:border-box;padding:0 12px;border-radius:14px;border:2px solid #d9d6ca;background:#fff;color:var(--navy);font-weight:800;font-size:19px;letter-spacing:2px;text-align:center;transition:border-color .2s;}
+.qh-pin::placeholder{color:#8a8ea8;}
+.qh-pin:focus{border-color:var(--gold);}
+
+.qh-setup{padding:24px;gap:20px;}
+.qh-row small{display:block;margin-bottom:7px;color:#565b7d;font-weight:800;font-size:13.5px;}
+.qh-row.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.qh-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:4px;border-radius:14px;background:#ebe8dd;}
+.qh-seg button{position:relative;min-height:40px;padding:4px 1px;border:0;background:none;border-radius:11px;color:#474c70;font-weight:800;font-size:14.5px;line-height:1.15;cursor:pointer;transition:color .2s;}
+.qh-seg button:hover{color:var(--navy);}
+.qh-seg button.on{color:var(--gold-light);}
+.qh-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));border-radius:11px;background:var(--navy);transform:translateX(calc(100%*var(--i)));transition:transform .34s var(--qe);}
+.qh-botbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:12px;transition:opacity .25s,visibility .25s;}
+.qh-botbox.off{opacity:0;visibility:hidden;}
+.qh-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.qh-mode{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;text-align:left;border:2px solid #e2ded0;border-radius:18px;background:#fff;color:var(--navy);cursor:pointer;transition:border-color .22s,background-color .22s,transform .22s var(--qe);}
+.qh-mode:hover{border-color:#cfc9b5;}
+.qh-mode:active{transform:scale(.985);}
+.qh-mode .qh-badge{width:38px;height:38px;border-radius:12px;background:#ebe8dd;color:var(--navy);transition:background-color .22s,color .22s;}
+.qh-mode.on{border-color:var(--gold);background:var(--gold-pale);}
+.qh-mode.on .qh-badge{background:var(--navy);color:var(--gold-light);}
+.qh-mode b{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.15;}
+.qh-mode em{display:block;margin-top:2px;font-style:normal;font-weight:600;font-size:13.5px;line-height:1.4;color:#565b7d;}
+.qh .qh-md{display:none;margin-top:9px;color:#565b7d;font-weight:600;font-size:14px;line-height:1.4;}
+.qh-more{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0 0;border:0;border-top:1.5px solid #e2ded0;background:none;color:var(--navy);text-align:left;cursor:pointer;}
+.qh-more b{font-weight:800;font-size:15px;white-space:nowrap;}
+.qh-more span{flex:1;min-width:0;text-align:right;font-weight:600;font-size:13.5px;line-height:1.35;color:#565b7d;}
+.qh-more .qh-ic{transition:transform .34s var(--qe);}
+.qh-more[aria-expanded="true"] .qh-ic{transform:rotate(180deg);}
+.qh-fold{display:grid;grid-template-rows:0fr;margin-top:-20px;visibility:hidden;opacity:0;transition:grid-template-rows .36s var(--qe),opacity .25s,visibility .36s;}
+.qh-fold.open{grid-template-rows:1fr;visibility:visible;opacity:1;}
+.qh-fold>div{min-height:0;overflow:hidden;}
+.qh-foldin{display:flex;flex-direction:column;gap:20px;padding:20px 0 4px;}
+.qh-selbox{position:relative;}
+.qh-selbox .qh-ic{position:absolute;right:14px;top:50%;margin-top:-10px;width:20px;height:20px;pointer-events:none;}
+.qh-sel{width:100%;height:48px;padding:0 42px 0 14px;border:0;border-radius:14px;background:#ebe8dd;color:var(--navy);font-weight:800;font-size:14.5px;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;}
+.qh-types{display:flex;flex-wrap:wrap;gap:8px;}
+.qh-type{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 16px 6px 8px;border:2px solid #e2ded0;border-radius:14px;background:#fff;color:#474c70;font-weight:800;font-size:14px;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s;}
+.qh-type i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:#ebe8dd;color:var(--gold-light);transition:background-color .2s;}
+.qh-type i .qh-ic{width:15px;height:15px;stroke-width:3;opacity:0;transform:scale(.4);transition:opacity .2s,transform .28s var(--qe);}
+.qh-type.on{border-color:var(--gold);background:var(--gold-pale);color:var(--navy);}
+.qh-type.on i{background:var(--navy);}.qh-type.on i .qh-ic{opacity:1;transform:none;}
+.qh-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.qh-foot p{color:#565b7d;font-weight:600;font-size:14.5px;line-height:1.4;}
+.qh .qh-foot .btn{min-width:230px;font-size:20px;padding-top:13px;padding-bottom:13px;}
+.qh-note{text-align:center;color:#c3caf0;font-weight:600;font-size:13.5px;line-height:1.5;}
+
+@container (max-width:640px){
+  .qh-hero{grid-template-columns:minmax(0,1fr);}
+  .qh-txt{padding:20px 20px 0;}
+  .qh-hero h1{font-size:38px;}
+  .qh-hero p{font-size:15px;margin-bottom:14px;}
+  .qh-name{max-width:none;}
+  .qh-art{padding:18px 0 14px;}
+  .qh-l .fr-full{height:92px;}.qh-l.me .fr-full{height:122px;}
+  .qh-line{height:16px;background-size:16px 16px;}
+  .qh-two,.qh-row.two{grid-template-columns:minmax(0,1fr);}
+  .qh-row.two{gap:16px;}
+  .qh-card{padding:18px;gap:16px;border-radius:22px;}
+  .qh-mode{align-items:center;padding:12px 4px 10px;gap:7px;text-align:center;}.qh-mode em{display:none;}.qh-mode b{font-size:16px;}.qh .qh-md{display:block;}
+  .qh-modes{gap:8px;}
+  .qh-botbox.off{display:none;}
+  .qh-foot{flex-direction:column;align-items:stretch;gap:12px;text-align:center;}
+  .qh-foot p.bots{display:none;}
+  .qh-more{flex-wrap:wrap;column-gap:12px;row-gap:2px;}
+  .qh-more b{flex:1;}.qh-more span{order:3;flex-basis:100%;text-align:left;}
+  .qh-fold{margin-top:-16px;}
+}
+@container (max-width:330px){
+  .qh-botbox{grid-template-columns:minmax(0,1fr);}
+  .qh-mode b{font-size:14px;}
+  .qh-name{padding-right:12px;gap:9px;}.qh-name input{font-size:16.5px;}
+}
+@media (hover:none){.qh-mode:hover{border-color:#e2ded0;}.qh-mode.on:hover{border-color:var(--gold);}}
+@media (prefers-reduced-motion:reduce){.qh *{transition:none!important;}}
 /* ---------- Leogrow Business: calm, premium look (navy, ivory, a thin line of gold) ---------- */
 :root{--bz-ink:#14243d;--bz-navy:#1a2e4a;--bz-gold:#c9a84c;--bz-gold2:#e2c77a;--bz-paper:#fbfaf6;--bz-line:#e4ddcc;--bz-soft:#f3efe4;--bz-muted:#66748a;
   --bz-ok:#1e7a4f;--bz-okbg:#eaf5ef;--bz-no:#b83232;--bz-nobg:#fdf0f0;--bz-serif:'Fraunces',Georgia,'Times New Roman',serif;--bz-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;}
@@ -4546,6 +4595,7 @@ html{-webkit-tap-highlight-color:transparent;}
 
 /* shine across gold buttons: slides with transform instead of moving `left` (no layout each frame) */
 .btn-gold::after{left:-60%;will-change:transform;}
+.btn-gold.no-shine::after{animation:none;}
 @keyframes btnShine{0%,30%{transform:translateX(0) skewX(-20deg);}70%,100%{transform:translateX(543%) skewX(-20deg);}}
 
 /* balloons rise with translate (field is 360px tall: from -90px to 112% = 493px) */
@@ -18019,9 +18069,12 @@ initCloud();
     if(el.classList.contains('big-opt')&&isTextual(el))el.classList.add('big-txt');
     let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
     const min=el.classList.contains('memory-front')?9:12;
+    // the shine sliding across a gold button is not text: park it while measuring, or it shrinks the label
+    const shine=el.classList.contains('btn-gold')&&el.scrollWidth>el.clientWidth+1;if(shine)el.classList.add('no-shine');
     while(n++<30&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
       fs-=1;el.style.fontSize=fs+'px';
     }
+    if(shine)el.classList.remove('no-shine');
   }
   function fitAll(root){(root||document).querySelectorAll(SEL).forEach(el=>{if(el.offsetWidth||el.closest('.memory-card'))fit(el);});}
   window.fitText=fitAll;
@@ -20698,54 +20751,80 @@ function qbBotGame(){const s=Object.assign({},QB_SET);qbReset();qbHost({quick:tr
 function qbLeoImg(k,cls){try{return frLeoImg(k,cls);}catch(e){return '<span class="fr-leo">🐒</span>';}}
 function qbLeoFull(k){try{return frLeoFull(k);}catch(e){return '';}}
 function qbLvlLabel(s){s=s||QB_SET;return (s.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli'))+' · '+s.level;}
-function qbSetupHtml(){const s=QB_SET;
-  const chip=(on,act,txt,cls)=>`<button class="qb-chip ${cls||''} ${on?'on':''}" onclick="${act}">${txt}</button>`;
-  const units=qbUnits(s.track,s.level);if(s.topic!=='all'&&!units.some(u=>u.id===s.topic))s.topic='all';
-  return `<div class="qb-set">
-    <div class="qb-set-row"><small>${T2('Game mode','Tryb gry')}</small><div class="qb-modepick">${Object.keys(QB_MODES).map(k=>{const m=QB_MODES[k];
-      return `<button class="qb-mp m-${k} ${s.mode===k?'on':''}" onclick="qbSetMode('${k}')"><span class="qb-mp-ic">${m[0]}</span><b>${T2(m[1],m[2])}</b><em>${T2(m[3],m[4])}</em></button>`;}).join('')}</div></div>
-    <div class="qb-set-row"><small>${T2('Questions from','Pytania z poziomu')}</small><div class="qb-chips">${chip(s.track==='kids',"qbSetTrack('kids')",'🧒 '+T2('Kids','Dzieci'))}${chip(s.track==='adults',"qbSetTrack('adults')",'🧑 '+T2('Teens & Adults','Młodzież i dorośli'))}</div>
-      <div class="qb-chips">${QB_LEVELS[s.track].map(l=>chip(s.level===l,`qbSetLv('${l}')`,l)).join('')}</div></div>
-    <div class="qb-set-row"><small>${T2('Topic','Temat')}</small><select class="qb-sel" onchange="qbSetTopic(this.value)"><option value="all">🌈 ${T2('All topics of','Wszystkie tematy')} ${s.level}</option>${units.map(u=>`<option value="${_qe(u.id)}" ${s.topic===u.id?'selected':''}>${_qe(u.title)}</option>`).join('')}</select></div>
-    <div class="qb-set-row"><small>${T2('Question types','Rodzaje pytań')}</small><div class="qb-chips">${QB_TYPES.map(t=>chip(s.types[t[0]]!==false,`qbToggleType('${t[0]}')`,`${t[1]} ${T2(t[2],t[3])}`,'tg')).join('')}</div></div>
-    <div class="qb-set-row two"><div><small>${T2('Questions','Pytania')}</small><div class="qb-chips">${[5,10,15,20,30].map(n=>chip(s.n===n,`qbSetN(${n})`,n)).join('')}</div></div>
-      <div><small>${T2('Seconds each','Sekund na pytanie')}${s.mode==='turbo'?' · ⚡ ÷2':''}</small><div class="qb-chips">${[10,15,20,30].map(n=>chip(s.sec===n,`qbSetSec(${n})`,n+'s')).join('')}</div></div></div>
-    <div class="qb-set-row"><small>${T2('Power-ups (one of each per game)','Bonusy (każdy raz na grę)')}</small><div class="qb-chips">${chip(s.pu!==false,'qbSetPu(true)','✨ '+T2('On','Włączone'))}${chip(s.pu===false,'qbSetPu(false)',T2('Off','Wyłączone'))}
-      <span class="qb-pu-mini">${QB_PU.map(p=>`<i title="${T2(p[3],p[4])}">${p[1]}</i>`).join('')}</span></div></div></div>`;}
-function qbSetTrack(t){QB_SET.track=t;if(!QB_LEVELS[t].includes(QB_SET.level))QB_SET.level=QB_LEVELS[t][QB_LEVELS[t].length-1];QB_SET.topic='all';qbSaveSet();qbKeepName();qbDraw();}
-function qbSetLv(l){QB_SET.level=l;QB_SET.topic='all';qbSaveSet();qbKeepName();qbDraw();}
-function qbSetN(n){QB_SET.n=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetSec(n){QB_SET.sec=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetMode(m){QB_SET.mode=m;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetTopic(t){QB_SET.topic=t;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetPu(on){QB_SET.pu=on;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetBot(b){QB_SET.bot=b;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetNb(n){QB_SET.nb=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbToggleType(t){const T=QB_SET.types;const on=QB_TYPES.filter(x=>T[x[0]]!==false).length;if(T[t]!==false&&on<=1)return;T[t]=T[t]===false;qbSaveSet();qbKeepName();qbDraw();}
+/* line icons for the main page (one stroke style, coloured by the text around them) */
+const QB_IC={bolt:'<path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5z"/>',pin:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01"/>',
+  flag:'<path d="M5 22V3M5 4h13l-2.5 4.5L18 13H5"/>',cup:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3.5 3.5 0 0 0 3.5 4M17 6h3a3.5 3.5 0 0 1-3.5 4"/>',
+  heart:'<path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 20.5 12 20.5z"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',tick:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+const qbIc=k=>`<svg class="qh-ic" viewBox="0 0 24 24" aria-hidden="true">${QB_IC[k]}</svg>`;
+/* one row of choices with a gold-on-navy thumb that glides to the chosen one */
+function qbSeg(key,opts,label){const i=Math.max(0,opts.findIndex(o=>String(o[0])===qbGet(key)));
+  return `<div class="qh-seg" data-k="${key}" role="group" aria-label="${_qe(label)}" style="--n:${opts.length};--i:${i}"><span class="qh-thumb"></span>${opts.map((o,j)=>
+    `<button type="button" data-v="${o[0]}" class="${i===j?'on':''}" aria-pressed="${i===j}" onclick="qbSet('${key}','${o[0]}')">${o[1]}</button>`).join('')}</div>`;}
+function qbGet(k){const s=QB_SET;return String(k==='nb'?s.nb||2:k==='bot'?s.bot||'normal':k==='pu'?(s.pu!==false?'on':'off'):k==='vs'?s.vs||'bots':s[k]);}
+const qbLevelSeg=()=>qbSeg('level',QB_LEVELS[QB_SET.track].map(l=>[l,l]),T2('Level','Poziom'));
+function qbTopicOpts(){const s=QB_SET,units=qbUnits(s.track,s.level);if(s.topic!=='all'&&!units.some(u=>u.id===s.topic))s.topic='all';
+  return `<option value="all">${T2('All topics','Wszystkie tematy')}</option>`+units.map(u=>`<option value="${_qe(u.id)}" ${s.topic===u.id?'selected':''}>${_qe(u.title)}</option>`).join('');}
+function qbSumTxt(){const s=QB_SET,u=s.topic!=='all'&&qbUnits(s.track,s.level).find(x=>x.id===s.topic);
+  return [T2(`${s.n} questions`,`${s.n} pytań`),(s.mode==='turbo'?Math.max(5,s.sec/2):s.sec)+' s',u?u.title:T2('all topics','wszystkie tematy'),s.pu!==false?T2('power-ups','bonusy'):''].filter(Boolean).join(' · ');}
+function qbGoTxt(){return qbGet('vs')==='bots'?T2('Start the race','Zacznij wyścig'):T2('Create a game','Utwórz grę');}
+function qbVsNote(){return qbGet('vs')==='bots'?T2('Starts straight away.','Zaczyna się od razu.'):T2('You get a PIN to share. Up to 40 players.','Dostaniesz PIN do wysłania. Do 40 graczy.');}
+const qbModeTxt=()=>{const m=QB_MODES[QB_SET.mode];return T2(m[3],m[4]);};
+function qbSetupHtml(){const s=QB_SET,L=(en,pl)=>`<small>${T2(en,pl)}</small>`,ic={classic:'cup',survival:'heart',turbo:'bolt'},bots=qbGet('vs')==='bots',more=!!QB_SET.more;
+  return `<div class="qh-row two"><div>${L('Who do you race?','Z kim się ścigasz?')}${qbSeg('vs',[['bots',T2('Leo bots','Boty Leo')],['friends',T2('Friends or class','Znajomi lub klasa')]],T2('Who do you race?','Z kim się ścigasz?'))}</div>
+      <div class="qh-botbox ${bots?'':'off'}" id="qhBots"><div>${L('Bots','Boty')}${qbSeg('nb',[[1,1],[2,2],[3,3]],T2('Number of bots','Liczba botów'))}</div>
+        <div>${L('How good are they?','Jak dobrze grają?')}${qbSeg('bot',[['easy',T2('Easy','Łatwe')],['normal',T2('Normal','Średnie')],['hard',T2('Hard','Trudne')]],T2('Bot strength','Siła botów'))}</div></div></div>
+    <div class="qh-row">${L('Game mode','Tryb gry')}<div class="qh-modes" data-k="mode">${Object.keys(QB_MODES).map(k=>{const m=QB_MODES[k],on=s.mode===k;
+      return `<button type="button" data-v="${k}" class="qh-mode ${on?'on':''}" aria-pressed="${on}" onclick="qbSet('mode','${k}')"><span class="qh-badge">${qbIc(ic[k])}</span><span class="qh-mt"><b>${T2(m[1],m[2])}</b><em>${T2(m[3],m[4])}</em></span></button>`;}).join('')}</div><p class="qh-md" id="qhMd">${qbModeTxt()}</p></div>
+    <div class="qh-row two"><div>${L('Course','Kurs')}${qbSeg('track',[['kids',T2('Kids','Dzieci')],['adults',T2('Teens & Adults','Młodzież i dorośli')]],T2('Course','Kurs'))}</div>
+      <div>${L('Level','Poziom')}<div id="qhLevels">${qbLevelSeg()}</div></div></div>
+    <button type="button" class="qh-more" id="qhMore" aria-expanded="${more}" aria-controls="qhFold" onclick="qbMore()"><b>${T2('More options','Więcej opcji')}</b><span id="qhSum">${_qe(qbSumTxt())}</span>${qbIc('down')}</button>
+    <div class="qh-fold ${more?'open':''}" id="qhFold"><div><div class="qh-foldin">
+      <div class="qh-row two"><div>${L('Questions','Pytania')}${qbSeg('n',[5,10,15,20,30].map(n=>[n,n]),T2('Questions','Pytania'))}</div>
+        <div>${L('Seconds for each question','Sekundy na pytanie')}${qbSeg('sec',[10,15,20,30].map(n=>[n,n]),T2('Seconds for each question','Sekundy na pytanie'))}</div></div>
+      <div class="qh-row two"><div>${L('Topic','Temat')}<div class="qh-selbox"><select class="qh-sel" id="qhTopic" aria-label="${T2('Topic','Temat')}" onchange="qbSet('topic',this.value)">${qbTopicOpts()}</select>${qbIc('down')}</div></div>
+        <div>${L('Power-ups: 50:50, Double, Shield','Bonusy: 50:50, Podwójne, Tarcza')}${qbSeg('pu',[['on',T2('On','Włączone')],['off',T2('Off','Wyłączone')]],T2('Power-ups','Bonusy'))}</div></div>
+      <div class="qh-row">${L('Question types','Rodzaje pytań')}<div class="qh-types">${QB_TYPES.map(t=>{const on=s.types[t[0]]!==false;
+        return `<button type="button" data-t="${t[0]}" class="qh-type ${on?'on':''}" aria-pressed="${on}" onclick="qbToggleType('${t[0]}')"><i>${qbIc('tick')}</i>${T2(t[2],t[3])}</button>`;}).join('')}</div></div>
+    </div></div></div>`;}
+/* a tap on an option changes only what it has to, so the thumb can glide and nothing blinks */
+function qbSet(k,v){const s=QB_SET,was=qbGet(k);if(was===String(v))return;
+  if(k==='n'||k==='sec'||k==='nb')s[k]=+v;else if(k==='pu')s.pu=v==='on';else s[k]=v;
+  if(k==='track'){if(!QB_LEVELS[v].includes(s.level))s.level=QB_LEVELS[v][QB_LEVELS[v].length-1];s.topic='all';}
+  if(k==='level')s.topic='all';
+  qbSaveSet();sfxPop();qbSyncSet(k);}
+function qbToggleType(t){const T=QB_SET.types,on=QB_TYPES.filter(x=>T[x[0]]!==false).length;if(T[t]!==false&&on<=1){_comboToastText(T2('Keep at least one question type','Zostaw co najmniej jeden rodzaj pytań'));return;}
+  T[t]=T[t]===false;qbSaveSet();sfxPop();qbSyncSet('types');}
+function qbMore(){QB_SET.more=!QB_SET.more;qbSaveSet();const f=document.getElementById('qhFold'),b=document.getElementById('qhMore');if(f)f.classList.toggle('open',QB_SET.more);if(b)b.setAttribute('aria-expanded',QB_SET.more);}
+function qbSyncSet(k){const st=document.getElementById('qbStage'),$i=id=>document.getElementById(id);if(!st||QB.scr!=='home')return;
+  if(k==='track')$i('qhLevels').innerHTML=qbLevelSeg();
+  if(k==='track'||k==='level')$i('qhTopic').innerHTML=qbTopicOpts();
+  st.querySelectorAll(`[data-k="${k}"]`).forEach(g=>{[...g.querySelectorAll('[data-v]')].forEach((b,i)=>{const on=b.dataset.v===qbGet(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on)g.style.setProperty('--i',i);});});
+  if(k==='types')st.querySelectorAll('[data-t]').forEach(b=>{const on=QB_SET.types[b.dataset.t]!==false;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(k==='vs'){$i('qhBots').classList.toggle('off',qbGet('vs')!=='bots');$i('qhGo').textContent=qbGoTxt();$i('qhVs').textContent=qbVsNote();$i('qhVs').classList.toggle('bots',qbGet('vs')==='bots');}
+  if(k==='mode')$i('qhMd').textContent=qbModeTxt();
+  $i('qhSum').textContent=qbSumTxt();$i('qhQl').textContent=qbLvlLabel();}
+function qbGo(){if(qbGet('vs')==='bots')qbBotGame();else qbHost();}
 function qbKeepName(){const i=document.getElementById('qbName');if(i)QB._typed=i.value;const p=document.getElementById('qbPin');if(p)QB._pin=p.value;}
 function qbHomeHtml(){
-  const nm=QB._typed!=null?QB._typed:qbName(),pin=QB._pin!=null?QB._pin:(QB.joinPin||'');
-  const test=!(typeof cloudOn==='function'&&cloudOn());
-  return `<div class="panel qb-hero">${zoneTag(T2('LEO RACE','WYŚCIG LEO'))}
-    <div class="qb-hero-top"><div class="qb-hero-txt"><h2 class="title">${T2('Leo Race','Wyścig Leo')} 🏁</h2>
-      <p class="sub">${T2('Play live against other learners. Same questions, same timer — the fastest right answer gets the most points!','Graj na żywo z innymi uczniami. Te same pytania, ten sam czas — najszybsza dobra odpowiedź daje najwięcej punktów!')}</p>
-      <div class="qb-feats"><span>🏆 ${T2('Classic','Klasyczny')}</span><span>❤️ ${T2('Survival','Przetrwanie')}</span><span>⚡ Turbo</span><span>🔤 ${T2('Spelling','Pisownia')}</span><span>🎧 ${T2('Listening','Słuchanie')}</span><span>✂️ 50:50</span><span>🛡️ ${T2('Shield','Tarcza')}</span></div></div>
-      <div class="qb-hero-leo">${qbLeoFull(qbMyLeo())}<span class="qb-vs">VS</span>${qbLeoFull(qbMyLeo()==='adult'?'teen':'adult')}</div></div>
-    <div class="qb-name"><label for="qbName">${T2('Your name in the game','Twoje imię w grze')}</label><input id="qbName" class="auth-in" maxlength="16" value="${_qe(nm)}" placeholder="${T2('e.g. Ola','np. Ola')}" autocomplete="off" spellcheck="false"></div>
-    ${QB.msg?`<p class="qb-msg">${_qe(QB.msg)}</p>`:''}
-    <div class="qb-modes">
-      <div class="qb-mode join"><span class="qb-mode-ic">🔢</span><b>${T2('Join a game','Dołącz do gry')}</b><p>${T2('Got a PIN from a friend or your teacher?','Masz PIN od znajomego albo nauczyciela?')}</p>
-        <div class="qb-pin-row"><input id="qbPin" class="auth-in qb-pin" inputmode="numeric" maxlength="7" placeholder="123 456" value="${_qe(pin)}" autocomplete="off" onkeydown="if(event.key==='Enter')qbJoin(this.value)"><button class="btn btn-gold" onclick="qbJoin(document.getElementById('qbPin').value)">${T2('Join','Dołącz')}</button></div></div>
-      <div class="qb-mode quick"><span class="qb-mode-ic">⚡</span><b>${T2('Quick match','Szybki mecz')}</b><p>${T2('Play one to one against a random learner. Only a fun nickname is shown.','Zagraj jeden na jeden z losowym uczniem. Widać tylko zabawny pseudonim.')}</p>
-        <button class="btn btn-gold" onclick="qbQuick()">⚡ ${T2('Find a player','Znajdź gracza')}</button></div>
-      <div class="qb-mode host"><span class="qb-mode-ic">🎮</span><b>${T2('Host a game','Zorganizuj grę')}</b><p>${T2('Get a PIN and play with friends, family or a whole class (up to 40).','Dostaniesz PIN i zagrasz ze znajomymi, rodziną albo całą klasą (do 40 osób).')}</p>
-        ${qbSetupHtml()}<button class="btn btn-gold" onclick="qbHost()">🎮 ${T2('Create a game','Utwórz grę')}</button></div>
+  const nm=QB._typed!=null?QB._typed:qbName(),pin=QB._pin!=null?QB._pin:(QB.joinPin||''),my=qbMyLeo();
+  const test=!(typeof cloudOn==='function'&&cloudOn()),pals=['kid','adult','little'].filter(k=>k!==my&&!(k==='kid'&&my==='teen')).slice(0,2);
+  return `<div class="qh">
+    <section class="qh-hero"><div class="qh-txt"><small class="qh-eye">${T2('Live quiz','Quiz na żywo')}</small><h1>${T2('Leo Race','Wyścig Leo')}</h1>
+      <p>${T2('Everyone gets the same question. The faster you answer correctly, the further your Leo runs.','Wszyscy dostają to samo pytanie. Im szybciej odpowiesz dobrze, tym dalej pobiegnie twój Leo.')}</p>
+      <label class="qh-name" for="qbName">${qbLeoImg(my,'sm')}<span><small>${T2('You race as','Ścigasz się jako')}</small><input id="qbName" maxlength="16" value="${_qe(nm)}" placeholder="${T2('Type your name','Wpisz swoje imię')}" autocomplete="off" spellcheck="false"></span>${qbIc('pen')}</label></div>
+      <div class="qh-art" aria-hidden="true"><span class="qh-l">${qbLeoFull(pals[0])}</span><span class="qh-l me">${qbLeoFull(my)}</span><span class="qh-l">${qbLeoFull(pals[1])}</span></div><i class="qh-line" aria-hidden="true"></i></section>
+    ${QB.msg?`<p class="qb-msg qh-msg" role="alert">${_qe(QB.msg)}</p>`:''}
+    <div class="qh-two">
+      <section class="qh-card"><div class="qh-ch"><span class="qh-badge">${qbIc('bolt')}</span><div><h2>${T2('Quick match','Szybki mecz')}</h2><p>${T2('One to one with another learner. They only see a nickname.','Jeden na jeden z innym uczniem. Widać tylko pseudonim.')}</p></div></div>
+        <div class="qh-act"><span class="qh-lv" id="qhQl">${qbLvlLabel()}</span><button class="btn btn-gold" onclick="qbQuick()">${T2('Find a player','Znajdź gracza')}</button></div></section>
+      <section class="qh-card"><div class="qh-ch"><span class="qh-badge">${qbIc('pin')}</span><div><h2>${T2('Join with a PIN','Dołącz z PIN-em')}</h2><p>${T2('Got a PIN from a friend or your teacher? Type it here.','Masz PIN od znajomego lub nauczyciela? Wpisz go tutaj.')}</p></div></div>
+        <div class="qh-act"><input id="qbPin" class="qh-pin" inputmode="numeric" maxlength="7" placeholder="123 456" aria-label="PIN" value="${_qe(pin)}" autocomplete="off" onkeydown="if(event.key==='Enter')qbJoin(this.value)"><button class="btn btn-gold" onclick="qbJoin(document.getElementById('qbPin').value)">${T2('Join','Dołącz')}</button></div></section>
     </div>
-    <p class="fr-note">🪙 ${T2('Every game gives coins — up to 30 for first place (6 games a day).','Każda gra daje monety — do 30 za pierwsze miejsce (6 gier dziennie).')}${test?' 🧪 '+T2('Test copy: open this page in two tabs to play against yourself.','Wersja testowa: otwórz tę stronę w dwóch kartach, by zagrać z samym sobą.'):''}</p>
-    <div class="qb-bot-row"><div class="qb-bot-opts"><small>🤖 ${T2('Leo bots','Boty Leo')}</small><div class="qb-chips">${[1,2,3].map(n=>`<button class="qb-chip ${(QB_SET.nb||2)===n?'on':''}" onclick="qbSetNb(${n})">${n}</button>`).join('')}</div>
-      <div class="qb-chips">${[['easy','Easy','Łatwe'],['normal','Normal','Średnie'],['hard','Hard','Trudne']].map(b=>`<button class="qb-chip ${(QB_SET.bot||'normal')===b[0]?'on':''}" onclick="qbSetBot('${b[0]}')">${T2(b[1],b[2])}</button>`).join('')}</div></div>
-      <button class="btn secondary" onclick="qbBotGame()">🤖 ${T2('Practise against Leo bots','Poćwicz z botami Leo')} · ${QB_MODES[QB_SET.mode][0]} ${qbLvlLabel()}</button>
-      <p class="fr-note">${T2('Bots use the game settings above.','Boty grają z ustawieniami gry powyżej.')}</p></div></div>`;}
+    <section class="qh-card qh-setup"><div class="qh-ch"><span class="qh-badge">${qbIc('flag')}</span><div><h2>${T2('Set up your own race','Ustaw własny wyścig')}</h2><p>${T2('Practise with Leo bots, or invite friends or a whole class.','Poćwicz z botami Leo albo zaproś znajomych lub całą klasę.')}</p></div></div>
+      ${qbSetupHtml()}
+      <div class="qh-foot"><p id="qhVs" class="${qbGet('vs')==='bots'?'bots':''}">${qbVsNote()}</p><button class="btn btn-gold" id="qhGo" onclick="qbGo()">${qbGoTxt()}</button></div></section>
+    <p class="qh-note">${T2('Win up to 30 coins a race, in up to 6 races a day.','Do 30 monet za wyścig, w maksymalnie 6 wyścigach dziennie.')}${test?'<br>'+T2('Test copy: open this page in two tabs to play against yourself.','Wersja testowa: otwórz tę stronę w dwóch kartach, by zagrać z samym sobą.'):''}</p></div>`;}
 function qbPlayersHtml(list){return `<div class="qb-players">${list.map(p=>`<div class="qb-pl ${p.id===QB_ID?'me':''}">${qbLeoImg(p.leo,'sm')}<b>${_qe(p.name)}</b>${p.bot?'<small>🤖</small>':''}${p.id===QB_ID?`<small>${T2('you','ty')}</small>`:''}</div>`).join('')}</div>`;}
 function qbFmtPin(p){p=String(p||'');return p.slice(0,3)+' '+p.slice(3);}
 function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=list.length;
@@ -20755,7 +20834,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
     ${qbPlayersHtml(list)}<p class="sub">${T2('The race starts in a moment…','Wyścig zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
   const s=QB.set||QB_SET;
   let h=`<div class="panel qb-lobby">${zoneTag(QB.host?T2('YOUR GAME','TWOJA GRA'):T2('WAITING ROOM','POCZEKALNIA'))}`;
-  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join a game, with this PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz do gry, z tym PIN-em:')}</p>
+  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz z PIN-em:')}</p>
     <div class="qb-bigpin" onclick="qbCopy('${QB.pin}')">${qbFmtPin(QB.pin)}</div>
     <div class="fr-btns"><button class="btn btn-gold" onclick="qbShare()">📨 ${T2('Send invite link','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="qbCopy('${QB.pin}')">📋 ${T2('Copy PIN','Kopiuj PIN')}</button></div>`;
   else h+=`<h2 class="title">${T2("You're in!","Jesteś w grze!")} 🎉</h2><p class="sub">${T2('Waiting for the host to start the game…','Czekamy, aż gospodarz zacznie grę…')}</p><div class="qb-pinsm">PIN ${qbFmtPin(QB.pin)}</div>`;
@@ -20859,7 +20938,8 @@ function qbDraw(part){
   if(QB.scr==='home'){qbKeepName();}
   const same=QB._drawn===QB.scr;QB._drawn=QB.scr;
   st.innerHTML=qbHtml();st.className='qb-stage scr-'+QB.scr+(same?' still':'');document.body.classList.toggle('qb-live',QB.scr==='play');qbFit(st);
-  if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
+  if(QB.scr==='home'){QB._typed=null;QB._pin=null;if(!same&&window.lgEnter)lgEnter(st,10,280);
+    const m=st.querySelector('.qh-msg');if(m)m.scrollIntoView({block:'nearest',behavior:'smooth'});}
   if(LANG==='pl'&&typeof applyLang==='function')applyLang(st);
   if(!live)return;}
 function qbCopy(t){const done=()=>_comboToastText(T2('📋 Copied','📋 Skopiowano'));

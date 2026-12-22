@@ -361,54 +361,80 @@ function qbBotGame(){const s=Object.assign({},QB_SET);qbReset();qbHost({quick:tr
 function qbLeoImg(k,cls){try{return frLeoImg(k,cls);}catch(e){return '<span class="fr-leo">🐒</span>';}}
 function qbLeoFull(k){try{return frLeoFull(k);}catch(e){return '';}}
 function qbLvlLabel(s){s=s||QB_SET;return (s.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli'))+' · '+s.level;}
-function qbSetupHtml(){const s=QB_SET;
-  const chip=(on,act,txt,cls)=>`<button class="qb-chip ${cls||''} ${on?'on':''}" onclick="${act}">${txt}</button>`;
-  const units=qbUnits(s.track,s.level);if(s.topic!=='all'&&!units.some(u=>u.id===s.topic))s.topic='all';
-  return `<div class="qb-set">
-    <div class="qb-set-row"><small>${T2('Game mode','Tryb gry')}</small><div class="qb-modepick">${Object.keys(QB_MODES).map(k=>{const m=QB_MODES[k];
-      return `<button class="qb-mp m-${k} ${s.mode===k?'on':''}" onclick="qbSetMode('${k}')"><span class="qb-mp-ic">${m[0]}</span><b>${T2(m[1],m[2])}</b><em>${T2(m[3],m[4])}</em></button>`;}).join('')}</div></div>
-    <div class="qb-set-row"><small>${T2('Questions from','Pytania z poziomu')}</small><div class="qb-chips">${chip(s.track==='kids',"qbSetTrack('kids')",'🧒 '+T2('Kids','Dzieci'))}${chip(s.track==='adults',"qbSetTrack('adults')",'🧑 '+T2('Teens & Adults','Młodzież i dorośli'))}</div>
-      <div class="qb-chips">${QB_LEVELS[s.track].map(l=>chip(s.level===l,`qbSetLv('${l}')`,l)).join('')}</div></div>
-    <div class="qb-set-row"><small>${T2('Topic','Temat')}</small><select class="qb-sel" onchange="qbSetTopic(this.value)"><option value="all">🌈 ${T2('All topics of','Wszystkie tematy')} ${s.level}</option>${units.map(u=>`<option value="${_qe(u.id)}" ${s.topic===u.id?'selected':''}>${_qe(u.title)}</option>`).join('')}</select></div>
-    <div class="qb-set-row"><small>${T2('Question types','Rodzaje pytań')}</small><div class="qb-chips">${QB_TYPES.map(t=>chip(s.types[t[0]]!==false,`qbToggleType('${t[0]}')`,`${t[1]} ${T2(t[2],t[3])}`,'tg')).join('')}</div></div>
-    <div class="qb-set-row two"><div><small>${T2('Questions','Pytania')}</small><div class="qb-chips">${[5,10,15,20,30].map(n=>chip(s.n===n,`qbSetN(${n})`,n)).join('')}</div></div>
-      <div><small>${T2('Seconds each','Sekund na pytanie')}${s.mode==='turbo'?' · ⚡ ÷2':''}</small><div class="qb-chips">${[10,15,20,30].map(n=>chip(s.sec===n,`qbSetSec(${n})`,n+'s')).join('')}</div></div></div>
-    <div class="qb-set-row"><small>${T2('Power-ups (one of each per game)','Bonusy (każdy raz na grę)')}</small><div class="qb-chips">${chip(s.pu!==false,'qbSetPu(true)','✨ '+T2('On','Włączone'))}${chip(s.pu===false,'qbSetPu(false)',T2('Off','Wyłączone'))}
-      <span class="qb-pu-mini">${QB_PU.map(p=>`<i title="${T2(p[3],p[4])}">${p[1]}</i>`).join('')}</span></div></div></div>`;}
-function qbSetTrack(t){QB_SET.track=t;if(!QB_LEVELS[t].includes(QB_SET.level))QB_SET.level=QB_LEVELS[t][QB_LEVELS[t].length-1];QB_SET.topic='all';qbSaveSet();qbKeepName();qbDraw();}
-function qbSetLv(l){QB_SET.level=l;QB_SET.topic='all';qbSaveSet();qbKeepName();qbDraw();}
-function qbSetN(n){QB_SET.n=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetSec(n){QB_SET.sec=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetMode(m){QB_SET.mode=m;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetTopic(t){QB_SET.topic=t;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetPu(on){QB_SET.pu=on;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetBot(b){QB_SET.bot=b;qbSaveSet();qbKeepName();qbDraw();}
-function qbSetNb(n){QB_SET.nb=n;qbSaveSet();qbKeepName();qbDraw();}
-function qbToggleType(t){const T=QB_SET.types;const on=QB_TYPES.filter(x=>T[x[0]]!==false).length;if(T[t]!==false&&on<=1)return;T[t]=T[t]===false;qbSaveSet();qbKeepName();qbDraw();}
+/* line icons for the main page (one stroke style, coloured by the text around them) */
+const QB_IC={bolt:'<path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5z"/>',pin:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01"/>',
+  flag:'<path d="M5 22V3M5 4h13l-2.5 4.5L18 13H5"/>',cup:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3.5 3.5 0 0 0 3.5 4M17 6h3a3.5 3.5 0 0 1-3.5 4"/>',
+  heart:'<path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 20.5 12 20.5z"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',tick:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+const qbIc=k=>`<svg class="qh-ic" viewBox="0 0 24 24" aria-hidden="true">${QB_IC[k]}</svg>`;
+/* one row of choices with a gold-on-navy thumb that glides to the chosen one */
+function qbSeg(key,opts,label){const i=Math.max(0,opts.findIndex(o=>String(o[0])===qbGet(key)));
+  return `<div class="qh-seg" data-k="${key}" role="group" aria-label="${_qe(label)}" style="--n:${opts.length};--i:${i}"><span class="qh-thumb"></span>${opts.map((o,j)=>
+    `<button type="button" data-v="${o[0]}" class="${i===j?'on':''}" aria-pressed="${i===j}" onclick="qbSet('${key}','${o[0]}')">${o[1]}</button>`).join('')}</div>`;}
+function qbGet(k){const s=QB_SET;return String(k==='nb'?s.nb||2:k==='bot'?s.bot||'normal':k==='pu'?(s.pu!==false?'on':'off'):k==='vs'?s.vs||'bots':s[k]);}
+const qbLevelSeg=()=>qbSeg('level',QB_LEVELS[QB_SET.track].map(l=>[l,l]),T2('Level','Poziom'));
+function qbTopicOpts(){const s=QB_SET,units=qbUnits(s.track,s.level);if(s.topic!=='all'&&!units.some(u=>u.id===s.topic))s.topic='all';
+  return `<option value="all">${T2('All topics','Wszystkie tematy')}</option>`+units.map(u=>`<option value="${_qe(u.id)}" ${s.topic===u.id?'selected':''}>${_qe(u.title)}</option>`).join('');}
+function qbSumTxt(){const s=QB_SET,u=s.topic!=='all'&&qbUnits(s.track,s.level).find(x=>x.id===s.topic);
+  return [T2(`${s.n} questions`,`${s.n} pytań`),(s.mode==='turbo'?Math.max(5,s.sec/2):s.sec)+' s',u?u.title:T2('all topics','wszystkie tematy'),s.pu!==false?T2('power-ups','bonusy'):''].filter(Boolean).join(' · ');}
+function qbGoTxt(){return qbGet('vs')==='bots'?T2('Start the race','Zacznij wyścig'):T2('Create a game','Utwórz grę');}
+function qbVsNote(){return qbGet('vs')==='bots'?T2('Starts straight away.','Zaczyna się od razu.'):T2('You get a PIN to share. Up to 40 players.','Dostaniesz PIN do wysłania. Do 40 graczy.');}
+const qbModeTxt=()=>{const m=QB_MODES[QB_SET.mode];return T2(m[3],m[4]);};
+function qbSetupHtml(){const s=QB_SET,L=(en,pl)=>`<small>${T2(en,pl)}</small>`,ic={classic:'cup',survival:'heart',turbo:'bolt'},bots=qbGet('vs')==='bots',more=!!QB_SET.more;
+  return `<div class="qh-row two"><div>${L('Who do you race?','Z kim się ścigasz?')}${qbSeg('vs',[['bots',T2('Leo bots','Boty Leo')],['friends',T2('Friends or class','Znajomi lub klasa')]],T2('Who do you race?','Z kim się ścigasz?'))}</div>
+      <div class="qh-botbox ${bots?'':'off'}" id="qhBots"><div>${L('Bots','Boty')}${qbSeg('nb',[[1,1],[2,2],[3,3]],T2('Number of bots','Liczba botów'))}</div>
+        <div>${L('How good are they?','Jak dobrze grają?')}${qbSeg('bot',[['easy',T2('Easy','Łatwe')],['normal',T2('Normal','Średnie')],['hard',T2('Hard','Trudne')]],T2('Bot strength','Siła botów'))}</div></div></div>
+    <div class="qh-row">${L('Game mode','Tryb gry')}<div class="qh-modes" data-k="mode">${Object.keys(QB_MODES).map(k=>{const m=QB_MODES[k],on=s.mode===k;
+      return `<button type="button" data-v="${k}" class="qh-mode ${on?'on':''}" aria-pressed="${on}" onclick="qbSet('mode','${k}')"><span class="qh-badge">${qbIc(ic[k])}</span><span class="qh-mt"><b>${T2(m[1],m[2])}</b><em>${T2(m[3],m[4])}</em></span></button>`;}).join('')}</div><p class="qh-md" id="qhMd">${qbModeTxt()}</p></div>
+    <div class="qh-row two"><div>${L('Course','Kurs')}${qbSeg('track',[['kids',T2('Kids','Dzieci')],['adults',T2('Teens & Adults','Młodzież i dorośli')]],T2('Course','Kurs'))}</div>
+      <div>${L('Level','Poziom')}<div id="qhLevels">${qbLevelSeg()}</div></div></div>
+    <button type="button" class="qh-more" id="qhMore" aria-expanded="${more}" aria-controls="qhFold" onclick="qbMore()"><b>${T2('More options','Więcej opcji')}</b><span id="qhSum">${_qe(qbSumTxt())}</span>${qbIc('down')}</button>
+    <div class="qh-fold ${more?'open':''}" id="qhFold"><div><div class="qh-foldin">
+      <div class="qh-row two"><div>${L('Questions','Pytania')}${qbSeg('n',[5,10,15,20,30].map(n=>[n,n]),T2('Questions','Pytania'))}</div>
+        <div>${L('Seconds for each question','Sekundy na pytanie')}${qbSeg('sec',[10,15,20,30].map(n=>[n,n]),T2('Seconds for each question','Sekundy na pytanie'))}</div></div>
+      <div class="qh-row two"><div>${L('Topic','Temat')}<div class="qh-selbox"><select class="qh-sel" id="qhTopic" aria-label="${T2('Topic','Temat')}" onchange="qbSet('topic',this.value)">${qbTopicOpts()}</select>${qbIc('down')}</div></div>
+        <div>${L('Power-ups: 50:50, Double, Shield','Bonusy: 50:50, Podwójne, Tarcza')}${qbSeg('pu',[['on',T2('On','Włączone')],['off',T2('Off','Wyłączone')]],T2('Power-ups','Bonusy'))}</div></div>
+      <div class="qh-row">${L('Question types','Rodzaje pytań')}<div class="qh-types">${QB_TYPES.map(t=>{const on=s.types[t[0]]!==false;
+        return `<button type="button" data-t="${t[0]}" class="qh-type ${on?'on':''}" aria-pressed="${on}" onclick="qbToggleType('${t[0]}')"><i>${qbIc('tick')}</i>${T2(t[2],t[3])}</button>`;}).join('')}</div></div>
+    </div></div></div>`;}
+/* a tap on an option changes only what it has to, so the thumb can glide and nothing blinks */
+function qbSet(k,v){const s=QB_SET,was=qbGet(k);if(was===String(v))return;
+  if(k==='n'||k==='sec'||k==='nb')s[k]=+v;else if(k==='pu')s.pu=v==='on';else s[k]=v;
+  if(k==='track'){if(!QB_LEVELS[v].includes(s.level))s.level=QB_LEVELS[v][QB_LEVELS[v].length-1];s.topic='all';}
+  if(k==='level')s.topic='all';
+  qbSaveSet();sfxPop();qbSyncSet(k);}
+function qbToggleType(t){const T=QB_SET.types,on=QB_TYPES.filter(x=>T[x[0]]!==false).length;if(T[t]!==false&&on<=1){_comboToastText(T2('Keep at least one question type','Zostaw co najmniej jeden rodzaj pytań'));return;}
+  T[t]=T[t]===false;qbSaveSet();sfxPop();qbSyncSet('types');}
+function qbMore(){QB_SET.more=!QB_SET.more;qbSaveSet();const f=document.getElementById('qhFold'),b=document.getElementById('qhMore');if(f)f.classList.toggle('open',QB_SET.more);if(b)b.setAttribute('aria-expanded',QB_SET.more);}
+function qbSyncSet(k){const st=document.getElementById('qbStage'),$i=id=>document.getElementById(id);if(!st||QB.scr!=='home')return;
+  if(k==='track')$i('qhLevels').innerHTML=qbLevelSeg();
+  if(k==='track'||k==='level')$i('qhTopic').innerHTML=qbTopicOpts();
+  st.querySelectorAll(`[data-k="${k}"]`).forEach(g=>{[...g.querySelectorAll('[data-v]')].forEach((b,i)=>{const on=b.dataset.v===qbGet(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on)g.style.setProperty('--i',i);});});
+  if(k==='types')st.querySelectorAll('[data-t]').forEach(b=>{const on=QB_SET.types[b.dataset.t]!==false;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(k==='vs'){$i('qhBots').classList.toggle('off',qbGet('vs')!=='bots');$i('qhGo').textContent=qbGoTxt();$i('qhVs').textContent=qbVsNote();$i('qhVs').classList.toggle('bots',qbGet('vs')==='bots');}
+  if(k==='mode')$i('qhMd').textContent=qbModeTxt();
+  $i('qhSum').textContent=qbSumTxt();$i('qhQl').textContent=qbLvlLabel();}
+function qbGo(){if(qbGet('vs')==='bots')qbBotGame();else qbHost();}
 function qbKeepName(){const i=document.getElementById('qbName');if(i)QB._typed=i.value;const p=document.getElementById('qbPin');if(p)QB._pin=p.value;}
 function qbHomeHtml(){
-  const nm=QB._typed!=null?QB._typed:qbName(),pin=QB._pin!=null?QB._pin:(QB.joinPin||'');
-  const test=!(typeof cloudOn==='function'&&cloudOn());
-  return `<div class="panel qb-hero">${zoneTag(T2('LEO RACE','WYŚCIG LEO'))}
-    <div class="qb-hero-top"><div class="qb-hero-txt"><h2 class="title">${T2('Leo Race','Wyścig Leo')} 🏁</h2>
-      <p class="sub">${T2('Play live against other learners. Same questions, same timer — the fastest right answer gets the most points!','Graj na żywo z innymi uczniami. Te same pytania, ten sam czas — najszybsza dobra odpowiedź daje najwięcej punktów!')}</p>
-      <div class="qb-feats"><span>🏆 ${T2('Classic','Klasyczny')}</span><span>❤️ ${T2('Survival','Przetrwanie')}</span><span>⚡ Turbo</span><span>🔤 ${T2('Spelling','Pisownia')}</span><span>🎧 ${T2('Listening','Słuchanie')}</span><span>✂️ 50:50</span><span>🛡️ ${T2('Shield','Tarcza')}</span></div></div>
-      <div class="qb-hero-leo">${qbLeoFull(qbMyLeo())}<span class="qb-vs">VS</span>${qbLeoFull(qbMyLeo()==='adult'?'teen':'adult')}</div></div>
-    <div class="qb-name"><label for="qbName">${T2('Your name in the game','Twoje imię w grze')}</label><input id="qbName" class="auth-in" maxlength="16" value="${_qe(nm)}" placeholder="${T2('e.g. Ola','np. Ola')}" autocomplete="off" spellcheck="false"></div>
-    ${QB.msg?`<p class="qb-msg">${_qe(QB.msg)}</p>`:''}
-    <div class="qb-modes">
-      <div class="qb-mode join"><span class="qb-mode-ic">🔢</span><b>${T2('Join a game','Dołącz do gry')}</b><p>${T2('Got a PIN from a friend or your teacher?','Masz PIN od znajomego albo nauczyciela?')}</p>
-        <div class="qb-pin-row"><input id="qbPin" class="auth-in qb-pin" inputmode="numeric" maxlength="7" placeholder="123 456" value="${_qe(pin)}" autocomplete="off" onkeydown="if(event.key==='Enter')qbJoin(this.value)"><button class="btn btn-gold" onclick="qbJoin(document.getElementById('qbPin').value)">${T2('Join','Dołącz')}</button></div></div>
-      <div class="qb-mode quick"><span class="qb-mode-ic">⚡</span><b>${T2('Quick match','Szybki mecz')}</b><p>${T2('Play one to one against a random learner. Only a fun nickname is shown.','Zagraj jeden na jeden z losowym uczniem. Widać tylko zabawny pseudonim.')}</p>
-        <button class="btn btn-gold" onclick="qbQuick()">⚡ ${T2('Find a player','Znajdź gracza')}</button></div>
-      <div class="qb-mode host"><span class="qb-mode-ic">🎮</span><b>${T2('Host a game','Zorganizuj grę')}</b><p>${T2('Get a PIN and play with friends, family or a whole class (up to 40).','Dostaniesz PIN i zagrasz ze znajomymi, rodziną albo całą klasą (do 40 osób).')}</p>
-        ${qbSetupHtml()}<button class="btn btn-gold" onclick="qbHost()">🎮 ${T2('Create a game','Utwórz grę')}</button></div>
+  const nm=QB._typed!=null?QB._typed:qbName(),pin=QB._pin!=null?QB._pin:(QB.joinPin||''),my=qbMyLeo();
+  const test=!(typeof cloudOn==='function'&&cloudOn()),pals=['kid','adult','little'].filter(k=>k!==my&&!(k==='kid'&&my==='teen')).slice(0,2);
+  return `<div class="qh">
+    <section class="qh-hero"><div class="qh-txt"><small class="qh-eye">${T2('Live quiz','Quiz na żywo')}</small><h1>${T2('Leo Race','Wyścig Leo')}</h1>
+      <p>${T2('Everyone gets the same question. The faster you answer correctly, the further your Leo runs.','Wszyscy dostają to samo pytanie. Im szybciej odpowiesz dobrze, tym dalej pobiegnie twój Leo.')}</p>
+      <label class="qh-name" for="qbName">${qbLeoImg(my,'sm')}<span><small>${T2('You race as','Ścigasz się jako')}</small><input id="qbName" maxlength="16" value="${_qe(nm)}" placeholder="${T2('Type your name','Wpisz swoje imię')}" autocomplete="off" spellcheck="false"></span>${qbIc('pen')}</label></div>
+      <div class="qh-art" aria-hidden="true"><span class="qh-l">${qbLeoFull(pals[0])}</span><span class="qh-l me">${qbLeoFull(my)}</span><span class="qh-l">${qbLeoFull(pals[1])}</span></div><i class="qh-line" aria-hidden="true"></i></section>
+    ${QB.msg?`<p class="qb-msg qh-msg" role="alert">${_qe(QB.msg)}</p>`:''}
+    <div class="qh-two">
+      <section class="qh-card"><div class="qh-ch"><span class="qh-badge">${qbIc('bolt')}</span><div><h2>${T2('Quick match','Szybki mecz')}</h2><p>${T2('One to one with another learner. They only see a nickname.','Jeden na jeden z innym uczniem. Widać tylko pseudonim.')}</p></div></div>
+        <div class="qh-act"><span class="qh-lv" id="qhQl">${qbLvlLabel()}</span><button class="btn btn-gold" onclick="qbQuick()">${T2('Find a player','Znajdź gracza')}</button></div></section>
+      <section class="qh-card"><div class="qh-ch"><span class="qh-badge">${qbIc('pin')}</span><div><h2>${T2('Join with a PIN','Dołącz z PIN-em')}</h2><p>${T2('Got a PIN from a friend or your teacher? Type it here.','Masz PIN od znajomego lub nauczyciela? Wpisz go tutaj.')}</p></div></div>
+        <div class="qh-act"><input id="qbPin" class="qh-pin" inputmode="numeric" maxlength="7" placeholder="123 456" aria-label="PIN" value="${_qe(pin)}" autocomplete="off" onkeydown="if(event.key==='Enter')qbJoin(this.value)"><button class="btn btn-gold" onclick="qbJoin(document.getElementById('qbPin').value)">${T2('Join','Dołącz')}</button></div></section>
     </div>
-    <p class="fr-note">🪙 ${T2('Every game gives coins — up to 30 for first place (6 games a day).','Każda gra daje monety — do 30 za pierwsze miejsce (6 gier dziennie).')}${test?' 🧪 '+T2('Test copy: open this page in two tabs to play against yourself.','Wersja testowa: otwórz tę stronę w dwóch kartach, by zagrać z samym sobą.'):''}</p>
-    <div class="qb-bot-row"><div class="qb-bot-opts"><small>🤖 ${T2('Leo bots','Boty Leo')}</small><div class="qb-chips">${[1,2,3].map(n=>`<button class="qb-chip ${(QB_SET.nb||2)===n?'on':''}" onclick="qbSetNb(${n})">${n}</button>`).join('')}</div>
-      <div class="qb-chips">${[['easy','Easy','Łatwe'],['normal','Normal','Średnie'],['hard','Hard','Trudne']].map(b=>`<button class="qb-chip ${(QB_SET.bot||'normal')===b[0]?'on':''}" onclick="qbSetBot('${b[0]}')">${T2(b[1],b[2])}</button>`).join('')}</div></div>
-      <button class="btn secondary" onclick="qbBotGame()">🤖 ${T2('Practise against Leo bots','Poćwicz z botami Leo')} · ${QB_MODES[QB_SET.mode][0]} ${qbLvlLabel()}</button>
-      <p class="fr-note">${T2('Bots use the game settings above.','Boty grają z ustawieniami gry powyżej.')}</p></div></div>`;}
+    <section class="qh-card qh-setup"><div class="qh-ch"><span class="qh-badge">${qbIc('flag')}</span><div><h2>${T2('Set up your own race','Ustaw własny wyścig')}</h2><p>${T2('Practise with Leo bots, or invite friends or a whole class.','Poćwicz z botami Leo albo zaproś znajomych lub całą klasę.')}</p></div></div>
+      ${qbSetupHtml()}
+      <div class="qh-foot"><p id="qhVs" class="${qbGet('vs')==='bots'?'bots':''}">${qbVsNote()}</p><button class="btn btn-gold" id="qhGo" onclick="qbGo()">${qbGoTxt()}</button></div></section>
+    <p class="qh-note">${T2('Win up to 30 coins a race, in up to 6 races a day.','Do 30 monet za wyścig, w maksymalnie 6 wyścigach dziennie.')}${test?'<br>'+T2('Test copy: open this page in two tabs to play against yourself.','Wersja testowa: otwórz tę stronę w dwóch kartach, by zagrać z samym sobą.'):''}</p></div>`;}
 function qbPlayersHtml(list){return `<div class="qb-players">${list.map(p=>`<div class="qb-pl ${p.id===QB_ID?'me':''}">${qbLeoImg(p.leo,'sm')}<b>${_qe(p.name)}</b>${p.bot?'<small>🤖</small>':''}${p.id===QB_ID?`<small>${T2('you','ty')}</small>`:''}</div>`).join('')}</div>`;}
 function qbFmtPin(p){p=String(p||'');return p.slice(0,3)+' '+p.slice(3);}
 function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=list.length;
@@ -418,7 +444,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
     ${qbPlayersHtml(list)}<p class="sub">${T2('The race starts in a moment…','Wyścig zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
   const s=QB.set||QB_SET;
   let h=`<div class="panel qb-lobby">${zoneTag(QB.host?T2('YOUR GAME','TWOJA GRA'):T2('WAITING ROOM','POCZEKALNIA'))}`;
-  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join a game, with this PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz do gry, z tym PIN-em:')}</p>
+  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz z PIN-em:')}</p>
     <div class="qb-bigpin" onclick="qbCopy('${QB.pin}')">${qbFmtPin(QB.pin)}</div>
     <div class="fr-btns"><button class="btn btn-gold" onclick="qbShare()">📨 ${T2('Send invite link','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="qbCopy('${QB.pin}')">📋 ${T2('Copy PIN','Kopiuj PIN')}</button></div>`;
   else h+=`<h2 class="title">${T2("You're in!","Jesteś w grze!")} 🎉</h2><p class="sub">${T2('Waiting for the host to start the game…','Czekamy, aż gospodarz zacznie grę…')}</p><div class="qb-pinsm">PIN ${qbFmtPin(QB.pin)}</div>`;
@@ -522,7 +548,8 @@ function qbDraw(part){
   if(QB.scr==='home'){qbKeepName();}
   const same=QB._drawn===QB.scr;QB._drawn=QB.scr;
   st.innerHTML=qbHtml();st.className='qb-stage scr-'+QB.scr+(same?' still':'');document.body.classList.toggle('qb-live',QB.scr==='play');qbFit(st);
-  if(QB.scr==='home'){QB._typed=null;QB._pin=null;}
+  if(QB.scr==='home'){QB._typed=null;QB._pin=null;if(!same&&window.lgEnter)lgEnter(st,10,280);
+    const m=st.querySelector('.qh-msg');if(m)m.scrollIntoView({block:'nearest',behavior:'smooth'});}
   if(LANG==='pl'&&typeof applyLang==='function')applyLang(st);
   if(!live)return;}
 function qbCopy(t){const done=()=>_comboToastText(T2('📋 Copied','📋 Skopiowano'));
