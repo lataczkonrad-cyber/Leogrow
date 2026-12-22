@@ -157,3 +157,10 @@
   .mh-dock.two-rows{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;}
 }
 @media (prefers-reduced-motion:reduce){.tc-ref.spin{animation:none;}}
+
+.tc-msg{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 16px;border-radius:18px;background:#fff;border:2px solid #d9d3e8;color:var(--navy);text-align:left;}
+.tc-msg.on{background:#fff7dc;border-color:var(--gold);}
+.tc-msg>span{font-size:26px;flex:none;}.tc-msg>div{flex:1;min-width:0;}
+.tc-msg b{font-size:15.5px;}.tc-msg>div>small{display:block;font-size:13px;font-weight:600;line-height:1.4;color:#4a4a63;}
+.tc-msg .btn{flex:none;}
+@media (max-width:480px){.tc-msg{flex-wrap:wrap;}.tc-msg .btn{width:100%;}}

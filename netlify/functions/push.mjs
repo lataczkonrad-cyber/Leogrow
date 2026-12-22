@@ -2,6 +2,7 @@
 //   GET                              → { key }  the public key the browser needs to subscribe
 //   POST {action:'save', sub, state, test}  → keep (or update) this device; test:true also sends a "reminders are on" message
 //   POST {action:'off', endpoint}    → forget this device
+//   POST {action:'logout', endpoint} → keep the daily reminder, but this device is nobody's account any more (no homework messages)
 // Being logged in is optional. If you are, reaching the goal on one device also stops the reminder on your others.
 import { json, userFromToken, bearer } from '../lib/leogrow.mjs';
 import { supa, vapidKeys, sendPush, localNow } from '../lib/webpush.mjs';
@@ -23,6 +24,12 @@ export default async req => {
     if (body.action === 'off') {
       if (!goodEndpoint(body.endpoint)) return json({ error: 'bad endpoint' }, 400);
       await supa('DELETE', 'push_subs?endpoint=eq.' + enc(body.endpoint), undefined, 'return=minimal');
+      return json({ ok: true });
+    }
+
+    if (body.action === 'logout') {
+      if (!goodEndpoint(body.endpoint)) return json({ error: 'bad endpoint' }, 400);
+      await supa('PATCH', 'push_subs?endpoint=eq.' + enc(body.endpoint), { user_id: null }, 'return=minimal');
       return json({ ok: true });
     }
 
@@ -51,6 +58,12 @@ export default async req => {
       updated_at: new Date().toISOString(),
     };
     if (user) row.user_id = user.id;
+    else if (body.old && goodEndpoint(body.old)) {
+      // the browser renewed this device's address on its own: it still belongs to the same learner
+      const was = (await supa('GET', `push_subs?endpoint=eq.${enc(body.old)}&select=user_id,homework`))[0];
+      if (was) { row.user_id = was.user_id; row.homework = was.homework; }
+    }
+    if (typeof st.hw === 'boolean') row.homework = st.hw;
     await supa('POST', 'push_subs?on_conflict=endpoint', row, 'resolution=merge-duplicates,return=minimal');
 
     // logged in: tell this learner's other devices too, so you aren't reminded about a goal you already reached
@@ -67,7 +80,11 @@ export default async req => {
     let test = null;
     if (body.test) {
       const pl = row.lang.startsWith('pl');
-      test = await sendPush(row, {
+      test = await sendPush(row, body.test === 'hw' ? {
+        t: pl ? '🔔 Wiadomości o pracy domowej włączone' : '🔔 Homework messages are on',
+        b: pl ? 'Przyjdą na to urządzenie, nawet gdy Leogrow jest zamknięty.' : 'They come to this device, even when Leogrow is closed.',
+        tag: 'leogrow-test', go: 'class',
+      } : {
         t: pl ? '🔔 Przypomnienia włączone' : '🔔 Reminders are on',
         b: pl ? `Leo przypomni Ci o ${row.remind_at}, jeśli cel nie będzie jeszcze zrobiony.` : `Leo will remind you at ${row.remind_at} if your goal isn't done yet.`,
         tag: 'leogrow-test',
