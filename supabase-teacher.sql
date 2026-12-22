@@ -58,12 +58,26 @@ alter table public.class_names add column if not exists log  jsonb not null defa
 alter table public.class_names add column if not exists auto boolean not null default false;
 create index if not exists class_names_class on public.class_names (class_id);
 
+-- word lists: the teacher's own words for a whole class or for one student. words = [[english, polish], ...]
+-- student = class_names.id or the account of a student in that class; null = the whole class.
+create table if not exists public.word_lists (
+  id         uuid primary key default gen_random_uuid(),
+  class_id   uuid not null references public.classes(id) on delete cascade,
+  student    uuid,
+  title      text not null check (char_length(title) between 1 and 60),
+  track      text not null default 'kids' check (track in ('kids', 'adults')),
+  words      jsonb not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists word_lists_class on public.word_lists (class_id);
+
+alter table public.word_lists     enable row level security;
 alter table public.class_names    enable row level security;
 alter table public.teachers       enable row level security;
 alter table public.classes        enable row level security;
 alter table public.class_students enable row level security;
 alter table public.homework       enable row level security;
-revoke all on public.class_names, public.teachers, public.classes, public.class_students, public.homework from anon, authenticated;
+revoke all on public.word_lists, public.class_names, public.teachers, public.classes, public.class_students, public.homework from anon, authenticated;
 
 -- ---------- small helpers (not callable from the website) ----------
 create or replace function public._cls_code() returns text
@@ -91,6 +105,15 @@ language sql stable set search_path = public as $$
     'at', floor(extract(epoch from created_at) * 1000)) order by created_at desc), '[]'::jsonb)
   from homework where class_id = p_class;
 $$;
+-- the word lists of a class; for a student (p_user) only the ones for everybody and their own
+create or replace function public._wl_json(p_class uuid, p_user uuid) returns jsonb
+language sql stable set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', w.id, 'title', w.title, 'track', w.track, 'words', w.words,
+    'student', case when p_user is null then w.student end, 'at', floor(extract(epoch from w.created_at) * 1000)) order by w.created_at desc), '[]'::jsonb)
+  from word_lists w
+  where w.class_id = p_class and (p_user is null or w.student is null or w.student = p_user
+    or exists (select 1 from class_names n where n.id = w.student and n.class_id = p_class and n.user_id = p_user));
+$$;
 
 -- ---------- for everyone who is logged in ----------
 -- my classes: the ones I teach and the ones I joined (with their homework)
@@ -102,10 +125,10 @@ begin
   return jsonb_build_object('ok', true,
     'teacher', exists (select 1 from teachers where user_id = me),
     'classes', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name, 'teacher', c.teacher_name, 'code', c.code,
-        'students', (select count(*) from class_students s where s.class_id = c.id) + (select count(*) from class_names n where n.class_id = c.id and n.user_id is null), 'homework', _hw_json(c.id)) order by c.created_at), '[]'::jsonb)
+        'students', (select count(*) from class_students s where s.class_id = c.id) + (select count(*) from class_names n where n.class_id = c.id and n.user_id is null), 'homework', _hw_json(c.id), 'lists', _wl_json(c.id, null)) order by c.created_at), '[]'::jsonb)
       from classes c join teachers t on t.user_id = c.teacher_id where c.teacher_id = me),
     'joined', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name, 'teacher', c.teacher_name, 'me', s.name,
-        'homework', _hw_json(c.id)) order by s.joined_at), '[]'::jsonb)
+        'homework', _hw_json(c.id), 'lists', _wl_json(c.id, me)) order by s.joined_at), '[]'::jsonb)
       from class_students s join classes c on c.id = s.class_id where s.user_id = me));
 end $$;
 
@@ -270,6 +293,45 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- make a word list (p_id null) or change one
+create or replace function public.word_list_save(p_id uuid, p_class uuid, p_student uuid, p_title text, p_track text, p_words jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare t text := left(btrim(coalesce(p_title, '')), 60); w jsonb; lid uuid;
+begin
+  if not _cls_mine(p_class) or (p_id is not null and not exists (select 1 from word_lists x where x.id = p_id and _cls_mine(x.class_id))) then
+    return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
+  if p_student is not null and not exists (select 1 from class_names where class_id = p_class and id = p_student)
+     and not exists (select 1 from class_students where class_id = p_class and user_id = p_student) then
+    return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
+  if t = '' then return jsonb_build_object('ok', false, 'why', 'name'); end if;
+  if jsonb_typeof(p_words) is distinct from 'array' or length(p_words::text) > 20000 then return jsonb_build_object('ok', false, 'why', 'words'); end if;
+  -- only pairs of short texts, without anything that could be read as HTML
+  select jsonb_agg(jsonb_build_array(en, pl) order by i) into w from (
+    select i, left(btrim(regexp_replace(x->>0, '[<>"`]', '', 'g')), 60) as en, left(btrim(regexp_replace(x->>1, '[<>"`]', '', 'g')), 80) as pl
+    from jsonb_array_elements(p_words) with ordinality as a(x, i) where jsonb_typeof(x) = 'array') q
+  where en <> '' and pl <> '';
+  if coalesce(jsonb_array_length(w), 0) not between 4 and 30 then return jsonb_build_object('ok', false, 'why', 'words'); end if;
+  if p_id is null then
+    if (select count(*) from word_lists where class_id = p_class) >= 100 then return jsonb_build_object('ok', false, 'why', 'full'); end if;
+    insert into word_lists (class_id, student, title, track, words) values (p_class, p_student, t, case when p_track = 'adults' then 'adults' else 'kids' end, w) returning id into lid;
+  else
+    update word_lists set class_id = p_class, student = p_student, title = t, track = case when p_track = 'adults' then 'adults' else 'kids' end, words = w where id = p_id returning id into lid;
+  end if;
+  return jsonb_build_object('ok', true, 'id', lid);
+end $$;
+-- delete a word list, also from homework (homework with nothing else in it goes too)
+create or replace function public.word_list_delete(p_id uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare k text := 'wl-' || p_id; c uuid;
+begin
+  select class_id into c from word_lists where id = p_id;
+  if c is null or not _cls_mine(c) then return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
+  delete from homework where class_id = c and lessons <@ array[k];
+  update homework set lessons = array_remove(lessons, k) where class_id = c and k = any(lessons);
+  delete from word_lists where id = p_id;
+  return jsonb_build_object('ok', true);
+end $$;
+
 -- the students of one class: the only place where a teacher reads learning data, and only the fields listed here
 create or replace function public.class_view(p_class uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
@@ -311,16 +373,16 @@ end $$;
 
 -- ---------- who may call what ----------
 grant usage on schema public to authenticated;
-revoke execute on function public._cls_code(), public._cls_mine(uuid), public._hw_json(uuid), public._obj(jsonb), public._num(text) from public, anon, authenticated;
+revoke execute on function public._cls_code(), public._cls_mine(uuid), public._hw_json(uuid), public._wl_json(uuid, uuid), public._obj(jsonb), public._num(text) from public, anon, authenticated;
 revoke execute on function public.my_school(), public.class_peek(text), public.class_join(text, text, boolean), public.class_leave(uuid),
   public.class_save(uuid, text, text), public.class_new_code(uuid), public.class_delete(uuid), public.class_remove_student(uuid, uuid),
   public.homework_add(uuid, text[], text, date), public.homework_delete(uuid), public.class_view(uuid),
   public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid),
-  public.lesson_save(uuid, uuid, text, jsonb) from public, anon;
+  public.lesson_save(uuid, uuid, text, jsonb), public.word_list_save(uuid, uuid, uuid, text, text, jsonb), public.word_list_delete(uuid) from public, anon;
 grant execute on function public.my_school(), public.class_peek(text), public.class_join(text, text, boolean), public.class_leave(uuid),
   public.class_save(uuid, text, text), public.class_new_code(uuid), public.class_delete(uuid), public.class_remove_student(uuid, uuid),
   public.homework_add(uuid, text[], text, date), public.homework_delete(uuid), public.class_view(uuid),
   public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid),
-  public.lesson_save(uuid, uuid, text, jsonb) to authenticated;
+  public.lesson_save(uuid, uuid, text, jsonb), public.word_list_save(uuid, uuid, uuid, text, text, jsonb), public.word_list_delete(uuid) to authenticated;
 notify pgrst, 'reload schema';
 select '✅ Step 1 done. Now run step 2.' as result;

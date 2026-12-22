@@ -2355,7 +2355,7 @@ COURSE.units.sort((a,b)=>LEVELS.findIndex(l=>l.id===a.level)-LEVELS.findIndex(l=
  const distract=(arr,i,key)=>{const a=arr[(i+1)%arr.length][key],b=arr[(i+3)%arr.length][key],c=arr[(i+5)%arr.length][key];return [...new Set([a,b,c])].filter(x=>x!==arr[i][key]).slice(0,2);};
  const plToEnQuiz=(words,tag,n)=>({type:"quiz",label:"Word quiz",tag,done:"Word quiz done! 🎯",qs:pick(words,n).map(w=>{const i=words.indexOf(w);return {q:`'${w.pl}' =`,opts:[w.en,...distract(words,i,'en')],correct:0};})});
  const enToPlQuiz=(words,tag,n)=>({type:"quiz",label:"What does it mean?",tag,done:"Done! 🎯",qs:pick(words,n,3).map(w=>{const i=words.indexOf(w);return {q:`${w.emoji} '${w.en}' means…`,opts:[w.pl,...distract(words,i,'pl')],correct:0};})});
- const typedWords=(words,id,n)=>({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:pick(words,n,2).map(w=>({prompt:`${w.emoji} ${w.pl}`,answers:[w.en]}))}]});
+ const typedWords=(words,id,n)=>({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:pick(words,n,2).map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
 
  COURSE.units.forEach(u=>{
   const li=LV_IDX[u.level]||0;
@@ -2488,7 +2488,7 @@ function renderZone(i){
     case "cards":   return flashcardSection(z.cards,z.title||"Words","Click the card to see the translation.");
     case "find":    return cbInit(z.cards,'FIND IT!',z.title||"Which one is it? 🔎",z.rounds||5);
     case "spell":   return usInit(z.words,'SPELL IT',"Spell the word");
-    case "memory":  return mmInit(z.pairs,'MEMORY',"Find the pairs 🧠");
+    case "memory":  {mmInit(z.pairs,'MEMORY',"Find the pairs 🧠");MM.sub=z.sub;return mmRender();}
     case "balloon": return bpInit(z.cards,z.rounds||5);
     case "whack":   return wmInit(z.qs);
     case "match":   return mgInit(z.pairs,"Match the phrase","Match the English phrase to its translation.","MATCH");
@@ -2708,12 +2708,12 @@ function missWord(w){
 })();
 function openReview(tid){
   const ws=reviewWords(tid).slice(0,12); if(!ws.length) return;
-  const singles=ws.filter(w=>!/\s/.test(w.en)&&/^[a-z]+$/i.test(w.en)).map(w=>({word:w.en,emoji:w.emoji}));
+  const singles=ws.filter(w=>!/\s/.test(w.en)&&/^[a-z]+$/i.test(w.en)).map(w=>({word:w.en,emoji:w.emoji||wlPic(w)}));
   const zs=[{type:"cards",label:"Words",title:"Your tricky words",cards:ws},
     {type:"find",label:"Find it",cards:ws,rounds:Math.max(5,ws.length),title:"Which one is it? 🔎"}];
   if(ws.length>=3) zs.push({type:"match",label:"Match",pairs:ws.slice(0,10)});
   if(singles.length>=2) zs.push({type:"spell",label:"Spell it",words:singles.slice(0,8)});
-  zs.push({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id:'rv-'+tid,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:ws.map(w=>({prompt:`${w.emoji} ${w.pl}`,answers:[w.en]}))}]});
+  zs.push({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id:'rv-'+tid,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:ws.map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
   const t=TRACKS.find(x=>x.id===tid);
   const l={id:'review-'+tid,review:true,num:'Review',title:'Tricky words',emoji:'🔁',intro:`${ws.length} words you found hard. Get them right and they leave your review list!`,bonus:ws,zones:zs,
     unit:{track:tid,level:VIEW.level||t.levels[0],lessons:[],badge:''}};
