@@ -4202,6 +4202,45 @@ body.in-exam .topbar{position:relative!important;top:0!important;}
 .ex-topic i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#e9ebf6;}
 .ex-topic.on{border-color:var(--gold);background:#fff6dc;box-shadow:0 0 0 2px var(--gold);}.ex-topic.on i{background:var(--navy);color:var(--gold);}
 @media(min-width:900px){.ex-topics{grid-template-columns:1fr 1fr;}}
+/* ---------- word lists (wordlists.js) ---------- */
+.tc-tabs.five{grid-template-columns:repeat(5,minmax(0,1fr));}
+.wl-card{margin-top:10px;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid #ece4cc;}
+.wl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.wl-top b{font-family:'Baloo 2',sans-serif;font-size:18px;line-height:1.25;color:var(--navy);overflow-wrap:anywhere;min-width:0;}
+.wl-top em{flex:none;max-width:45%;font-style:normal;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eceef8;color:var(--navy);overflow-wrap:anywhere;}
+.wl-card>small{display:block;font-size:13.5px;font-weight:600;line-height:1.4;color:#4a4a63;overflow-wrap:anywhere;}
+.wl-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.wl-res i{font-style:normal;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;background:#dff3e3;color:#1f6b33;}
+.wl-btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;}
+.wl-lk{font:inherit;font-weight:800;font-size:13.5px;min-height:42px;padding:6px 4px;border:0;background:none;color:#5a4a14;cursor:pointer;}
+.wl-lk.bad{color:#a31d3f;}
+.tc-card .tc-line .wl-go{margin:0;}
+/* editor */
+.wl-look{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;font-weight:800;font-size:13.5px;color:#4a4a63;}
+.wl-heads,.wl-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 36px;gap:6px;align-items:center;}
+.wl-heads{margin-top:12px;font-size:13.5px;color:#4a4a63;}
+.wl-row{margin-top:6px;}
+.wl-row>span{text-align:right;font-weight:800;font-size:13px;color:#5f6485;}
+.tc .wl-row .auth-in{min-width:0;padding:10px 12px;font-size:16px;font-weight:700;text-align:left;text-transform:none;letter-spacing:normal;}
+.tc .wl-row .auto{background:#fff7dc;border-color:var(--gold);}
+.tc .wl-row .bad{border-color:#c0392b;background:#fdf0f2;}
+.wl-x{height:42px;border:0;background:none;font-size:15px;font-weight:800;color:#7a6b45;cursor:pointer;}
+.wl-form textarea.auth-in{font-size:16px;}
+/* lesson */
+.wl-ask{display:inline-flex;flex-direction:column;align-items:center;gap:4px;line-height:1.15;}
+.wl-ask b{font-size:28px;font-weight:800;color:var(--navy);overflow-wrap:anywhere;}
+.balloon-target .wl-ask b{font-size:26px;}
+@media (min-width:700px){body.in-wl .gc-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin-left:auto;margin-right:auto;}body.in-wl .gc-opts .opt{width:auto;max-width:none;margin:0;}}
+body.in-wl .memory-front{font-size:14px;line-height:1.15;hyphens:auto;}
+.wl-word{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 18px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;line-height:1.2;color:var(--navy);overflow-wrap:anywhere;}
+.wl-pic{font-size:52px;line-height:1.1;}
+.wl-big{display:block;margin:10px auto;font-size:22px;padding:14px 26px;}
+.wl-heard{min-height:28px;margin:4px 0 8px;text-align:center;font-weight:800;font-size:20px;color:var(--navy);}
+.wl-miss{max-width:520px;margin:0 auto 12px;text-align:left;}
+.wl-miss>div{align-items:center;}
+.wl-spk{width:44px;height:44px;border:0;border-radius:50%;background:#eceef8;font-size:18px;cursor:pointer;}
+@media (max-width:640px){.tc-tabs.five{grid-template-columns:repeat(6,minmax(0,1fr));}.tc-tabs.five .tc-tab{grid-column:span 2;}.tc-tabs.five .tc-tab:nth-child(n+4){grid-column:span 3;}
+  .wl-heads,.wl-row{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 32px;gap:5px;}}
 /* ===== Shop 2.0: bigger shop, clearer layout (shop2.js) ===== */
 .s2-tabs{flex-wrap:nowrap;position:sticky;top:0;z-index:5;}
 .s2-tabs .rw-tab small{font-family:inherit;font-size:11px;font-weight:800;opacity:.75;background:rgba(255,255,255,.14);border-radius:999px;padding:0 6px;margin-left:2px;}
@@ -5176,7 +5215,7 @@ function mgR(i){if(MG.done.has(i)||MG.sel===null)return;if(MG.sel===i){MG.done.a
 let MM={};
 function mmInit(pairs,tag,title){MM={pairs,tag,title,cards:[],flipped:[],matched:new Set(),lock:false,miss:0};pairs.forEach((p,i)=>{MM.cards.push({id:i,d:p.emoji});MM.cards.push({id:i,d:p.word});});MM.cards=shuffle(MM.cards);return mmRender();}
 function mmRender(){const h=MM.cards.map((c,i)=>{const m=MM.matched.has(c.id),f=MM.flipped.includes(i)||m;return `<div class="memory-card ${f?'flipped':''} ${m?'matched':''}" onclick="mmFlip(${i})"><div class="memory-inner"><div class="memory-face memory-back">?</div><div class="memory-face memory-front">${c.d}</div></div></div>`;}).join('');
- return `${zoneTag(MM.tag)}<h2 class="title">${MM.title}</h2><p class="sub">Flip two cards — the picture and the word must match.</p><div class="memory-grid">${h}</div>${MM.matched.size===MM.pairs.length?'<p style="text-align:center;font-weight:800;">All pairs found! 🎉</p>':''}${navRow(true)}`;}
+ return `${zoneTag(MM.tag)}<h2 class="title">${MM.title}</h2><p class="sub">${MM.sub||'Flip two cards — the picture and the word must match.'}</p><div class="memory-grid">${h}</div>${MM.matched.size===MM.pairs.length?'<p style="text-align:center;font-weight:800;">All pairs found! 🎉</p>':''}${navRow(true)}`;}
 function mmFlip(i){if(MM.lock||MM.flipped.includes(i)||MM.matched.has(MM.cards[i].id))return;MM.flipped.push(i);setPanel(mmRender());if(MM.flipped.length===2){MM.lock=true;const[a,b]=MM.flipped;if(MM.cards[a].id===MM.cards[b].id){MM.matched.add(MM.cards[a].id);addScore(5);if(MM.matched.size===MM.pairs.length)recordZoneStars(MM.pairs.length,MM.pairs.length+Math.floor(MM.miss/2));MM.flipped=[];MM.lock=false;setTimeout(()=>setPanel(mmRender()),400);}else{MM.miss++;setTimeout(()=>{MM.flipped=[];MM.lock=false;setPanel(mmRender());},900);}}}
 
 /* unscramble */
@@ -5391,7 +5430,7 @@ function spinWheel(){
     FW.spinning=false;
     if(btn) btn.disabled=false;
     const item=FORTUNE_ITEMS[idx];if(!item||!card.isConnected)return;
-    card.innerHTML=`<div class="wheel-result-emoji">${item.emoji}</div><div class="wheel-result-prompt">Write it in English:</div><input type="text" class="gap-input" id="wheelInput" autocomplete="off" placeholder="type here..." onkeydown="if(event.key==='Enter'){wheelCheck()}"><div style="margin-top:8px;"><button class="gap-check" onclick="wheelCheck()">Check</button></div><div class="wheel-result-note" id="wheelMsg" style="display:none;"></div>`;
+    card.innerHTML=`<div class="wheel-result-emoji">${item.emoji}</div><div class="wheel-result-prompt">Write it in English:${item.ask?` <b class="tc-raw">${item.ask}</b>`:''}</div><input type="text" class="gap-input" id="wheelInput" autocomplete="off" placeholder="type here..." onkeydown="if(event.key==='Enter'){wheelCheck()}"><div style="margin-top:8px;"><button class="gap-check" onclick="wheelCheck()">Check</button></div><div class="wheel-result-note" id="wheelMsg" style="display:none;"></div>`;
     card.classList.add('show');
     const inp=$('wheelInput'); if(inp) setTimeout(()=>inp.focus(),50);
   }, 3250);
@@ -16650,7 +16689,7 @@ COURSE.units.sort((a,b)=>LEVELS.findIndex(l=>l.id===a.level)-LEVELS.findIndex(l=
  const distract=(arr,i,key)=>{const a=arr[(i+1)%arr.length][key],b=arr[(i+3)%arr.length][key],c=arr[(i+5)%arr.length][key];return [...new Set([a,b,c])].filter(x=>x!==arr[i][key]).slice(0,2);};
  const plToEnQuiz=(words,tag,n)=>({type:"quiz",label:"Word quiz",tag,done:"Word quiz done! 🎯",qs:pick(words,n).map(w=>{const i=words.indexOf(w);return {q:`'${w.pl}' =`,opts:[w.en,...distract(words,i,'en')],correct:0};})});
  const enToPlQuiz=(words,tag,n)=>({type:"quiz",label:"What does it mean?",tag,done:"Done! 🎯",qs:pick(words,n,3).map(w=>{const i=words.indexOf(w);return {q:`${w.emoji} '${w.en}' means…`,opts:[w.pl,...distract(words,i,'pl')],correct:0};})});
- const typedWords=(words,id,n)=>({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:pick(words,n,2).map(w=>({prompt:`${w.emoji} ${w.pl}`,answers:[w.en]}))}]});
+ const typedWords=(words,id,n)=>({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:pick(words,n,2).map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
 
  COURSE.units.forEach(u=>{
   const li=LV_IDX[u.level]||0;
@@ -16783,7 +16822,7 @@ function renderZone(i){
     case "cards":   return flashcardSection(z.cards,z.title||"Words","Click the card to see the translation.");
     case "find":    return cbInit(z.cards,'FIND IT!',z.title||"Which one is it? 🔎",z.rounds||5);
     case "spell":   return usInit(z.words,'SPELL IT',"Spell the word");
-    case "memory":  return mmInit(z.pairs,'MEMORY',"Find the pairs 🧠");
+    case "memory":  {mmInit(z.pairs,'MEMORY',"Find the pairs 🧠");MM.sub=z.sub;return mmRender();}
     case "balloon": return bpInit(z.cards,z.rounds||5);
     case "whack":   return wmInit(z.qs);
     case "match":   return mgInit(z.pairs,"Match the phrase","Match the English phrase to its translation.","MATCH");
@@ -17003,12 +17042,12 @@ function missWord(w){
 })();
 function openReview(tid){
   const ws=reviewWords(tid).slice(0,12); if(!ws.length) return;
-  const singles=ws.filter(w=>!/\s/.test(w.en)&&/^[a-z]+$/i.test(w.en)).map(w=>({word:w.en,emoji:w.emoji}));
+  const singles=ws.filter(w=>!/\s/.test(w.en)&&/^[a-z]+$/i.test(w.en)).map(w=>({word:w.en,emoji:w.emoji||wlPic(w)}));
   const zs=[{type:"cards",label:"Words",title:"Your tricky words",cards:ws},
     {type:"find",label:"Find it",cards:ws,rounds:Math.max(5,ws.length),title:"Which one is it? 🔎"}];
   if(ws.length>=3) zs.push({type:"match",label:"Match",pairs:ws.slice(0,10)});
   if(singles.length>=2) zs.push({type:"spell",label:"Spell it",words:singles.slice(0,8)});
-  zs.push({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id:'rv-'+tid,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:ws.map(w=>({prompt:`${w.emoji} ${w.pl}`,answers:[w.en]}))}]});
+  zs.push({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id:'rv-'+tid,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:ws.map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
   const t=TRACKS.find(x=>x.id===tid);
   const l={id:'review-'+tid,review:true,num:'Review',title:'Tricky words',emoji:'🔁',intro:`${ws.length} words you found hard. Get them right and they leave your review list!`,bonus:ws,zones:zs,
     unit:{track:tid,level:VIEW.level||t.levels[0],lessons:[],badge:''}};
@@ -19874,7 +19913,7 @@ function obHtml(){
     const n=zones.length, pct=Math.round(100*Math.max(0,current)/Math.max(1,n-1));
     const h=document.createElement('div'); h.className='trail-head';
     h.innerHTML=`<div class="th-leo">${st?`<img src="${st.rig.h}" alt="">`:''}</div>
-      <div class="th-txt"><small>${u.level?u.level+' · ':''}${l.daily?(pl?'Powtórka dnia · 5 min':'Daily review · 5 min'):l.exam?(pl?'Egzaminy':'Exam prep'):l.gram?(pl?'Gramatyka':'Grammar'):l.bonus_lesson?(pl?'Lekcja bonusowa':'Bonus lesson'):l.unit&&l.unit.extra?(pl?'Lekcja dodatkowa':'Extra lesson'):(pl?'Lekcja':'Lesson')+' '+(l.num||'')}</small><b>${l.title||''}</b>
+      <div class="th-txt"><small>${u.level&&!l.wl?u.level+' · ':''}${l.wl?(pl?'Lista słów':'Word list'):l.daily?(pl?'Powtórka dnia · 5 min':'Daily review · 5 min'):l.exam?(pl?'Egzaminy':'Exam prep'):l.gram?(pl?'Gramatyka':'Grammar'):l.bonus_lesson?(pl?'Lekcja bonusowa':'Bonus lesson'):l.unit&&l.unit.extra?(pl?'Lekcja dodatkowa':'Extra lesson'):(pl?'Lekcja':'Lesson')+' '+(l.num||'')}</small><b>${l.title||''}</b>
       <span>${pl?'Krok':'Step'} ${current+1} ${pl?'z':'of'} ${n}${stars?` · ⭐ ${stars}`:''}</span></div>
       <div class="th-bar"><i style="width:${pct}%"></i></div>`;
     t.insertBefore(h,t.firstChild);
@@ -31634,11 +31673,11 @@ const tcOn=()=>cloudOn()||tcDemo();
 /* Polish number forms: 1 uczeń, 2 uczniów… */
 function tcN(n,en1,en2,pl1,pl2,pl5){const d=n%10,h=n%100;return n+' '+(LANG==='pl'?(n===1?pl1:d>1&&d<5&&!(h>11&&h<15)?pl2:pl5):(n===1?en1:en2));}
 const tcDate=(d,o)=>{try{return new Date(typeof d==='number'?d:d+'T12:00:00').toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',o||{weekday:'short',day:'numeric',month:'short'});}catch(e){return String(d);}};
-const tcLesson=id=>ALL_LESSONS.find(l=>l.id===id&&!l.unit.extra)||bzLesson(id)||null;
+const tcLesson=id=>wlLesson(id)||ALL_LESSONS.find(l=>l.id===id&&!l.unit.extra)||bzLesson(id)||null;
 /* also grammar, extra and bonus lessons: they can't be homework, but their results are shown */
-const tcAnyLesson=id=>tcLesson(id)||(/^gr-/.test(id)&&(GC_BY[id.slice(3)]||{}).l)||EX_BY[id]||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||null;
+const tcAnyLesson=id=>tcLesson(id)||(/^gr-/.test(id)&&(GC_BY[id.slice(3)]||{}).l)||EX_BY[id]||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^wl-/.test(id)?wlGone(id):null);
 const tcTitle=l=>`${l.emoji?l.emoji+' ':''}${tcRaw(l.title)}`;
-const tcPlace=l=>l.exam?`${T2('Exam prep','Egzaminy')} · ${l.unit.level}`:l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
+const tcPlace=l=>l.wl?T2('Word list','Lista słów'):l.exam?`${T2('Exam prep','Egzaminy')} · ${l.unit.level}`:l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
 const tcCode=c=>{c=String(c||'');return c.length===6?c.slice(0,3)+'-'+c.slice(3):c;};
 const tcClean=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,12);
 const tcClass=()=>TC_ME&&(TC_ME.classes||[]).find(c=>c.id===TC.cid);
@@ -31658,6 +31697,7 @@ function tcWhy(r){const w=r&&r.why;
     w==='name'?T2('Fill in the name first.','Najpierw wpisz nazwę lub imię.'):
     w==='agree'?T2('Tick the box first.','Najpierw zaznacz zgodę.'):
     w==='lessons'?T2('Pick at least one lesson (20 at most).','Wybierz co najmniej jedną lekcję (najwyżej 20).'):
+    w==='words'?T2('Type at least 4 words with their meanings (30 at most).','Wpisz co najmniej 4 słowa ze znaczeniami (najwyżej 30).'):
     w==='login'?T2('Log in first.','Najpierw zaloguj się.'):
     w==='setup'?T2('Classes are not switched on yet.','Klasy nie są jeszcze włączone.'):
     w==='net'?T2('That didn\'t work. Check your internet and try again.','Nie udało się. Sprawdź internet i spróbuj ponownie.'):
@@ -31722,7 +31762,7 @@ const tcMeWho=()=>({log:histList(),done:Object.fromEntries(Object.keys(C.lessons
 function tcMyOpen(){if(!TC_ME)return [];const me=tcMeWho(),out=[];
   (TC_ME.joined||[]).forEach(c=>tcFresh(c.homework).forEach(h=>{const s=tcHwState(me,h);if(s.of&&!s.all)out.push({c,h,s});}));
   return out.sort((a,b)=>(a.h.due||'9')<(b.h.due||'9')?-1:1);}
-function hwOpen(id){return !!(TC_ME&&(TC_ME.joined||[]).some(c=>tcFresh(c.homework).some(h=>h.lessons.includes(id))));}
+function hwOpen(id){return wlMine(id)||!!(TC_ME&&(TC_ME.joined||[]).some(c=>tcFresh(c.homework).some(h=>h.lessons.includes(id))));}
 const tcScore=r=>r.hand?'':r.p!=null?r.p+'%':'⭐'.repeat(r.s||1);
 function tcDue(h){if(!h.due)return T2('no deadline','bez terminu');const t=localDay();
   return h.due===t?T2('for today','na dziś'):h.due===_dayShift(t,1)?T2('for tomorrow','na jutro'):h.due<t?T2('was due ','termin minął: ')+tcDate(h.due):T2('for ','na ')+tcDate(h.due);}
@@ -31741,8 +31781,8 @@ function tcDo(id){const l=tcLesson(id);if(!l)return;
     const r=_sc.apply(this,arguments);
     if(mine){C.profile=R.profile;C.placed=R.placed;saveProgress();VIEW={track:'class',level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();window.scrollTo({top:0});}
     return r;};
-  const strip=()=>{const l=activeLesson;if(!l||!hwOpen(l.id))return '';const left=tcMyOpen().reduce((a,x)=>a+x.s.of-x.s.n,0);
-    return `<div class="tc-fin"><span>📌</span><div><b>${T2('Homework done!','Praca domowa zrobiona!')}</b><small>${left?T2(`Your teacher can see your result. Still to do: ${left}`,`Nauczyciel widzi Twój wynik. Zostało do zrobienia: ${left}`):T2('Your teacher can see your result. Nothing left to do 🎉','Nauczyciel widzi Twój wynik. Wszystko zrobione 🎉')}</small></div></div>`;};
+  const strip=()=>{const l=activeLesson;if(!l||!hwOpen(l.id)||TL.stu)return '';const left=tcMyOpen().reduce((a,x)=>a+x.s.of-x.s.n,0);
+    return `<div class="tc-fin"><span>📌</span><div><b>${l.wl?T2('Word list done!','Lista słów zrobiona!'):T2('Homework done!','Praca domowa zrobiona!')}</b><small>${left?T2(`Your teacher can see your result. Still to do: ${left}`,`Nauczyciel widzi Twój wynik. Zostało do zrobienia: ${left}`):T2('Your teacher can see your result. Nothing left to do 🎉','Nauczyciel widzi Twój wynik. Wszystko zrobione 🎉')}</small></div></div>`;};
   const _fin=rLessonFinish;rLessonFinish=function(){const h=_fin.apply(this,arguments);return h.replace('<div class="nav-row" style="justify-content:center',()=>strip()+'<div class="nav-row" style="justify-content:center');};
   const _bf=bzFinish;bzFinish=function(){const h=_bf.apply(this,arguments);return h.replace('<div class="bzx-nav">',()=>strip()+'<div class="bzx-nav">');};
 })();
@@ -31894,7 +31934,7 @@ const tcUnits=()=>TC.hw.track==='business'?BZ_UNITS.filter(u=>u.level===TC.hw.le
 function tcPick(id){const s=TC.hw.sel,i=s.indexOf(id);if(i>=0)s.splice(i,1);else if(s.length>=20){_comboToastText(tcWhy({why:'lessons'}));return;}else s.push(id);
   document.querySelectorAll(`.tc-pick[data-l="${id}"]`).forEach(b=>{b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);});
   const x=$('tcSel');if(x)x.innerHTML=tcSelHtml();}
-function tcSelHtml(){const s=TC.hw.sel;return s.length?`<b>${T2('Chosen','Wybrane')} (${s.length})</b>`+s.map(id=>{const l=tcLesson(id);return `<button class="tc-chip" onclick="tcPick('${id}')" title="${T2('Remove','Usuń')}">${l.unit.level} ${tcTitle(l)} ✕</button>`;}).join(''):`<span>${T2('Tap the lessons below to choose them.','Dotknij lekcji poniżej, aby je wybrać.')}</span>`;}
+function tcSelHtml(){const s=TC.hw.sel;return s.length?`<b>${T2('Chosen','Wybrane')} (${s.length})</b>`+s.map(id=>{const l=tcLesson(id);return `<button class="tc-chip" onclick="tcPick('${id}')" title="${T2('Remove','Usuń')}">${l.wl?'':l.unit.level+' '}${tcTitle(l)} ✕</button>`;}).join(''):`<span>${T2('Tap the lessons below to choose them.','Dotknij lekcji poniżej, aby je wybrać.')}</span>`;}
 async function tcHwSend(b){const h=TC.hw;h.note=$('tcNote').value;h.due=$('tcDue').value;if(!h.sel.length){_comboToastText(tcWhy({why:'lessons'}));return;}
   b.disabled=true;const r=await tcAct('homework_add',{p_class:TC.cid,p_lessons:h.sel,p_note:h.note,p_due:h.due||null},T2('📌 Homework set','📌 Praca domowa zadana'));b.disabled=false;
   if(r){TC.hw=null;TC.form=null;await tcLoad(true);renderCourse();window.scrollTo({top:0,behavior:'smooth'});}}
@@ -31969,7 +32009,7 @@ function tcStudentHtml(){
     h+=tcHero(T2('MY CLASS','MOJA KLASA'),tcRaw(c.name)+' 🎓',T2('Teacher: ','Nauczyciel: ')+tcRaw(c.teacher),
       `<h3 class="tc-h">📌 ${T2('Homework','Praca domowa')}</h3>${open.length?open.map(o=>tcMyHw(o.x,o.s)).join(''):`<p class="tc-none">🎉 ${T2('No homework to do right now.','Teraz nie ma nic do zrobienia.')}</p>`}
       ${done.length?`<details class="tc-more"><summary>${T2('Done','Zrobione')} (${done.length})</summary>${done.map(o=>tcMyHw(o.x,o.s)).join('')}</details>`:''}
-      <details class="tc-more"><summary>🔒 ${T2('What my teacher can see','Co widzi mój nauczyciel')}</summary>${tcSees()}<button class="btn secondary tc-small" onclick="tcLeave('${c.id}')">${T2('Leave this class','Opuść klasę')}</button></details>`);});
+      ${wlMyHtml(c,me)}<details class="tc-more"><summary>🔒 ${T2('What my teacher can see','Co widzi mój nauczyciel')}</summary>${tcSees()}<button class="btn secondary tc-small" onclick="tcLeave('${c.id}')">${T2('Leave this class','Opuść klasę')}</button></details>`);});
   if(J.length)h+=tcMsgBox();
   h+=`<div class="panel tc-card">${zoneTag(T2('JOIN A CLASS','DOŁĄCZ DO KLASY'))}<h3 class="tc-h">${J.length?T2('Got a code for another class?','Masz kod do innej klasy?'):T2('Got a code from your teacher?','Masz kod od nauczyciela?')}</h3>
     <div class="fr-add-row"><input id="tcCode" class="auth-in" maxlength="9" placeholder="ABC-234" value="${_te(TC.code)}" aria-label="${T2('Class code','Kod klasy')}" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')tcPeek(this.value)"><button class="btn btn-gold" onclick="tcPeek($('tcCode').value)">${T2('Next','Dalej')}</button></div>${TC.msg?`<p class="fr-msg">${_te(TC.msg)}</p>`:''}</div>`;
@@ -31998,10 +32038,11 @@ function tcClassHtml(c){
   if(TC.tab==='invite')body=tcInviteHtml(c);
   else if(!st)body=tcEmpty(v.err?_te(v.err):'⏳ '+T2('Loading your students…','Wczytuję uczniów…'),v.err?`<button class="btn btn-gold" onclick="tcLoadClass('${c.id}',true)">${T2('Try again','Spróbuj ponownie')}</button>`:'');
   else if(TC.tab==='homework')body=TC.form==='hw'&&TC.hw?tcHwForm():tcHwList(c,st);
+  else if(TC.tab==='lists')body=wlTabHtml(c,st);
   else if(TC.tab==='words')body=tcWordsHtml(st.filter(s=>!s.noacc||s.log.length));
   else body=tcAddHtml()+(st.length?tcStudentList(c,st):`<p class="tc-none">${T2('No students yet. Type a name above, or send an invite if the student will use the app.','Nie ma jeszcze uczniów. Wpisz imię powyżej albo wyślij zaproszenie, jeśli uczeń będzie korzystać z aplikacji.')}</p><button class="btn secondary tc-small" onclick="TC.tab='invite';renderCourse()">📨 ${T2('Invite students','Zaproś uczniów')}</button>`);
   return tcBack(T2('All classes','Wszystkie klasy'),"tcGo(null)")+`<div class="panel tc-hero tc-cls">${zoneTag(T2('CLASS','KLASA'))}<div class="tc-title"><h2 class="title">${tcRaw(c.name)}</h2><button class="tc-ref" aria-label="${T2('Refresh','Odśwież')}" title="${T2('Refresh','Odśwież')}" onclick="tcLoad(true);tcLoadClass('${c.id}',true);this.classList.add('spin')">↻</button></div>
-    <div class="tc-tabs" role="tablist">${tab('students','🧑‍🎓',T2('Students','Uczniowie'))}${tab('homework','📌',T2('Homework','Prace domowe'))}${tab('words','🔁',T2('Weak words','Trudne słowa'))}${tab('invite','📨',T2('Invite','Zaproś'))}</div>${body}</div>`;}
+    <div class="tc-tabs ${c.lists?'five':''}" role="tablist">${tab('students','🧑‍🎓',T2('Students','Uczniowie'))}${tab('homework','📌',T2('Homework','Prace domowe'))}${c.lists?tab('lists','🔤',T2('Word lists','Listy słów')):''}${tab('words','🔁',T2('Weak words','Trudne słowa'))}${tab('invite','📨',T2('Invite','Zaproś'))}</div>${body}</div>`;}
 const tcAddHtml=()=>`<div class="tc-add"><label for="tcNew">${T2('Add a student by name','Dodaj ucznia po imieniu')}</label><div class="fr-add-row"><input id="tcNew" class="auth-in" maxlength="600" placeholder="${T2('e.g. Ola, Janek','np. Ola, Janek')}" autocomplete="off" onkeydown="if(event.key==='Enter')tcAddNames()"><button class="btn btn-gold" id="tcNewBtn" onclick="tcAddNames()">＋ ${T2('Add','Dodaj')}</button></div>
   <small>${T2('No account needed. A first name or nickname is enough. Use commas to add several.','Konto nie jest potrzebne. Wystarczy imię lub pseudonim. Kilka osób oddziel przecinkami.')}</small></div>`;
 function tcNameRow(c,s){const h=tcHwCount(s,c);return `<button class="tc-stu byname" onclick="tcGo('${c.id}','students','${s.id}')"><span class="tc-who"><b>${tcRaw(s.name)}</b><small>${T2('no account yet','jeszcze bez konta')}</small></span>
@@ -32028,7 +32069,7 @@ function tcHwForm(){const h=TC.hw,opt=(v,l,c)=>`<option value="${v}" ${v===c?'se
    <div class="tc-sel" id="tcSel" aria-live="polite">${tcSelHtml()}</div>
    <div class="tc-two"><div><label for="tcTr">${T2('Course','Kurs')}</label><select id="tcTr" class="auth-in" onchange="tcHwSet('track',this.value)">${TRACKS.map(t=>opt(t.id,t.id==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli'),h.track)).join('')}${opt('business','Business',h.track)}</select></div>
     <div><label for="tcLv">${T2('Level','Poziom')}</label><select id="tcLv" class="auth-in" onchange="tcHwSet('level',this.value)">${tcLevels(h.track).map(l=>opt(l,l,h.level)).join('')}</select></div></div>
-   <div class="tc-units">${tcUnits().map((u,i)=>`<details ${i===0||u.lessons.some(l=>h.sel.includes(l.id))?'open':''}><summary>${tcRaw(u.title)}</summary><div>${u.lessons.map(l=>`<button class="tc-pick ${h.sel.includes(l.id)?'on':''}" data-l="${l.id}" aria-pressed="${h.sel.includes(l.id)}" onclick="tcPick('${l.id}')"><span>${tcTitle(l)}</span><small>~${l.biz?bzMinutes(l):zoneMinutes(l)} min</small></button>`).join('')}</div></details>`).join('')}</div>
+   <div class="tc-units">${wlHwPick()}${tcUnits().map((u,i)=>`<details ${i===0||u.lessons.some(l=>h.sel.includes(l.id))?'open':''}><summary>${tcRaw(u.title)}</summary><div>${u.lessons.map(l=>`<button class="tc-pick ${h.sel.includes(l.id)?'on':''}" data-l="${l.id}" aria-pressed="${h.sel.includes(l.id)}" onclick="tcPick('${l.id}')"><span>${tcTitle(l)}</span><small>~${l.biz?bzMinutes(l):zoneMinutes(l)} min</small></button>`).join('')}</div></details>`).join('')}</div>
    <div class="tc-two"><div><label for="tcDue">${T2('Do it by','Termin')}</label><input id="tcDue" type="date" class="auth-in" min="${localDay()}" value="${_te(h.due||'')}" onchange="TC.hw.due=this.value"></div>
     <div><label for="tcNote">${T2('Message to students (optional)','Wiadomość dla uczniów (opcjonalnie)')}</label><input id="tcNote" class="auth-in" maxlength="300" value="${_te(h.note)}" oninput="TC.hw.note=this.value"></div></div>
    <div class="fr-btns"><button class="btn btn-gold" onclick="tcHwSend(this)">${T2('Set the homework','Zadaj pracę domową')}</button><button class="btn secondary" onclick="TC.form=null;TC.hw=null;renderCourse()">${T2('Cancel','Anuluj')}</button></div>
@@ -32054,8 +32095,8 @@ function tcStudentPage(c,s){
     <div class="tc-tiles">${tcTile(x.min+' min',T2('last 7 days','ostatnie 7 dni'))}${tcTile(x.wk,T2('lessons in 7 days','lekcje w 7 dni'))}${tcTile(x.avg==null?'–':x.avg+'%',T2('average of last 10','średnia z 10 lekcji'))}${tcTile(x.total,T2('lessons in total','lekcje łącznie'))}</div>
     <h3 class="tc-h">${T2('Minutes a day, last 14 days','Minuty dziennie, ostatnie 14 dni')}</h3><div class="tc-bars" role="img" aria-label="${ds.map((d,i)=>tcDate(d)+': '+mins[i]+' min').join(', ')}">${ds.map((d,i)=>`<div title="${tcDate(d)}: ${mins[i]} min"><em>${mins[i]||''}</em><i style="height:${Math.round(mins[i]/mx*64)}px"></i><small>${tcDate(d,{day:'numeric'})}</small></div>`).join('')}</div></div>
    <div class="tc-cols"><div class="panel tc-card">${zoneTag(T2('HOMEWORK','PRACE DOMOWE'))}${hs.length?hs.map(o=>`<div class="tc-line"><span><b>${o.x.ls.slice(0,2).map(id=>tcTitle(tcLesson(id))).join(', ')}${o.x.of>2?` +${o.x.of-2}`:''}</b><small>${tcDue(o.h)}</small></span><em class="${o.x.all?o.x.late?'late':'ok':o.x.over?'bad':''}">${o.x.all?'✓ '+(o.x.late?T2('late','po terminie'):T2('done','zrobione')):o.x.over?'✗ '+o.x.n+'/'+o.x.of:o.x.n+'/'+o.x.of}</em></div>${!o.x.all||(s.noacc&&s.nm.marks[o.h.id])?tcHwDo(s,o):''}`).join(''):`<p class="tc-none">${T2('Nothing set in the last 60 days.','Nic nie zadano w ostatnich 60 dniach.')}</p>`}<button class="btn secondary tc-small" onclick="tcHwNew('${s.id}')">＋ ${T2('Homework for the class','Zadaj całej klasie')}</button></div>
-   <div class="panel tc-card">${zoneTag(T2('LATEST LESSONS','OSTATNIE LEKCJE'))}${log.length?log.map(e=>{const l=tcAnyLesson(e.l);return `<div class="tc-line"><span><b>${tcTitle(l)}</b><small>${tcDate(e.d)} · ${tcPlace(l)}${e.m>=60?' · '+Math.round(e.m/60)+' min':''}${e.tg?' · '+T2('with you','z Tobą'):''}</small></span><em class="${e.p!=null&&e.p<60?'late':''}">${tcScore(e)}</em></div>`;}).join(''):`<p class="tc-none">${T2('No finished lessons yet. Lessons done before this update show only in the total.','Nie ma jeszcze ukończonych lekcji. Lekcje sprzed tej aktualizacji widać tylko w sumie.')}</p>`}</div>
-   <div class="panel tc-card">${zoneTag(T2('WEAK WORDS','TRUDNE SŁOWA'))}${ws.length?tcWordList(ws)+tcCopyBtn(ws):`<p class="tc-none">${T2('No weak words right now.','Teraz nie ma trudnych słów.')}</p>`}</div>
+   ${wlStudentCard(c,s)}<div class="panel tc-card">${zoneTag(T2('LATEST LESSONS','OSTATNIE LEKCJE'))}${log.length?log.map(e=>{const l=tcAnyLesson(e.l);return `<div class="tc-line"><span><b>${tcTitle(l)}</b><small>${tcDate(e.d)} · ${tcPlace(l)}${e.m>=60?' · '+Math.round(e.m/60)+' min':''}${e.tg?' · '+T2('with you','z Tobą'):''}</small></span><em class="${e.p!=null&&e.p<60?'late':''}">${tcScore(e)}</em></div>`;}).join(''):`<p class="tc-none">${T2('No finished lessons yet. Lessons done before this update show only in the total.','Nie ma jeszcze ukończonych lekcji. Lekcje sprzed tej aktualizacji widać tylko w sumie.')}</p>`}</div>
+   <div class="panel tc-card">${zoneTag(T2('WEAK WORDS','TRUDNE SŁOWA'))}${ws.length?tcWordList(ws)+`<div class="tc-do">${tcCopyBtn(ws)}${c.lists&&ws.length>=WL_MIN?`<button class="btn secondary tc-small" onclick="wlNew('${s.id}',TC_COPY)">🔤 ${T2('Make a word list','Zrób listę słów')}</button>`:''}</div>`:`<p class="tc-none">${T2('No weak words right now.','Teraz nie ma trudnych słów.')}</p>`}</div>
    ${s.noacc?'':`<div class="panel tc-card">${zoneTag(T2('ANSWERS TO PRACTISE','ODPOWIEDZI DO POĆWICZENIA'))}${s.fix.length?s.fix.slice(0,10).map(q=>`<div class="tc-fix"><span>${tcRaw(q.q)}</span><b>✓ ${tcRaw(q.a)}</b></div>`).join(''):`<p class="tc-none">${T2('No wrong grammar answers saved.','Nie ma zapisanych błędów gramatycznych.')}</p>`}</div>`}${s.nm?tcNoteCard(s,s.noacc):''}${s.noacc?tcConnectCard(s):''}</div>
    <div class="tc-foot dark"><button onclick="${s.noacc?`tcDelName('${s.nm.id}')`:`tcKick('${s.id}')`}">${T2('Remove from this class','Usuń z tej klasy')}</button></div>`;}
 
@@ -32099,7 +32140,7 @@ function tcDemoData(){if(TC_D)return TC_D;
       fix:[{y:'q',q:'She ___ to school every day.',o:['go','goes'],c:1},{y:'fix',s:'He have a dog.',ok:'has'}].slice(0,i%3)};
     mins.forEach((m,k)=>{if(m)s.days[day(k+quiet)]=m*60;});scores.forEach((p,k)=>{const l=A[k],d=quiet+k;s.done[l.id]=2;s.log.push({l:l.id,k:'L',d:day(d),t:now-d*864e5-36e5,s:p>85?3:p>60?2:1,p,m:420,w:[]});});return s;};
   const me=[stu(0,'Zosia','A1',[12,0,15,9,0,20,11,6,0,14],[92,88,75],0),stu(1,'Janek','A1',[8,5,0,0,10],[64,71],1),stu(2,'Maja','A1',[18,22,0,16,12,9,0,0,15],[97,90,95,83],0),stu(3,'Olek','A1',[6],[52],9)];
-  return TC_D={teacher:true,joined:[],classes:[{id:'demo',name:T2('Tuesday group','Grupa wtorkowa'),teacher:'Anna',code:'ABC234',st:me,names:[{id:'d1',name:'Kuba',note:T2('Likes football. Practise he/she + s.','Lubi piłkę nożną. Ćwiczyć he/she + s.'),marks:{h0:1},code:'DEMOKUBA'}],homework:[{id:'h1',lessons:[A[0].id,A[1].id],note:T2('Say the new words out loud, please.','Proszę, powtarzaj nowe słowa na głos.'),due:day(-3),at:now-6*864e5},{id:'h0',lessons:[A[2].id],note:'',due:day(1),at:now-12*864e5}]}]};}
+  return TC_D={teacher:true,joined:[],classes:[{id:'demo',name:T2('Tuesday group','Grupa wtorkowa'),teacher:'Anna',code:'ABC234',st:me,lists:[{id:'demo1',title:T2('At the airport','Na lotnisku'),track:'kids',student:null,at:now,words:[['airport','lotnisko'],['plane','samolot'],['passport','paszport'],['ticket','bilet'],['suitcase','walizka'],['gate','bramka'],['seat','miejsce'],['pilot','pilot'],['to fly','latać'],['to wait','czekać'],['late','spóźniony'],['boarding pass','karta pokładowa']]}],names:[{id:'d1',name:'Kuba',note:T2('Likes football. Practise he/she + s.','Lubi piłkę nożną. Ćwiczyć he/she + s.'),marks:{h0:1},code:'DEMOKUBA'}],homework:[{id:'h1',lessons:[A[0].id,A[1].id],note:T2('Say the new words out loud, please.','Proszę, powtarzaj nowe słowa na głos.'),due:day(-3),at:now-6*864e5},{id:'h0',lessons:[A[2].id],note:'',due:day(1),at:now-12*864e5}]}]};}
 async function tcDemoCall(fn,a){const D=tcDemoData(),c=D.classes.find(x=>x.id===a.p_class);
   if(fn==='my_school')return JSON.parse(JSON.stringify({ok:true,teacher:true,joined:D.joined,classes:D.classes.map(x=>Object.assign({},x,{students:x.st.length+(x.names||[]).filter(n=>!n.user).length,st:undefined,names:undefined}))}));
   if(fn==='class_view')return {ok:true,students:c?c.st:[],names:c?JSON.parse(JSON.stringify(c.names||[])):[]};
@@ -32110,15 +32151,18 @@ async function tcDemoCall(fn,a){const D=tcDemoData(),c=D.classes.find(x=>x.id===
   if(/^name_/.test(fn)){const k=D.classes.find(x=>(x.names||[]).some(n=>n.id===a.p_id)),n=k&&k.names.find(n=>n.id===a.p_id);if(!n)return {ok:false};
     if(fn==='name_delete')k.names=k.names.filter(x=>x!==n);else if(fn==='name_mark'){if(a.p_done)n.marks[a.p_homework]=1;else delete n.marks[a.p_homework];}
     else{if(!a.p_name)return {ok:false,why:'name'};n.name=a.p_name;n.note=a.p_note;}return {ok:true};}
-  if(fn==='class_save'){if(c){c.name=a.p_name;c.teacher=a.p_teacher;return {ok:true,id:c.id};}const id='demo'+D.classes.length;D.classes.push({id,name:a.p_name,teacher:a.p_teacher,code:'XYZ'+(234+D.classes.length),st:[],homework:[]});return {ok:true,id};}
+  if(fn==='class_save'){if(c){c.name=a.p_name;c.teacher=a.p_teacher;return {ok:true,id:c.id};}const id='demo'+D.classes.length;D.classes.push({id,name:a.p_name,teacher:a.p_teacher,code:'XYZ'+(234+D.classes.length),st:[],lists:[],homework:[]});return {ok:true,id};}
   if(fn==='class_new_code'){c.code='NEW'+(200+Math.floor(Math.random()*700));return {ok:true};}
   if(fn==='class_delete'){D.classes=D.classes.filter(x=>x!==c);return {ok:true};}
   if(fn==='class_remove_student'){c.st=c.st.filter(s=>s.id!==a.p_student);return {ok:true};}
   if(fn==='homework_add'){c.homework.unshift({id:'h'+Date.now(),lessons:a.p_lessons.slice(),note:a.p_note,due:a.p_due,at:Date.now()});const j=D.joined.find(x=>x.id===c.id);if(j)j.homework=c.homework;return {ok:true};}
+  if(fn==='word_list_save'){D.classes.forEach(x=>{if(a.p_id)x.lists=(x.lists||[]).map(l=>l.id===a.p_id?Object.assign(l,{title:a.p_title,track:a.p_track,student:a.p_student,words:a.p_words}):l);});
+    if(!a.p_id)(c.lists=c.lists||[]).unshift({id:'demo'+Date.now()+(c.lists.length||''),title:a.p_title,track:a.p_track,student:a.p_student,words:a.p_words,at:Date.now()});return {ok:true};}
+  if(fn==='word_list_delete'){D.classes.forEach(x=>{x.lists=(x.lists||[]).filter(l=>l.id!==a.p_id);x.homework=x.homework.map(h=>Object.assign(h,{lessons:h.lessons.filter(i=>i!=='wl-'+a.p_id)})).filter(h=>h.lessons.length);});return {ok:true};}
   if(fn==='homework_delete'){D.classes.forEach(x=>{const i=x.homework.findIndex(h=>h.id===a.p_homework);if(i>=0)x.homework.splice(i,1);});return {ok:true};}
   const k=D.classes.find(x=>x.code===tcClean(a.p_code));
   if(fn==='class_peek')return k?{ok:true,name:k.name,teacher:k.teacher,already:D.joined.some(j=>j.id===k.id)}:{ok:false,why:'nocode'};
-  if(fn==='class_join'){D.joined.push({id:k.id,name:k.name,teacher:k.teacher,me:a.p_name,homework:k.homework});return {ok:true,name:k.name};}
+  if(fn==='class_join'){D.joined.push({id:k.id,name:k.name,teacher:k.teacher,me:a.p_name,homework:k.homework,lists:(k.lists||[]).filter(l=>!l.student)});return {ok:true,name:k.name};}
   if(fn==='class_leave'){D.joined=D.joined.filter(j=>j.id!==a.p_class);return {ok:true};}
   return {ok:false,why:'net'};}
 
@@ -34291,6 +34335,241 @@ function exHomeLink(){if(!gcAdult()||VIEW.track)return;const d=document.querySel
   d.style.setProperty('--n',d.children.length);d.classList.toggle('gc-two',d.children.length>6);}
 
 /* =====================================================================
+   Word lists: the teacher types 10–20 words, Leogrow turns them into games and a quiz.
+   A list belongs to a class and is for everybody in it or for one student (table word_lists,
+   functions word_list_save / word_list_delete; the lists arrive with my_school()).
+   Lesson id: 'wl-<list id>'. It behaves like any other lesson, so homework, "Lesson for…" and the
+   learning log need nothing extra. The steps depend only on the list (a half-done lesson can go on
+   where it stopped); the order of the questions is new every time.
+   Words come from people, so they are cleaned (wlClean) before they get near the page.
+   ===================================================================== */
+const WL_MIN=4, WL_MAX=30;
+const wlClean=(s,n)=>String(s==null?'':s).replace(/[<>"`]/g,'').replace(/&(?=[#\w]+;)/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const wlTok=s=>String(s).toLowerCase().split(/\s*[,;\/]\s*/).filter(Boolean);          // "duży, wielki" = two meanings
+const wlBare=s=>String(s).toLowerCase().replace(/^(to|an?|the) (?=\S)/,'');
+const wlFirst=s=>String(s).split(/\s*\/\s*/)[0].replace(/\s*\([^)]*\)\s*/g,' ').trim()||String(s);   // "autumn / fall" is read and spelled as "autumn"
+const wlSame=(a,b)=>{const x=wlTok(a);return wlTok(b).some(t=>x.includes(t));};
+const wlPic=w=>`<span class="wl-ask">${w.pic?`<span>${w.pic}</span>`:''}<b class="tc-raw">${w.pl}</b></span>`;
+
+/* ---------- the app's own vocabulary: fills in meanings, pictures and similar wrong answers ---------- */
+let WL_DICT=null;
+function wlDict(){if(WL_DICT)return WL_DICT;const en={},pl={},all={kids:[],adults:[]},seen={kids:new Set(),adults:new Set()};
+  ALL_LESSONS.forEach(l=>(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).forEach(w=>{
+    if(!w||!w.en||!w.pl||/[<>…]|\.\.\./.test(w.en+w.pl))return;const k=wlBare(w.en),t=l.unit.track;
+    if(!en[k])en[k]=w;wlTok(w.pl).forEach(p=>{if(!pl[p])pl[p]=w;});
+    if(all[t]&&!seen[t].has(k)){seen[t].add(k);all[t].push(w);}}));
+  return WL_DICT={en,pl,all};}
+const wlKnown=(txt,k)=>{const d=wlDict(),t=wlClean(txt,80).toLowerCase();return !t?null:k?d.pl[t]||null:d.en[wlBare(t)]||null;};
+
+/* ---------- lists → lessons ---------- */
+let WL_C={},WL_AT=null;
+function wlAll(){const o=[];if(TC_ME){(TC_ME.classes||[]).forEach(c=>(c.lists||[]).forEach(x=>o.push([x,c,false])));(TC_ME.joined||[]).forEach(c=>(c.lists||[]).forEach(x=>o.push([x,c,true])));}return o;}
+/* new lists came in: forget old lessons and teach the app's review these words too */
+function wlSync(){if(WL_AT===TC_ME)return;WL_AT=TC_ME;const old=WL_C;WL_C={};
+  wlAll().forEach(([x])=>{const id='wl-'+String(x.id).replace(/[^\w-]/g,''),key=JSON.stringify([x.title,x.track,x.words]);
+    const l=WL_C[id]=old[id]&&old[id].wl.key===key?old[id]:wlBuild(id,x,key);
+    l.wl.words.forEach(w=>{const k=w.en.toLowerCase();if(!WORD_IDX.en[k])WORD_IDX.en[k]={en:w.en,pl:w.pl,emoji:w.pic};});});}
+function wlLesson(id){if(!/^wl-/.test(String(id)))return null;wlSync();return WL_C[id]||null;}
+const wlMine=id=>/^wl-/.test(String(id))&&wlAll().some(([x,,j])=>j&&'wl-'+x.id===id);              // given to me by my teacher
+const wlGone=id=>({id,wl:{},title:T2('Word list (deleted)','Lista słów (usunięta)'),emoji:'🔤',zones:[],unit:{level:'',track:'kids'}});
+function wlBuild(id,x,key){
+  const ws=[],have=new Set();
+  (Array.isArray(x.words)?x.words:[]).filter(Array.isArray).forEach(p=>{const en=wlClean(p[0],60),pl=wlClean(p[1],80),k=en.toLowerCase();if(!en||!pl||have.has(k))return;have.add(k);
+    const d=wlDict().en[wlBare(en)];ws.push({en,pl,say:wlFirst(en),pic:d&&d.emoji&&!/</.test(d.emoji)&&wlSame(d.pl,pl)?d.emoji:''});});
+  ws.forEach(w=>{if(w.pic&&ws.some(v=>v!==w&&v.pic===w.pic))ws.forEach(v=>{if(v!==w&&v.pic===w.pic)v.pic='';});});   // one picture = one word
+  ws.forEach(w=>{w.emoji=w.pic;});
+  const one=[];ws.forEach(w=>{if(!one.some(v=>wlSame(v.pl,w.pl)))one.push(w);});                     // for games where every meaning must fit one word
+  const big=one.map(w=>({en:w.en,pl:w.pl,emoji:wlPic(w)})),kids=x.track!=='adults';
+  const letters=ws.filter(w=>/^[a-z]{3,10}$/i.test(w.say)),wd=letters.filter(w=>w.say.length>=4&&w.say.length<=8);
+  const z=[{type:'cards',label:'Words',title:'Your words',cards:ws}];
+  if(one.length>=4){
+    z.push({type:'find',label:'Find it',cards:one,rounds:Math.min(12,one.length)});
+    z.push({type:'wlq',label:'Listen',mode:'l',ws,n:Math.min(10,ws.length)});
+    for(let i=0,m=one.length>10?2:1,s=Math.min(8,Math.ceil(one.length/m));i<m;i++)z.push({type:'match',label:i?'Match 2':'Match',pairs:one.slice(i*s,i*s+s)});
+    if(kids&&one.length>=5)z.push({type:'balloon',label:'Balloon Pop',cards:big,rounds:8});
+    z.push({type:'memory',label:'Memory',pairs:one.slice(-8).map(w=>({emoji:w.pl,word:w.en})),sub:'Flip two cards. The word and its meaning must match.'});}
+  if(letters.length>=3)z.push({type:'spell',label:'Spell it',words:letters.slice(0,10).map(w=>({word:w.say,emoji:wlPic(w)}))});
+  z.push({type:'wlq',label:'Write it',mode:'w',ws,n:Math.min(12,ws.length)});
+  if(wd.length>=3)z.push({type:'wordle',label:'Wordle',words:wd.map(w=>({word:w.say,emoji:w.pic}))});
+  if(one.length>=4)z.push({type:'wheel',label:'Fortune Wheel',items:one.slice(0,12).map((w,i)=>({en:w.say,pl:w.pl,emoji:w.pic||String(i+1),ask:w.pl}))});
+  z.push({type:'wlq',label:'Quiz',mode:'q',ws,n:ws.length});
+  const t=kids?'kids':'adults',lv=kids?'A1':'B1';   // only for the look (which Leo, calm or playful)
+  return {id,wl:{key,words:ws},lv:{track:t,level:lv},bonus_lesson:true,num:'',title:wlClean(x.title,60),emoji:'🔤',intro:'',zones:z,bonus:null,
+    unit:{id:'wl',track:t,level:lv,topic:'Word list',title:'Word list',badge:'',extra:true,lessons:[{id:'__wl'}]}};}
+const wlIntro=l=>T2(`${l.wl.words.length} words from your teacher: games first, then a quiz.`,`Słowa od nauczyciela (${l.wl.words.length}): najpierw gry, potem quiz.`);
+
+/* ---------- wrong answers close to the right one: same kind of phrase, similar spelling ---------- */
+function wlLev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];}
+function wlNear(w,ws,f,n){
+  const cut=v=>v.toLowerCase().replace(/^(an?|the) (?=\S)/,''),a=cut(w[f]),wc=a.split(' ').length,to=/^to /.test(w.en.toLowerCase());
+  const ok=v=>!wlSame(v.pl,w.pl)&&!wlSame(wlBare(v.en),wlBare(w.en));
+  const rank=L=>L.filter(ok).map(v=>{const b=cut(v[f]);let s=wlLev(a,b)/Math.max(a.length,b.length)+Math.abs(b.split(' ').length-wc)*.5;
+    if(b[0]===a[0])s-=.15;if(b.slice(-2)===a.slice(-2))s-=.12;if(/^to /.test(v.en.toLowerCase())!==to)s+=.6;return [s,v];}).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const out=[],take=(L,k)=>{for(const v of L){if(k<=0||out.length>=n)break;if(out.some(o=>!(!wlSame(o.pl,v.pl)&&o.en.toLowerCase()!==v.en.toLowerCase())))continue;out.push(v);k--;}};
+  const mine=rank(ws);take(mine,n-1);take(rank(wlDict().all[activeLesson&&activeLesson.unit.track]||[]),1);take(mine,n);return out;}
+
+/* ---------- the list's own steps: listen, write and the quiz ---------- */
+GRADED.add('wlq');
+let WQ={};
+function wlqInit(i){const z=zones[i],ws=shuffle(z.ws).slice(0,z.n),kinds=shuffle(['pick','write','listen','mean']);
+  const can4=z.ws.length>=4;
+  WQ={i,k:0,ok:0,done:false,miss:[],qs:ws.map((w,k)=>{const t=z.mode==='l'?'listen':z.mode==='w'?'write':can4?kinds[k%4]:'write';
+    const q={t,w};if(t!=='write')q.o=shuffle([w,...wlNear(w,z.ws,t==='pick'?'en':'pl',3)]);return q;})};
+  return wlqRender();}
+const wlqTag=z=>z.mode==='l'?T2('LISTEN','POSŁUCHAJ'):z.mode==='w'?T2('WRITE IT','NAPISZ'):'QUIZ';
+function wlqRender(){
+  const z=zones[WQ.i],n=WQ.qs.length,tag=zoneTag(wlqTag(z));
+  if(WQ.k>=n){recordZoneStars(WQ.ok,n);
+    return `${tag}<h2 class="title">${WQ.ok===n?T2('Perfect! 🎉','Bezbłędnie! 🎉'):T2('Done! 🎯','Gotowe! 🎯')}</h2><p class="sub">${T2('Score','Wynik')}: <b>${WQ.ok} / ${n}</b></p>${WQ.miss.length?`<h3 class="gc-h3">${T2('Look at these again','Spójrz na nie jeszcze raz')}</h3><div class="tc-words wl-miss">${WQ.miss.map(w=>`<div><b class="tc-raw">${w.en}</b><span class="tc-raw">${w.pl}</span><button class="wl-spk" onclick="speak(this.dataset.t)" data-t="${w.say}" aria-label="${T2('Listen','Posłuchaj')}">🔊</button></div>`).join('')}</div>`:''}${navRow(true)}`;}
+  const {t,w,o}=WQ.qs[WQ.k];if(t==='listen')setTimeout(()=>{if($('wlSpk')&&WQ.qs[WQ.k]&&WQ.qs[WQ.k].w===w&&!WQ.done)wlqSay();},400);
+  const head=t==='listen'?`<button class="btn btn-navy wl-big" id="wlSpk" onclick="wlqSay()">🔊 ${T2('Listen','Posłuchaj')}</button><p class="wl-heard tc-raw" id="wlHeard" aria-live="polite"></p>`
+    :t==='mean'?`<p class="wl-word tc-raw">${w.en}</p>`:`<p class="wl-word">${w.pic?`<span class="wl-pic">${w.pic}</span>`:''}<span class="tc-raw">${w.pl}</span></p>`;
+  const ask=t==='listen'?T2('What does it mean?','Co to znaczy?'):t==='mean'?T2('What does it mean?','Co to znaczy?'):t==='pick'?T2('How do you say it in English?','Jak to powiedzieć po angielsku?'):T2('Write it in English.','Napisz to po angielsku.');
+  return `${tag}<h2 class="title">${T2('Question','Pytanie')} ${WQ.k+1} / ${n}</h2><p class="sub">${ask}</p>${head}
+    ${t==='write'?`<div class="gc-type"><input type="text" class="gap-input" id="wlIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T2('Your answer','Twoja odpowiedź')}" placeholder="${T2('Type the word','Wpisz słowo')}" onkeydown="if(event.key==='Enter'){event.preventDefault();wlqType();}"><button class="btn btn-gold" id="wlChk" onclick="wlqType()">${T2('Check','Sprawdź')}</button></div>`
+      :`<div class="opts gc-opts tc-raw">${o.map((v,j)=>`<button class="opt" onclick="wlqPick(${j})">${t==='pick'?v.en:v.pl}</button>`).join('')}</div>`}
+    <div id="wlFb" aria-live="polite"></div>`;}
+function wlqSay(){if(!speak(WQ.qs[WQ.k].w.say)){const h=$('wlHeard');if(h)h.textContent=WQ.qs[WQ.k].w.say;}}   // no voice on this device: show the word
+const wlNorm=s=>foldD(String(s).toLowerCase()).replace(/[’‘`´]/g,"'").replace(/[.,!?;:"()]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+/* everything that counts as right: each form of the word, other words of the list with the same meaning */
+function wlForms(w){const o=new Set();zones[WQ.i].ws.filter(v=>v===w||wlSame(v.pl,w.pl)).forEach(v=>[v.en,v.say,...v.en.split('/')].forEach(s=>{const n=wlNorm(s);if(n){o.add(n);o.add(wlNorm(wlBare(s.trim())));}}));return [...o];}
+function wlqEnd(ok,near){
+  const {t,w}=WQ.qs[WQ.k];WQ.done=true;
+  if(ok){WQ.ok++;addScore(5);}else{WQ.miss.push(w);missWord(w);}
+  const h=$('wlHeard');if(h)h.textContent=w.en;
+  $('wlFb').innerHTML=`<div class="gc-fb ${ok?'ok':'no'}"><div><b>${ok?T2('Correct','Dobrze'):near?T2('Almost! One letter is different.','Prawie! Różni się jedna litera.'):T2('Not quite','Nie całkiem')}</b><p class="tc-raw"><b>${w.en}</b> = ${w.pl}</p></div><button class="btn btn-gold" id="wlNext" onclick="wlqNext()">${T2('Next','Dalej')} →</button></div>`;
+  if(t!=='listen')speak(w.say);
+  const b=$('wlNext');if(b){b.focus({preventScroll:true});if(b.getBoundingClientRect().bottom>innerHeight)b.scrollIntoView({block:'end',behavior:'smooth'});}}
+function wlqPick(j){if(WQ.done)return;const {w,o}=WQ.qs[WQ.k];document.querySelectorAll('.gc-opts .opt').forEach((e,k)=>{e.disabled=true;if(o[k]===w)e.classList.add('correct');else if(k===j)e.classList.add('wrong');});wlqEnd(o[j]===w);}
+function wlqType(){if(WQ.done)return;const i=$('wlIn'),v=wlNorm(i.value);if(!v){i.focus();return;}const f=wlForms(WQ.qs[WQ.k].w),ok=f.includes(v)||f.includes(wlBare(v));
+  i.classList.add(ok?'correct':'wrong');i.disabled=true;$('wlChk').style.display='none';wlqEnd(ok,!ok&&f.some(x=>x.length>3&&wlLev(x,v)===1));}
+function wlqNext(){if(!WQ.done)return;WQ.k++;WQ.done=false;setPanel(wlqRender());const i=$('wlIn');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true});}
+
+/* ---------- opening and leaving ---------- */
+let WL_BACK=null,WL_OLD=null;
+/* while the lesson is open its own meanings win over the app's (the teacher may teach "bank" = brzeg) */
+function wlIdx(l){if(WL_OLD){Object.entries(WL_OLD).forEach(([k,v])=>{if(v)WORD_IDX.en[k]=v;else delete WORD_IDX.en[k];});WL_OLD=null;}
+  if(l&&l.wl){WL_OLD={};l.wl.words.forEach(w=>[w.en,w.say].forEach(s=>{const k=s.toLowerCase();if(!(k in WL_OLD))WL_OLD[k]=WORD_IDX.en[k]||null;WORD_IDX.en[k]={en:w.en,pl:w.pl,emoji:w.pic};}));}}
+(function(){
+  const _rz=renderZone;renderZone=function(i){const z=zones[i];return z&&z.type==='wlq'?wlqInit(i):_rz.apply(this,arguments);};
+  const _zt=zoneTasks;zoneTasks=function(z){return z.type==='wlq'?(z.mode==='w'?z.n*1.5:z.n):_zt(z);};
+  const _lu=lessonUnlocked;lessonUnlocked=function(id){return !!wlLesson(id)||_lu(id);};
+  const _ol=openLesson;openLesson=function(id){
+    const l=typeof id==='object'?(id&&id.wl?id:null):wlLesson(id),a=C.active,stu=TL.stu||TL_NEXT;
+    if(!l){const r=_ol.apply(this,arguments);if(!activeLesson||!activeLesson.wl)wlIdx(null);return r;}
+    if(!activeLesson)WL_BACK=VIEW&&VIEW.track==='class'?VIEW.level:null;
+    l.intro=wlIntro(l);const r=_ol.call(this,l);
+    if(activeLesson===l){bonusShown=true;wlIdx(l);document.body.classList.add('in-wl');$('timerPill').textContent=T2('Word list','Lista słów');
+      if(!stu&&a&&a.id===l.id&&a.current>0&&a.current<zones.length-1){zoneStars=a.zoneStars||{};lessonStartScore=a.startScore||0;go(a.current);setTimeout(()=>_comboToastText(T2('💾 Welcome back, you were here','💾 Tu była przerwa, lecimy dalej')),300);}}
+    return r;};
+  /* back to the class page; the learner's own course and level stay as they were */
+  const _sc=showCourse;showCourse=function(){const l=activeLesson,W=l&&l.wl;document.body.classList.remove('in-wl');wlIdx(null);if(!W)return _sc.apply(this,arguments);
+    const keep=JSON.stringify([C.profile||null,C.placed||{}]),r=_sc.apply(this,arguments);[C.profile,C.placed]=JSON.parse(keep);saveProgress();
+    if(VIEW.track!=='class'){VIEW={track:'class',level:WL_BACK};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();}return r;};
+  const _rw=rLessonWelcome;rLessonWelcome=function(){const h=_rw.apply(this,arguments),l=activeLesson;return l&&l.wl?h.replace(/(?:[ABC]\d · )?BONUS LESSON/,T2('WORD LIST','LISTA SŁÓW')).replace('<h2 class="title">','<h2 class="title tc-raw">'):h;};
+  const _fin=rLessonFinish;rLessonFinish=function(){const l=activeLesson,h=_fin.apply(this,arguments);if(!l||!l.wl)return h;
+    return h.replace(/<p class="sub">You finished <b>[^<]*<\/b>[^]*?<\/p>/,`<p class="sub">${T2('You finished','Ukończono')} <b class="tc-raw">${l.title}</b></p>`).replace('🗺️ Back to course','🎓 '+T2('Back to the class','Wróć do klasy'))
+      .replace(/(<button class="btn secondary" onclick="showCourse\(\)">[^<]*<\/button>)/,m=>`${m}<button class="btn btn-gold" onclick="openLesson('${l.id}')">🔁 ${T2('Play again','Zagraj jeszcze raz')}</button>`);};
+  const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments),l=activeLesson;if(l&&l.wl){l.intro=wlIntro(l);$('timerPill').textContent=T2('Word list','Lista słów');const z=zones[current];
+    if(!current)setPanel(renderZone(0));else if(z.type==='wlq'&&!WQ.done)setPanel(wlqRender());}return r;};
+})();
+
+/* ---------- the teacher's pages (called from teacher.js) ---------- */
+const wlOf=id=>{const x=(TC_ME.classes||[]).flatMap(c=>(c.lists||[]).map(l=>[l,c])).find(([l])=>l.id===id);return x||[];};
+const wlFor=(s,x)=>!!x.student&&(s.id===x.student||!!(s.nm&&s.nm.id===x.student));                   // is this list for this student?
+const wlStu=(c,x)=>((TC.view[c.id]||{}).st||[]).find(s=>wlFor(s,x));
+const wlSid=s=>s.nm?s.nm.id:s.id;
+const wlInHw=(c,id)=>(c.homework||[]).some(h=>h.lessons.includes('wl-'+id));
+const wlRes=(s,id)=>s.log.filter(e=>e.l==='wl-'+id).reduce((a,b)=>!a||b.t>a.t?b:a,null);              // latest result
+const wlPeek=x=>{const w=(x.words||[]).map(p=>wlClean(p[0],60));return tcRaw(w.slice(0,6).join(', ')+(w.length>6?'…':''));};
+const wlCount=x=>tcN((x.words||[]).length,'word','words','słowo','słowa','słów');
+
+function wlTabHtml(c,st){
+  if(TC.form==='wl'&&TC.wl)return wlFormHtml();
+  const L=c.lists||[];
+  return `<div class="tc-row"><p class="sub">${T2('Type the words from your lesson. Leogrow makes games and a quiz from them.','Wpisz słowa z lekcji. Leogrow zrobi z nich gry i quiz.')}</p><button class="btn btn-gold tc-small" onclick="wlNew()">＋ ${T2('New list','Nowa lista')}</button></div>
+  ${L.length?L.map(x=>{const s=x.student&&wlStu(c,x),res=st.map(k=>[k,wlRes(k,x.id)]).filter(r=>r[1]);
+    return `<div class="wl-card"><div class="wl-top"><b>🔤 ${tcRaw(x.title)}</b><em>${x.student?s?tcRaw(s.name):T2('student removed','uczeń usunięty'):T2('whole class','cała klasa')}</em></div>
+      <small>${wlCount(x)}: ${wlPeek(x)}</small>${res.length?`<div class="wl-res">${res.map(([k,e])=>`<i>${tcRaw(k.name)} <b>${tcScore(e)}</b></i>`).join('')}</div>`:''}
+      <div class="wl-btns"><button class="btn btn-gold tc-small" onclick="${s?`tcTeach('wl-${x.id}','${s.id}')`:`openLesson('wl-${x.id}')`}">▶︎ ${T2('Start','Start')}</button>${x.student?'':`<button class="btn secondary tc-small" onclick="wlHw('${x.id}')">📌 ${T2('Homework','Zadaj')}</button>`}
+      <button class="wl-lk" onclick="wlEdit('${x.id}')">✏️ ${T2('Edit','Edytuj')}</button><button class="wl-lk" onclick="wlEdit('${x.id}',true)">📄 ${T2('Copy','Kopiuj')}</button><button class="wl-lk bad" onclick="wlDel('${x.id}')">🗑️ ${T2('Delete','Usuń')}</button></div></div>`;}).join('')
+   :tcEmpty(T2('No word lists yet. 10 to 20 words make a good lesson.','Nie ma jeszcze list słów. 10–20 słów to dobra lekcja.'))}`;}
+/* on a student's page */
+function wlStudentCard(c,s){if(!c.lists)return '';const L=c.lists.filter(x=>!x.student||wlFor(s,x)).slice(0,8);
+  return `<div class="panel tc-card">${zoneTag(T2('WORD LISTS','LISTY SŁÓW'))}${L.map(x=>{const r=wlRes(s,x.id);return `<div class="tc-line"><span><b>🔤 ${tcRaw(x.title)}</b><small>${wlCount(x)}${x.student?'':' · '+T2('whole class','cała klasa')}</small></span>${r?`<em class="ok">${tcScore(r)}</em>`:''}<button class="btn ${r?'secondary':'btn-gold'} tc-small wl-go" onclick="tcTeach('wl-${x.id}','${s.id}')">▶︎ ${T2('Start','Start')}</button></div>`;}).join('')||`<p class="tc-none">${T2('Type the words from your lesson and practise them together.','Wpisz słowa z lekcji i przećwiczcie je razem.')}</p>`}
+   <button class="btn secondary tc-small" onclick="wlNew('${s.id}')">＋ ${T2('New word list','Nowa lista słów')}</button></div>`;}
+/* on the student's own class page */
+function wlMyHtml(c,me){const L=(c.lists||[]).slice(0,20);if(!L.length)return '';
+  return `<h3 class="tc-h">🔤 ${T2('Word lists from your teacher','Listy słów od nauczyciela')}</h3>${L.map(x=>{const r=wlRes(me,x.id);return `<div class="tc-les"><div><b>${tcRaw(x.title)}</b><small>${wlCount(x)}: ${wlPeek(x)}</small></div>${r?`<span class="tc-ok">✓ ${tcScore(r)}</span>`:''}<button class="btn ${r?'secondary':'btn-gold'} tc-small" onclick="tcDo('wl-${x.id}')">${r?T2('Again','Jeszcze raz'):T2('Start','Start')+' →'}</button></div>`;}).join('')}`;}
+/* class lists among the homework lessons */
+function wlHwPick(){const c=tcClass(),L=((c&&c.lists)||[]).filter(x=>!x.student);if(!L.length)return '';
+  return `<details open><summary>🔤 ${T2('Your word lists','Twoje listy słów')}</summary><div>${L.map(x=>{const id='wl-'+x.id,l=wlLesson(id),on=TC.hw.sel.includes(id);return `<button class="tc-pick ${on?'on':''}" data-l="${id}" aria-pressed="${on}" onclick="tcPick('${id}')"><span>${tcTitle(l)}</span><small>~${zoneMinutes(l)} min</small></button>`;}).join('')}</div></details>`;}
+function wlHw(id){TC.hw=null;tcHwNew();TC.hw.sel=['wl-'+id];renderCourse();}
+
+/* ---------- the editor ---------- */
+const wlBlank=n=>[...Array(n)].map(()=>['','',0]);
+function wlOpen(W){TC.wl=W;TC.form='wl';TC.tab='lists';VIEW.level=W.cid;(TC_ME.classes||[]).forEach(c=>{if(c.students)tcLoadClass(c.id);});renderCourse();window.scrollTo({top:0,behavior:'smooth'});}
+function wlNew(sid,words){const st=(TC.view[TC.cid]||{}).st||[],s=st.find(x=>x.id===sid),lv=s||st.find(x=>x.level)||{},last=(tcClass().lists||[])[0];
+  const rows=(words||[]).slice(0,WL_MAX).map(w=>[wlClean(w.en,60),wlClean(w.pl,80),0]);
+  wlOpen({id:null,cid:TC.cid,stu:s?wlSid(s):'',title:words?T2('Words to practise again','Słowa do powtórki'):'',track:lv.track==='adults'||lv.track==='kids'?lv.track:last?last.track:'kids',rows:rows.concat(wlBlank(Math.max(rows.length?1:0,10-rows.length)))});}
+function wlEdit(id,copy){const [x,c]=wlOf(id);if(!x)return;const s=x.student&&wlStu(c,x);
+  wlOpen({id:copy?null:id,cid:c.id,stu:copy?(s?wlSid(s):''):x.student||'',title:x.title,track:x.track,rows:x.words.map(p=>[p[0],p[1],0]).concat(wlBlank(1)),hw:!copy&&wlInHw(c,id)});}
+async function wlDel(id){const [x,c]=wlOf(id);if(!x||!confirm(wlInHw(c,id)?T2(`Delete "${x.title}"? It will also disappear from homework.`,`Usunąć „${x.title}”? Zniknie też z pracy domowej.`):T2(`Delete "${x.title}"?`,`Usunąć „${x.title}”?`)))return;
+  if(await tcAct('word_list_delete',{p_id:id})){await tcLoad(true);renderCourse();}}
+function wlTargets(){const W=TC.wl,cs=(TC_ME.classes||[]).filter(c=>!W.id||c.id===W.cid),opt=(v,t,on)=>`<option value="${_te(v)}" ${on?'selected':''}>${_te(t)}</option>`;
+  return cs.map(c=>{const st=W.hw?[]:((TC.view[c.id]||{}).st||[]);return `<optgroup label="${_te(c.name)}">${opt(c.id+'|',T2('Whole class','Cała klasa')+(cs.length>1?': '+c.name:''),c.id===W.cid&&!W.stu)}${st.map(s=>opt(c.id+'|'+wlSid(s),s.name,c.id===W.cid&&!!W.stu&&wlFor(s,{student:W.stu}))).join('')}</optgroup>`;}).join('');}
+const wlRowHtml=(r,i)=>`<div class="wl-row"><span>${i+1}</span><input class="auth-in" lang="en" maxlength="60" value="${_te(r[0])}" aria-label="${T2('English word','Słowo po angielsku')} ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-r="${i}" data-c="0"><input class="auth-in ${r[2]?'auto':''}" lang="pl" maxlength="80" value="${_te(r[1])}" aria-label="${T2('Polish meaning','Znaczenie po polsku')} ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="next" data-r="${i}" data-c="1"><button class="wl-x" onclick="wlCut(${i})" aria-label="${T2('Remove row','Usuń wiersz')} ${i+1}">✕</button></div>`;
+function wlFormHtml(){const W=TC.wl;
+  return `<div class="tc-form wl-form"><h3 class="tc-h">🔤 ${W.id?T2('Edit the word list','Edytuj listę słów'):T2('New word list','Nowa lista słów')}</h3>
+   <div class="tc-two"><div><label for="wlTitle">${T2('Name of the list','Nazwa listy')}</label><input id="wlTitle" class="auth-in" maxlength="60" placeholder="${T2('e.g. At the airport','np. Na lotnisku')}" value="${_te(W.title)}" oninput="TC.wl.title=this.value" autocomplete="off"></div>
+    <div><label for="wlFor">${T2('Who is it for?','Dla kogo?')}</label><select id="wlFor" class="auth-in" onchange="[TC.wl.cid,TC.wl.stu]=this.value.split('|')">${wlTargets()}</select></div></div>
+   <div class="wl-look" role="group" aria-label="${T2('Style','Styl')}"><span>${T2('Style','Styl')}</span>${[['kids',T2('Kids','Dzieci')],['adults',T2('Teens & Adults','Młodzież i dorośli')]].map(([k,t])=>`<button class="seg ${W.track===k?'on':''}" aria-pressed="${W.track===k}" onclick="TC.wl.track='${k}';this.parentElement.querySelectorAll('.seg').forEach(b=>{b.classList.toggle('on',b===this);b.setAttribute('aria-pressed',b===this);})">${t}</button>`).join('')}</div>
+   <div class="wl-heads"><span></span><b>${T2('English','Angielski')}</b><b>${T2('Polish','Polski')}</b><span></span></div>
+   <div id="wlRows" oninput="wlInput(event)" onchange="wlFill(event)" onkeydown="wlKey(event)" onpaste="wlPaste(event)">${W.rows.map(wlRowHtml).join('')}</div>
+   <button class="wl-lk" onclick="wlMore()">＋ ${T2('More rows','Więcej wierszy')}</button>
+   <details class="tc-more"><summary>📋 ${T2('Paste a whole list','Wklej całą listę')}</summary><textarea id="wlBulk" class="auth-in" rows="6" placeholder="airport - lotnisko&#10;passport - paszport" aria-label="${T2('Paste a whole list','Wklej całą listę')}"></textarea><button class="btn secondary tc-small" onclick="wlBulkAdd()">${T2('Add these words','Dodaj te słowa')}</button></details>
+   <p class="fr-note">${T2('Type one side. If Leogrow knows the word, it fills in the other side, and you can change it.','Wpisz jedną stronę. Jeśli Leogrow zna to słowo, uzupełni drugą, a Ty możesz ją zmienić.')}</p>
+   <p class="fr-msg" id="wlMsg" role="alert"></p>
+   <div class="fr-btns"><button class="btn btn-gold" id="wlSave" onclick="wlSave()">${T2('Save the list','Zapisz listę')} <span id="wlN">${wlReady()}</span></button><button class="btn secondary" onclick="TC.form=null;TC.wl=null;renderCourse()">${T2('Cancel','Anuluj')}</button></div></div>`;}
+const wlReady=()=>{const n=TC.wl.rows.filter(r=>r[0].trim()&&r[1].trim()).length;return n?`(${n})`:'';};
+const wlCell=(r,c)=>document.querySelector(`#wlRows [data-r="${r}"][data-c="${c}"]`);
+function wlPaint(focus){const b=$('wlRows');if(!b)return;b.innerHTML=TC.wl.rows.map(wlRowHtml).join('');wlN();if(focus){const e=wlCell(...focus);if(e)e.focus();}}
+function wlN(){const n=$('wlN');if(n)n.textContent=wlReady();}
+function wlInput(e){const d=e.target.dataset;if(!d.r)return;const r=TC.wl.rows[+d.r];r[+d.c]=e.target.value;if(d.c==='1'||!e.target.value){r[2]=0;}e.target.classList.remove('bad','auto');wlN();}
+/* one side typed: look the other one up */
+function wlGuess(r,c){const o=1-c;if(!r[c].trim()||(r[o].trim()&&!r[2]))return false;const w=wlKnown(r[c],c);if(!w){if(r[2]){r[o]='';r[2]=0;return true;}return false;}r[o]=o?w.pl:w.en;r[2]=1;return true;}
+function wlFill(e){const d=e.target.dataset;if(!d.r)return;const i=+d.r,c=+d.c,r=TC.wl.rows[i];if(!r||(r[2]&&c===1))return;
+  if(wlGuess(r,c)){const o=wlCell(i,1-c);if(o){o.value=r[1-c];o.classList.toggle('auto',!!r[2]);o.classList.remove('bad');}wlN();}}
+function wlKey(e){if(e.key!=='Enter')return;const d=e.target.dataset;if(!d.r)return;e.preventDefault();wlFill(e);const i=+d.r,W=TC.wl,done=W.rows[i][0].trim()&&W.rows[i][1].trim();
+  if(d.c==='0'&&!done){wlCell(i,1).focus();return;}if(i+1>=W.rows.length)wlMore(1);const n=wlCell(i+1,0);if(n)n.focus();}
+function wlMore(n){const W=TC.wl,k=Math.min(n||5,WL_MAX-W.rows.length);if(k<=0){$('wlMsg').textContent=T2(`One list can have ${WL_MAX} words at most.`,`Jedna lista może mieć najwyżej ${WL_MAX} słów.`);return;}const at=W.rows.length;W.rows.push(...wlBlank(k));wlPaint([at,0]);}
+function wlCut(i){const W=TC.wl;W.rows.splice(i,1);if(!W.rows.length)W.rows=wlBlank(1);wlPaint();}
+/* "airport - lotnisko", a table copied from a document, or just words separated by lines or commas */
+function wlParse(txt){let L=String(txt).split(/\r?\n/).map(s=>s.replace(/^\s*(?:\d+[.)]|[•*·▪-])\s*/,'').trim()).filter(Boolean);
+  const cut=s=>{const m=/^(.+?)\s*(?:\t|\s[-–—]+\s|[–—=:|])\s*(.+)$/.exec(s);return m?[m[1],m[2]]:[s];};
+  if(L.length===1&&cut(L[0]).length===1)L=L[0].split(/\s*[,;]\s*/).filter(Boolean);
+  return L.map(cut).map(p=>{let a=wlClean(p[0],80),b=wlClean(p[1]||'',80);
+    if(b){const pl=/[ąćęłńóśźż]/i;if((pl.test(a)&&!pl.test(b))||(!wlKnown(a,0)&&wlKnown(b,0)&&!wlKnown(b,1)))[a,b]=[b,a];return [a.slice(0,60),b,0];}
+    if(!wlKnown(a,0)&&(wlKnown(a,1)||/[ąćęłńóśźż]/i.test(a))){const r=['',a,0];wlGuess(r,1);return r;}
+    const r=[a.slice(0,60),'',0];wlGuess(r,0);return r;});}
+function wlInsert(add,at){const W=TC.wl,keep=r=>r[0].trim()||r[1].trim(),before=W.rows.slice(0,at).filter(keep),after=W.rows.slice(at).filter(keep),have=new Set(before.concat(after).map(r=>r[0].toLowerCase()).filter(Boolean));
+  add=add.filter(r=>{const k=r[0].toLowerCase();if(!k)return true;if(have.has(k))return false;have.add(k);return true;});
+  let all=before.concat(add,after);const over=all.length-WL_MAX;all=all.slice(0,WL_MAX);if(all.length<WL_MAX)all.push(...wlBlank(1));W.rows=all;wlPaint();
+  $('wlMsg').textContent=over>0?T2(`One list can have ${WL_MAX} words, so the last ${over} were left out.`,`Lista może mieć ${WL_MAX} słów, więc ostatnie (${over}) pominięto.`):'';wlHoles();}
+function wlPaste(e){const d=e.target.dataset,t=(e.clipboardData||{getData:()=>''}).getData('text');if(!d.r||!/[\n\t]| [-–—] |[–—=]/.test(t.trim()))return;e.preventDefault();wlInsert(wlParse(t),+d.r);}
+function wlBulkAdd(){const b=$('wlBulk'),p=wlParse(b.value);if(!p.length){b.focus();return;}b.value='';wlInsert(p,TC.wl.rows.length);$('wlRows').scrollIntoView({block:'start',behavior:'smooth'});}
+/* rows with only one side: mark them */
+function wlHoles(){let n=0;TC.wl.rows.forEach((r,i)=>[0,1].forEach(c=>{const bad=!r[c].trim()&&!!r[1-c].trim(),e=wlCell(i,c);if(bad)n++;if(e)e.classList.toggle('bad',bad);}));return n;}
+async function wlSave(){const W=TC.wl,m=$('wlMsg'),n=wlHoles();
+  if(n){m.textContent=T2('Fill in the red boxes, or remove those rows.','Uzupełnij czerwone pola albo usuń te wiersze.');const e=document.querySelector('#wlRows .bad');if(e)e.focus();return;}
+  const have=new Set(),ws=W.rows.map(r=>[wlClean(r[0],60),wlClean(r[1],80)]).filter(r=>r[0]&&r[1]&&!have.has(r[0].toLowerCase())&&have.add(r[0].toLowerCase()));
+  if(ws.length<WL_MIN){m.textContent=tcWhy({why:'words'});return;}
+  const b=$('wlSave');b.disabled=true;const title=wlClean(W.title,60)||T2('Words','Słowa')+' '+new Date().toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'long'});
+  const r=await tcAct('word_list_save',{p_id:W.id,p_class:W.cid,p_student:W.stu||null,p_title:title,p_track:W.track,p_words:ws},T2('🔤 List saved','🔤 Lista zapisana'));
+  b.disabled=false;if(!r)return;TC.wl=null;TC.form=null;await tcLoad(true);if(TC.cid!==W.cid)tcGo(W.cid,'lists');else renderCourse();window.scrollTo({top:0,behavior:'smooth'});}
+Object.assign(PL_UI,{"Your words":"Twoje słowa","Write it":"Napisz","Match 2":"Połącz 2","Flip two cards. The word and its meaning must match.":"Odwróć dwie karty. Słowo i jego znaczenie muszą pasować.","🔤 Word list":"🔤 Lista słów"});
+
+/* =====================================================================
    Shop 2.0 (2026-12-20): many more items and a clearer shop.
    - New items: power-ups (bundles, coin doubler, small energy), chests to buy,
      30 new drawn outfits for Leo, 10 themes, 12 frames, 26 badges,
@@ -34769,7 +35048,7 @@ function wrTime(min){const h=Math.floor(min/60),m=min%60;return h?`${h} ${T2('h'
 function wrDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12);}
 function wrRange(ws){const a=wrDate(ws),b=wrDate(_dayShift(ws,6)),loc=LANG==='pl'?'pl-PL':'en-GB',full={day:'numeric',month:'long'};
   return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.toLocaleDateString(loc,full)}`:`${a.toLocaleDateString(loc,full)} – ${b.toLocaleDateString(loc,full)}`;}
-function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||bzLesson(id)||null);}
+function wrLesson(id){return wlLesson(id)||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:EX_BY[id]||bzLesson(id)||null);}
 function wrWordsOf(l){return l&&!l.test?(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).filter(w=>w&&w.en&&w.pl):[];}
 const wrWord=en=>WORD_IDX.en[String(en).toLowerCase()];
 
