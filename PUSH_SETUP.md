@@ -21,3 +21,9 @@ That's all. No new keys are needed: the server makes its own push keys the first
 - Reminders are checked every 15 minutes, so one can arrive up to 15 minutes after the chosen time.
 - If the learner is logged in, reaching the goal on one device stops today's reminder on their other devices too.
 - Netlify → **Logs → Functions → push-remind** shows how many reminders went out each time.
+
+## Homework messages
+`supabase-homework-push.sql` (after `supabase-push.sql` and `supabase-teacher.sql`) adds messages for teacher mode, sent by `homework-remind` every 15 minutes:
+- **Student with an account:** the day before homework is due, between 17:00 and 21:00 their time, only if it isn't finished.
+- **Teacher:** when a student finishes homework (several students at once make one message; nothing between 22:00 and 8:00).
+Each person turns them on per device on the class page or in the Goal & reminder window.
