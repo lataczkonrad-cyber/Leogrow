@@ -53,6 +53,9 @@ create table if not exists public.class_names (
   user_id    uuid references auth.users on delete set null,
   created_at timestamptz not null default now()
 );
+-- lessons the teacher did together with the student {key: entry}; "auto" = row made for a student who has an account
+alter table public.class_names add column if not exists log  jsonb not null default '{}'::jsonb;
+alter table public.class_names add column if not exists auto boolean not null default false;
 create index if not exists class_names_class on public.class_names (class_id);
 
 alter table public.class_names    enable row level security;
@@ -141,6 +144,7 @@ end $$;
 create or replace function public.class_leave(p_class uuid) returns void
 language sql security definer set search_path = public as $$
   delete from class_students where class_id = p_class and user_id = auth.uid();
+  delete from class_names where class_id = p_class and user_id = auth.uid() and auto;
   update class_names set user_id = null where class_id = p_class and user_id = auth.uid();
 $$;
 
@@ -217,6 +221,27 @@ begin
   update class_names set marks = case when p_done then marks || jsonb_build_object(p_homework::text, 1) else marks - p_homework::text end where id = p_id;
   return jsonb_build_object('ok', true);
 end $$;
+-- save (or with an empty entry: take back) the result of a lesson done together
+create or replace function public.lesson_save(p_class uuid, p_student uuid, p_key text, p_entry jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare n uuid; e jsonb := nullif(p_entry, 'null'::jsonb);
+begin
+  if not _cls_mine(p_class) then return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
+  if coalesce(p_key, '') !~ '^[A-Za-z0-9_-]{1,40}$' or (e is not null and (jsonb_typeof(e) <> 'object' or length(e::text) > 6000)) then
+    return jsonb_build_object('ok', false, 'why', 'bad'); end if;
+  select id into n from class_names where class_id = p_class and (id = p_student or user_id = p_student) limit 1;
+  if n is null then
+    insert into class_names (class_id, name, code, user_id, auto)
+      select p_class, s.name, _cls_code() || left(_cls_code(), 2), s.user_id, true from class_students s where s.class_id = p_class and s.user_id = p_student
+      returning id into n;
+  end if;
+  if n is null then return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
+  update class_names set log = case when e is null then log - p_key else
+    (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from (
+       select k, v from jsonb_each((log - p_key) || jsonb_build_object(p_key, e)) as x(k, v) order by _num(v->>'t') desc limit 300) q) end
+  where id = n;
+  return jsonb_build_object('ok', true);
+end $$;
 create or replace function public.name_delete(p_id uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
 begin
@@ -251,7 +276,8 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   if not _cls_mine(p_class) then return jsonb_build_object('ok', false, 'why', 'notyours'); end if;
   return jsonb_build_object('ok', true,
-    'names', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name, 'note', note, 'marks', marks, 'code', code, 'user', user_id) order by lower(name)), '[]'::jsonb)
+    'names', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name, 'note', note, 'marks', marks, 'code', code, 'user', user_id,
+                'log', (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(log) as x(k, v) where _num(v->>'t') > extract(epoch from now() - interval '60 days') * 1000)) order by lower(name)), '[]'::jsonb)
               from class_names where class_id = p_class),
     'students', (
     select coalesce(jsonb_agg(jsonb_build_object(
@@ -289,10 +315,12 @@ revoke execute on function public._cls_code(), public._cls_mine(uuid), public._h
 revoke execute on function public.my_school(), public.class_peek(text), public.class_join(text, text, boolean), public.class_leave(uuid),
   public.class_save(uuid, text, text), public.class_new_code(uuid), public.class_delete(uuid), public.class_remove_student(uuid, uuid),
   public.homework_add(uuid, text[], text, date), public.homework_delete(uuid), public.class_view(uuid),
-  public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid) from public, anon;
+  public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid),
+  public.lesson_save(uuid, uuid, text, jsonb) from public, anon;
 grant execute on function public.my_school(), public.class_peek(text), public.class_join(text, text, boolean), public.class_leave(uuid),
   public.class_save(uuid, text, text), public.class_new_code(uuid), public.class_delete(uuid), public.class_remove_student(uuid, uuid),
   public.homework_add(uuid, text[], text, date), public.homework_delete(uuid), public.class_view(uuid),
-  public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid) to authenticated;
+  public.names_add(uuid, text[]), public.name_save(uuid, text, text), public.name_mark(uuid, uuid, boolean), public.name_delete(uuid),
+  public.lesson_save(uuid, uuid, text, jsonb) to authenticated;
 notify pgrst, 'reload schema';
 select '✅ Step 1 done. Now run step 2.' as result;
