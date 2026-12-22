@@ -85,7 +85,7 @@ window.GF_next=i=>{const s=PX[i];s.k++;s.c=1;s.wrong={};s.got=false;s.pts=0;rp()
 
 /* ---------- Santa's sacks ---------- */
 function soRender(i){const z=zones[i],I=z.items,n=I.length,s=pst(i,()=>({k:0,ok:0,miss:false,cnt:{},ord:shuffle(I.map((_,j)=>j)),msg:''}));
-  const sacks=b=>`<div class="so-sacks">${z.bins.map((b,j)=>`<button class="so-sack${s.bad===j?' wrong':''}" ${s.k>=n?'disabled':''} onclick="SO_pick(${i},${j})"><span class="so-e">${b.e}</span><b>${b.n}</b><small>${s.cnt[j]||0} inside</small></button>`).join('')}</div>`;
+  const sacks=b=>`<div class="so-sacks">${z.bins.map((b,j)=>`<button class="so-sack${s.bad===j?' wrong':''}" ${s.k>=n?'disabled':''} onclick="SO_pick(${i},${j})"><span class="so-e">${b.e}</span><b>${partName(b.n)}</b><small>${s.cnt[j]||0} inside</small></button>`).join('')}</div>`;
   if(s.k>=n)return finish(i,"SANTA'S SACKS",s.ok,n,`Every present is in the right sack! 🛷<br>Right the first time: <b>${s.ok} / ${n}</b>`,sacks());
   const it=I[s.ord[s.k]];
   return `${head("SANTA'S SACKS",z)}<div class="xg-bar"><span>🎁 ${s.k+1} / ${n}</span></div>
@@ -95,7 +95,7 @@ window.SO_say=i=>{const s=PX[i];say(plain(zones[i].items[s.ord[s.k]][0]));};
 window.SO_pick=(i,j)=>{const z=zones[i],s=PX[i],it=z.items[s.ord[s.k]];
   const gift=document.querySelector('.so-gift'),sack=document.querySelectorAll('.so-sack')[j],hit=it[1]===j;let fly=null;if(hit&&gift&&sack&&!still()){const g=gift.getBoundingClientRect(),[tx,,b]=mid(sack);fly={el:gift.cloneNode(true),g,dx:tx-g.left-g.width/2,dy:b.top+16-g.top-g.height/2};}
   if(it[1]===j){if(!s.miss){s.ok++;pts(3);}s.cnt[j]=(s.cnt[j]||0)+1;s.k++;s.miss=false;s.bad=null;s.msg=it[2]?`✅ ${it[2]}`:'';ok();}
-  else{s.miss=true;s.bad=j;s.msg=`❌ Not in “${z.bins[j].n}”. Try again!`;miss();}rp();
+  else{s.miss=true;s.bad=j;s.msg=`❌ Not in “${partName(z.bins[j].n)}”. Try again!`;miss();}rp();
   if(fly){const e=fly.el;e.style.cssText+=`;position:fixed;left:${fly.g.left}px;top:${fly.g.top}px;width:${fly.g.width}px;height:${fly.g.height}px;max-width:none;margin:0;z-index:90;animation:none;pointer-events:none`;document.body.appendChild(e);
     const a=e.animate([{transform:'none',easing:'cubic-bezier(.2,.7,.5,1)'},{transform:`translate(${fly.dx*.45}px,${Math.min(fly.dy*.2,0)-70}px) rotate(-9deg) scale(.7)`,offset:.45,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${fly.dx}px,${fly.dy}px) rotate(12deg) scale(.18)`}],{duration:520,fill:'both'});
     a.onfinish=()=>{e.remove();const k=document.querySelectorAll('.so-sack')[j],F=fx();if(!k)return;k.animate([{transform:'none'},{transform:'scale(1.08,.88)',offset:.25},{transform:'translateY(-7px) scale(.96,1.07)',offset:.55},{transform:'none'}],{duration:460,easing:'ease-in-out'});if(F){const [x,,b]=mid(k);F.sparks(x,b.top+14,{n:12,up:-90,spread:110,pow:380});}};}};

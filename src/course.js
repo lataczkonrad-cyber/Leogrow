@@ -3229,15 +3229,21 @@ const PL_RX=[
  [/^🚪 (\d+) \/ (\d+) doors open$/,"🚪 Otwarte drzwiczki: $1 / $2"],[/^🎄 (\d+) \/ (\d+) baubles$/,"🎄 Bombki: $1 / $2"],[/^⭐ (\d+) points$/,"⭐ Punkty: $1"],[/^(\d+) inside$/,"w środku: $1"],[/^❌ Not in “(.+)”\. Try again!$/,"❌ To nie pasuje do „$1”. Spróbuj jeszcze raz!"],
  [/^(\d+) tricky words? to review$/,"Słowa do powtórki: $1"],[/^🔥 (\d+) day streak · (\d+) lessons done$/,"🔥 $1 dni z rzędu · ukończone lekcje: $2"],
 ];
-function plText(t){if(PL_UI[t]) return PL_UI[t];for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
-const SKIP_PL='.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,input,textarea';
+// a few titles and step names are also words that lessons teach ("Read", "Hello!"), so they are translated only where titles stand
+const PL_HEAD={}, HEAD_PL='h1,h2,h3,.lesson-chip,.result-row,#trail';
+// the small tag above a title is the step's name in capitals ("MY FAMILY"), so it uses the same translations
+let PL_CAPS=null;
+function plCaps(t){if(!PL_CAPS){PL_CAPS={};[PL_UI,PL_HEAD].forEach(d=>{for(const k in d)PL_CAPS[k.toUpperCase()]=d[k].toUpperCase();});}
+  const m=t.match(/^([ABC]\d) · (.+)$/),r=PL_CAPS[m?m[2]:t];return r?(m?m[1]+' · ':'')+r:null;}
+function plText(t,p){if(PL_UI[t]) return PL_UI[t];if(p){if(PL_HEAD[t]&&p.closest(HEAD_PL)) return PL_HEAD[t];if(p.closest('.zone-tag')){const r=plCaps(t);if(r) return r;}}if(t.length>320) return null;for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
+const SKIP_PL='.shd-bub,.sht-opts,.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,input,textarea';
 function applyLang(root){
   if(LANG!=='pl') return;
   (root||document.body).querySelectorAll('span.ej').forEach(sp=>{if(sp.closest(SKIP_PL))return;const raw=sp.dataset.t,t=raw.trim(),r=plText(t);
     if(r!==null&&r!==t){if(sp._en===undefined)sp._en=raw;emojiFill(sp,raw.replace(t,r));}});
   const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);let n;const todo=[];
-  while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t||t.length>160)continue;const p=n.parentElement;if(!p||p.closest('script,style,.ej')||p.closest(SKIP_PL))continue;
-    const r=plText(t);if(r!==null&&r!==t)todo.push([n,raw.replace(t,r)]);}
+  while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t)continue;const p=n.parentElement;if(!p||p.closest('script,style,.ej')||p.closest(SKIP_PL))continue;
+    const r=plText(t,p);if(r!==null&&r!==t)todo.push([n,raw.replace(t,r)]);}
   todo.forEach(([n,v])=>{if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=v;});
   (root||document.body).querySelectorAll('input[placeholder]').forEach(i=>{const r=PL_UI[i.placeholder];if(r)i.placeholder=r;});
 }
@@ -3475,6 +3481,7 @@ const GRAMMAR_PL={
  "Cleft sentences & participle clauses":[["<b>Cleft sentences</b> put the focus on one part of the message.","<b>Zdania typu cleft</b> podkreślają jedną część wypowiedzi."],[">Pattern<",">Wzór<"],[">Example<",">Przykład<"],[">Type<",">Typ<"],["<b>Participle clauses</b> replace a full clause:","<b>Konstrukcje imiesłowowe</b> zastępują całe zdanie podrzędne:"],["Present (-ing): active / same time","Imiesłów -ing: strona czynna / ten sam czas"],["Past (-ed): passive","Imiesłów -ed: strona bierna"],["Perfect: earlier action","Having + III forma: wcześniejsza czynność"],["⚠️ The subject must be the same:","⚠️ Podmiot musi być ten sam:"]],
 };
 if(typeof MORE_PL!=="undefined")Object.assign(PL_UI,MORE_PL);
+if(typeof MORE_HEAD!=="undefined")Object.assign(PL_HEAD,MORE_HEAD);
 if(typeof MORE_RX!=="undefined")PL_RX.push(...MORE_RX);
 if(typeof MORE_GRAMMAR_PL!=="undefined")Object.assign(GRAMMAR_PL,MORE_GRAMMAR_PL);
 (function(){const _rz=renderZone;renderZone=function(i){const z=zones[i];

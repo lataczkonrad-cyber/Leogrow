@@ -17,6 +17,9 @@ function say(text,opt){opt=opt||{};try{
   if(opt.onend)u.onend=opt.onend;speechSynthesis.speak(u);}catch(e){}}
 const nrm=s=>norm(String(s||'').replace(/[,;:"“”]/g,'').replace(/[‘’]/g,"'"));
 
+// Polish name of a test part or sorting sack; an emoji at the end stays (names are in units_pl5.js)
+window.partName=n=>{if(LANG!=='pl')return n;const m=n.match(/^(.*?)( [^\w\s&]+)?$/);return (PART_PL[m[1]]||m[1])+(m[2]||'');};
+
 /* ---- dialogue ---- */
 function dlRender(i){const z=zones[i],s=st(i,()=>({show:!z.hide,playing:-1}));const names=Object.keys(z.cast);
   const rows=z.lines.map(([who,t],k)=>{const side=names.indexOf(who)%2?'r':'l';
@@ -65,15 +68,15 @@ let UT_TICK=null;
 function utAll(z){const a=[];z.sections.forEach((sec,si)=>sec.qs.forEach((q,qi)=>a.push({q,si,qi,id:si+'-'+qi})));return a;}
 function utRender(i){const z=zones[i],s=st(i,()=>({phase:'intro',a:{},order:{}})),all=utAll(z);
   if(s.phase==='intro')return `${zoneTag('UNIT TEST')}<h2 class="title">${z.title}</h2><p class="sub">${all.length} questions in ${z.sections.length} parts · ${z.minutes} minutes. You can't check answers until the end — then you see your score for each part.</p>
-   <div class="reading-box"><p>${z.sections.map(x=>`<span class="lesson-chip">${x.name} · ${x.qs.length}</span>`).join(' ')}</p><p style="margin-top:10px;">⏱️ The clock starts when you tap <b>Start the test</b>. When the time is up, the test finishes on its own.</p><p>🎧 In the listening part, tap 🔊 to hear each recording (as many times as you like).</p></div>
+   <div class="reading-box"><p>${z.sections.map(x=>`<span class="lesson-chip">${partName(x.name)} · ${x.qs.length}</span>`).join(' ')}</p><p style="margin-top:10px;">⏱️ The clock starts when you tap <b>Start the test</b>. When the time is up, the test finishes on its own.</p><p>🎧 In the listening part, tap 🔊 to hear each recording (as many times as you like).</p></div>
    <div class="nav-row"><button class="btn secondary" onclick="go(current-1)">← Back</button><button class="btn btn-gold" onclick="SH_utStart(${i})">Start the test ⏱️</button></div>`;
   const done=s.phase==='done';
   let h=`${zoneTag('UNIT TEST')}<div class="sht-bar"><b>${z.title}</b><span id="shtClock" class="sht-clock">${done?'✔ Finished':utClock(s)}</span></div>`;
   if(done){const tot=all.length,ok=all.filter(x=>s.res[x.id]).length,p=Math.round(100*ok/tot);
     h+=`<div class="sht-score"><div class="sht-ring" style="--p:${p}"><b>${p}%</b></div><div><b>${ok} / ${tot} correct</b><span>${p>=90?'Excellent! You know this unit really well. 🏆':p>=70?'Good work! Look again at the red answers. 👍':'Have another look at the grammar boxes, then try again. 💪'}</span></div></div>
-    <div class="sht-parts">${z.sections.map((sec,si)=>{const q=all.filter(x=>x.si===si),o=q.filter(x=>s.res[x.id]).length;return `<div><span>${sec.name}</span><i><em style="width:${Math.round(100*o/q.length)}%"></em></i><b>${o}/${q.length}</b></div>`;}).join('')}</div>`;}
+    <div class="sht-parts">${z.sections.map((sec,si)=>{const q=all.filter(x=>x.si===si),o=q.filter(x=>s.res[x.id]).length;return `<div><span>${partName(sec.name)}</span><i><em style="width:${Math.round(100*o/q.length)}%"></em></i><b>${o}/${q.length}</b></div>`;}).join('')}</div>`;}
   let n=0;
-  z.sections.forEach((sec,si)=>{h+=`<h3 class="sht-sec">${sec.name}</h3>`;sec.qs.forEach((q,qi)=>{n++;const id=si+'-'+qi,v=s.a[id],res=done?(s.res[id]?' ok':' bad'):'';
+  z.sections.forEach((sec,si)=>{h+=`<h3 class="sht-sec">${partName(sec.name)}</h3>`;sec.qs.forEach((q,qi)=>{n++;const id=si+'-'+qi,v=s.a[id],res=done?(s.res[id]?' ok':' bad'):'';
     h+=`<div class="sht-q${res}"><p><span class="sht-n">${n}</span>${q.say?`<button class="shd-say" onclick="SH_utSay(${i},${si},${qi})">🔊</button> `:''}${q.q}</p>`;
     if(q.type==='type'){h+=`<input type="text" class="gap-input" style="width:100%;max-width:340px;box-sizing:border-box;" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?'disabled':''} value="${esc(v||'')}" oninput="SH_utType(${i},'${id}',this.value)">${done&&!s.res[id]?`<div class="gap-msg ok">✔ ${esc(q.answers[0])}</div>`:''}`;}
     else{const ord=s.order[id]||(s.order[id]=shuffle(q.opts.map((_,k)=>k)));

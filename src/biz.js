@@ -71,7 +71,7 @@ function bzSeeded(n){let a=n>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a
 function bzShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(bzRng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function bzPick(a,n){return bzShuf(a).slice(0,n);}
 const bzLow=t=>String(t).replace(/^([A-ZĄĆĘŁŃÓŚŹŻ])(?=[a-ząćęłńóśźż])/,m=>m.toLowerCase());  // only the first letter, so names and 'KPIs' stay as they are
-const bzTagName=t=>String(t).toLowerCase().replace(/^\w/,c=>c.toUpperCase());
+const bzTagName=t=>{t=String(t).toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);};
 function bzCores(en){ // the parts of a phrase you would actually see in a sentence ("I'm responsible for …" → "i'm responsible for")
   const out=[];String(en).split(/\s+\/\s+/).forEach(a=>{a.replace(/\([^)]*\)/g,' ').replace(/\[[^\]]*\]/g,'…').split(/…|\.\.\.|\+/).forEach(f=>{f=f.replace(/^[\s,.;:!?—–-]+|[\s,.;:!?—–-]+$/g,'').trim();if(f.split(/\s+/).length>=2&&f.length>=6)out.push(f);});});
   return out;
@@ -89,6 +89,27 @@ function bzSim(want,got){ // 0–1, also forgives extra words after the phrase (
 function bzAnswers(en){return String(en).split(/\s+\/\s+/).map(a=>a.replace(/\([^)]*\)/g,'').replace(/…|\.\.\./g,'').replace(/\s+([,.?!])/g,'$1').replace(/[\s,—–-]+$/,'').trim()).filter(Boolean);}
 const bzTypable=p=>{const a=String(p.en).split(/\s+\/\s+/)[0];return !/\[|\+/.test(a)&&bzAnswers(p.en)[0].split(/\s+/).length>=2&&!/…\s*\S.*…|^…/.test(a)&&a.replace(/…/g,'').trim().split(/\s+/).length<=10&&!/…[^,.?!]*\S/.test(a.replace(/…\s*$/,''));};
 const bzUsed=(txt,p)=>{const t=bzNorm(txt);return bzCores(p.en).some(c=>t.includes(bzNorm(c)));};
+
+/* ---------- Polish mode: explanations come from BZ_PL / BZ_NOTE_PL (biz_pl.js); phrases, dialogues, texts and answers stay English ---------- */
+const bzPl=t=>LANG==='pl'&&typeof BZ_PL!=='undefined'&&Object.prototype.hasOwnProperty.call(BZ_PL,t)?BZ_PL[t]:t;
+const bzPlAll=a=>a&&a.map(bzPl);
+function bzPlNote(n){let h=n.html;(BZ_NOTE_PL[n.h]||[]).concat(BZ_NOTE_ALL).forEach(([a,b])=>{h=h.split(a).join(b);});return {...n,h:bzPl(n.h),html:h};}
+const bzPlTask=t=>t&&{...t,h:bzPl(t.h),intro:bzPl(t.intro),steps:t.steps&&t.steps.map(s=>[bzPl(s[0]),bzPl(s[1]).replace(/^Use: /,'Użyj: ')].concat(s.slice(2))),topics:bzPlAll(t.topics),check:bzPlAll(t.check)};
+function bzLocL(L){
+  if(LANG!=='pl')return L;
+  return {...L,intro:bzPl(L.intro),groups:L.groups.map(g=>[bzPl(g[0]),g[1].map(p=>[bzPl(p[0]),p[1],bzPl(p[2]),p[3]])].concat(g.slice(2))),
+    sample:L.sample&&{...L.sample,h:bzPl(L.sample.h),tip:bzPl(L.sample.tip),text:L.sample.text.replace(/\[\[([^|\]]+)\|/g,(m,t)=>'[['+bzPl(t)+'|')},
+    note:L.note&&bzPlNote(L.note),mc:L.mc.map(q=>[bzPl(q[0])].concat(q.slice(1))),bank:L.bank&&{...L.bank,h:bzPl(L.bank.h)},
+    order:L.order&&{...L.order,h:bzPl(L.order.h),sub:bzPl(L.order.sub)},task:bzPlTask(L.task)};
+}
+function bzLocX(X){
+  if(LANG!=='pl'||!X)return X;
+  return {...X,w:bzPlAll(X.w),c:bzPl(X.c),r:X.r&&{...X.r,h:bzPl(X.r.h),s:bzPl(X.r.s),b:bzPlAll(X.r.b)},wr:X.wr&&{...X.wr,h:bzPl(X.wr.h),s:bzPl(X.wr.s)}};
+}
+function bzLocK(K){
+  if(LANG!=='pl')return K;const c=K.case;
+  return {...K,intro:bzPl(K.intro),case:{...c,h:bzPl(c.h),role:bzPl(c.role),brief:bzPl(c.brief),doc:{...c.doc,meta:c.doc.meta.map(m=>[bzPl(m[0])].concat(m.slice(1)))}},task:bzPlTask(K.task)};
+}
 
 /* ---------- building the lessons ---------- */
 const BZ_SEC={warm:['🔥','Warm-up','Rozgrzewka'],dlg:['💬','Dialogue','Dialog'],read:['📄','Reading','Czytanie'],voc:['📋','Vocabulary','Słownictwo'],lang:['📐','Language','Język'],
@@ -124,9 +145,9 @@ function bzLessonZones(L,X,u){
   const sp=[{k:'useful',t:bzT('Useful language — quick reference','Przydatne zwroty — ściąga'),ic:'🗣️',P}];
   if(X&&X.r)sp.push({k:'speak',t:bzT('Roleplay','Scenka')+': '+X.r.h,ic:'🎯',r:X.r});
   if(L.task&&L.task.kind==='speak')sp.push({k:'speak',t:bzT('Speaking task','Zadanie')+': '+L.task.h,ic:'🎙️',task:L.task});
-  sp.push({k:'self',t:bzT('Self-assessment','Samoocena'),ic:'✅',items:(L.task&&L.task.kind==='speak'?L.task.check:null)||L.groups.map(g=>bzT('I can use phrases for: ','Umiem używać zwrotów: ')+bzLow(g[0])).concat(X&&X.r?[bzT('I can handle this situation: ','Poradzę sobie w sytuacji: ')+bzLow(X.r.h)]:[])});
+  sp.push({k:'self',t:bzT('Self-assessment','Samoocena'),ic:'✅',items:(L.task&&L.task.kind==='speak'?L.task.check:null)||L.groups.map(g=>bzT('I can use phrases for: ','Umiem używać zwrotów: ')+bzLow(g[0])).concat(X&&X.r?[bzT('I can handle this situation: ','Radzę sobie w sytuacji: ')+bzLow(X.r.h)]:[])});
   z.push(bzSec('spk',7,bzT('Speaking','Mówienie')+': '+(X&&X.r?X.r.h:L.t),bzT('Put it all together — say it out loud.','Połącz wszystko — powiedz to na głos.'),sp));
-  z.push(bzSec('fla',0,bzT('Flashcards','Fiszki')+': '+L.t,bzT('Flip each card. Be honest — the ones you mark “See again” come back.','Odwróć każdą kartę. Bądź szczery — karty „Jeszcze raz” wrócą.'),[{k:'flash',t:bzT('Flashcards','Fiszki'),ic:'🃏',P}]));
+  z.push(bzSec('fla',0,bzT('Flashcards','Fiszki')+': '+L.t,bzT('Flip each card. Be honest — the ones you mark “See again” come back.','Odwróć każdą kartę. Oceniaj się szczerze — karty „Jeszcze raz” wrócą.'),[{k:'flash',t:bzT('Flashcards','Fiszki'),ic:'🃏',P}]));
   return z;
 }
 function bzWarm(L,X,P){
@@ -135,15 +156,15 @@ function bzWarm(L,X,P){
   obj.push(bzT(`Learn ${P.length} key phrases for ${bzLow(L.t)}`,`Nauczyć się ${P.length} kluczowych zwrotów: ${bzLow(L.t)}`));
   if(L.note)obj.push(bzT('Language focus: ','Język: ')+L.note.h);
   if(X&&X.f)obj.push(bzT('Rewrite direct sentences to sound professional','Przepisać zbyt bezpośrednie zdania na profesjonalne'));
-  if((L.task&&L.task.kind==='write')||(X&&X.wr))obj.push(bzT('Write: ','Napisać: ')+bzLow((L.task&&L.task.kind==='write')?L.task.h:X.wr.h));
-  if(X&&X.r)obj.push(bzT('Speak: ','Powiedzieć: ')+bzLow(X.r.h));
+  if((L.task&&L.task.kind==='write')||(X&&X.wr))obj.push(bzT('Write: ','Pisanie: ')+bzLow((L.task&&L.task.kind==='write')?L.task.h:X.wr.h));
+  if(X&&X.r)obj.push(bzT('Speak: ','Mówienie: ')+bzLow(X.r.h));
   return bzSec('warm',5,bzT('Warm-up','Rozgrzewka')+': '+L.t,bzT('Get ready — activate what you already know.','Przygotuj się — przypomnij sobie, co już wiesz.'),[{k:'think',t:bzT('Think first','Najpierw pomyśl'),ic:'🧠',intro:L.intro,qs:(X&&X.w)||[],prev:bzPick(P,8).map(p=>p.en.replace(/\s*\([^)]*\)/g,''))},{k:'obj',t:bzT("Today's objectives",'Cele lekcji'),ic:'🎯',items:obj}]);
 }
 function bzCaseZones(K){
   const z=[],c=K.case,doc=c.doc;
   const brief=bzSec('warm',5,bzT('Briefing','Odprawa')+': '+c.h,bzT('Read your role and the situation before you start.','Przeczytaj swoją rolę i sytuację, zanim zaczniesz.'),[
     {k:'brief',t:bzT('Your role','Twoja rola'),ic:'🧑‍💼',role:c.role,brief:c.brief,intro:K.intro},
-    {k:'obj',t:bzT('In this case study you will','W tym studium przypadku'),ic:'🎯',items:[bzT('Read a realistic document and find the key facts','Przeczytać realistyczny dokument i znaleźć kluczowe fakty'),bzT(`Answer ${K.qs.length} detailed questions`,`Odpowiedzieć na ${K.qs.length} szczegółowych pytań`),bzT(`Rewrite ${K.fix.length} weak lines so they sound professional`,`Poprawić ${K.fix.length} słabych zdań`),(K.task.kind==='write'?bzT('Write: ','Napisać: '):bzT('Speak: ','Powiedzieć: '))+bzLow(K.task.h)]}]);
+    {k:'obj',t:bzT('In this case study you will','W tym studium przypadku'),ic:'🎯',items:[bzT('Read a realistic document and find the key facts','Przeczytać realistyczny dokument i znaleźć kluczowe fakty'),bzT(`Answer ${K.qs.length} detailed questions`,`Odpowiedzieć na ${K.qs.length} szczegółowych pytań`),bzT(`Rewrite ${K.fix.length} weak lines so they sound professional`,`Poprawić ${K.fix.length} słabych zdań`),(K.task.kind==='write'?bzT('Write: ','Pisanie: '):bzT('Speak: ','Mówienie: '))+bzLow(K.task.h)]}]);
   z.push(bzSec('read',15,bzT('Reading','Czytanie')+': '+c.h,bzT('Read carefully — the questions are about details.','Czytaj uważnie — pytania dotyczą szczegółów.'),[{k:'doc',t:c.h,ic:{email:'📧',chat:'💬',transcript:'🗣️',memo:'📄'}[doc.kind]||'📄',d:doc},{k:'mc',t:bzT('Check your understanding','Sprawdź, czy rozumiesz'),ic:'✅',sub:bzT('Choose the correct answer.','Wybierz poprawną odpowiedź.'),items:K.qs,g:1}]));
   z.push(bzSec('lang',10,bzT('Say it better','Powiedz to lepiej'),bzT('Every line below would hurt you at work. Fix it.','Każde z tych zdań zaszkodziłoby Ci w pracy. Popraw je.'),[{k:'fix',t:bzT('Rewrite to sound more professional','Przepisz bardziej profesjonalnie'),ic:'🪄',sub:bzT('Write your version, then check. A sample answer is shown after checking.','Napisz swoją wersję i sprawdź. Po sprawdzeniu zobaczysz przykład.'),items:K.fix,g:1}]));
   if(K.task.kind==='write')z.push(bzSec('wri',20,bzT('Writing','Pisanie')+': '+K.task.h,K.task.intro,[{k:'write',t:bzT('Writing task','Zadanie'),ic:'📋',w:K.task,P:[]}]));
@@ -151,9 +172,10 @@ function bzCaseZones(K){
   return {brief,zones:z};
 }
 function bzTestZones(S){
+  S={...S,lessons:S.lessons.map(bzLocL)};
   const P=S.lessons.flatMap(bzPhr),T=P.filter(bzTypable),mc=S.lessons.flatMap(L=>L.mc),z=[];
   z.push(bzSec('sit',10,bzT('Situations','Sytuacje'),bzT('What would a professional say? 15 situations from the whole unit.','Co powiedziałby profesjonalista? 15 sytuacji z całego działu.'),[{k:'mc',t:bzT('Choose the best phrase','Wybierz najlepszy zwrot'),ic:'🎯',items:bzPick(mc,15),g:1}]));
-  z.push(bzSec('voc',10,bzT('Vocabulary','Słownictwo'),bzT('Recognise the function, then produce the phrase yourself.','Rozpoznaj funkcję, a potem sam napisz zwrot.'),[{k:'mc',t:bzT('What function?','Jaka funkcja?'),ic:'🔗',items:bzFuncItems(P,6),g:1},{k:'recall',t:bzT('Say it in English','Powiedz to po angielsku'),ic:'⌨️',items:bzPick(T,8),g:1}]));
+  z.push(bzSec('voc',10,bzT('Vocabulary','Słownictwo'),bzT('Recognise the function, then produce the phrase yourself.','Rozpoznaj funkcję, a potem napisz zwrot z pamięci.'),[{k:'mc',t:bzT('What function?','Jaka funkcja?'),ic:'🔗',items:bzFuncItems(P,6),g:1},{k:'recall',t:bzT('Say it in English','Powiedz to po angielsku'),ic:'⌨️',items:bzPick(T,8),g:1}]));
   z.push(bzSec('lis',10,bzT('Listening','Słuchanie'),bzT('Choose what you hear, then write it down.','Wybierz, co słyszysz, potem to zapisz.'),[{k:'listen',t:bzT('Listen and choose','Posłuchaj i wybierz'),ic:'🎧',items:bzPick(P,8),pool:P,g:1},{k:'dict',t:bzT('Listen and type','Posłuchaj i zapisz'),ic:'✍️',items:bzPick(T,5),g:1}]));
   const tx=S.lessons.filter(L=>L.bank).map((L,i)=>({k:'gaps',t:L.bank.h,ic:'✏️',d:L.bank,g:1}));
   if(tx.length)z.push(bzSec('txt',10,bzT('Texts','Teksty'),bzT('Every text from the unit — type the missing phrases.','Wszystkie teksty z działu — wpisz brakujące zwroty.'),tx));
@@ -165,11 +187,11 @@ function bzTestZones(S){
   BIZ_UNITS_SRC.forEach((S,ui)=>{
     const u={id:S.id,level:S.level,track:'business',title:S.title,sub:S.sub,subPl:S.subPl||'',emoji:'',badge:S.title,n:ui+1,biz:true,lessons:[]};
     S.lessons.forEach((L,li)=>{const id=S.id+'l'+(li+1),X=XX[id];
-      u.lessons.push({id,biz:true,unit:u,num:u.n+'.'+(li+1),kind:'lesson',title:L.t,emoji:'',intro:L.intro,phr:bzPhr(L),make(){this.warm=bzWarm(L,X,bzPhr(L));this.zones=bzLessonZones(L,X,u);}});});
+      u.lessons.push({id,biz:true,unit:u,num:u.n+'.'+(li+1),kind:'lesson',title:L.t,emoji:'',intro:L.intro,phr:bzPhr(L),make(){const l=bzLocL(L),x=bzLocX(X);this.warm=bzWarm(l,x,bzPhr(l));this.zones=bzLessonZones(l,x,u);}});});
     const K=CS.find(k=>k.unit===S.id);
-    if(K)u.lessons.push({id:S.id+'case',biz:true,unit:u,num:u.n+'.C',kind:'case',title:K.t,emoji:'',intro:K.intro,make(){const cz=bzCaseZones(K);this.warm=cz.brief;this.zones=cz.zones;}});
-    u.lessons.push({id:S.id+'test',biz:true,test:true,kind:'test',unit:u,num:u.n+'.T',title:u.title+' — '+bzT('Unit test','Test działu'),emoji:'',
-      intro:bzT('A long check of the whole unit: 15 situations, phrase functions, typing from memory, listening, dictation and every text from the lessons. Plan at least 30 minutes.','Długi test z całego działu: 15 sytuacji, funkcje zwrotów, pisanie z pamięci, słuchanie, dyktando i wszystkie teksty z lekcji. Zaplanuj co najmniej 30 minut.'),
+    if(K)u.lessons.push({id:S.id+'case',biz:true,unit:u,num:u.n+'.C',kind:'case',title:K.t,emoji:'',intro:K.intro,make(){const cz=bzCaseZones(bzLocK(K));this.warm=cz.brief;this.zones=cz.zones;}});
+    u.lessons.push({id:S.id+'test',biz:true,test:true,kind:'test',unit:u,num:u.n+'.T',get title(){return u.title+' — '+bzT('Unit test','Test działu');},emoji:'',
+      get intro(){return bzT('A long check of the whole unit: 15 situations, phrase functions, typing from memory, listening, dictation and every text from the lessons. Plan at least 30 minutes.','Długi test z całego działu: 15 sytuacji, funkcje zwrotów, pisanie z pamięci, słuchanie, dyktando i wszystkie teksty z lekcji. Zaplanuj co najmniej 30 minut.');},
       make(){this.warm=bzSec('warm',2,bzT('Unit test','Test działu')+': '+u.title,bzT('No hints, no phrase tables — show what you know.','Bez podpowiedzi i tabel — pokaż, co umiesz.'),[{k:'brief',t:bzT('How it works','Jak to działa'),ic:'📋',intro:bzT('A long check of the whole unit: 15 situations, phrase functions, typing from memory, listening, dictation and every text from the lessons. Take your time — your score is shown at the end.','Długi test z całego działu: 15 sytuacji, funkcje zwrotów, pisanie z pamięci, słuchanie, dyktando i wszystkie teksty z lekcji. Nie spiesz się — wynik zobaczysz na końcu.')}]);this.zones=bzTestZones(S);}});
     u.lessons.forEach(l=>l.make());
     BZ_UNITS.push(u);BZ_LESSONS.push(...u.lessons);
@@ -373,7 +395,7 @@ function bzHide(i,j,m){const s=bzState(i+':'+j,()=>({}));s.hide=m;const c=docume
   t.querySelectorAll('.peek').forEach(r=>r.classList.remove('peek'));[...c.querySelectorAll('.bzx-seg button')].forEach((b,k)=>b.classList.toggle('on',['','pl','en'][k]===m));bzRunSave();}
 function bzUseful(i,j,e){
   const by={};e.P.forEach(p=>{(by[p.tag]=by[p.tag]||[]).push(p.en);});
-  return `<div class="bzx-tw"><table class="bzx-tbl two"><thead><tr><th>${bzT('You want to…','Chcesz…')}</th><th>${bzT('Say this','Powiedz')}</th></tr></thead><tbody>${Object.keys(by).map(t=>`<tr><td>${bzTagName(t)}</td><td>“${by[t].slice(0,2).map(bzE).join('” / “')}”</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="bzx-tw"><table class="bzx-tbl two"><thead><tr><th>${bzT('You want to…','Cel')}</th><th>${bzT('Say this','Powiedz')}</th></tr></thead><tbody>${Object.keys(by).map(t=>`<tr><td>${bzTagName(t)}</td><td>“${by[t].slice(0,2).map(bzE).join('” / “')}”</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---- typing: from Polish, and dictation ---- */
@@ -449,7 +471,7 @@ function bzFix(i,j,e){
   const ok=s.chk?e.items.filter((_,k)=>good(k)).length:0;
   return `<div class="bzx-fix">${e.items.map((it,k)=>`<div class="bzx-fx ${s.chk?(good(k)?'ok':'no'):''}"><div class="bzx-q"><span class="bzx-qn">${k+1}</span><b>${bzT('Direct:','Zbyt bezpośrednio:')} <i>“${bzE(it[0])}”</i></b></div>
      <textarea class="bzx-ta sm" rows="2" placeholder="${bzT('Your professional version…','Twoja profesjonalna wersja…')}" oninput="bzState('${i}:${j}',()=>({v:{}})).v[${k}]=this.value">${bzE(s.v[k]||'')}</textarea>
-     ${s.chk?`<div class="bzx-sample"><span>${good(k)?bzT('Good — you used a key expression.','Dobrze — użyłeś kluczowego wyrażenia.'):bzT('Compare with the sample:','Porównaj z przykładem:')}</span><b>${bzE(it[1])}</b></div>`:''}</div>`).join('')}</div>
+     ${s.chk?`<div class="bzx-sample"><span>${good(k)?bzT('Good — you used a key expression.','Dobrze — jest tu kluczowe wyrażenie.'):bzT('Compare with the sample:','Porównaj z przykładem:')}</span><b>${bzE(it[1])}</b></div>`:''}</div>`).join('')}</div>
    <div class="bzx-actions"><button class="bzx-btn navy" onclick="bzFixCheck(${i},${j})">${bzT('Check and show sample answers','Sprawdź i pokaż przykłady')}</button>${s.chk?`<button class="bzx-btn out" onclick="bzState('${i}:${j}',()=>({})).chk=false;bzRe(${i},${j})">${bzT('Hide','Ukryj')}</button>`:''}</div>
    ${s.chk?bzScoreLine(ok,e.items.length):''}`;
 }
@@ -518,14 +540,14 @@ function bzRecStop(){if(BZ_REC&&BZ_REC.mr){clearInterval(BZ_REC.tm);BZ_REC.mr.st
 /* ---- flashcards: flip, then "I knew it" or "See again" ---- */
 function bzFlash(i,j,e){
   const s=bzState(i+':'+j,()=>({q:shuffle(e.P.map((_,k)=>k)),flip:false,known:0,again:0,seen:0})),n=e.P.length;
-  if(!s.q.length)return `<div class="bzx-fdone"><div class="bzx-sring big">${bzRing(100*s.known/n,44,5)}<b>${s.known}<i>/${n}</i></b></div><b>${bzT('Deck complete','Talia ukończona')}</b><span>${bzT(`You knew ${s.known} of ${n} phrases the first time.`,`Za pierwszym razem znałeś ${s.known} z ${n} zwrotów.`)}</span><button class="bzx-btn out" onclick="delete BZS[activeLesson.id+':${i}:${j}'];bzRe(${i},${j})">${bzI('redo',15)}<span>${bzT('Start again','Od nowa')}</span></button></div>`;
+  if(!s.q.length)return `<div class="bzx-fdone"><div class="bzx-sring big">${bzRing(100*s.known/n,44,5)}<b>${s.known}<i>/${n}</i></b></div><b>${bzT('Deck complete','Talia ukończona')}</b><span>${bzT(`You knew ${s.known} of ${n} phrases the first time.`,`Znane od razu zwroty: ${s.known} z ${n}.`)}</span><button class="bzx-btn out" onclick="delete BZS[activeLesson.id+':${i}:${j}'];bzRe(${i},${j})">${bzI('redo',15)}<span>${bzT('Start again','Od nowa')}</span></button></div>`;
   const p=e.P[s.q[0]];
   return `<p class="bzx-cs">${bzT('Say the Polish meaning, then flip the card. Phrases you did not know come back at the end.','Powiedz znaczenie po polsku i odwróć kartę. Nieznane zwroty wrócą na końcu.')}</p>
    <div class="bzx-fstat"><span>${bzT('Cards left','Zostało')} <b>${s.q.length}</b></span><i><em style="transform:scaleX(${1-s.q.length/n})"></em></i><span class="k">${bzI('check',12)} <b>${s.known}</b></span><span class="a">${bzI('redo',12)} <b>${s.again}</b></span></div>
    <div class="bzx-deck ${s.q.length>2?'d3':s.q.length>1?'d2':''}"><div class="bzx-fc ${s.flip?'flip':''}" role="button" tabindex="0" aria-label="${bzT('Flip the card','Odwróć kartę')}" onclick="bzFlip(${i},${j},this)" onkeydown="bzFlKey(event,${i},${j},this)"><div class="bzx-fin">
      <div class="bzx-ff front"><span class="bzx-ftag">${bzE(p.tag)}</span><b>${bzE(p.en)}</b><small>${bzT('tap to flip','dotknij, aby odwrócić')}</small></div>
      <div class="bzx-ff back"><span class="bzx-ftag">${bzT('In Polish','Po polsku')}</span><b>${bzE(p.pl)}</b>${p.note?`<small>${bzE(p.note)}</small>`:''}</div></div></div></div>
-   <div class="bzx-factions"><button class="bzx-fbtn again" ${s.flip?'':'disabled'} onclick="bzFl(${i},${j},0)">${bzI('redo',15)}<span>${bzT('See again','Jeszcze raz')}</span></button><button class="bzx-fbtn skip" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzZ(${i}).ex[${j}].P[${s.q[0]}].en)">${bzI('ear',18)}</button><button class="bzx-fbtn knew" ${s.flip?'':'disabled'} onclick="bzFl(${i},${j},1)">${bzI('check',15)}<span>${bzT('I knew it','Znałem')}</span></button></div>`;
+   <div class="bzx-factions"><button class="bzx-fbtn again" ${s.flip?'':'disabled'} onclick="bzFl(${i},${j},0)">${bzI('redo',15)}<span>${bzT('See again','Jeszcze raz')}</span></button><button class="bzx-fbtn skip" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzZ(${i}).ex[${j}].P[${s.q[0]}].en)">${bzI('ear',18)}</button><button class="bzx-fbtn knew" ${s.flip?'':'disabled'} onclick="bzFl(${i},${j},1)">${bzI('check',15)}<span>${bzT('I knew it','Znam')}</span></button></div>`;
 }
 function bzFlip(i,j,el){const s=bzState(i+':'+j,()=>({}));if(el._out)return;s.flip=!s.flip;el.classList.toggle('flip',s.flip);const c=document.getElementById(`bzc${i}-${j}`);if(c)c.querySelectorAll('.again,.knew').forEach(b=>b.disabled=!s.flip);}
 function bzFlKey(ev,i,j,el){const s=bzState(i+':'+j,()=>({}));if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();bzFlip(i,j,el);}else if(s.flip&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){ev.preventDefault();bzFl(i,j,ev.key==='ArrowRight'?1:0,true);}}
@@ -709,7 +731,7 @@ function bzUnitHtml(u){
   u.lessons.forEach(l=>{const d=lessonDone(l.id),r=C.lessons[l.id],lock=!prem&&!bzFreeLesson(l),run=runs[l.id],secs=[l.warm].concat(l.zones),sec=run&&secs[run.cur];
     h+=`<button class="bzp-lesson ${d?'done':''} k-${l.kind} ${lock?'locked':''} ${act===l?'act':''}" onclick="bzOpen('${l.id}')">
       <span class="bzp-ln">${d?bzI('check',22):l.kind==='test'?bzI('test',24):l.kind==='case'?bzI('folder',24):l.num}</span>
-      <span class="bzp-lb"><small>${l.kind==='test'?bzT('Unit test','Test działu'):l.kind==='case'?bzT('Case study · harder','Studium przypadku · trudniejsze'):bzT('Lesson','Lekcja')+' '+l.num}</small><b>${l.kind==='test'?bzT('Check the whole unit','Sprawdź cały dział'):l.title}</b><em>${l.intro}</em>
+      <span class="bzp-lb"><small>${l.kind==='test'?bzT('Unit test','Test działu'):l.kind==='case'?bzT('Case study · harder','Studium przypadku · trudniejsze'):bzT('Lesson','Lekcja')+' '+l.num}</small><b>${l.kind==='test'?bzT('Check the whole unit','Sprawdź cały dział'):l.title}</b><em>${bzPl(l.intro)}</em>
        <span class="bzp-secs"><span class="t">${bzI('clock',14)}${bzHM(bzMinutes(l))}</span>${run?`<span class="run">${sec?bzT(sec.name,sec.namePl):''} · ${run.p||0}%</span>`:`<span class="ics">${secs.map(z=>`<i title="${bzT(z.name,z.namePl)}">${bzI(z.sec,15)}</i>`).join('')}</span>`}${d&&r&&r.points?`<span class="bzp-best">${bzT('best score','najlepszy wynik')} ${r.points}%</span>`:''}</span></span>
       <span class="bzp-st">${lock?`<i class="lk">${BZ_ICON.lock}</i>`:`<i class="go ${act===l?'main':''}">${run?bzT('Continue','Dalej'):d?bzT('Repeat','Powtórz'):bzT('Start','Start')}</i>`}</span></button>`;});
   h+=`</div><div class="bzp-unav">${pv?`<button class="bzx-btn outw" onclick="nav('business','${pv.id}')">${BZ_ICON.back}<span>${pv.title}</span></button>`:'<span></span>'}${nx?`<button class="bzx-btn outw" onclick="nav('business','${nx.id}')"><span>${nx.title}</span>${BZ_ICON.arrow}</button>`:''}</div>`;
