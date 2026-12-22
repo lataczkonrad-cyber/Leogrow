@@ -223,14 +223,15 @@ function bzPct(){const a=bzSecs();return Math.round(100*a.reduce((s,_,i)=>{const
 /* ---------- a lesson is kept on this device while it is unfinished: answers, place and question order ----------
    key bzw:run:<lesson id>; everything that starts with 'bzw:' is cleared on log out. */
 const BZ_RUN='bzw:run:';
+const bzRunKey=id=>(typeof tlKey==='function'&&tlKey()?'bzw:stu:'+tlKey()+':':BZ_RUN)+id;   // a lesson done with a student has its own answers (teacher.js)
 const bzSig=l=>[l.warm].concat(l.zones).map(z=>z.ex.map(e=>e.k+(e.g?bzItems(e):'')).join('.')).join('|');
-function bzRunLoad(id){try{const d=JSON.parse(localStorage.getItem(BZ_RUN+id)||'null');return d&&d.v===1?d:null;}catch(e){return null;}}
+function bzRunLoad(id){try{const d=JSON.parse(localStorage.getItem(bzRunKey(id))||'null');return d&&d.v===1?d:null;}catch(e){return null;}}
 function bzRunSave(){
   if(!bzOn()||BZ_FIN||current<0||!zones[current]||zones[current].type==='finish')return;
   if(!current&&!Object.keys(BZR).length&&!Object.keys(BZV).length&&!Object.values(BZS).some(s=>s&&s.a&&Object.values(s.a).some(Boolean)))return;   // only looked at the first page
-  try{localStorage.setItem(BZ_RUN+activeLesson.id,JSON.stringify({v:1,seed:BZ_SEED,sig:bzSig(activeLesson),s:BZS,r:BZR,vis:BZV,cur:current,p:bzPct(),t:Date.now()}));}catch(e){}
+  try{localStorage.setItem(bzRunKey(activeLesson.id),JSON.stringify({v:1,seed:BZ_SEED,sig:bzSig(activeLesson),s:BZS,r:BZR,vis:BZV,cur:current,p:bzPct(),t:Date.now()}));}catch(e){}
 }
-function bzRunDrop(id){try{localStorage.removeItem(BZ_RUN+id);}catch(e){}}
+function bzRunDrop(id){try{localStorage.removeItem(bzRunKey(id));}catch(e){}}
 function bzRuns(){const o=[];try{Object.keys(localStorage).filter(k=>k.startsWith(BZ_RUN)).forEach(k=>{const id=k.slice(BZ_RUN.length),d=bzRunLoad(id);if(d&&bzLesson(id))o.push([id,d]);else localStorage.removeItem(k);});}catch(e){}return o.sort((a,b)=>b[1].t-a[1].t);}
 let bzSaveT=0;
 document.addEventListener('input',ev=>{if(bzOn()&&ev.target.closest&&ev.target.closest('#panel')){clearTimeout(bzSaveT);bzSaveT=setTimeout(bzRunSave,500);}});

@@ -52,6 +52,16 @@
 .tc-tick{flex:none;font:inherit;font-weight:800;font-size:13.5px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #cfc7ae;background:#fff;color:var(--navy);cursor:pointer;}
 .tc-tick.on{background:#dff3e3;border-color:#58b26a;color:#1f6b33;}
 .tc textarea.auth-in{resize:vertical;min-height:110px;line-height:1.45;}
+/* whose lesson is it: the bar above a lesson */
+.tc-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:10px 0 4px;padding:8px 14px;border-radius:16px;background:rgba(5,10,48,.88);border:2px solid rgba(236,184,58,.55);color:#fff;}
+.tc-bar.on{border-color:var(--gold);}
+.tc-bar label{font-weight:800;font-size:14px;color:var(--gold-light);white-space:nowrap;}
+.tc-bar select{flex:0 1 220px;min-width:0;min-height:42px;padding:6px 12px;font:inherit;font-weight:800;font-size:16px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:var(--navy);}
+.tc-bar small{flex:1 1 200px;font-size:13px;font-weight:600;color:#dfe3ff;}
+.tc-bar select:focus-visible{outline:3px solid #6f86ff;outline-offset:2px;}
+.tc-do{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;}
+.tc-card .tc-do .tc-small{margin-top:0;}
+.tc-how{text-align:left;margin:0 0 12px;}
 /* one student */
 .tc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
 .tc-tile{padding:10px;border-radius:16px;background:#fff;border:2px solid #ece4cc;text-align:center;}
