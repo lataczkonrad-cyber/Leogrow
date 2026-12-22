@@ -18112,11 +18112,19 @@ const _pushStateOld=pushReminderState;
 pushReminderState=function(){_pushStateOld();pushSync();};
 /* a phone that had the reminder on before push existed gets subscribed quietly (permission is already granted) */
 setTimeout(()=>{try{if(reminderCfg().on&&!localStorage.getItem('leogrowPush')&&pushSupported()&&Notification.permission==='granted')pushSubscribe();}catch(e){}},6000);
+/* picking a time while reminders are off: people take that as "it's set", so switch them on, or say what is still missing */
+const _setRemTimeOld=setReminderTime;
+setReminderTime=function(t){
+  _setRemTimeOld(t);if(reminderCfg().on||!pushSupported()||(isIOS&&!isStandalone()))return;
+  if(Notification.permission==='granted')enableReminder();
+  else if(Notification.permission==='default')_comboToastText(T2('🔕 Almost there: tap “Turn on reminders”','🔕 Jeszcze jedno: stuknij „Włącz przypomnienia”'));
+};
 /* clearer note in the goal & reminder window */
 const _openHabitsOld=openHabits;
 openHabits=function(){
   _openHabitsOld();const n=document.querySelector('#authModal .rem-note');if(!n)return;
   if(isIOS&&!isStandalone())n.innerHTML=T2('On iPhone and iPad, reminders work once Leogrow is on your Home Screen: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b>, open Leogrow from there and turn reminders on. The calendar reminder works everywhere.','Na iPhonie i iPadzie przypomnienia działają, gdy Leogrow jest na ekranie początkowym: stuknij <b>Udostępnij</b> ⬆️, potem <b>Do ekranu początkowego</b>, otwórz Leogrow stamtąd i włącz przypomnienia. Przypomnienie w kalendarzu działa wszędzie.');
+  else if(!reminderCfg().on&&pushSupported()&&Notification.permission!=='denied')n.innerHTML=T2('🔕 <b>Reminders are off.</b> Pick a time, then tap <b>Turn on reminders</b>.','🔕 <b>Przypomnienia są wyłączone.</b> Wybierz godzinę i stuknij <b>Włącz przypomnienia</b>.');
   else if(reminderCfg().on&&Notification.permission==='granted'){let p='';try{p=localStorage.getItem('leogrowPush')||'';}catch(e){}
     n.textContent=p==='on'?T2('🔔 Leo reminds you at this time, even when the app is closed, only if today\'s goal isn\'t done yet. If your streak is about to end, you also get a message at 21:00.','🔔 Leo przypomni o tej godzinie, nawet gdy aplikacja jest zamknięta, tylko jeśli dzisiejszy cel nie jest zrobiony. Jeśli Twoja seria ma się skończyć, dostaniesz też wiadomość o 21:00.'):n.textContent;
     if(pushSupported())n.previousElementSibling.insertAdjacentHTML('beforeend',`<button class="btn secondary lesson-btn" onclick="pushTest(this)">🔔 ${T2('Send a test','Wyślij test')}</button>`);}
