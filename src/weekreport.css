@@ -73,6 +73,6 @@
   body.wr-printing #wrPrint{display:block!important;}
   #wrPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   #wrPrint .wr-sheet{padding:0;max-width:none;}
-  #wrPrint section,#wrPrint li{break-inside:avoid;}
+  #wrPrint .wr-practise,#wrPrint .wr-words span,#wrPrint li{break-inside:avoid;}#wrPrint h3{break-after:avoid;}
   #wrPrint section{margin-top:20px;}
 }
