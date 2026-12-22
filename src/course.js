@@ -2887,7 +2887,7 @@ window.addEventListener('online',()=>{if(USER)pullAndMerge();});
 function renderAccountBtn(){
   let b=document.getElementById('accountBtn');
   if(!cloudOn()){if(b)b.remove();return;}
-  if(!b){b=document.createElement('button');b.id='accountBtn';b.className='account-btn';b.onclick=()=>USER?openAccount():openAuth('in');const ctl=document.querySelector('.topbar-controls');ctl.insertBefore(b,ctl.firstChild);}
+  if(!b){b=document.createElement('button');b.id='accountBtn';b.className='account-btn';b.onclick=()=>USER?openAccount():openAuth('in');const ctl=document.querySelector('.topbar-controls');const bk=document.getElementById('appBack');ctl.insertBefore(b,bk?bk.nextSibling:ctl.firstChild);}   // always after ← Back, whichever is drawn first
   b.textContent=USER?'👤 '+userName():'👤 Log in';
   b.title=USER?'Your account':'Log in or create an account';
 }

@@ -157,13 +157,14 @@ const tlWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function tlPlace(drop){if(!TL.stu||!activeLesson||activeLesson.biz)return;const m=tlRead(TC_AT,{}),k=TL.stu+'|'+activeLesson.id,at=zones[current];
   delete m[k];if(!drop&&current>0&&at&&at.type!=='finish')m[k]={c:current,z:zoneStars,p:Math.max(0,score-lessonStartScore),t:Date.now(),h:_HL?[_HL.ok,_HL.bad,[..._HL.w],Math.max(0,(todayRec().s||0)-_HL.s0)]:null};
   Object.keys(m).sort((a,b)=>m[b].t-m[a].t).slice(60).forEach(x=>delete m[x]);tlWrite(TC_AT,m);}
-function tlRestore(){const s=TL.snap&&JSON.parse(TL.snap);TL.stu=null;if(s){score=s.score;maxCombo=s.maxCombo;C=s.C;}saveProgress();renderWallet();}
+function tlRestore(){const s=TL.snap&&JSON.parse(TL.snap);TL.stu=null;if(s){score=s.score;maxCombo=s.maxCombo;C=s.C;}
+  const l=activeLesson;activeLesson=null;saveProgress();activeLesson=l;renderWallet();}   // saved without the open lesson: it is the student's, not my "continue here"
 /* open a lesson for a student */
 function tcTeach(id,stu){const l=tcAnyLesson(id);if(!l)return;TL_NEXT=TC.cid+'|'+stu;const back=VIEW.level;
   if(l.biz)bzOpen(id);else openLesson(id);TL_NEXT=null;if(activeLesson&&TL.stu)TL.back=back;}
 function tlPick(v){v=v||null;const l=activeLesson;if(!l||v===TL.stu)return;
   const fin=zones[current]&&zones[current].type==='finish',fresh=!fin&&current<=0&&!(l.biz&&Object.keys(BZR).length);
-  if(fresh){const back=TL.back;if(TL.stu)tlRestore();if(v){TL_NEXT=v;openLesson(l);TL_NEXT=null;TL.back=back;}else openLesson(l);return;}
+  if(fresh){const back=TL.back;if(TL.stu||v)tlRestore();if(v){TL_NEXT=v;openLesson(l);TL_NEXT=null;TL.back=back;}else openLesson(l);return;}
   /* in the middle or at the end: what was done so far moves to the chosen person */
   if(fin&&TL.stu)tlSend(TL.stu,null);
   if(l.biz)bzRunDrop(l.id);else tlPlace(true);
