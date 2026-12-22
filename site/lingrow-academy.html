@@ -3961,12 +3961,6 @@ body.adult .dr-plan>div{box-shadow:none;}
 .ex-card>span:not(.ex-ce){font-weight:600;color:#5a6086;font-size:15px;}
 .ex-card small{font-size:14px;font-weight:700;}
 .ex-card em{font-style:normal;font-weight:800;color:#8a5a00;margin-top:6px;}
-.ex-facts{display:flex;flex-wrap:wrap;gap:10px;}
-.ex-facts div{flex:1 1 90px;background:#fff;border:2px solid var(--navy-light);border-radius:14px;padding:8px 10px;text-align:center;}
-.ex-facts b{display:block;font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.15;}
-.ex-facts span{font-size:13px;font-weight:700;color:#5a6086;}
-.ex-facts .ex-cd{background:var(--navy);border-color:var(--navy);}
-.ex-facts .ex-cd b{color:var(--gold);}.ex-facts .ex-cd span{color:#dfe2f5;}
 .ex-what{padding:18px;}
 /* a task */
 .ex{color:var(--navy);max-width:860px;margin:0 auto;}
@@ -3976,8 +3970,6 @@ body.adult .dr-plan>div{box-shadow:none;}
 .ex-qt{font-size:17px;line-height:1.6;font-weight:700;margin:0 0 8px;}
 .ex-hr{border:0;border-top:2px solid #e3e6f2;margin:20px 0;}
 .ex-rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:17px;}
-.ex-play.on{background:#8a1f2b;}
-.ex-play:disabled{opacity:.5;cursor:default;}
 .ex-nosound:empty{display:none;}
 .ex-nosound{flex-basis:100%;font-size:15px;}
 .ex-opts{display:grid;gap:8px;}
@@ -4004,9 +3996,6 @@ body.adult .dr-plan>div{box-shadow:none;}
 .ex-gap i{font-style:normal;font-size:12px;font-weight:800;color:#8a5a00;margin-right:3px;}
 .ex-in{width:var(--w,12ch);max-width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--navy);text-align:center;background:#f4f5fb;border:0;border-bottom:3px solid var(--navy);border-radius:8px 8px 0 0;padding:4px 8px;box-sizing:border-box;}
 .ex-in:focus{outline:none;border-color:var(--gold);background:#fff6dc;}
-.ex-sel{font:inherit;font-size:16px;font-weight:700;color:var(--navy);background:#f4f5fb;border:2px solid var(--navy);border-radius:10px;padding:4px 6px;min-width:64px;}
-.ex-in.good,.ex-sel.good{border-color:#2e9e5b;background:#e7f6ec;opacity:1;}
-.ex-in.miss,.ex-sel.miss{border-color:#e06a5a;background:#fdeeea;opacity:1;}
 .ex-note .ex-gap,.ex-text .ex-gap{margin:0 3px;}
 .ex-note{line-height:2.2!important;}
 .ex-why{display:flex;gap:10px;margin-top:10px;padding:10px 14px;border-radius:12px;background:#e7f6ec;font-size:15px;line-height:1.5;font-weight:600;}
@@ -4058,50 +4047,153 @@ body.adult .dr-plan>div{box-shadow:none;}
 .ex-phr small{display:block;font-size:13.5px;color:#5a6086;font-weight:600;}
 .ex-rules{margin:0;padding-left:22px;font-weight:600;font-size:15.5px;line-height:1.7;}
 /* mock test */
-.ex-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);padding:8px 0 10px;border-bottom:2px solid #e3e6f2;margin-bottom:18px;}
-.ex-mock .ex-bar:has(.ex-clock){position:sticky;top:0;z-index:5;}
 .ex-clock{font-size:19px;font-variant-numeric:tabular-nums;}
 .ex-clock.late{color:#b3261e;}
 .ex-end{padding:8px 16px;font-size:14px;}
-.ex-tabs{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;}
-.ex-tab{flex:1 1 0;min-width:max-content;display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:6px;font:inherit;font-size:13.5px;color:var(--navy);background:#fff;border:2px solid rgba(5,10,48,.18);border-radius:12px;padding:6px 10px;cursor:pointer;}
-.ex-tab small{grid-column:1/-1;font-size:12px;font-weight:700;color:#5a6086;}
-.ex-tab.on{background:var(--navy);border-color:var(--navy);color:#fff;}
-.ex-tab.on small{color:var(--gold);}
 .ex-task{padding-bottom:22px;margin-bottom:26px;border-bottom:3px solid #e9e7f2;}
 .ex-task h3.title{font-family:'Baloo 2',sans-serif;font-size:23px;margin:2px 0 4px;}
-.ex-ask{background:#fff6dc;border:2px solid var(--gold);border-radius:16px;padding:14px 18px;margin-bottom:18px;text-align:center;font-weight:700;}
-.ex-ask p{margin:0 0 10px;}
-.ex-ask div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
 .ex-res{text-align:center;margin-bottom:22px;}
 .ex-big{display:flex;align-items:center;justify-content:center;gap:16px;}
-.ex-big>b{font-family:'Baloo 2',sans-serif;font-size:58px;line-height:1.1;}
 .ex-big span{font-size:18px;font-weight:700;text-align:left;}
 .ex-big small{display:block;font-size:14px;color:#5a6086;}
 .ex-pass{font-weight:700;}
 .ex-rows{display:grid;gap:9px;max-width:560px;margin:14px auto 0;}
-.ex-rows>div{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 62px;gap:10px;align-items:center;font-size:15px;font-weight:600;text-align:left;}
 .ex-rows i{height:10px;border-radius:99px;background:#e3e6f2;overflow:hidden;}
 .ex-rows em{display:block;height:100%;background:var(--gold);border-radius:99px;}
 .ex-rows b{text-align:right;}
 body.in-exam .lemur-corner{display:none;}
 @media(max-width:560px){
   .ex-opt,.ex-qt,.ex .reading-box{font-size:16px;}
-  .ex-tab b{display:none;}
-  .ex-tab{min-width:0;padding:6px 4px;}
-  .ex-tab>span{font-size:20px;}
-  .ex-tab{grid-template-columns:auto;justify-items:center;}
-  .ex-rec .btn{flex:1;}
   .ex-gap{white-space:normal;}
-  .ex-rows>div{grid-template-columns:minmax(0,1fr) 56px;}
   .ex-rows i{grid-column:1/-1;grid-row:2;}
 }
-/* the long gap options show in the open list; closed, only the letter fits */
-.ex-sel.short{width:72px;}
 .ex-chosen{margin:7px 0 0;font-size:14.5px;font-weight:700;color:#8a5a00;line-height:1.4;}
 .ex-chosen:empty{display:none;}
 /* the clock stays in view, so the top bar scrolls away */
 body.in-exam .topbar{position:relative!important;top:0!important;}
+
+/* ---------- movement and touch ---------- */
+.ex button,.ex-sheet button,.ex-page button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.ex-opt,.ex-l,.ex-pick2,.ex-sel,.ex-chip,.ex-pk,.ex .seg,.ex-in,.ex-list li{transition:background-color .18s,border-color .18s,color .18s,opacity .25s,transform .18s cubic-bezier(.2,.8,.2,1);}
+.ex-opt:not(:disabled):active,.ex-pick2:not(:disabled):active,.ex-pk:active{transform:scale(.98);}
+.ex-l:not(:disabled):active,.ex-chip:active{transform:scale(.92);}
+.ex-list li.used{opacity:.4;}
+/* the recording */
+.ex-player{flex:1 1 260px;max-width:480px;display:flex;align-items:center;gap:14px;background:var(--navy);border-radius:18px;padding:10px 18px 10px 10px;color:#fff;}
+.ex-player>div{flex:1;min-width:0;}
+.ex-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:transform .18s,opacity .2s;}
+.ex-play:not(:disabled):active{transform:scale(.92);}
+.ex-play:disabled{opacity:.35;cursor:default;}
+.ex-play svg{width:26px;height:26px;fill:currentColor;}
+.ex-play .st,.ex-player.on .pl{display:none;}.ex-player.on .st{display:inline;}
+.ex-wave{display:flex;align-items:center;gap:3px;height:26px;}
+.ex-wave i{flex:1 1 0;max-width:6px;border-radius:9px;background:#7480c4;transition:background-color .3s;}
+.ex-wave i.p{background:var(--gold);}
+.ex-player.talk .ex-wave i{animation:exWave .8s ease-in-out infinite alternate;}
+@keyframes exWave{from{transform:scaleY(.45);}to{transform:scaleY(1.15);}}
+.ex-player small{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:#cfd4f2;}
+.ex-dots{display:inline-flex;gap:4px;}.ex-dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold);}.ex-dots i.f{background:var(--gold);}
+/* fields that open the list of answers */
+.ex-pick2{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:left;color:#5a6086;background:#fff;border:2px dashed rgba(5,10,48,.35);border-radius:14px;padding:10px 14px;cursor:pointer;}
+.ex-pick2::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 auto;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ex-pick2.set{color:var(--navy);border-style:solid;border-color:var(--navy);}
+.ex-pick2:disabled::after{display:none;}
+.ex-pick2 i,.ex-sel i,.ex-pk i{flex:none;font-style:normal;font-weight:800;color:#8a5a00;}
+.ex-sel{display:inline;font:inherit;font-weight:700;color:#5a6086;background:#fff6dc;border:0;border-bottom:2px dashed #b5891f;border-radius:7px 7px 0 0;padding:3px 10px;cursor:pointer;text-align:left;line-height:inherit;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.ex-sel i{font-size:12px;margin-right:6px;}
+.ex-sel.set{color:var(--navy);border-bottom-style:solid;}
+.ex-text .ex-gap:has(.ex-sel){white-space:normal;}
+.ex-in.good,.ex-sel.good,.ex-pick2.good{border-color:#2e9e5b;background:#e7f6ec;opacity:1;color:var(--navy);}
+.ex-in.miss,.ex-sel.miss,.ex-pick2.miss{border-color:#e06a5a;background:#fdeeea;opacity:1;color:var(--navy);}
+.ex-sheet{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--navy);}
+.ex-shade{position:absolute;inset:0;background:rgba(3,6,32,.6);touch-action:none;}
+.ex-shbox{position:relative;width:100%;max-width:600px;max-height:min(82vh,720px);max-height:min(82dvh,720px);display:flex;flex-direction:column;background:var(--cream);border-radius:24px;outline:none;box-shadow:0 24px 60px rgba(0,0,0,.4);}
+.ex-shh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px 22px;}
+.ex-shh h3{margin:0;font-family:'Baloo 2',sans-serif;font-size:22px;}
+.ex-x{width:42px;height:42px;border:0;border-radius:50%;background:#e9ebf6;color:var(--navy);font-size:16px;font-weight:800;cursor:pointer;}
+.ex-shc{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 18px calc(20px + env(safe-area-inset-bottom));}
+.ex-pks{display:grid;gap:8px;}.ex-pks.w{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+.ex-pk{display:flex;align-items:center;gap:12px;min-height:50px;font:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:left;color:var(--navy);background:#fff;border:2px solid rgba(5,10,48,.18);border-radius:14px;padding:10px 14px;cursor:pointer;}
+.ex-pk span{flex:1;}.ex-pk small{flex:none;font-size:12.5px;font-weight:700;color:#5a6086;}
+.ex-pk.used{background:#f0f1f8;}.ex-pk.used>span{opacity:.6;}
+.ex-pk.on{background:var(--navy);border-color:var(--navy);color:#fff;}.ex-pk.on i{color:var(--gold);}
+.ex-pk:focus-visible,.ex-x:focus-visible,.ex-chip:focus-visible,.ex-next:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.ex-shp{font-weight:600;line-height:1.5;margin:0 4px 14px;}.ex-em{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 18px;}
+/* practice: the bar at the bottom */
+.ex-foot{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0;padding:10px 12px;background:#fff;border:2px solid var(--gold);border-radius:20px;box-shadow:0 8px 24px rgba(5,10,48,.2);}
+.ex-foot .btn{margin:0;padding:11px 16px;font-size:15px;}
+.ex-fp{flex:1;min-width:60px;font-size:14px;}.ex-fp b{white-space:nowrap;}
+.ex-fp i{display:block;height:8px;margin-top:4px;border-radius:9px;background:#e3e6f2;overflow:hidden;}
+.ex-fp em{display:block;height:100%;border-radius:9px;background:var(--gold);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.ex-fs{flex:1;font-weight:800;font-size:15px;}
+.ex-ring{position:relative;flex:none;width:52px;height:52px;display:grid;place-items:center;}
+.ex-ring svg{position:absolute;inset:0;width:100%;height:100%;}
+.ex-ring circle{fill:none;stroke:#e3e6f2;stroke-width:12;}
+.ex-ring .r{stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;}
+.ex-ring line{stroke:var(--navy);stroke-width:3;}
+.ex-ring b{position:relative;font-size:14px;}
+/* mock test: clock, map of tasks, one task at a time */
+.ex-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;background:var(--cream);padding:8px 0 10px;border-bottom:2px solid #e3e6f2;margin-bottom:18px;}
+.ex-bar.run{position:sticky;top:0;z-index:5;}
+.ex-bar .ex-h3{margin:4px 0;}
+.ex-tb{flex:1 1 100%;height:5px;border-radius:9px;background:#e3e6f2;overflow:hidden;}
+.ex-tb em{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transition:transform 1s linear;}
+.ex-clock.late~.ex-tb em{background:#d9483b;}
+.ex-map{flex:1 1 100%;min-width:0;display:flex;gap:11px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 3px;}
+.ex-map::-webkit-scrollbar{display:none;}
+.ex-grp{flex:none;}.ex-grp small{display:block;font-size:12.5px;font-weight:700;color:#5a6086;white-space:nowrap;margin-bottom:5px;}
+.ex-grp>div{display:flex;gap:6px;}
+.ex-chip{position:relative;flex:none;width:42px;height:42px;font:inherit;font-size:16px;font-weight:800;color:var(--navy);background:#fff;border:2px solid rgba(5,10,48,.2);border-radius:13px;cursor:pointer;overflow:hidden;}
+.ex-chip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .3s;}
+.ex-chip.full{background:#fff0c2;border-color:var(--gold);}
+.ex-mock:has(.ex-res) .ex-chip.full{background:#dff3e6;border-color:#2e9e5b;}
+.ex-chip.some{background:#fff0c2;border-color:var(--gold);}.ex-chip.none{background:#fdeeea;border-color:#e06a5a;}
+.ex-mock .ex-map .ex-chip.on.ex-chip{background:var(--navy);border-color:var(--navy);color:#fff;}
+.ex-task{border-bottom:0;margin-bottom:0;padding-bottom:8px;}
+/* result */
+.ex-big .ex-ring{width:132px;height:132px;}.ex-big .ex-ring b{font-family:'Baloo 2',sans-serif;font-size:36px;}.ex-big u{text-decoration:none;}
+.ex-big .ex-ring circle{stroke-width:10;}
+.ex-rows{gap:4px;}
+.ex-rows>button{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 62px;gap:10px;align-items:center;font:inherit;font-size:15px;font-weight:600;text-align:left;color:var(--navy);background:none;border:0;border-radius:12px;padding:8px 6px;cursor:pointer;}
+.ex-rows>button:active{background:#eceefa;}
+.ex-rows em{transform-origin:0 50%;}
+/* pages */
+.ex-hero{margin-top:14px;padding:22px;border-radius:26px;border:2px solid var(--gold);color:#fff;background:linear-gradient(150deg,#1a2473,#0a1046 70%);}
+.ex-hh{display:flex;align-items:center;gap:14px;}.ex-hh>div:nth-child(2){flex:1;min-width:0;}
+.ex-hh small{font-weight:800;font-size:12.5px;color:var(--gold);}
+.ex-hero h2{margin:0;font-family:'Baloo 2',sans-serif;font-size:clamp(23px,5vw,32px);line-height:1.12;color:#fff;}
+.ex-hero>p{margin:12px 0 16px;font-weight:600;font-size:15px;color:#d5daf6;line-height:1.5;}
+.ex-cd{flex:none;text-align:center;background:rgba(255,255,255,.09);border-radius:16px;padding:8px 14px;}
+.ex-cd b{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1.05;color:var(--gold);}.ex-cd span{display:block;font-size:12px;font-weight:700;max-width:76px;line-height:1.25;}
+.ex-next{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;color:var(--navy);background:var(--gold);border:0;border-radius:18px;padding:12px 18px;cursor:pointer;box-shadow:0 4px 0 #a87c17;transition:transform .15s;}
+.ex-next:active{transform:translateY(3px);}
+.ex-next>span:first-child{font-size:28px;}.ex-next>span:nth-child(2){flex:1;min-width:0;}
+.ex-next small{display:block;font-size:13px;font-weight:700;}.ex-next b{font-size:18px;}.ex-next em{font-style:normal;font-size:22px;font-weight:800;}
+.ex-pb{display:block;height:7px;margin-top:7px;border-radius:9px;background:#e3e6f2;overflow:hidden;}.ex-pb em{display:block;height:100%;margin:0;border-radius:9px;background:var(--gold);}
+.ex-page .gc-n{flex:1;min-width:0;}.ex-pct{flex:none;font-size:15px;color:#8a5a00;}
+.ex-trend{margin-top:14px;padding:16px 18px;}.ex-trend h4{margin:0 0 12px;}
+.ex-tr{display:flex;gap:10px;align-items:flex-end;}.ex-tr div{flex:0 1 64px;text-align:center;}.ex-tr b{font-size:14px;}.ex-tr i{display:block;margin:4px auto;width:70%;border-radius:8px 8px 3px 3px;background:var(--gold);}.ex-tr small{font-size:12px;font-weight:700;color:#5a6086;}
+@media(min-width:1200px){
+  .ex:has(.ex-split){max-width:1180px;}
+  .ex-split{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start;}
+  .ex-left{position:sticky;top:12px;max-height:calc(76vh - 20px);overflow-y:auto;overscroll-behavior:contain;}
+  .ex-mock .ex-left{top:150px;max-height:calc(76vh - 170px);}
+}
+@media(max-width:699px){
+  .ex-sheet{align-items:flex-end;padding:0;}.ex-shbox{max-width:none;border-radius:26px 26px 0 0;}
+}
+@media(max-width:560px){
+  .ex-rows>button{grid-template-columns:minmax(0,1fr) 56px;row-gap:5px;}.ex-rows i{grid-column:1/-1;grid-row:2;}
+  .ex-rec>b+.ex-player,.ex-player{flex:1 1 200px;}
+  .ex-foot{gap:8px;padding:8px 10px;}.ex-foot .btn{padding:10px 12px;font-size:14px;}
+  .ex-hero{padding:18px;}.ex-hero .ex-ce{font-size:32px;}
+}
+@media(prefers-reduced-motion:reduce){.ex-player.talk .ex-wave i{animation:none;}.ex *,.ex-sheet *{transition:none!important;}}
+@media(max-width:700px){.ex-map{gap:18px;}}
+.ex-page .gc-hero{min-height:0;}
+.ex-foot.flat{position:static;background:none;border:0;box-shadow:none;}
+.ex-mock:has(.ex-res) .ex-list li.used,.ex:has(.ex-why) .ex-list li.used{opacity:1;}
+@media(max-width:560px){.ex-segs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;}.ex-segs .seg{padding:9px 4px;font-size:13px;}}
 /* ===== Shop 2.0: bigger shop, clearer layout (shop2.js) ===== */
 .s2-tabs{flex-wrap:nowrap;position:sticky;top:0;z-index:5;}
 .s2-tabs .rw-tab small{font-family:inherit;font-size:11px;font-weight:800;opacity:.75;background:rgba(255,255,255,.14);border-radius:999px;padding:0 6px;margin-left:2px;}
@@ -33495,6 +33587,34 @@ const exGot=T=>T.items.filter((x,i)=>exOk(T,i)).length;
 const exTasks=()=>activeLesson.exam.tasks;
 const exT=id=>exTasks().find(t=>t.id===id);
 
+/* ---------- movement: only opacity/transform, and nothing for people who switched motion off ---------- */
+const exStill=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function exAnim(el,kf,o){if(!el||exStill()||!el.animate)return null;try{return el.animate(kf,Object.assign({duration:320,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'},o));}catch(e){return null;}}
+const exSlide=(el,x,y)=>exAnim(el,[{opacity:0,transform:`translate(${x||0}px,${y||0}px)`},{opacity:1,transform:'none'}]);
+const exEmo=el=>{try{if(el)emojify(el);}catch(e){}};
+/* redraw without a jump: what the reader is looking at stays at the same height on the screen */
+function exHold(draw){const id=[...document.querySelectorAll('#panel [data-h]')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.3),k=id&&id.dataset.h,y=id&&id.getBoundingClientRect().top;
+  draw();const n=k&&document.querySelector(`#panel [data-h="${k}"]`);if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'});}}
+const exTo=(y,smooth)=>window.scrollTo({top:Math.max(0,y),behavior:smooth&&!exStill()?'smooth':'instant'});
+/* a ring that fills up; [data-n] numbers count up with it */
+const exRing=(p,txt,mark)=>`<span class="ex-ring" data-p="${p}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle class="r" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="${p} 100" ${p?'':'style="opacity:0"'}/>${mark?`<line x1="50" y1="1" x2="50" y2="14" transform="rotate(${mark*3.6} 50 50)"/>`:''}</svg><b>${txt}</b></span>`;
+function exReveal(box){if(!box||exStill())return;
+  box.querySelectorAll('.ex-ring').forEach(r=>{const p=+r.dataset.p,c=r.querySelector('.r');if(p)exAnim(c,[{strokeDasharray:'0 100'},{strokeDasharray:p+' 100'}],{duration:1100});});
+  box.querySelectorAll('.ex-rows em').forEach((e,i)=>exAnim(e,[{transform:'scaleX(0)'},{transform:'none'}],{duration:800,delay:200+i*90}));
+  box.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{if(!e.isConnected)return;const k=Math.min(1,(t-t0)/1000);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};e.textContent=0;requestAnimationFrame(f);setTimeout(()=>{e.textContent=n;},1200);});}
+/* a sheet from the bottom on phones, a small window on bigger screens */
+let EX_SHEET=null;
+function exSheet(title,html){exSheetOff(true);const back=document.activeElement,d=document.createElement('div');d.className='ex-sheet';
+  d.innerHTML=`<div class="ex-shade"></div><div class="ex-shbox" role="dialog" aria-modal="true" aria-label="${exEsc(title)}" tabindex="-1"><div class="ex-shh"><h3>${title}</h3><button class="ex-x" aria-label="${T2('Close','Zamknij')}">✕</button></div><div class="ex-shc">${html}</div></div>`;
+  document.body.appendChild(d);exEmo(d);const box=d.querySelector('.ex-shbox');EX_SHEET={d,box,back};
+  d.querySelector('.ex-shade').onclick=d.querySelector('.ex-x').onclick=()=>exSheetOff();
+  d.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();exSheetOff();}else if(e.key==='Tab'){const f=[...box.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}}};
+  exAnim(d.querySelector('.ex-shade'),[{opacity:0},{opacity:1}],{duration:220});exAnim(box,innerWidth<700?[{transform:'translateY(100%)'},{transform:'none'}]:[{opacity:0,transform:'translateY(18px) scale(.97)'},{opacity:1,transform:'none'}],{duration:340});
+  (box.querySelector('.ex-pk.on')||box).focus({preventScroll:true});}
+function exSheetOff(now){const S=EX_SHEET;EX_SHEET=null;if(!S)return;try{if(S.back&&S.back.isConnected)S.back.focus({preventScroll:true});}catch(e){}
+  S.d.style.pointerEvents='none';if(now||exStill()){S.d.remove();return;}
+  exAnim(S.box,innerWidth<700?[{transform:'none'},{transform:'translateY(100%)'}]:[{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});exAnim(S.d.querySelector('.ex-shade'),[{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});setTimeout(()=>S.d.remove(),190);}
+
 /* ---------- recordings ---------- */
 function exVoice(v){let vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
   const en=vs.filter(x=>/^en[-_]GB/i.test(x.lang)),all=en.length?en:vs.filter(x=>/^en/i.test(x.lang));if(!all.length)return null;
@@ -33503,19 +33623,22 @@ function exVoice(v){let vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
   return v==='W'?(w[0]||all[0]):v==='G'?(w[1]||w[0]||all[1]||all[0]):v==='M'?(m[0]||all[0]):(m[1]||m[0]||all[0]);}
 const EX_PITCH={W:1,G:1.3,M:.8,B:1.12};
 function exStop(){const p=EX_PLAY;EX_PLAY=null;if(!p)return;clearTimeout(p.watch);try{speechSynthesis.cancel();}catch(e){}if(p.au)try{p.au.pause();}catch(e){}exPaintPlay();}
-function exPaintPlay(){document.querySelectorAll('.ex-play').forEach(b=>{const on=!!EX_PLAY&&EX_PLAY.id===b.dataset.r,left=exLeft(b.dataset.r);b.classList.toggle('on',on);b.disabled=!on&&left===0;b.innerHTML=exPlayLabel(b.dataset.r,on);try{emojify(b);}catch(e){}});}
+function exPaintPlay(){document.querySelectorAll('.ex-player').forEach(b=>{const id=b.dataset.r,on=!!EX_PLAY&&EX_PLAY.id===id,left=exLeft(id),n=on&&EX_PLAY.n?EX_PLAY.k/EX_PLAY.n:0,w=b.querySelectorAll('.ex-wave i'),bt=b.querySelector('.ex-play');
+  b.classList.toggle('on',on);b.classList.toggle('talk',on&&!!EX_PLAY.began);bt.disabled=!on&&left===0;bt.setAttribute('aria-label',exPlayLabel(id,on));w.forEach((x,i)=>x.classList.toggle('p',on&&i<n*w.length));b.querySelector('small').innerHTML=exPlayNote(id,on);});}
 const exLeft=id=>exIsMock()&&EXS.ph==='run'?Math.max(0,2-(EXS.pl[id]||0)):null;
-function exPlayLabel(id,on){const l=exLeft(id);return on?'⏹️ '+T2('Stop','Zatrzymaj'):'🔊 '+T2('Play','Odtwórz')+(l===null?'':` · ${T2('plays left','zostało odtworzeń')}: ${l}`);}
-const exPlayBtn=id=>`<button class="btn btn-navy ex-play" data-r="${id}" onclick="exPlay('${id}')">${exPlayLabel(id,false)}</button><div class="ex-nosound" id="exNo-${id.replace('.','_')}"></div>`;
+function exPlayLabel(id,on){const l=exLeft(id);return on?T2('Stop','Zatrzymaj'):T2('Play','Odtwórz')+(l===null?'':` · ${T2('plays left','zostało odtworzeń')}: ${l}`);}
+function exPlayNote(id,on){const l=exLeft(id);if(on)return T2('Listen…','Słuchaj…');return l===null?T2('Play as many times as you like','Możesz odtwarzać bez limitu'):l?`<span class="ex-dots"><i class="${l>0?'f':''}"></i><i class="${l>1?'f':''}"></i></span>${T2('plays left','zostało odtworzeń')}: ${l}`:T2('No plays left','Brak odtworzeń');}
+const exPlayBtn=id=>`<div class="ex-player" data-r="${id}"><button class="ex-play" aria-label="${exPlayLabel(id,false)}" ${exLeft(id)===0?'disabled':''} onclick="exPlay('${id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2z"/><rect class="st" x="6.5" y="6.5" width="11" height="11" rx="2"/></svg></button><div><span class="ex-wave" aria-hidden="true">${exMix(28,id+'wave').map((h,i)=>`<i style="height:${22+h*2.7}%;animation-delay:${-(h%7)*.13}s"></i>`).join('')}</span><small>${exPlayNote(id,false)}</small></div></div><div class="ex-nosound" id="exNo-${id.replace('.','_')}"></div>`;
 function exRec(id){const [t,i]=id.split('.'),T=exT(t);return i==='all'?T.rec:T.items[+i].rec;}
 function exPlay(id){
   if(EX_PLAY&&EX_PLAY.id===id){exStop();return;}exStop();
   if(exLeft(id)===0)return;const lines=exRec(id),P=EX_PLAY={id};
   /* one queue: a studio clip when there is one, otherwise the browser voice, sentence by sentence (long texts get cut off) */
   const q=[];lines.forEach(l=>{const c=VOICE_CLIPS[l.t.trim().toLowerCase().split(/\s+/).join(' ')];if(c)q.push({c});else(l.t.match(/[^.!?]+[.!?]+['"]?\s*|[^.!?]+$/g)||[l.t]).forEach(t=>q.push({v:l.v,t:t.trim()}));});
+  P.n=q.length;P.k=0;
   const began=()=>{if(P.began)return;P.began=1;clearTimeout(P.watch);if(exLeft(id)!==null){EXS.pl[id]=(EXS.pl[id]||0)+1;exSave();}exPaintPlay();};
   const fail=()=>{if(EX_PLAY!==P)return;exStop();if(P.began)return;const b=$('exNo-'+id.replace('.','_'));if(b)b.innerHTML=`<p>${T2('This device can\'t play the recording. Read it instead.','To urządzenie nie odtwarza nagrania. Przeczytaj je.')}</p>${exScript(lines)}`;};
-  const next=()=>{if(EX_PLAY!==P)return;const x=q.shift();if(!x){exStop();return;}
+  const next=()=>{if(EX_PLAY!==P)return;const x=q.shift();if(!x){exStop();return;}if(P.began){P.k=P.n-q.length-1;exPaintPlay();}
     if(x.c){const a=_vGet(x.c);P.au=a;try{a.currentTime=0;}catch(e){}a.onended=()=>{a.onended=null;setTimeout(next,250);};a.onplaying=began;const p=a.play();if(p&&p.catch)p.catch(fail);return;}
     try{const u=P.u=new SpeechSynthesisUtterance(x.t);u.lang='en-GB';u.rate=activeLesson.exam.X.id==='e8'?.86:.92;u.pitch=EX_PITCH[x.v]||1;const v=exVoice(x.v);if(v)u.voice=v;
       u.onstart=began;u.onend=next;u.onerror=fail;speechSynthesis.speak(u);}catch(e){fail();}};
@@ -33532,15 +33655,25 @@ function exWhy(T,i){const it=T.items[i],ok=exOk(T,i),v=EXS.a[exId(T,i)],mine=it.
   return `<div class="ex-why ${ok?'ok':'no'}"><b>${ok?'✅':'❌'}</b><div>${ok&&!mine?'':`<p>${T2('Answer','Odpowiedź')}: <b class="tc-raw">${right}</b></p>`}<p>${gcL(it.w)}</p>${flip}</div></div>`;}
 function exChoice(T,i,done){const it=T.items[i],v=EXS.a[exId(T,i)];
   return `<div class="ex-opts tc-raw" role="group">${it.o.map((o,j)=>`<button class="ex-opt ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" onclick="exPick(this,'${T.id}',${i},${j})"><i>${'ABC'[j]}</i><span>${o}</span></button>`).join('')}</div>`;}
-function exLetters(T,i,done){const it=T.items[i],v=EXS.a[exId(T,i)],n=T.letters||T.L.length;
-  return `<div class="ex-let" role="group">${[...Array(n).keys()].map(j=>`<button class="ex-l ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" aria-label="${T2('Answer','Odpowiedź')} ${'ABCDEF'[j]}" onclick="exPick(this,'${T.id}',${i},${j})">${'ABCDEF'[j]}</button>`).join('')}</div>${T.L||T.cards?`<p class="ex-chosen tc-raw">${v!=null?exChosen(T,v):''}</p>`:''}`;}
+function exLetters(T,i,done){const it=T.items[i],v=EXS.a[exId(T,i)];
+  if(T.L)return `<button class="ex-pick2 ${v!=null?'set':''} ${done?(exOk(T,i)?'good':'miss'):''}" id="exS-${T.id}-${i}" ${done?'disabled':''} aria-haspopup="dialog" onclick="exOpen('${T.id}',${i})">${exPicked(T,i)}</button>`;
+  return `<div class="ex-let" role="group">${[...Array(T.letters).keys()].map(j=>`<button class="ex-l ${v===j?'on':''} ${done?(j===it.a?'good':v===j?'miss':''):''}" ${done?'disabled':''} aria-pressed="${v===j}" aria-label="${T2('Answer','Odpowiedź')} ${'ABCDEF'[j]}" onclick="exPick(this,'${T.id}',${i},${j})">${'ABCDEF'[j]}</button>`).join('')}</div><p class="ex-chosen tc-raw">${v!=null?exChosen(T,v):''}</p>`;}
+const exInText=(T,i)=>!!((T.text&&T.text.includes(`{{${i}}}`))||(T.note&&T.note.includes(`{{${i}}}`)));
+function exPicked(T,i){const v=EXS.a[exId(T,i)],inl=exInText(T,i);
+  if(v==null)return inl?`<i>${i+1}</i><span>${T.words?T2('word','wyraz'):T2('choose a sentence','wybierz zdanie')}</span>`:`<span>${T2('Choose the answer','Wybierz odpowiedź')}</span>`;
+  return `<i>${T.words?i+1:'ABCDEF'[v]}</i><span class="tc-raw">${T.L[v]}</span>`;}
+function exOpen(t,i){const T=exT(t),v=EXS.a[exId(T,i)],by={};T.items.forEach((x,k)=>{const a=EXS.a[exId(T,k)];if(k!==i&&a!=null&&x.k==='s')by[a]=k+1;});
+  exSheet(`${exInText(T,i)?T2('Gap','Luka'):T2('Number','Numer')} ${i+1}`,`<div class="ex-pks ${T.words?'w':''}">${T.L.map((x,j)=>`<button class="ex-pk ${v===j?'on':''} ${by[j]?'used':''}" aria-pressed="${v===j}" onclick="exTake('${t}',${i},${j})">${T.words?'':`<i>${'ABCDEF'[j]}</i>`}<span class="tc-raw">${x}</span>${by[j]?`<small>${T2('used in','użyte w')} ${by[j]}</small>`:''}</button>`).join('')}</div>${v!=null?`<button class="ex-flip" onclick="exTake('${t}',${i},null)">${T2('Clear this answer','Usuń odpowiedź')}</button>`:''}`);}
+function exTake(t,i,j){const T=exT(t);if(j===null)delete EXS.a[t+'.'+i];else EXS.a[t+'.'+i]=j;exSheetOff();const b=$(`exS-${t}-${i}`);if(b){b.innerHTML=exPicked(T,i);b.classList.toggle('set',j!==null);exAnim(b,[{opacity:.2},{opacity:1}],{duration:260});}
+  exUsed(T);try{sfxPop();}catch(e){}exTouch(T);}
+/* sentences and words that are already used turn pale in the list */
+function exUsed(T){document.querySelectorAll(`.ex-list[data-t="${T.id}"] li`).forEach((l,j)=>l.classList.toggle('used',T.items.some((x,k)=>x.k==='s'&&EXS.a[exId(T,k)]===j)));}
 const exChosen=(T,j)=>'ABCDEF'[j]+'. '+(T.L?T.L[j]:T.cards[j][0].replace(/^[A-D]\. /,''));
 function exInput(T,i,done){const v=EXS.a[exId(T,i)]||'',it=T.items[i];
-  return `<input type="text" class="ex-in ${done?(exOk(T,i)?'good':'miss'):''}" value="${exEsc(v)}" ${done?'disabled':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T2('Gap','Luka')} ${i+1}" style="--w:${Math.min(26,Math.max(8,exForms(it.a)[0].length+4))}ch" oninput="exType('${T.id}',${i},this.value)">`;}
-function exSelect(T,i,done){const v=EXS.a[exId(T,i)],it=T.items[i],nm=j=>T.words?T.L[j]:'ABCDEF'[j]+'. '+T.L[j];
-  return `<select class="ex-sel ${T.words?'':'short'} ${done?(exOk(T,i)?'good':'miss'):''}" ${done?'disabled':''} aria-label="${T2('Gap','Luka')} ${i+1}" onchange="exSel('${T.id}',${i},this.value)"><option value="">${i+1}…</option>${T.L.map((x,j)=>`<option value="${j}" ${v===j?'selected':''}>${nm(j)}</option>`).join('')}</select>`;}
+  return `<input type="text" enterkeyhint="next" onkeydown="exEnter(event,this)" class="ex-in ${done?(exOk(T,i)?'good':'miss'):''}" value="${exEsc(v)}" ${done?'disabled':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T2('Gap','Luka')} ${i+1}" style="--w:${Math.min(26,Math.max(8,exForms(it.a)[0].length+4))}ch" oninput="exType('${T.id}',${i},this.value)">`;}
+function exSelect(T,i,done){return `<button class="ex-sel ${EXS.a[exId(T,i)]!=null?'set':''} ${done?(exOk(T,i)?'good':'miss'):''}" id="exS-${T.id}-${i}" ${done?'disabled':''} aria-haspopup="dialog" aria-label="${T2('Gap','Luka')} ${i+1}" onclick="exOpen('${T.id}',${i})">${exPicked(T,i)}</button>`;}
 const exFillGaps=(T,h,done)=>h.replace(/\{\{(\d+)\}\}/g,(m,k)=>`<span class="ex-gap">${T.items[k].k==='x'?`<i>${+k+1}</i>`+exInput(T,+k,done):exSelect(T,+k,done)}</span>`);
-const exList=T=>`<ul class="ex-list tc-raw">${T.L.map((x,j)=>`<li>${T.words?'':`<i>${'ABCDEF'[j]}</i>`}<span>${x}</span></li>`).join('')}</ul>`;
+const exList=T=>`<ul class="ex-list tc-raw" data-t="${T.id}">${T.L.map((x,j)=>`<li class="${T.items.some((y,k)=>y.k==='s'&&EXS.a[exId(T,k)]===j)?'used':''}">${T.words?'':`<i>${'ABCDEF'[j]}</i>`}<span>${x}</span></li>`).join('')}</ul>`;
 function exBody(T,done){
   if(T.wr)return exWriteBody(T,done);
   const why=i=>done?exWhy(T,i):'',nums=T.items.length>1;let h='';
@@ -33548,25 +33681,26 @@ function exBody(T,done){
   if(T.cards)h+=`<div class="ex-cards tc-raw">${T.cards.map(c=>`<div class="reading-box"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`;
   if(T.words)h+=exList(T).replace('ex-list','ex-list ex-box');
   if(T.box)h+=`<ul class="ex-list ex-box tc-raw">${T.box.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
-  if(T.text)h+=`<div class="reading-box ex-text tc-raw">${T.title?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.text,done)}</div>`;
-  if(T.L&&!T.words)h+=exList(T);
-  const inText=i=>(T.text&&T.text.includes(`{{${i}}}`))||(T.note&&T.note.includes(`{{${i}}}`));
+  if(T.text)h+=`<div class="reading-box ex-text tc-raw" data-h="${T.id}-t">${T.title?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.text,done)}</div>`;
+  const inText=i=>exInText(T,i);if(T.L&&!T.words&&!inText(0))h+=exList(T);
+  /* a text with its questions: side by side on a wide screen */
+  const split=T.text&&!inText(0)||(T.text&&T.note&&!/\{\{/.test(T.text));if(split)h=`<div class="ex-split"><div class="ex-left">${h}</div><div class="ex-right">`;
   T.items.forEach((it,i)=>{if(inText(i))return;
     if(it.rec&&T.items[i-1]&&!T.items[i-1].rec)h+='<hr class="ex-hr">';
-    if(it.first){h+=`<div class="ex-q"><p class="ex-qt tc-raw"><b>${i+1}.</b> ${it.first}</p><p class="gc-key"><span class="tc-raw">${it.key}</span></p><p class="ex-qt tc-raw">${it.q.replace('___',`<span class="ex-gap">${exInput(T,i,done)}</span>`)}</p>${why(i)}</div>`;return;}
+    if(it.first){h+=`<div class="ex-q" data-h="${T.id}-${i}"><p class="ex-qt tc-raw"><b>${i+1}.</b> ${it.first}</p><p class="gc-key"><span class="tc-raw">${it.key}</span></p><p class="ex-qt tc-raw">${it.q.replace('___',`<span class="ex-gap">${exInput(T,i,done)}</span>`)}</p>${why(i)}</div>`;return;}
     const q=it.q?`<p class="ex-qt ${T.id==='t5'&&!T.letters?'':'tc-raw'}">${nums?`<b>${i+1}.</b> `:''}${it.k==='x'?it.q.replace('___',`<span class="ex-gap">${exInput(T,i,done)}</span>`):gcL(it.q)}</p>`:'';
-    h+=`<div class="ex-q">${it.rec?`<div class="ex-rec">${it.q?'':`<b>${i+1}.</b> `}${exPlayBtn(T.id+'.'+i)}</div>${done?exScript(it.rec):''}`:''}${it.para?`<div class="reading-box ex-para"><b>${i+1}.</b> <span class="tc-raw">${it.para}</span></div>`:''}${q}${it.k==='c'?exChoice(T,i,done):it.k==='s'?exLetters(T,i,done):''}${why(i)}</div>`;});
-  if(T.note)h+=`${T.noteIns?`<p class="sub ex-ins">${gcL(T.noteIns)}</p>`:''}<div class="reading-box ex-text ex-note tc-raw">${T.title&&!T.text&&T.box?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.note,done)}</div>`;
+    h+=`<div class="ex-q" data-h="${T.id}-${i}">${it.rec?`<div class="ex-rec">${it.q?'':`<b>${i+1}.</b> `}${exPlayBtn(T.id+'.'+i)}</div>${done?exScript(it.rec):''}`:''}${it.para?`<div class="reading-box ex-para"><b>${i+1}.</b> <span class="tc-raw">${it.para}</span></div>`:''}${q}${it.k==='c'?exChoice(T,i,done):it.k==='s'?exLetters(T,i,done):''}${why(i)}</div>`;});
+  if(T.note)h+=`${T.noteIns?`<p class="sub ex-ins">${gcL(T.noteIns)}</p>`:''}<div class="reading-box ex-text ex-note tc-raw" data-h="${T.id}-n">${T.title&&!T.text&&T.box?`<h4>${T.title}</h4>`:''}${exFillGaps(T,T.note,done)}</div>`;
   if(done&&(T.text||T.note)){const k=T.items.map((x,i)=>i).filter(inText);if(k.length)h+=`<div class="ex-whys">${k.map(i=>`<div class="ex-wrow"><b>${i+1}.</b>${exWhy(T,i)}</div>`).join('')}</div>`;}
-  return h;
+  return split?h+'</div></div>':h;
 }
 const exHead=(T,mock)=>`${zoneTag(`${T2('TASK','ZADANIE')} ${T.n} · ${T.pts} ${T2('pts','pkt')}`)}<${mock?'h3':'h2'} class="title">${LANG==='pl'?PL_UI[T.label]||T.label:T.label}</${mock?'h3':'h2'}><p class="sub ex-ins">${gcL(T.ins)}</p>`;
 
 /* ---------- answering ---------- */
-function exPick(b,t,i,j){EXS.a[t+'.'+i]=j;b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});const c=b.parentElement.nextElementSibling;if(c&&c.classList.contains('ex-chosen'))c.textContent=exChosen(exT(t),j);try{sfxPop();}catch(e){}exTouch();}
-function exType(t,i,v){EXS.a[t+'.'+i]=v;exTouch();}
-function exSel(t,i,v){if(v==='')delete EXS.a[t+'.'+i];else EXS.a[t+'.'+i]=+v;exTouch();}
-function exTouch(){if(exIsMock()){exSave();exPaintCount();}}
+function exPick(b,t,i,j){EXS.a[t+'.'+i]=j;b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});const c=b.parentElement.nextElementSibling;if(c&&c.classList.contains('ex-chosen'))c.textContent=exChosen(exT(t),j);try{sfxPop();}catch(e){}exTouch(exT(t));}
+function exType(t,i,v){EXS.a[t+'.'+i]=v;exTouch(exT(t));}
+function exEnter(e,el){if(e.key!=='Enter')return;e.preventDefault();const a=[...document.querySelectorAll('#panel .ex-in:not(:disabled)')],n=a[a.indexOf(el)+1];if(n)n.focus();else el.blur();}
+function exTouch(T){if(exIsMock()){exSave();exPaintCount();}else if(T)exPaintFoot(T);}
 const exEmpty=T=>T.wr?!String(EXS.a[T.id]||'').trim():T.items.some((x,i)=>{const v=EXS.a[exId(T,i)];return v==null||String(v).trim()==='';});
 const exEmptyN=Ts=>Ts.reduce((n,T)=>n+(T.wr?(exEmpty(T)?1:0):T.items.filter((x,i)=>{const v=EXS.a[exId(T,i)];return v==null||String(v).trim()==='';}).length),0);
 
@@ -33583,7 +33717,7 @@ function exWriteBody(T,done){const X=T.wr,d=T.d,v=EXS.a[T.id]||'';
    <div><h4>${T2('Example answer','Przykładowa odpowiedź')} <small>${exWords(d.m.map(x=>x[0].replace(/<[^>]+>/g,' ')).join(' ').replace('XYZ',''))} ${T2('words','wyr.')}</small></h4><div class="reading-box ex-model"><p class="tc-raw">${d.start}</p>${d.m.map(([t,k])=>`<p>${k?`<i title="${T2('Point','Podpunkt')} ${k}">${k}</i>`:''}<span class="tc-raw">${t}</span></p>`).join('')}</div></div></div>`;
   return h+(exWords(v)?exSelfHtml(T):`<p class="ex-tip">${T2('You left this task empty, so it gets 0 points. Read the example and try again later.','Zadanie jest puste, więc daje 0 punktów. Przeczytaj przykład i spróbuj później.')}</p>`);}
 function exCount(X,v){const n=exWords(v),[a,b]=X.words,ok=n>=a&&n<=b;return `<b>${n}</b> ${T2('words','wyr.')} · ${T2('goal','cel')}: ${a}–${b} ${ok?'✅':n>b?T2('· too long','· za długo'):''}`;}
-function exWrote(id,el){EXS.a[id]=el.value;const T=exT(id),w=$('exWc');if(w){w.innerHTML=exCount(T.wr,el.value);const n=exWords(el.value);w.classList.toggle('ok',n>=T.wr.words[0]&&n<=T.wr.words[1]);}exTouch();}
+function exWrote(id,el){EXS.a[id]=el.value;const T=exT(id),w=$('exWc');if(w){w.innerHTML=exCount(T.wr,el.value);const n=exWords(el.value);w.classList.toggle('ok',n>=T.wr.words[0]&&n<=T.wr.words[1]);}exTouch(T);}
 const EX_LV={
  1:["No plan: the ideas jump around¦Brak planu, myśli przeskakują","Mostly clear, with some jumps¦W większości jasno, z kilkoma przeskokami","Clear, and the sentences are linked¦Jasno, zdania są ze sobą połączone"],
  2:["Only very simple words, often repeated¦Tylko bardzo proste słowa, często powtarzane","Simple words, with a few more precise ones¦Proste słowa i kilka dokładniejszych","A good range of words and structures¦Różne słowa i konstrukcje"],
@@ -33596,30 +33730,47 @@ function exSelf(T){const s=EXS.self[T.id]||{},X=T.wr,n=T.d.p.length,v=EXS.a[T.id
   return {c,rest,low,done:!exWords(v)||all,sum:exWords(v)?(c||0)+rest.reduce((a,x)=>a+(x||0),0):0};}
 function exSelfHtml(T){const X=T.wr,s=EXS.self[T.id]||{},S=exSelf(T),v=EXS.a[T.id]||'',links=[...new Set((v.match(EX_LINK)||[]).map(x=>x.toLowerCase()))],n=exWords(v);
   const seg=(k,opts)=>`<div class="ex-segs" role="group">${opts.map((o,j)=>`<button class="seg ${s[k]===j?'on':''}" aria-pressed="${s[k]===j}" onclick="exMark('${T.id}','${k}',${j})">${o}</button>`).join('')}</div>`;
-  return `<div class="ex-self" id="exSelf"><h3>✍️ ${T2('Mark your text','Oceń swój tekst')}</h3><p class="sub">${T2('Compare it with the example and be honest. A teacher or examiner may see it a little differently.','Porównaj tekst z przykładem i oceń go uczciwie. Nauczyciel lub egzaminator może ocenić go trochę inaczej.')}</p>
+  return `<div class="ex-self" id="exSelf" data-h="self"><h3>✍️ ${T2('Mark your text','Oceń swój tekst')}</h3><p class="sub">${T2('Compare it with the example and be honest. A teacher or examiner may see it a little differently.','Porównaj tekst z przykładem i oceń go uczciwie. Nauczyciel lub egzaminator może ocenić go trochę inaczej.')}</p>
    <ul class="ex-quick"><li>${n>=X.words[0]&&n<=X.words[1]?'✅':'⚠️'} ${T2('Length','Długość')}: ${n} (${X.words[0]}–${X.words[1]})</li><li>${links.length>3?'✅':'⚠️'} ${T2('Linking words','Słowa łączące')}: ${links.length?`<span class="tc-raw">${links.join(', ')}</span>`:T2('none found','brak')}</li></ul>
    <h4>${gcL(X.crit[0][0])} <b>${S.c==null?'…':S.c} / ${X.crit[0][1]}</b></h4>
    ${T.d.p.map((p,i)=>`<div class="ex-srow"><span>${gcL(p)}</span>${seg('p'+i,[T2('Missing','Brak'),T2('Mentioned','Wspomniany'),T2('Developed','Rozwinięty')])}</div>`).join('')}
    ${S.low?`<p class="ex-tip">${T2(`Your text has fewer than ${X.low} words, so on the exam only the content gets points.`,`Tekst ma mniej niż ${X.low} wyrazów, więc na egzaminie punkty daje tylko treść.`)}</p>`:[1,2,3].map(k=>{const mx=X.crit[k][1],o=mx===3?EX_LV3:EX_LV[k];return `<h4>${gcL(X.crit[k][0])} <b>${s['c'+k]==null?'…':s['c'+k]} / ${mx}</b></h4><div class="ex-lvs">${o.map((t,j)=>`<button class="seg ${s['c'+k]===j?'on':''}" aria-pressed="${s['c'+k]===j}" onclick="exMark('${T.id}','c${k}',${j})"><b>${j}</b> ${gcL(t)}</button>`).join('')}</div>`;}).join('')}
    <p class="ex-sum">${T2('Together','Razem')}: <b>${S.sum} / ${T.pts}</b>${S.done?'':` <small>${T2('Mark every line to finish.','Oceń każdy wiersz, aby zakończyć.')}</small>`}</p></div>`;}
-function exMark(id,k,j){const s=EXS.self[id]=EXS.self[id]||{};s[k]=j;const T=exT(id),b=$('exSelf');if(b){b.outerHTML=exSelfHtml(T);try{emojify($('exSelf'));}catch(e){}}
-  if(exIsMock()){exSave();exResult();const r=$('exRes');if(r){r.outerHTML=exResHtml();try{emojify($('exRes'));}catch(e){}}}
+function exMark(id,k,j){const s=EXS.self[id]=EXS.self[id]||{};s[k]=j;const T=exT(id),b=$('exSelf');
+  if(b){const t=document.createElement('div');t.innerHTML=exSelfHtml(T);const n=t.firstElementChild;['.seg','h4 b','.ex-sum'].forEach(q=>{const a=b.querySelectorAll(q);n.querySelectorAll(q).forEach((x,i)=>{if(!a[i])return;if(q==='.seg'){a[i].className=x.className;a[i].setAttribute('aria-pressed',x.getAttribute('aria-pressed'));}else a[i].innerHTML=x.innerHTML;});});}
+  if(exIsMock()){exSave();exResult();exHold(exResAgain);}
   else{const S=exSelf(T);if(S.done){recordZoneStars(S.sum,T.pts);if(!EXS.done[id+'w']){EXS.done[id+'w']=1;exScore(S.sum,T.pts);}}}}
+/* the result box and the task map after a change, without the opening animation */
+function exResAgain(){const r=$('exRes');if(r){r.outerHTML=exResHtml();exEmo($('exRes'));}exPaintChips();}
 
 /* ---------- practice: one task on a page ---------- */
 function exPractice(i){const z=zones[i],T=exT(z.task),done=EXS.done[T.id];
-  return `<div class="ex">${exHead(T)}${exBody(T,done)}<div id="exMsg" aria-live="polite">${done&&!T.wr?exScoreLine(T):''}</div>
-   <div class="ex-btns">${done?`<button class="btn secondary" onclick="exAgain('${T.id}')">🔁 ${T2('Do it again','Zrób jeszcze raz')}</button>`:`<button class="btn btn-gold" onclick="exCheck('${T.id}')">${T.wr?T2('Compare with an example','Porównaj z przykładem'):T2('Check my answers','Sprawdź odpowiedzi')}</button>`}</div>${navRow(true)}</div>`;}
+  return `<div class="ex">${exHead(T)}${exBody(T,done)}<div id="exMsg" aria-live="polite"></div>
+   <div class="ex-foot ${done&&T.wr?'flat':''}" id="exFoot" aria-live="polite">${exFoot(T,done)}</div>${navRow(true)}</div>`;}
+/* the bar that stays at the bottom of the screen: how much is filled in, then the score */
+function exFoot(T,done){
+  if(done){const again=`<button class="btn secondary" onclick="exAgain('${T.id}')">🔁 ${T2('Again','Jeszcze raz')}</button>`;if(T.wr)return again;const g=exGot(T),n=T.pts-g;
+    return `${exRing(Math.round(100*g/T.pts),`${g}/${T.pts}`)}<span class="ex-fs">${n?'':T2('All correct!','Wszystko dobrze!')}</span>${n?`<button class="btn btn-gold" onclick="exNextMiss()">${T2('Show mistakes','Pokaż błędy')}: ${n}</button>`:''}${again}`;}
+  const n=T.items.length,k=n-(T.wr?0:exEmptyN([T]));
+  return `${T.wr?'':`<span class="ex-fp"><b id="exFn">${k} / ${n}</b><i><em id="exFb" style="transform:scaleX(${k/n})"></em></i></span>`}<button class="btn btn-gold" onclick="exCheck('${T.id}')">${T.wr?T2('Compare with an example','Porównaj z przykładem'):T2('Check my answers','Sprawdź odpowiedzi')}</button>`;}
+function exPaintFoot(T){const a=$('exFn'),b=$('exFb');if(!a||T.wr)return;const n=T.items.length,k=n-exEmptyN([T]);a.textContent=`${k} / ${n}`;b.style.transform=`scaleX(${k/n})`;const m=$('exMsg');if(m)m.innerHTML='';}
+let EX_MISS=-1;
+function exNextMiss(){const a=[...document.querySelectorAll('#panel .ex-why.no')];if(!a.length)return;EX_MISS=(EX_MISS+1)%a.length;const w=a[EX_MISS],q=w.closest('.ex-q')||w;exTo(q.getBoundingClientRect().top+scrollY-Math.max(20,Math.min(120,(innerHeight-q.offsetHeight)/3)),1);exAnim(w,[{transform:'none'},{transform:'scale(1.025)'},{transform:'none'}],{duration:520,delay:320,fill:'none'});}
 const exScoreLine=T=>`<p class="ex-sum">${T2('Score','Wynik')}: <b>${exGot(T)} / ${T.pts}</b></p>`;
-function exDraw(keep){const y=scrollY;setPanel(renderZone(current));if(keep)window.scrollTo(0,y);}
+function exDraw(keep){const f=()=>{setPanel(renderZone(current));exEmo($('panel'));};if(keep)exHold(f);else f();}
+/* right after checking: the ticks and reasons on the screen come in one after another */
+function exShowMarks(){let k=0;document.querySelectorAll('#panel .ex-opt.good,#panel .ex-opt.miss,#panel .ex-l.good,#panel .ex-l.miss,#panel .ex-pick2,#panel .ex-why').forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*1.3)return;const d=Math.min(k++,10)*45;
+    if(e.classList.contains('ex-why'))exAnim(e,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:380,delay:d+80});else exAnim(e,[{transform:'scale(.97)'},{transform:'scale(1.02)'},{transform:'none'}],{duration:340,delay:d});});}
 function exCheck(id){const T=exT(id);
-  if(T.wr?exEmpty(T):exEmptyN([T])===T.items.length){$('exMsg').innerHTML=`<p class="ex-tip">${T.wr?T2('Write your text first.','Najpierw napisz swój tekst.'):T2('Answer at least one question first.','Najpierw odpowiedz przynajmniej na jedno pytanie.')}</p>`;return;}
-  exStop();EXS.done[id]=1;
+  if(T.wr?exEmpty(T):exEmptyN([T])===T.items.length){$('exMsg').innerHTML=`<p class="ex-tip">${T.wr?T2('Write your text first.','Najpierw napisz swój tekst.'):T2('Answer at least one question first.','Najpierw odpowiedz przynajmniej na jedno pytanie.')}</p>`;exSlide($('exMsg'),0,8);return;}
+  exStop();EXS.done[id]=1;EX_MISS=-1;
   if(!T.wr){const ok=exGot(T);recordZoneStars(ok,T.pts);if(!EXS.done[id+'s']){EXS.done[id+'s']=1;exScore(ok,T.pts);}}
-  exDraw(!T.wr);if(T.wr)window.scrollTo({top:0});}
-function exAgain(id){delete EXS.done[id];if(!exT(id).wr)Object.keys(EXS.a).forEach(k=>{if(k.startsWith(id+'.'))delete EXS.a[k];});Object.keys(EXS.ov).forEach(k=>{if(k.startsWith(id+'.'))delete EXS.ov[k];});delete EXS.self[id];exDraw();window.scrollTo({top:0});}
+  exDraw(!T.wr);if(T.wr){exTop();exSlide(document.querySelector('#panel .ex'),0,14);}else{exShowMarks();exReveal($('exFoot'));}}
+function exTop(){const p=$('panel');exTo(Math.min(scrollY,p.getBoundingClientRect().top+scrollY-10));}
+function exAgain(id){delete EXS.done[id];if(!exT(id).wr)Object.keys(EXS.a).forEach(k=>{if(k.startsWith(id+'.'))delete EXS.a[k];});Object.keys(EXS.ov).forEach(k=>{if(k.startsWith(id+'.'))delete EXS.ov[k];});delete EXS.self[id];exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
 function exFlip(id,i){const k=id+'.'+i;if(EXS.ov[k])delete EXS.ov[k];else EXS.ov[k]=1;const T=exT(id);
-  if(exIsMock()){exSave();exResult();}else{recordZoneStars(exGot(T),T.pts);if(_HL){const d=EXS.ov[k]?1:-1;_HL.ok+=d;_HL.bad-=d;}}exDraw(true);}
+  if(exIsMock()){exSave();exResult();exHold(()=>{exStage();exResAgain();});return;}
+  recordZoneStars(exGot(T),T.pts);if(_HL){const d=EXS.ov[k]?1:-1;_HL.ok+=d;_HL.bad-=d;}exDraw(true);}
 
 /* ---------- writing: how it is marked + useful phrases ---------- */
 const EX_PHR=[
@@ -33642,25 +33793,40 @@ function exMock(i){const E=activeLesson.exam,X=E.X,all=exTasks(),max=all.reduce(
     <div class="ex-crit">${X.parts.map(([p,n,e])=>`<div><b>${all.filter(t=>t.part===p).reduce((a,t)=>a+t.pts,0)}</b><span><strong>${gcL(n)} ${e}</strong>${T2('Tasks','Zadania')}: ${all.filter(t=>t.part===p).map(t=>t.n).join(', ')}</span></div>`).join('')}</div>
     <ul class="ex-rules"><li>${T2('You see the answers only at the end.','Odpowiedzi widać dopiero na końcu.')}</li><li>${T2('You can play every recording twice, like on the exam.','Każde nagranie można odtworzyć dwa razy, tak jak na egzaminie.')}</li><li>${T2('Your answers are saved on this device. When you close the test, the clock stops and you can come back later.','Odpowiedzi zapisują się na tym urządzeniu. Po zamknięciu testu zegar staje i można wrócić później.')}</li></ul>
     <div class="nav-row"><button class="btn secondary" onclick="go(current-1)">← ${T2('Back','Wstecz')}</button><button class="btn btn-gold" onclick="exStart()">${T2('Start the test','Zacznij test')} ⏱️</button></div></div>`;
-  const done=EXS.ph==='done',P=X.parts[EXS.part],Ts=all.filter(t=>t.part===P[0]);
-  const tabs=`<div class="ex-tabs" role="tablist">${X.parts.map(([p,n,e],k)=>`<button role="tab" aria-selected="${k===EXS.part}" class="ex-tab ${k===EXS.part?'on':''}" onclick="exPart(${k})"><span>${e}</span><b>${gcL(n)}</b><small id="exN${k}">${exTabNote(X,k)}</small></button>`).join('')}</div>`;
-  const last=EXS.part===X.parts.length-1;
-  return `<div class="ex ex-mock">${done?exResHtml():''}<div class="ex-bar" id="exBar">${done?`<h3 class="ex-h3">${T2('Your answers','Twoje odpowiedzi')}</h3>`:`<b class="ex-clock" id="exClock" role="timer">⏱️ <span id="exTime">${exClock()}</span></b><button class="btn btn-gold ex-end" onclick="exAsk()">${T2('Finish the test','Zakończ test')}</button>`}${tabs}</div><div id="exAsk" aria-live="assertive"></div>
-   ${Ts.map(T=>`<section class="ex-task">${exHead(T,1)}${exBody(T,done)}${done&&!T.wr?exScoreLine(T):''}</section>`).join('')}
-   <div class="nav-row">${EXS.part?`<button class="btn secondary" onclick="exPart(${EXS.part-1})">← ${gcL(X.parts[EXS.part-1][1])}</button>`:'<div></div>'}${!last?`<button class="btn btn-gold" onclick="exPart(${EXS.part+1})">${gcL(X.parts[EXS.part+1][1])} →</button>`:done?`<button class="btn btn-gold" onclick="go(current+1)">${T2('Finish','Zakończ')} →</button>`:`<button class="btn btn-gold" onclick="exAsk()">${T2('Finish the test','Zakończ test')}</button>`}</div></div>`;}
-function exTabNote(X,k){const Ts=exTasks().filter(t=>t.part===X.parts[k][0]);if(EXS.ph==='done'){const p=exPartPts(Ts);return `${p[2]?p[0]:'?'}/${p[1]}`;}
-  const n=exEmptyN(Ts);return n?T2(`${n} left`,`zostało ${n}`):'✓';}
-function exPaintCount(){if(EXS.ph!=='run')return;const X=activeLesson.exam.X,b=$('exN'+EXS.part);if(b)b.textContent=exTabNote(X,EXS.part);}
-function exPart(k){exStop();EXS.part=k;exSave();exDraw();const b=$('exBar');if(b)window.scrollTo({top:Math.max(0,b.getBoundingClientRect().top+scrollY-10)});}
-function exStart(){EXS=Object.assign(exFresh(),{ph:'run',left:activeLesson.exam.X.min*60});exSave();exDraw();window.scrollTo({top:0});exTickOn();}
+  const done=EXS.ph==='done';
+  return `<div class="ex ex-mock">${done?exResHtml():''}<div class="ex-bar ${done?'':'run'}" id="exBar">${done?`<h3 class="ex-h3">${T2('Your answers','Twoje odpowiedzi')}</h3>`:`<b class="ex-clock" id="exClock" role="timer">⏱️ <span id="exTime">${exClock()}</span></b><button class="btn btn-gold ex-end" onclick="exAsk()">${T2('Finish the test','Zakończ test')}</button><i class="ex-tb"><em id="exTb" style="transform:scaleX(${EXS.left/X.min/60})"></em></i>`}${exMap(X)}</div>
+   <div id="exStage">${exStageHtml()}</div></div>`;}
+/* the task being shown; tests saved before the task map only know the part */
+const exAt=()=>{const all=exTasks();if(EXS.t==null||!all[EXS.t])EXS.t=Math.max(0,all.findIndex(t=>t.part===activeLesson.exam.X.parts[EXS.part||0][0]));return EXS.t;};
+function exChip(T,k){const on=k===exAt();let c='',p=0,note='';
+  if(EXS.ph==='done'){const r=exPartPts([T]);c=!r[2]?'':r[0]===r[1]?'full':r[0]?'some':'none';note=r[2]?`${r[0]} / ${r[1]}`:'?';}
+  else{const n=T.wr?1:T.items.length;p=1-exEmptyN([T])/n;c=p===1?'full':'';note=T2(`${n-Math.round(p*n)} left`,`zostało ${n-Math.round(p*n)}`);}
+  return {c:`ex-chip ${on?'on':''} ${c}`,p,label:`${T2('Task','Zadanie')} ${T.n}, ${note}`,on};}
+const exMap=X=>`<div class="ex-map" id="exMap" role="group" aria-label="${T2('Tasks','Zadania')}">${X.parts.map(([p,n,e],k)=>`<div class="ex-grp"><small>${e} ${gcL(n)}</small><div>${exTasks().map((T,i)=>{if(T.part!==p)return '';const c=exChip(T,i);return `<button class="${c.c}" id="exC${i}" aria-current="${c.on}" aria-label="${c.label}" onclick="exGo(${i})" style="--p:${c.p}">${T.n}</button>`;}).join('')}</div></div>`).join('')}</div>`;
+function exPaintChip(i){const T=exTasks()[i],b=$('exC'+i);if(!b)return;const c=exChip(T,i);b.className=c.c;b.style.setProperty('--p',c.p);b.setAttribute('aria-current',c.on);b.setAttribute('aria-label',c.label);}
+const exPaintChips=()=>exTasks().forEach((T,i)=>exPaintChip(i));
+function exPaintCount(){if(EXS.ph==='run')exPaintChip(exAt());}
+function exSeeChip(smooth){const m=$('exMap'),c=$('exC'+exAt());if(!m||!c)return;const a=m.getBoundingClientRect(),b=c.getBoundingClientRect(),z=a.width/m.offsetWidth||1;m.scrollTo({left:m.scrollLeft+(b.left-a.left-(a.width-b.width)/2)/z,behavior:smooth&&!exStill()?'smooth':'instant'});}
+function exStageHtml(){const all=exTasks(),i=exAt(),T=all[i],done=EXS.ph==='done',lab=k=>`${T2('Task','Zadanie')} ${all[k].n}`;
+  return `<section class="ex-task">${exHead(T,1)}${exBody(T,done)}${done&&!T.wr?exScoreLine(T):''}</section>
+   <div class="nav-row">${i?`<button class="btn secondary" onclick="exGo(${i-1})">← ${lab(i-1)}</button>`:'<div></div>'}${i<all.length-1?`<button class="btn btn-gold" onclick="exGo(${i+1})">${lab(i+1)} →</button>`:done?`<button class="btn btn-gold" onclick="go(current+1)">${T2('Finish','Zakończ')} →</button>`:`<button class="btn btn-gold" onclick="exAsk()">${T2('Finish the test','Zakończ test')}</button>`}</div>`;}
+function exStage(){const b=$('exStage');if(!b)return;b.innerHTML=exStageHtml();exEmo(b);}
+/* only the task changes; the clock and the map stay where they are */
+function exGo(i){exStop();exSheetOff();const was=exAt(),all=exTasks();i=Math.max(0,Math.min(all.length-1,i));EXS.t=i;EXS.part=activeLesson.exam.X.parts.findIndex(p=>p[0]===all[i].part);exSave();
+  exStage();exPaintChips();exSeeChip(true);const b=$('exBar'),st=$('exStage');
+  if(st){const top=st.getBoundingClientRect().top+scrollY-(b&&b.classList.contains('run')?b.offsetHeight*(b.getBoundingClientRect().height/b.offsetHeight||1):b?b.getBoundingClientRect().height+10:0)-(EXS.ph==='run'?10:0);if(scrollY>top||EXS.ph==='done')exTo(top,EXS.ph==='done');}
+  exSlide(st,i===was?0:i>was?28:-28,0);}
+const exPart=k=>exGo(exTasks().findIndex(t=>t.part===activeLesson.exam.X.parts[k][0]));
+function exStart(){EXS=Object.assign(exFresh(),{ph:'run',left:activeLesson.exam.X.min*60});exSave();exDraw();exTo($('panel').getBoundingClientRect().top+scrollY-8,1);exSeeChip();exSlide(document.querySelector('#panel .ex'),0,18);exTickOn();}
 /* only time with the test open counts; a sleeping phone or a hidden tab doesn't use it up */
 function exTickOn(){clearInterval(EX_TICK);EX_LAST=Date.now();EX_TICK=setInterval(()=>{const now=Date.now(),d=Math.min(3,(now-EX_LAST)/1000);EX_LAST=now;
   if(!exIsMock()||EXS.ph!=='run'){clearInterval(EX_TICK);return;}if(!zones[current]||zones[current].type!=='exmock')return;
-  EXS.left-=d;if(EXS.left<=0){EXS.left=0;exEnd(true);return;}const c=$('exTime');if(c)c.textContent=exClock();const b=$('exClock');if(b)b.classList.toggle('late',EXS.left<600);
+  EXS.left-=d;if(EXS.left<=0){EXS.left=0;exEnd(true);return;}const c=$('exTime');if(c)c.textContent=exClock();const tb=$('exTb');if(tb)tb.style.transform=`scaleX(${EXS.left/activeLesson.exam.X.min/60})`;const b=$('exClock');if(b)b.classList.toggle('late',EXS.left<600);
   if(Math.floor(EXS.left)%5===0)exSave();},1000);}
-function exAsk(){const n=exEmptyN(exTasks());if(!n){exEnd();return;}const b=$('exAsk');
-  b.innerHTML=`<div class="ex-ask"><p>${T2(`Answers still empty: ${n}. Finish anyway?`,`Puste odpowiedzi: ${n}. Zakończyć mimo to?`)}</p><div><button class="btn secondary" onclick="$('exAsk').innerHTML=''">${T2('Keep going','Pracuję dalej')}</button><button class="btn btn-gold" onclick="exEnd()">${T2('Finish','Zakończ')}</button></div></div>`;b.scrollIntoView({block:'center',behavior:'smooth'});}
-function exEnd(time){exStop();clearInterval(EX_TICK);EXS.ph='done';EXS.part=0;EXS.time=time?1:0;exSave();const R=exResult();if(R.got>0)addScore(R.got*4);exResult();exDraw();window.scrollTo({top:0});if(R.got/R.max>=.8)try{burstConfetti();sfxBigWin();}catch(e){}}
+function exAsk(){const n=exEmptyN(exTasks());if(!n){exEnd();return;}
+  const e=exTasks().map((T,i)=>[T,i]).filter(([T])=>exEmptyN([T]));
+  exSheet(T2('Finish the test?','Zakończyć test?'),`<p class="ex-shp">${T2(`Answers still empty: ${n}. Tap a task to go back to it.`,`Puste odpowiedzi: ${n}. Dotknij zadania, aby do niego wrócić.`)}</p><div class="ex-em">${e.map(([T,i])=>`<button class="ex-chip" onclick="exGo(${i})" aria-label="${T2('Task','Zadanie')} ${T.n}" style="--p:0">${T.n}</button>`).join('')}</div><div class="ex-btns"><button class="btn secondary" onclick="exSheetOff()">${T2('Keep going','Pracuję dalej')}</button><button class="btn btn-gold" onclick="exEnd()">${T2('Finish','Zakończ')}</button></div>`);}
+function exEnd(time){exStop();exSheetOff();clearInterval(EX_TICK);EXS.ph='done';EXS.part=0;EXS.t=0;EXS.time=time?1:0;exSave();const R=exResult();if(R.got>0)addScore(R.got*4);exResult();exDraw();exTop();const b=$('exRes');exSlide(b,0,18);exReveal(b);if(R.got/R.max>=.8)setTimeout(()=>{try{burstConfetti();sfxBigWin();}catch(e){}},700);}
 /* [points, out of, everything marked?] */
 function exPartPts(Ts){let g=0,m=0,ok=true;Ts.forEach(T=>{m+=T.pts;if(T.wr){const S=exSelf(T);g+=S.sum;if(!S.done)ok=false;}else g+=exGot(T);});return [g,m,ok];}
 /* the result so far, written to the learning log and the lesson's coins; until the text is marked it counts without it */
@@ -33670,12 +33836,12 @@ function exResult(){const all=exTasks(),A=exPartPts(all),auto=exPartPts(all.filt
 function exResHtml(){const E=activeLesson.exam,X=E.X,R=(()=>{const all=exTasks(),A=exPartPts(all),a=exPartPts(all.filter(t=>!t.wr));return A[2]?{got:A[0],max:A[1],full:true}:{got:a[0],max:a[1]};})(),p=Math.round(100*R.got/R.max);
   const rows=X.parts.map(([k,n,e])=>{const r=exPartPts(exTasks().filter(t=>t.part===k));return {k,n,e,g:r[0],m:r[1],ok:r[2],p:Math.round(100*r[0]/r[1])};}),weak=rows.filter(r=>r.ok).sort((a,b)=>a.p-b.p)[0];
   const pass=X.pass&&R.full?(R.got>=X.pass?`✅ ${T2(`This would be a pass: you need ${X.pass} points (30%).`,`Taki wynik zdaje maturę: potrzeba ${X.pass} punktów (30%).`)}`:`${T2(`You need ${X.pass} points (30%) to pass. You are ${X.pass-R.got} short.`,`Do zdania potrzeba ${X.pass} punktów (30%). Brakuje jeszcze: ${X.pass-R.got}.`)}`):'';
-  return `<div class="ex-res" id="exRes">${zoneTag(T2('YOUR RESULT','TWÓJ WYNIK'))}${EXS.time?`<p class="sub">⏰ ${T2('Time is up.','Czas minął.')}</p>`:''}<div class="ex-big"><b>${p}%</b><span>${R.got} / ${R.max} ${T2('points','pkt')}${R.full?'':`<small>${T2('without the writing task','bez wypowiedzi pisemnej')}</small>`}</span></div>
+  return `<div class="ex-res" id="exRes">${zoneTag(T2('YOUR RESULT','TWÓJ WYNIK'))}${EXS.time?`<p class="sub">⏰ ${T2('Time is up.','Czas minął.')}</p>`:''}<div class="ex-big">${exRing(p,`<u data-n="${p}">${p}</u>%`,X.pass&&R.full?30:0)}<span>${R.got} / ${R.max} ${T2('points','pkt')}${R.full?'':`<small>${T2('without the writing task','bez wypowiedzi pisemnej')}</small>`}</span></div>
    ${pass?`<p class="ex-pass">${pass}</p>`:''}${R.full?'':`<p class="ex-tip">${T2('Mark your text in the Writing part to see the full result.','Oceń swój tekst w części Wypowiedź pisemna, aby zobaczyć pełny wynik.')} <button class="seg" onclick="exPart(${X.parts.length-1})">✍️ ${T2('Mark it now','Oceń teraz')}</button></p>`}
-   <div class="ex-rows">${rows.map(r=>`<div><span>${r.e} ${gcL(r.n)}</span><i><em style="width:${r.ok?r.p:0}%"></em></i><b>${r.ok?r.g:'?'} / ${r.m}</b></div>`).join('')}</div>
+   <div class="ex-rows">${rows.map((r,k)=>`<button onclick="exPart(${k})"><span>${r.e} ${gcL(r.n)}</span><i><em style="width:${r.ok?r.p:0}%"></em></i><b>${r.ok?r.g:'?'} / ${r.m}</b></button>`).join('')}</div>
    <div class="ex-btns">${weak&&weak.p<90?`<button class="btn btn-gold" onclick="exLeave('ex-${X.id}-${weak.k}')">${T2('Practise','Poćwicz')}: ${gcL(weak.n)} →</button>`:''}<button class="btn secondary" onclick="exRestart()">🔁 ${T2('Take the test again','Rozwiąż test jeszcze raz')}</button></div></div>`;}
 /* a new attempt is a new entry in the learning log */
-function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();window.scrollTo({top:0});}
+function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
 function exLeave(id){showCourse();openLesson(id);}
 
 /* ---------- lessons ---------- */
@@ -33700,13 +33866,13 @@ GRADED.add('ext');GRADED.add('exmock');
   const _lu=lessonUnlocked;lessonUnlocked=function(id){return EX_BY[id]?true:_lu(id);};
   const _ol=openLesson;openLesson=function(id){const l=typeof id==='object'?id:EX_BY[id];exStop();clearInterval(EX_TICK);
     if(!l||!l.exam)return _ol.apply(this,arguments);
-    exNames();EXS=exFresh();const r=_ol.call(this,l);
+    exNames();EXS=exFresh();const r=_ol.call(this,l);exSheetOff(true);
     if(activeLesson===l){bonusShown=true;exLoad();$('timerPill').textContent=T2('Exam prep','Egzaminy')+' · '+l.lv.level;document.body.classList.add('in-exam');
-      if(EXS.ph!=='intro'){go(1);if(EXS.ph==='run')setTimeout(()=>_comboToastText(T2('💾 Welcome back, your answers are here','💾 Twoje odpowiedzi czekają')),300);}if(EXS.ph==='run')exTickOn();}
+      if(EXS.ph!=='intro'){go(1);if(EXS.ph==='run')setTimeout(()=>_comboToastText(T2('💾 Welcome back, your answers are here','💾 Twoje odpowiedzi czekają')),300);}if(EXS.ph==='run')exTickOn();exSeeChip();}
     return r;};
-  const _go=go;go=function(){exStop();return _go.apply(this,arguments);};
+  const _go=go;go=function(){exStop();exSheetOff(true);return _go.apply(this,arguments);};
   /* leaving goes back to the exam page and never changes the learner's level or what is unlocked */
-  const _sc=showCourse;showCourse=function(){const l=activeLesson,E=l&&l.exam;exStop();clearInterval(EX_TICK);if(E&&E.mock&&EXS.ph==='run')exSave();document.body.classList.remove('in-exam');
+  const _sc=showCourse;showCourse=function(){const l=activeLesson,E=l&&l.exam;exStop();exSheetOff(true);clearInterval(EX_TICK);if(E&&E.mock&&EXS.ph==='run')exSave();document.body.classList.remove('in-exam');
     if(!E)return _sc.apply(this,arguments);
     const keep=JSON.stringify([C.profile||null,C.placed||{}]);const r=_sc.apply(this,arguments);[C.profile,C.placed]=JSON.parse(keep);saveProgress();
     if(VIEW.track!=='class'){VIEW={track:'exam/'+E.X.id,level:null};try{localStorage.setItem('lingrowView',JSON.stringify(VIEW));}catch(e){}renderCourse();}return r;};
@@ -33722,19 +33888,30 @@ GRADED.add('ext');GRADED.add('exmock');
 const exDays=X=>{const d=Math.ceil((new Date(X.date+'T09:00:00')-Date.now())/864e5);return d>0?d:0;};
 function exWhen(X){const n=exDays(X);if(!n)return '';const d=new Date(X.date+'T09:00:00').toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'long',year:'numeric'});return `📅 ${d} · ${T2(n===1?'1 day left':n+' days left',n===1?'został 1 dzień':'zostało dni: '+n)}`;}
 const exLast=id=>histList().filter(e=>e.l===id).pop();
-function exRow(l){const E=l.exam,X=E.X,lock=typeof needsPremium==='function'&&needsPremium(l),r=C.lessons[l.id];let note;
+/* how well a part goes: the best result of its practice, in percent */
+const exBest=id=>histList().reduce((m,e)=>e.l===id&&e.p!=null?Math.max(m,e.p):m,-1);
+const exBar=p=>`<i class="ex-pb"><em style="width:${Math.max(0,p)}%"></em></i>`;
+/* what to do now: an open test, then parts not done yet, then the mock tests, then the weakest part */
+function exNext(X){const run=X.lessons.find(l=>{if(!l.exam.mock)return false;try{return (JSON.parse(localStorage.getItem('exm::'+l.id)||'{}')).ph==='run';}catch(e){return false;}});
+  if(run)return [run,T2('Continue your test','Dokończ test')];const n=X.lessons.find(l=>!lessonDone(l.id));if(n)return [n,X.lessons.some(l=>lessonDone(l.id))?T2('Next step','Następny krok'):T2('Start here','Zacznij tutaj')];
+  const w=X.lessons.filter(l=>!l.exam.mock).sort((a,b)=>exBest(a.id)-exBest(b.id))[0];return [w,T2('Practise your weakest part','Poćwicz najsłabszą część')];}
+/* the last mock test results, oldest first */
+function exTrend(X){const h=histList().filter(e=>e.p!=null&&EX_BY[e.l]&&EX_BY[e.l].exam.X===X&&EX_BY[e.l].exam.mock).slice(-8);if(!h.length)return '';
+  return `<div class="panel ex-trend"><h4>${T2('Your mock test results','Twoje wyniki próbnych egzaminów')}</h4><div class="ex-tr">${h.map(e=>`<div><b>${e.p}%</b><i style="height:${Math.max(4,e.p*.9)}px"></i><small>${T2('Test','Test')} ${EX_BY[e.l].exam.paper[1]}</small></div>`).join('')}</div></div>`;}
+function exRow(l){const E=l.exam,X=E.X,lock=typeof needsPremium==='function'&&needsPremium(l),r=C.lessons[l.id],bp=exBest(l.id);let note;
   if(E.mock){let s=null;try{s=JSON.parse(localStorage.getItem('exm::'+l.id)||'null');}catch(e){}const h=exLast(l.id);
     note=s&&s.ph==='run'?`⏸️ ${T2('In progress, time left','Rozpoczęty, zostało')}: ${Math.ceil(s.left/60)} min`:h&&h.p!=null?`${T2('Last result','Ostatni wynik')}: ${h.p}%`:`${E.tasks.reduce((a,t)=>a+t.pts,0)} ${T2('points','pkt')} · ${X.min} min`;}
   else note=E.id==='W'?T2('2 texts, examples and phrases','2 teksty, przykłady i zwroty'):`${T2('Tasks','Zadania')}: ${E.tasks.length} · ${T2('questions','pytania')}: ${E.tasks.reduce((a,t)=>a+t.items.length,0)}`;
-  return `<button class="gc-row ${r&&r.done?'done':''}" onclick="openLesson('${l.id}')"><span class="gc-e">${l.emoji}</span><span class="gc-n"><b>${exTitle(l)}</b><small>${note}</small></span>${r&&r.done?`<span class="gc-coins" title="${r.stars}/3">${coinRow(r.stars,18)}</span>`:''}${lock?'<span class="lvl-pill">⭐ Premium</span>':''}</button>`;}
+  return `<button class="gc-row ${r&&r.done?'done':''}" onclick="openLesson('${l.id}')"><span class="gc-e">${l.emoji}</span><span class="gc-n"><b>${exTitle(l)}</b><small>${note}</small>${bp>=0?exBar(bp):''}</span>${bp>=0?`<b class="ex-pct">${bp}%</b>`:''}${r&&r.done?`<span class="gc-coins" title="${r.stars}/3">${coinRow(r.stars,18)}</span>`:''}${lock?'<span class="lvl-pill">⭐ Premium</span>':''}</button>`;}
 function exHome(){return `<div class="panel gc-hero">${zoneTag(T2('EXAM PREP','EGZAMINY'))}<h2 class="title">${T2('Get ready for your exam','Przygotuj się do egzaminu')} 🎯</h2><p class="sub">${T2('Practise every type of task, then take a full mock test with a clock.','Przećwicz każdy typ zadania, a potem rozwiąż cały próbny egzamin na czas.')}</p></div>
-  <div class="ex-pick">${Object.values(EXAMS).map(X=>{const d=X.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="ex-card" onclick="nav('exam/${X.id}')"><span class="ex-ce">${X.e}</span><b>${gcL(X.name)}</b><span>${gcL(X.sub)}</span>${exWhen(X)?`<small>${exWhen(X)}</small>`:''}<em>${T2(`${d} of ${X.lessons.length} done`,`Ukończone: ${d} z ${X.lessons.length}`)} →</em></button>`;}).join('')}</div>`;}
+  <div class="ex-pick">${Object.values(EXAMS).map(X=>{const d=X.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="ex-card" onclick="nav('exam/${X.id}')"><span class="ex-ce">${X.e}</span><b>${gcL(X.name)}</b><span>${gcL(X.sub)}</span>${exWhen(X)?`<small>${exWhen(X)}</small>`:''}${exBar(100*d/X.lessons.length)}<em>${T2(`${d} of ${X.lessons.length} done`,`Ukończone: ${d} z ${X.lessons.length}`)} →</em></button>`;}).join('')}</div>`;}
 function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
   return `<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 ${T2('Home','Start')}</a><span>›</span><a href="#" onclick="nav('exam');return false;">🎯 ${T2('Exam prep','Egzaminy')}</a><span>›</span><b>${gcL(X.name)}</b></div>
-  <div class="panel gc-hero">${zoneTag(T2('LEVEL','POZIOM')+' '+X.lv)}<h2 class="title">${gcL(X.name)} ${X.e}</h2><p class="sub">${gcL(X.sub)}</p>
-   <div class="ex-facts"><div><b>${X.tasks.length}</b><span>${T2('tasks','zadań')}</span></div><div><b>${P}</b><span>${T2('points','punktów')}</span></div><div><b>${X.min}</b><span>${T2('minutes','minut')}</span></div>${exDays(X)?`<div class="ex-cd"><b>${exDays(X)}</b><span>${T2('days left','dni do egzaminu')}</span></div>`:''}</div>${exWhen(X)?`<p class="track-meta">${exWhen(X).split(' · ')[0]}, 9:00</p>`:''}</div>
+  <div class="ex-hero"><div class="ex-hh"><span class="ex-ce">${X.e}</span><div><small>${T2('LEVEL','POZIOM')} ${X.lv}</small><h2>${gcL(X.name)}</h2></div>${exDays(X)?`<div class="ex-cd"><b>${exDays(X)}</b><span>${T2('days left','dni do egzaminu')}</span></div>`:''}</div>
+   <p>${exWhen(X)?`${exWhen(X).split(' · ')[0]}, 9:00 · `:''}${X.tasks.length} ${T2('tasks','zadań')} · ${P} ${T2('points','punktów')} · ${X.min} min</p>
+   ${(([l,t])=>`<button class="ex-next" onclick="openLesson('${l.id}')"><span>${l.emoji}</span><span><small>${t}</small><b>${exTitle(l)}</b></span><em aria-hidden="true">→</em></button>`)(exNext(X))}</div>
   <section class="gc-group"><h3>🎯 ${T2('Practice by part','Ćwiczenia według części')}</h3><div class="gc-list">${X.lessons.filter(l=>!l.exam.mock).map(exRow).join('')}</div></section>
-  <section class="gc-group"><h3>⏱️ ${T2('Mock tests','Próbne egzaminy')}</h3><div class="gc-list">${X.lessons.filter(l=>l.exam.mock).map(exRow).join('')}</div></section>
+  <section class="gc-group"><h3>⏱️ ${T2('Mock tests','Próbne egzaminy')}</h3><div class="gc-list">${X.lessons.filter(l=>l.exam.mock).map(exRow).join('')}</div>${exTrend(X)}</section>
   <section class="gc-group"><h3>📋 ${T2('What is in the exam?','Co jest na egzaminie?')}</h3><div class="panel ex-what"><div class="gc-tw"><table class="gc-t"><tr><th>${T2('Part','Część')}</th><th>${T2('Tasks','Zadania')}</th><th>${T2('Points','Punkty')}</th></tr>${X.parts.map(([p,n,e])=>{const r=X.tasks.map((t,i)=>[t,i+1]).filter(([t])=>t[1]===p);return `<tr><td>${e} ${gcL(n)}</td><td>${r.map(([t,i])=>`${i}. ${LANG==='pl'?PL_UI[t[3]]||t[3]:t[3]}`).join('<br>')}</td><td><b>${r.reduce((a,[t])=>a+t[2],0)}</b></td></tr>`;}).join('')}</table></div>
    <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}</p></div></section>`;}
 (function(){
