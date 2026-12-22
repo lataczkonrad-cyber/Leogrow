@@ -13,10 +13,12 @@ const CACHE = path.join(HERE, '.emoji-src');
 fs.mkdirSync(DIR, { recursive: true });
 
 const RX = /\p{RI}\p{RI}|[#*0-9]️?⃣|\p{Extended_Pictographic}(?:️|\p{EMod})?(?:‍\p{Extended_Pictographic}(?:️|\p{EMod})?)*/gu;
-const keyOf = m => /\p{Emoji_Presentation}|️|⃣|\p{RI}/u.test(m)
+const keyOf = m => /\p{Emoji_Presentation}|️|⃣|\p{RI}|[⏭⏱⏹👁]/u.test(m)
   ? [...m].map(c => c.codePointAt(0).toString(16)).filter(h => h !== 'fe0f').join('-') : null;
 
 let html = fs.readFileSync(OUT, 'utf8');
+// these stay plain text symbols: without the marker iPhones draw them as blue emoji boxes
+html = html.replace(/[▶↔✔❄](?![\uFE0E\uFE0F])/g, '$&\uFE0E');
 // also catch emoji written as 🔊 inside the scripts
 const scan = html.replace(/\\u(d[89ab][0-9a-f]{2})\\u(d[c-f][0-9a-f]{2})/gi, (_, a, b) => String.fromCharCode(parseInt(a, 16), parseInt(b, 16)))
                  .replace(/\\u(fe0f|200d|20e3)/gi, (_, a) => String.fromCharCode(parseInt(a, 16)));

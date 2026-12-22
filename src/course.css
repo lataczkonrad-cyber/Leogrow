@@ -342,7 +342,8 @@ body.can-back .app-back{display:inline-block;}
 
 /* emoji pictures (self-hosted Fluent Emoji, see emoji_post.js) */
 img.emj{width:1em;height:1em;margin:0 .04em;vertical-align:-0.125em;display:inline-block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
-span.ej{display:inline;}
+/* .ej only wraps text that has a picture in it: rules like ".x span{…}" are meant for the real spans, not for it */
+span.ej{display:inline;position:static!important;color:inherit!important;opacity:1!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;background:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;animation:none!important;}
 .flash-emoji{font-size:44px;line-height:1;margin-bottom:6px;}
 
 /* Speaking practice ("Say it") */

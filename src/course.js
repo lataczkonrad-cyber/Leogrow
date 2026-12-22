@@ -3204,6 +3204,7 @@ const PL_UI={
  "Which is correct?":"Co jest poprawne?","Write it in English ✍️":"Napisz po angielsku ✍️","Not sure where to start?":"Nie wiesz, od czego zacząć?",
  "Get the Leogrow app":"Pobierz aplikację Leogrow","Install":"Zainstaluj",
  "Words":"Słówka","Find it":"Znajdź","Spell it":"Literuj","Match":"Połącz","Balloon Pop":"Balony","Memory":"Memory","Mime & say":"Pokaż i powiedz","Listen":"Słuchanie","Build it":"Ułóż","Find the error":"Znajdź błąd","Fill it":"Uzupełnij","Quiz":"Quiz","Story":"Historyjka","Translation":"Tłumaczenie","Write the words":"Napisz słowa","Word quiz":"Quiz słówek","What does it mean?":"Co to znaczy?","All words":"Wszystkie słowa","Grammar test":"Test z gramatyki","Error hunt":"Polowanie na błędy","True or false?":"Prawda czy fałsz?","True/False/NG":"P/F/BI","Questions":"Pytania","Listening":"Słuchanie",
+ "Say it":"Powiedz to","SAY IT":"POWIEDZ TO","👁 Show word":"👁 Pokaż słowo","🔊 Listen":"🔊 Posłuchaj","Your results":"Twoje wyniki","— skipped":"— pominięte","Type the translation.":"Wpisz tłumaczenie.","Type the translation...":"Wpisz tłumaczenie...","type here...":"wpisz tutaj...","🔄 Reset word":"🔄 Od nowa","BRAIN BREAK":"PRZERWA NA RUCH","Let's move! 🙌":"Ruszamy się! 🙌","Jump to any level":"Przejdź do dowolnego poziomu","Every lesson is unlocked here. Progress in the tester version is separate and never touches your real account.":"Tutaj każda lekcja jest odblokowana. Postęp w wersji testera jest osobny i nie zmienia Twojego konta.","See the new-learner home":"Zobacz ekran nowego ucznia","New here?":"Pierwszy raz tutaj?","ADVENT CALENDAR":"KALENDARZ ADWENTOWY","DECORATE THE TREE":"UBIERZ CHOINKĘ","WHAT'S IN THE PRESENT?":"CO JEST W PREZENCIE?","SANTA'S SACKS":"WORKI MIKOŁAJA","CHRISTMAS CRACKERS":"ŚWIĄTECZNE STRZELAJĄCE CUKIERKI","Tap a door. Answer the question and the door opens. Open all 24!":"Kliknij drzwiczki. Odpowiedz na pytanie, a się otworzą. Otwórz wszystkie 24!","👆 Tap a door with a number. Answer the question and the door opens!":"👆 Kliknij drzwiczki z numerem. Odpowiedz na pytanie, a się otworzą!","Choose the right bauble — every right answer hangs a bauble on the tree. Light the star!":"Wybierz właściwą bombkę — każda dobra odpowiedź wiesza bombkę na choince. Zapal gwiazdę!","Read the clue and tap a picture. A wrong guess opens the next clue. Guess with fewer clues for more stars!":"Przeczytaj wskazówkę i kliknij obrazek. Zła odpowiedź odsłania kolejną wskazówkę. Im mniej wskazówek, tym więcej gwiazdek!","Guess now for":"Zgadnij teraz za","⭐ — or wrong guess = next clue":"⭐ — zła odpowiedź = kolejna wskazówka","Last clue! 1 ⭐":"Ostatnia wskazówka! 1 ⭐","Next present →":"Następny prezent →","Next cracker →":"Następny cukierek →","Finish ✔":"Zakończ ✔","❌ Try another bauble!":"❌ Spróbuj innej bombki!","PULL!":"CIĄGNIJ!","Tap the cracker to pull it! 💥":"Kliknij, żeby pociągnąć! 💥","Which answer is the punchline?":"Która odpowiedź jest puentą?","🔁 Play again":"🔁 Zagraj jeszcze raz",
  "FIND IT!":"ZNAJDŹ!","SPELL IT":"LITERUJ","MATCH":"POŁĄCZ","BALLOON POP":"BALONY","ODD ONE OUT":"NIE PASUJE","BONUS":"BONUS","WHACK-A-LEO":"TRAF LEO","BUILD IT":"UŁÓŻ","READING":"CZYTANIE","READING CHECK":"SPRAWDŹ CZYTANIE","TRUE OR FALSE?":"PRAWDA CZY FAŁSZ?","TYPE IT":"WPISZ","GRAMMAR":"GRAMATYKA","MEMORY":"MEMORY","LISTEN":"SŁUCHANIE","TRANSLATION":"TŁUMACZENIE","WRITING":"PISANIE","QUIZ":"QUIZ","FILL IT":"UZUPEŁNIJ","ERROR HUNT":"POLOWANIE NA BŁĘDY",
 };
 const PL_RX=[
@@ -3222,6 +3223,10 @@ const PL_RX=[
  [/^(\S+) UNIT TEST · FINAL QUIZ$/,"$1 TEST KOŃCOWY DZIAŁU"],[/^(.+) — Unit Test$/,"$1 — test działu"],
  [/^Next up: (.+) →$/,"Następna: $1 →"],[/^Continue: (.+) →$/,"Kontynuuj: $1 →"],[/^Points earned: (\d+) 🪙$/,"Zdobyte punkty: $1 🪙"],
  [/^Wordle (.+)$/,"Wordle $1"],[/^🔒 Finish (\S*) first$/,"🔒 Najpierw ukończ $1"],[/^⏱ ~(\d+) min(.*)$/,(m,a,b)=>`⏱ ~${a} min${b.replace('best','najlepiej').replace('pts','pkt')}`],
+ [/^▶ Next lesson: (.+) →$/,"▶ Następna lekcja: $1 →"],[/^▶ Continue: (.+) →$/,"▶ Kontynuuj: $1 →"],[/^Lesson (\d\S*)$/,"Lekcja $1"],
+ [/^Listen and choose the same sentence\. \((\d+) \/ (\d+)\)$/,"Posłuchaj i wybierz to samo zdanie. ($1 / $2)"],[/^Which one doesn't belong\? \((\d+) \/ (\d+)\)$/,"Które słowo nie pasuje? ($1 / $2)"],
+ [/^(\d+) words \(goal: (\d+)\)$/,"Słowa: $1 (cel: $2)"],[/^(\d+) words ✅$/,"Słowa: $1 ✅"],[/^🧭 Placement result:$/,"🧭 Wynik testu:"],[/^((?:· )?🔁) (\d+) words? to review$/,"$1 słowa do powtórki: $2"],
+ [/^🚪 (\d+) \/ (\d+) doors open$/,"🚪 Otwarte drzwiczki: $1 / $2"],[/^🎄 (\d+) \/ (\d+) baubles$/,"🎄 Bombki: $1 / $2"],[/^⭐ (\d+) points$/,"⭐ Punkty: $1"],[/^(\d+) inside$/,"w środku: $1"],[/^❌ Not in “(.+)”\. Try again!$/,"❌ To nie pasuje do „$1”. Spróbuj jeszcze raz!"],
  [/^(\d+) tricky words? to review$/,"Słowa do powtórki: $1"],[/^🔥 (\d+) day streak · (\d+) lessons done$/,"🔥 $1 dni z rzędu · ukończone lekcje: $2"],
 ];
 function plText(t){if(PL_UI[t]) return PL_UI[t];for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
@@ -3234,6 +3239,7 @@ function applyLang(root){
   while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t||t.length>160)continue;const p=n.parentElement;if(!p||p.closest('script,style,.ej')||p.closest(SKIP_PL))continue;
     const r=plText(t);if(r!==null&&r!==t)todo.push([n,raw.replace(t,r)]);}
   todo.forEach(([n,v])=>{if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=v;});
+  (root||document.body).querySelectorAll('input[placeholder]').forEach(i=>{const r=PL_UI[i.placeholder];if(r)i.placeholder=r;});
 }
 let _langQueued=false;
 // only the parts of the page that changed are translated (walking the whole page on every change made big pages stutter)
@@ -3265,14 +3271,14 @@ const EMOJI_FILE=new Map(EMOJI_KEYS.map(f=>[f.replace(/\.\w+$/,''),f]));
 const EMOJI_SET={get size(){return EMOJI_FILE.size;},has:k=>EMOJI_FILE.has(k)};
 const EMOJI_RX=/\p{RI}\p{RI}|[#*0-9]️?⃣|\p{Extended_Pictographic}(?:️|\p{EMod})?(?:‍\p{Extended_Pictographic}(?:️|\p{EMod})?)*/gu;
 const EMOJI_SKIP='script,style,textarea,select,option,title,svg,.ej,[data-noemoji]';
-function emojiKey(m){if(!/\p{Emoji_Presentation}|️|⃣|\p{RI}/u.test(m))return null;
+function emojiKey(m){if(!/\p{Emoji_Presentation}|️|⃣|\p{RI}|[⏭⏱⏹👁]/u.test(m))return null;
   const k=[...m].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=='fe0f').join('-');return EMOJI_SET.has(k)?k:null;}
 function emojiFill(el,text){
   el.textContent='';let last=0;EMOJI_RX.lastIndex=0;let m;
   while(m=EMOJI_RX.exec(text)){const k=emojiKey(m[0]);if(!k)continue;
     if(m.index>last)el.appendChild(document.createTextNode(text.slice(last,m.index)));
     const im=document.createElement('img');im.className='emj';im.alt=m[0];im.draggable=false;im.decoding='async';im.src='emoji/'+EMOJI_FILE.get(k);
-    im.onerror=function(){this.replaceWith(document.createTextNode(this.alt));};
+    im.onerror=function(){if(!this._again){this._again=1;const u=this.src;setTimeout(()=>{this.src=u+(u.includes('?')?'&':'?')+'r=1';},1200);return;}this.replaceWith(document.createTextNode(this.alt));};
     el.appendChild(im);last=m.index+m[0].length;}
   if(last<text.length)el.appendChild(document.createTextNode(text.slice(last)));
 }
@@ -3299,6 +3305,27 @@ function emojify(root){
     if(!queued&&pend.size){queued=true;requestAnimationFrame(flush);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
   emojify(document.body);
 })();
+
+/* the Fortune Wheel is an SVG, so the swap above can't reach it: draw its pictures as SVG images.
+   Each picture is turned with its slice, so the winning one stands upright under the pointer. */
+buildWheelSVG=function(){
+  const n=FORTUNE_ITEMS.length,step=360/n,R=130,C=130,r=n>8?92:84,room=2*r*Math.sin(Math.PI/n)*.86;
+  const pt=(rad,deg)=>{const a=(deg-90)*Math.PI/180;return (C+rad*Math.cos(a)).toFixed(1)+','+(C+rad*Math.sin(a)).toFixed(1);};
+  const parts=e=>{ // "🏃🚌" → two pictures; own drawings (<img>) and plain text are kept too
+    const own=String(e||'').match(/<img[^>]+src="([^"]+)"/);if(own)return [{src:own[1]}];
+    const out=[];let last=0,m;EMOJI_RX.lastIndex=0;const txt=t=>{if(t.trim())out.push({t:t.trim()});};
+    while(m=EMOJI_RX.exec(e)){const k=emojiKey(m[0]);if(!k)continue;txt(e.slice(last,m.index));out.push({src:'emoji/'+EMOJI_FILE.get(k)});last=m.index+m[0].length;}
+    txt(String(e||'').slice(last));return out;};
+  let h='';
+  FORTUNE_ITEMS.forEach((it,i)=>{
+    h+=`<path d="M${C},${C} L${pt(R,i*step)} A${R},${R} 0 0,1 ${pt(R,(i+1)*step)} Z" fill="${i%2?'#ecb83a':'#050a30'}" stroke="#fff" stroke-width="2"/>`;
+    const p=parts(it.emoji),s=Math.min(30,room/Math.max(1,p.length)),x0=C-s*p.length/2;
+    h+=`<g transform="rotate(${((i+.5)*step).toFixed(2)} ${C} ${C})">`+p.map((q,k)=>q.src
+      ?`<image href="${q.src}" x="${(x0+k*s+s*.04).toFixed(1)}" y="${(C-r-s/2).toFixed(1)}" width="${(s*.92).toFixed(1)}" height="${(s*.92).toFixed(1)}"/>`
+      :`<text x="${(x0+k*s+s/2).toFixed(1)}" y="${C-r}" font-size="${(s*.7).toFixed(1)}" font-weight="800" fill="${i%2?'#050a30':'#fff'}" text-anchor="middle" dominant-baseline="middle">${q.t.replace(/</g,'&lt;')}</text>`).join('')+'</g>';
+  });
+  return `<svg class="wheel-svg" id="wheelSvg" viewBox="0 0 260 260" style="transform:rotate(${FW.rotation}deg)">${h}<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
+};
 
 /* ---------- Polish versions of lesson descriptions, instructions and grammar explanations ---------- */
 Object.assign(PL_UI,{
@@ -3650,7 +3677,8 @@ initCloud();
     el.style.fontSize='';
     if(el.classList.contains('big-opt')&&isTextual(el))el.classList.add('big-txt');
     let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
-    while(n++<30&&fs>12&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
+    const min=el.classList.contains('memory-front')?9:12;
+    while(n++<30&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
       fs-=1;el.style.fontSize=fs+'px';
     }
   }

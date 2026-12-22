@@ -149,6 +149,7 @@ body:not(.in-lesson) #xmSnow{display:none}
 #xmSnow i{position:absolute;top:-24px;color:#fff;opacity:.75;font-style:normal;text-shadow:0 0 4px #9ab;animation:xmFall linear infinite;will-change:transform}
 @keyframes xmFall{to{transform:translate3d(var(--dx),110vh,0)}}
 @media (prefers-reduced-motion:reduce){#xmSnow{display:none}}
+img.ffp{width:1.1em;height:1.1em;vertical-align:-.2em;object-fit:contain;display:inline-block}
 .xg-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 .xg-msg{text-align:center;font-weight:800;min-height:22px;margin:8px 0;color:var(--navy)}
 .xg-done{background:var(--gold-pale);border:2px solid var(--gold);border-radius:16px;padding:12px;text-align:center;font-size:17px;margin:12px 0;color:var(--navy)}

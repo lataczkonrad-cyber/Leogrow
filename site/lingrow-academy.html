@@ -931,7 +931,8 @@ body.can-back .app-back{display:inline-block;}
 
 /* emoji pictures (self-hosted Fluent Emoji, see emoji_post.js) */
 img.emj{width:1em;height:1em;margin:0 .04em;vertical-align:-0.125em;display:inline-block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
-span.ej{display:inline;}
+/* .ej only wraps text that has a picture in it: rules like ".x span{…}" are meant for the real spans, not for it */
+span.ej{display:inline;position:static!important;color:inherit!important;opacity:1!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;background:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;animation:none!important;}
 .flash-emoji{font-size:44px;line-height:1;margin-bottom:6px;}
 
 /* Speaking practice ("Say it") */
@@ -1119,11 +1120,10 @@ body[class*="theme-"] .topbar,body[class*="theme-"] .side-nav{background:color-m
   .course-layout .sn-item{font-size:17px;padding:12px 14px;margin:6px 0;gap:12px;border:2px solid transparent;border-radius:14px;}
   .course-layout .sn-item>span{font-size:26px;width:30px;flex:0 0 30px;}
   .course-layout .sn-item>span img{width:28px;height:28px;}
-  .course-layout .sn-item b{white-space:nowrap;}
   .course-layout .sn-item.on{background:rgba(236,184,58,.16);border-color:var(--gold);color:var(--gold-light);}
   .course-layout .sn-item.on small{color:var(--gold-light);}
   .course-layout .sn-item small{font-size:13px;white-space:nowrap;}
-  .course-layout .sn-item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  .course-layout .sn-item b{flex:1;min-width:0;line-height:1.15;}
   .course-layout .sn-title{font-size:14px;padding-bottom:8px;}
   .course-layout .sn-profile b{font-size:19px;}.course-layout .sn-profile small{font-size:13.5px;}
 }
@@ -1455,6 +1455,8 @@ body.adult .ch-modal.cheer .ch-hold{animation-iteration-count:1;}
 .ch-hold .ch-box{transition:top .35s ease;}
 .ch-hold .ch-box:has(.ch-svg.open){top:calc((var(--top) + .11) * 100%);}
 .ch-modal.spinning .ch-hold,.ch-modal.revealed .ch-hold,.ch-modal.spinning:has(.ch-hold) .ch-stage,.ch-modal.revealed:has(.ch-hold) .ch-stage{height:150px;}
+
+@media (max-width:420px){.ch-earn{flex-wrap:wrap;}.ch-earn>div{flex:1 1 150px;}.ch-earn>.btn{width:100%;}}
 /* ---------- Friends league ---------- */
 .panel.fr-hero,.panel.fr-list,.panel.fr-invite{min-height:0;margin-bottom:18px;}
 .fr-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
@@ -4100,7 +4102,7 @@ function bpRender(){
     const color=colors[idx%colors.length];
     balloons+=`<div class="balloon" style="left:${lane.toFixed(1)}%;--c:${color};animation-duration:${dur}s;animation-delay:${delay}s;" onclick="bpPick(${idx},this)">${opt.en}<span class="balloon-knot"></span></div>`;
   });
-  return `${zoneTag('BALLOON POP')}<h2 class="title">Balloon Pop 🎈</h2><p class="sub">Question ${BP.i+1}/${BP.order.length} — Which activity is it? Click the balloon with the right name.</p>
+  return `${zoneTag('BALLOON POP')}<h2 class="title">Balloon Pop 🎈</h2><p class="sub">Question ${BP.i+1}/${BP.order.length} — Which one is it? Click the balloon with the right name.</p>
   <div class="balloon-target">${BP.correctCard.emoji}</div>
   <div class="balloon-field" id="balloonField">${balloons}</div>`;
 }
@@ -4400,7 +4402,7 @@ function spinWheel(){
   setTimeout(()=>{
     FW.spinning=false;
     if(btn) btn.disabled=false;
-    const item=FORTUNE_ITEMS[idx];
+    const item=FORTUNE_ITEMS[idx];if(!item||!card.isConnected)return;
     card.innerHTML=`<div class="wheel-result-emoji">${item.emoji}</div><div class="wheel-result-prompt">Write it in English:</div><input type="text" class="gap-input" id="wheelInput" autocomplete="off" placeholder="type here..." onkeydown="if(event.key==='Enter'){wheelCheck()}"><div style="margin-top:8px;"><button class="gap-check" onclick="wheelCheck()">Check</button></div><div class="wheel-result-note" id="wheelMsg" style="display:none;"></div>`;
     card.classList.add('show');
     const inp=$('wheelInput'); if(inp) setTimeout(()=>inp.focus(),50);
@@ -11670,7 +11672,7 @@ mkUnit({id:"ad0",level:"A0",track:"adults",topic:"Food & Prices",title:"Food & P
   ],
   wordle:[["twenty","2️⃣0️⃣"],["fifty","5️⃣0️⃣"],["price","🏷️"],["cheap","👍💸"],["sixty","6️⃣0️⃣"]]},
  grammar:{title:"Can I have a tea, please?",emoji:"🙋",label:"Can I have…? · How much…?",intro:"Can I have a coffee, please? How much is it? It's nine zloty. — ordering and paying.",boxTitle:"Can I have…? · How much is / are…?",
-  html:`<p>Order politely with <b>Can I have…, please?</b></p>${TBL(["You say","Example"],[["Can I have + a / an …?","<b>Can I have a</b> coffee, <b>please</b>?"],["Can I have + some …?","<b>Can I have some</b> water, <b>please</b>?"],["I'd like (= I want, politely)","<b>I'd like</b> a sandwich."]])}<p style="margin-top:12px;">Ask the price:</p>${TBL(["One thing","Two or more"],[["<b>How much is</b> the cake?","<b>How much are</b> the apples?"],["<b>It's</b> 12 zł.","<b>They're</b> 5 zł."]])}<p style="margin-top:12px;">Numbers: 13 thir<b>teen</b> ↔ 30 thir<b>ty</b>, 14 four<b>teen</b> ↔ 40 for<b>ty</b> (no 'u'!).</p>`,
+  html:`<p>Order politely with <b>Can I have…, please?</b></p>${TBL(["You say","Example"],[["Can I have + a / an …?","<b>Can I have a</b> coffee, <b>please</b>?"],["Can I have + some …?","<b>Can I have some</b> water, <b>please</b>?"],["I'd like (= I want, politely)","<b>I'd like</b> a sandwich."]])}<p style="margin-top:12px;">Ask the price:</p>${TBL(["One thing","Two or more"],[["<b>How much is</b> the cake?","<b>How much are</b> the apples?"],["<b>It's</b> 12 zł.","<b>They're</b> 5 zł."]])}<p style="margin-top:12px;">Numbers: 13 thir<b>teen</b> ↔︎ 30 thir<b>ty</b>, 14 four<b>teen</b> ↔︎ 40 for<b>ty</b> (no 'u'!).</p>`,
   quizTag:"AT THE CAFÉ",quiz:[
    {q:"___ I have a tea, please?",opts:["Can","Do","Am"],correct:0},{q:"How much ___ the coffee?",opts:["is","are","do"],correct:0},
    {q:"How much ___ the eggs?",opts:["are","is","does"],correct:0},{q:"Can I have ___ apple, please?",opts:["an","a","some"],correct:0},
@@ -12990,7 +12992,7 @@ ${FB_TABLE}
   ]},
 
   /* ===== PART 6 — TALK LIKE A FAN ===== */
-  {type:"dialogue",label:"Fan talk",title:"After the final: Maja and Grandad 🧓⚽",sub:"Maja's grandad watched the whole match. Tap 🔊 to hear one line or ▶ for the whole dialogue. Then read it again with a friend — one of you is Maja!",
+  {type:"dialogue",label:"Fan talk",title:"After the final: Maja and Grandad 🧓⚽",sub:"Maja's grandad watched the whole match. Tap 🔊 to hear one line or ▶︎ for the whole dialogue. Then read it again with a friend — one of you is Maja!",
    cast:{"Grandad":"👴","Maja":"👧"},lines:[
    ["Grandad","Maja! Come here, champion! What a match!"],
    ["Maja","Grandad! Did you see my goal? Was it good?"],
@@ -13359,7 +13361,7 @@ const XA1_LESSON={id:"xmas-a1",title:"Christmas Is Coming!",emoji:"🎄",num:"1"
   /* ===== PART 5 — STORY: PIP AND THE LOST STAR ===== */
   {type:"cards",label:"Christmas phrases",title:"Christmas phrases 💬",cards:XA1_PHR},
   {type:"grammar",label:"I've got… I want…",title:"I've got a present. I want a teddy.",html:XA1_G3},
-  {type:"dialogue",label:"Story: Pip's star",title:"Pip and the lost star ⭐🧝",sub:"Pip is Santa's smallest elf. Tap 🔊 for a line or ▶ for the whole story. Find every “What's this?”",
+  {type:"dialogue",label:"Story: Pip's star",title:"Pip and the lost star ⭐🧝",sub:"Pip is Santa's smallest elf. Tap 🔊 for a line or ▶︎ for the whole story. Find every “What's this?”",
    cast:{"Pip":"🧝","Santa":"🎅","Snowy":"⛄","Tilly":"👧","Dasher":"🦌"},lines:[
    ["Santa","Oh no! Where's the gold star for the big Christmas tree?"],
    ["Pip","Don't worry, Santa. I can find it!"],
@@ -13668,7 +13670,7 @@ const XA2_LESSON={id:"xmas-a2",title:"A Snowy Christmas Week",emoji:"❄️",num
    {q:"What falls but never gets hurt?",a:["Snow!","Santa!","A present!"],why:"Snow falls from the sky, but it can't get hurt. “Fall” has two meanings here."},
    {q:"What's a snowman's favourite drink?",a:["Iced tea!","Hot chocolate!","Orange juice!"],why:"A snowman likes cold things, so he drinks iced (very cold) tea — not hot chocolate!"},
   ]},
-  {type:"dialogue",label:"At the Christmas table",title:"Christmas Day at Emily's house 🎄🇬🇧",sub:"Emily's family is having Christmas dinner. Tap 🔊 for a line or ▶ for all of them. Find the present continuous!",
+  {type:"dialogue",label:"At the Christmas table",title:"Christmas Day at Emily's house 🎄🇬🇧",sub:"Emily's family is having Christmas dinner. Tap 🔊 for a line or ▶︎ for all of them. Find the present continuous!",
    cast:{"Emily":"👧","Dad":"👨","Mum":"👩","Grandad":"👴","Max":"🐶"},lines:[
    ["Mum","Dinner is ready! Is everybody sitting at the table?"],
    ["Emily","Yes! Grandad, why are you wearing two paper hats?"],
@@ -13958,7 +13960,7 @@ const XB1_LESSON={id:"xmas-b1",title:"Christmas Around the World",emoji:"🌍",n
 
   /* ===== PART 4 — CHILDHOOD CHRISTMASES ===== */
   {type:"grammar",label:"used to",title:"I used to believe in Father Christmas 🎅",html:XB1_G2},
-  {type:"dialogue",label:"Listen: memories",title:"When we were kids… 🕰️",sub:"Two friends, Ola and Sam, are talking about their childhood Christmases. Tap ▶ to hear the whole conversation. Listen for used to.",
+  {type:"dialogue",label:"Listen: memories",title:"When we were kids… 🕰️",sub:"Two friends, Ola and Sam, are talking about their childhood Christmases. Tap ▶︎ to hear the whole conversation. Listen for used to.",
    cast:{"Ola":"👩","Sam":"🧔"},lines:[
    ["Ola","Did you use to believe in Father Christmas, Sam?"],
    ["Sam","Oh yes, until I was about nine. I used to leave him a mince pie and a glass of milk."],
@@ -14034,7 +14036,7 @@ const XB1_LESSON={id:"xmas-b1",title:"Christmas Around the World",emoji:"🌍",n
   ]},
 
   /* ===== PART 6 — SECRET SANTA AND CRACKERS ===== */
-  {type:"dialogue",label:"Secret Santa",title:"Secret Santa at the office 🎅💼",sub:"Kate and Tomasz work together. Their team is organising a Secret Santa. Tap ▶ to listen.",
+  {type:"dialogue",label:"Secret Santa",title:"Secret Santa at the office 🎅💼",sub:"Kate and Tomasz work together. Their team is organising a Secret Santa. Tap ▶︎ to listen.",
    cast:{"Kate":"👩‍💼","Tomasz":"👨‍💼"},lines:[
    ["Kate","Have you picked a name for Secret Santa yet?"],
    ["Tomasz","Yes, but I can't tell you who it is — that's the whole point!"],
@@ -14354,7 +14356,7 @@ const XB2_LESSON={id:"xmas-b2",title:"Christmas: Magic or Madness?",emoji:"✨",
    ["All things considered",3],["On balance",3],["To sum up",3]]},
 
   /* ===== PART 6 — THE REGIFTING ROW ===== */
-  {type:"dialogue",label:"Debate: regifting",title:"The great regifting row 🎁😬",sub:"Flatmates Zoe and Marek disagree about regifting. Listen to the whole argument with ▶.",
+  {type:"dialogue",label:"Debate: regifting",title:"The great regifting row 🎁😬",sub:"Flatmates Zoe and Marek disagree about regifting. Listen to the whole argument with ▶︎.",
    cast:{"Zoe":"👩","Marek":"👨"},lines:[
    ["Zoe","Marek… is that the scarf I gave you last year? Why is it wrapped up with a label for your sister?"],
    ["Marek","Ah. Well. Technically, yes. But it's brand new — I've never worn it!"],
@@ -15357,6 +15359,7 @@ const PL_UI={
  "Which is correct?":"Co jest poprawne?","Write it in English ✍️":"Napisz po angielsku ✍️","Not sure where to start?":"Nie wiesz, od czego zacząć?",
  "Get the Leogrow app":"Pobierz aplikację Leogrow","Install":"Zainstaluj",
  "Words":"Słówka","Find it":"Znajdź","Spell it":"Literuj","Match":"Połącz","Balloon Pop":"Balony","Memory":"Memory","Mime & say":"Pokaż i powiedz","Listen":"Słuchanie","Build it":"Ułóż","Find the error":"Znajdź błąd","Fill it":"Uzupełnij","Quiz":"Quiz","Story":"Historyjka","Translation":"Tłumaczenie","Write the words":"Napisz słowa","Word quiz":"Quiz słówek","What does it mean?":"Co to znaczy?","All words":"Wszystkie słowa","Grammar test":"Test z gramatyki","Error hunt":"Polowanie na błędy","True or false?":"Prawda czy fałsz?","True/False/NG":"P/F/BI","Questions":"Pytania","Listening":"Słuchanie",
+ "Say it":"Powiedz to","SAY IT":"POWIEDZ TO","👁 Show word":"👁 Pokaż słowo","🔊 Listen":"🔊 Posłuchaj","Your results":"Twoje wyniki","— skipped":"— pominięte","Type the translation.":"Wpisz tłumaczenie.","Type the translation...":"Wpisz tłumaczenie...","type here...":"wpisz tutaj...","🔄 Reset word":"🔄 Od nowa","BRAIN BREAK":"PRZERWA NA RUCH","Let's move! 🙌":"Ruszamy się! 🙌","Jump to any level":"Przejdź do dowolnego poziomu","Every lesson is unlocked here. Progress in the tester version is separate and never touches your real account.":"Tutaj każda lekcja jest odblokowana. Postęp w wersji testera jest osobny i nie zmienia Twojego konta.","See the new-learner home":"Zobacz ekran nowego ucznia","New here?":"Pierwszy raz tutaj?","ADVENT CALENDAR":"KALENDARZ ADWENTOWY","DECORATE THE TREE":"UBIERZ CHOINKĘ","WHAT'S IN THE PRESENT?":"CO JEST W PREZENCIE?","SANTA'S SACKS":"WORKI MIKOŁAJA","CHRISTMAS CRACKERS":"ŚWIĄTECZNE STRZELAJĄCE CUKIERKI","Tap a door. Answer the question and the door opens. Open all 24!":"Kliknij drzwiczki. Odpowiedz na pytanie, a się otworzą. Otwórz wszystkie 24!","👆 Tap a door with a number. Answer the question and the door opens!":"👆 Kliknij drzwiczki z numerem. Odpowiedz na pytanie, a się otworzą!","Choose the right bauble — every right answer hangs a bauble on the tree. Light the star!":"Wybierz właściwą bombkę — każda dobra odpowiedź wiesza bombkę na choince. Zapal gwiazdę!","Read the clue and tap a picture. A wrong guess opens the next clue. Guess with fewer clues for more stars!":"Przeczytaj wskazówkę i kliknij obrazek. Zła odpowiedź odsłania kolejną wskazówkę. Im mniej wskazówek, tym więcej gwiazdek!","Guess now for":"Zgadnij teraz za","⭐ — or wrong guess = next clue":"⭐ — zła odpowiedź = kolejna wskazówka","Last clue! 1 ⭐":"Ostatnia wskazówka! 1 ⭐","Next present →":"Następny prezent →","Next cracker →":"Następny cukierek →","Finish ✔︎":"Zakończ ✔︎","❌ Try another bauble!":"❌ Spróbuj innej bombki!","PULL!":"CIĄGNIJ!","Tap the cracker to pull it! 💥":"Kliknij, żeby pociągnąć! 💥","Which answer is the punchline?":"Która odpowiedź jest puentą?","🔁 Play again":"🔁 Zagraj jeszcze raz",
  "FIND IT!":"ZNAJDŹ!","SPELL IT":"LITERUJ","MATCH":"POŁĄCZ","BALLOON POP":"BALONY","ODD ONE OUT":"NIE PASUJE","BONUS":"BONUS","WHACK-A-LEO":"TRAF LEO","BUILD IT":"UŁÓŻ","READING":"CZYTANIE","READING CHECK":"SPRAWDŹ CZYTANIE","TRUE OR FALSE?":"PRAWDA CZY FAŁSZ?","TYPE IT":"WPISZ","GRAMMAR":"GRAMATYKA","MEMORY":"MEMORY","LISTEN":"SŁUCHANIE","TRANSLATION":"TŁUMACZENIE","WRITING":"PISANIE","QUIZ":"QUIZ","FILL IT":"UZUPEŁNIJ","ERROR HUNT":"POLOWANIE NA BŁĘDY",
 };
 const PL_RX=[
@@ -15375,6 +15378,10 @@ const PL_RX=[
  [/^(\S+) UNIT TEST · FINAL QUIZ$/,"$1 TEST KOŃCOWY DZIAŁU"],[/^(.+) — Unit Test$/,"$1 — test działu"],
  [/^Next up: (.+) →$/,"Następna: $1 →"],[/^Continue: (.+) →$/,"Kontynuuj: $1 →"],[/^Points earned: (\d+) 🪙$/,"Zdobyte punkty: $1 🪙"],
  [/^Wordle (.+)$/,"Wordle $1"],[/^🔒 Finish (\S*) first$/,"🔒 Najpierw ukończ $1"],[/^⏱ ~(\d+) min(.*)$/,(m,a,b)=>`⏱ ~${a} min${b.replace('best','najlepiej').replace('pts','pkt')}`],
+ [/^▶︎ Next lesson: (.+) →$/,"▶︎ Następna lekcja: $1 →"],[/^▶︎ Continue: (.+) →$/,"▶︎ Kontynuuj: $1 →"],[/^Lesson (\d\S*)$/,"Lekcja $1"],
+ [/^Listen and choose the same sentence\. \((\d+) \/ (\d+)\)$/,"Posłuchaj i wybierz to samo zdanie. ($1 / $2)"],[/^Which one doesn't belong\? \((\d+) \/ (\d+)\)$/,"Które słowo nie pasuje? ($1 / $2)"],
+ [/^(\d+) words \(goal: (\d+)\)$/,"Słowa: $1 (cel: $2)"],[/^(\d+) words ✅$/,"Słowa: $1 ✅"],[/^🧭 Placement result:$/,"🧭 Wynik testu:"],[/^((?:· )?🔁) (\d+) words? to review$/,"$1 słowa do powtórki: $2"],
+ [/^🚪 (\d+) \/ (\d+) doors open$/,"🚪 Otwarte drzwiczki: $1 / $2"],[/^🎄 (\d+) \/ (\d+) baubles$/,"🎄 Bombki: $1 / $2"],[/^⭐ (\d+) points$/,"⭐ Punkty: $1"],[/^(\d+) inside$/,"w środku: $1"],[/^❌ Not in “(.+)”\. Try again!$/,"❌ To nie pasuje do „$1”. Spróbuj jeszcze raz!"],
  [/^(\d+) tricky words? to review$/,"Słowa do powtórki: $1"],[/^🔥 (\d+) day streak · (\d+) lessons done$/,"🔥 $1 dni z rzędu · ukończone lekcje: $2"],
 ];
 function plText(t){if(PL_UI[t]) return PL_UI[t];for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
@@ -15387,6 +15394,7 @@ function applyLang(root){
   while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t||t.length>160)continue;const p=n.parentElement;if(!p||p.closest('script,style,.ej')||p.closest(SKIP_PL))continue;
     const r=plText(t);if(r!==null&&r!==t)todo.push([n,raw.replace(t,r)]);}
   todo.forEach(([n,v])=>{if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=v;});
+  (root||document.body).querySelectorAll('input[placeholder]').forEach(i=>{const r=PL_UI[i.placeholder];if(r)i.placeholder=r;});
 }
 let _langQueued=false;
 // only the parts of the page that changed are translated (walking the whole page on every change made big pages stutter)
@@ -15413,19 +15421,19 @@ function setLang(l){LANG=l;if(l==='en')restoreLang();try{localStorage.setItem('l
    Every emoji on the page is drawn from our own copy of Microsoft's Fluent Emoji 3D, stored in site/emoji/,
    so a word looks the same on iPhone, Android, Windows and Mac. Flags come from Twemoji.
    The list of available pictures is filled in at build time by emoji_post.js. */
-const EMOJI_KEYS=["1f0cf.webp","1f170.webp","1f193.webp","1f195.webp","1f198.webp","1f199.webp","1f1e6-1f1fa.webp","1f1e9-1f1ea.webp","1f1ea-1f1f8.webp","1f1eb-1f1f7.webp","1f1ec-1f1e7.webp","1f1ee-1f1f8.webp","1f1ef-1f1f5.webp","1f1f2-1f1fd.webp","1f1f5-1f1ed.webp","1f1f5-1f1f1.webp","1f300.webp","1f303.webp","1f305.webp","1f306.webp","1f307.webp","1f308.webp","1f309.webp","1f30a.webp","1f30b.webp","1f30c.webp","1f30d.webp","1f310.webp","1f313.webp","1f315.webp","1f319.webp","1f31e.webp","1f31f.webp","1f320.webp","1f321.webp","1f324.webp","1f326.webp","1f327.webp","1f328.webp","1f32a.webp","1f32b.webp","1f32c.webp","1f331.webp","1f332.webp","1f333.webp","1f334.webp","1f336.webp","1f337.webp","1f338.webp","1f339.webp","1f33a.webp","1f33b.webp","1f33c.webp","1f33e.webp","1f33f.webp","1f340.webp","1f341.webp","1f342.webp","1f343.webp","1f345.webp","1f347.webp","1f349.webp","1f34a.webp","1f34b.webp","1f34c.webp","1f34d.webp","1f34e.webp","1f34f.webp","1f350.webp","1f351.webp","1f352.webp","1f353.webp","1f354.webp","1f355.webp","1f357.webp","1f35a.webp","1f35b.webp","1f35d.webp","1f35e.webp","1f35f.webp","1f363.webp","1f366.webp","1f369.webp","1f36a.webp","1f36b.webp","1f36c.webp","1f36d.webp","1f36f.webp","1f370.webp","1f371.webp","1f372.webp","1f373.webp","1f375.webp","1f377.webp","1f37d.webp","1f37f.webp","1f380.webp","1f381.webp","1f382.webp","1f383.webp","1f384.webp","1f385.webp","1f386.webp","1f388.webp","1f389.webp","1f38a.webp","1f38e.webp","1f392.webp","1f393.webp","1f396.webp","1f399.webp","1f39a.webp","1f39e.webp","1f39f.webp","1f3a1.webp","1f3a3.webp","1f3a4.webp","1f3a5.webp","1f3a7.webp","1f3a8.webp","1f3a9.webp","1f3aa.webp","1f3ab.webp","1f3ac.webp","1f3ad.webp","1f3ae.webp","1f3af.webp","1f3b0.webp","1f3b2.webp","1f3b5.webp","1f3b6.webp","1f3b8.webp","1f3b9.webp","1f3be.webp","1f3bf.webp","1f3c0.webp","1f3c1.webp","1f3c3.webp","1f3c5.webp","1f3c6.webp","1f3ca.webp","1f3cb.webp","1f3ce.webp","1f3d0.webp","1f3d3.webp","1f3d4.webp","1f3d5.webp","1f3d6.webp","1f3d7.webp","1f3d8.webp","1f3d9.webp","1f3da.webp","1f3db.webp","1f3dc.webp","1f3dd.webp","1f3de.webp","1f3df.webp","1f3e0.webp","1f3e1.webp","1f3e2.webp","1f3e4.webp","1f3e5.webp","1f3e6.webp","1f3e7.webp","1f3e8.webp","1f3ea.webp","1f3eb.webp","1f3ed.webp","1f3ef.webp","1f3f0.webp","1f3f3.webp","1f3f4-200d-2620.webp","1f3f7.webp","1f3fa.webp","1f400.webp","1f401.webp","1f404.webp","1f405.webp","1f407.webp","1f408-200d-2b1b.webp","1f408.webp","1f409.webp","1f40a.webp","1f40b.webp","1f40d.webp","1f40e.webp","1f411.webp","1f412.webp","1f413.webp","1f414.webp","1f415.webp","1f416.webp","1f418.webp","1f419.webp","1f41a.webp","1f41c.webp","1f41d.webp","1f41f.webp","1f422.webp","1f423.webp","1f426.webp","1f427.webp","1f428.webp","1f42b.webp","1f42f.webp","1f430.webp","1f431.webp","1f432.webp","1f434.webp","1f436.webp","1f437.webp","1f438.webp","1f43a.webp","1f43b-200d-2744.webp","1f43b.webp","1f43c.webp","1f43e.webp","1f440.webp","1f441.webp","1f442.webp","1f443.webp","1f444.webp","1f446.webp","1f447.webp","1f449.webp","1f44b.webp","1f44c.webp","1f44d.webp","1f44e.webp","1f44f.webp","1f450.webp","1f451.webp","1f452.webp","1f453.webp","1f454.webp","1f455.webp","1f456.webp","1f457.webp","1f458.webp","1f45b.webp","1f45c.webp","1f45d.webp","1f45e.webp","1f45f.webp","1f462.webp","1f463.webp","1f464.webp","1f465.webp","1f466.webp","1f467.webp","1f468-200d-1f33e.webp","1f468-200d-1f373.webp","1f468-200d-1f469-200d-1f467-200d-1f466.webp","1f468-200d-1f469-200d-1f467.webp","1f468-200d-1f4bc.webp","1f468-200d-2696.webp","1f468.webp","1f469-200d-1f373.webp","1f469-200d-1f393.webp","1f469-200d-1f3eb.webp","1f469-200d-1f467.webp","1f469-200d-1f4bc.webp","1f469-200d-1f9b0.webp","1f469-200d-2695.webp","1f469.webp","1f46a.webp","1f46b.webp","1f46c.webp","1f46d.webp","1f46e.webp","1f46f.webp","1f470.webp","1f471.webp","1f474.webp","1f475.webp","1f476.webp","1f477.webp","1f479.webp","1f47b.webp","1f47c.webp","1f47d.webp","1f47e.webp","1f482.webp","1f483.webp","1f486.webp","1f487.webp","1f489.webp","1f48a.webp","1f48b.webp","1f48c.webp","1f48d.webp","1f48e.webp","1f491.webp","1f493.webp","1f494.webp","1f495.webp","1f496.webp","1f497.webp","1f49a.webp","1f49b.webp","1f49d.webp","1f49e.webp","1f4a1.webp","1f4a2.webp","1f4a4.webp","1f4a5.webp","1f4a6.webp","1f4a7.webp","1f4a8.webp","1f4aa.webp","1f4ab.webp","1f4ac.webp","1f4ad.webp","1f4af.webp","1f4b0.webp","1f4b3.webp","1f4b5.webp","1f4b6.webp","1f4b7.webp","1f4b8.webp","1f4bb.webp","1f4bc.webp","1f4be.webp","1f4c1.webp","1f4c3.webp","1f4c4.webp","1f4c5.webp","1f4c6.webp","1f4c7.webp","1f4c8.webp","1f4c9.webp","1f4ca.webp","1f4cb.webp","1f4cd.webp","1f4cf.webp","1f4d0.webp","1f4d1.webp","1f4d3.webp","1f4d4.webp","1f4d5.webp","1f4d6.webp","1f4d8.webp","1f4da.webp","1f4db.webp","1f4dc.webp","1f4dd.webp","1f4de.webp","1f4e1.webp","1f4e2.webp","1f4e3.webp","1f4e4.webp","1f4e6.webp","1f4e7.webp","1f4e8.webp","1f4f0.webp","1f4f1.webp","1f4f2.webp","1f4f4.webp","1f4f5.webp","1f4f7.webp","1f4f8.webp","1f4f9.webp","1f4fa.webp","1f4fb.webp","1f500.webp","1f501.webp","1f504.webp","1f507.webp","1f50a.webp","1f50b.webp","1f50c.webp","1f50d.webp","1f50e.webp","1f510.webp","1f511.webp","1f512.webp","1f513.webp","1f514.webp","1f515.webp","1f516.webp","1f517.webp","1f519.webp","1f51a.webp","1f51c.webp","1f51e.webp","1f51f.webp","1f522.webp","1f524.webp","1f525.webp","1f526.webp","1f527.webp","1f528.webp","1f52a.webp","1f52b.webp","1f52c.webp","1f52d.webp","1f52e.webp","1f530.webp","1f534.webp","1f535.webp","1f53b.webp","1f53c.webp","1f54a.webp","1f550.webp","1f552.webp","1f554.webp","1f555.webp","1f556.webp","1f557.webp","1f558.webp","1f55a.webp","1f55b.webp","1f55c.webp","1f562.webp","1f563.webp","1f56f.webp","1f570.webp","1f573.webp","1f575.webp","1f576.webp","1f58a.webp","1f58d.webp","1f590.webp","1f5a4.webp","1f5a5.webp","1f5a8.webp","1f5b1.webp","1f5bc.webp","1f5c2.webp","1f5d1.webp","1f5d2.webp","1f5d3.webp","1f5e1.webp","1f5e3.webp","1f5f3.webp","1f5fa.webp","1f5fc.webp","1f5fe.webp","1f5ff.webp","1f602.webp","1f605.webp","1f607.webp","1f60a.webp","1f60b.webp","1f60c.webp","1f60d.webp","1f60e.webp","1f610.webp","1f614.webp","1f615.webp","1f616.webp","1f618.webp","1f61c.webp","1f61e.webp","1f61f.webp","1f620.webp","1f621.webp","1f622.webp","1f623.webp","1f624.webp","1f629.webp","1f62c.webp","1f62e-200d-1f4a8.webp","1f62e.webp","1f630.webp","1f631.webp","1f632.webp","1f633.webp","1f634.webp","1f635-200d-1f4ab.webp","1f635.webp","1f637.webp","1f641.webp","1f642.webp","1f645.webp","1f646.webp","1f648.webp","1f64a.webp","1f64b.webp","1f64c.webp","1f64f.webp","1f680.webp","1f681.webp","1f682.webp","1f686.webp","1f687.webp","1f689.webp","1f68b.webp","1f68c.webp","1f68f.webp","1f693.webp","1f694.webp","1f695.webp","1f697.webp","1f699.webp","1f69a.webp","1f69c.webp","1f6a6.webp","1f6a7.webp","1f6a8.webp","1f6a9.webp","1f6aa.webp","1f6ab.webp","1f6ad.webp","1f6b2.webp","1f6b4.webp","1f6b6-200d-2640.webp","1f6b6-200d-2642.webp","1f6b6.webp","1f6b7.webp","1f6bd.webp","1f6bf.webp","1f6c1.webp","1f6c2.webp","1f6c4.webp","1f6cb.webp","1f6cc.webp","1f6cd.webp","1f6ce.webp","1f6cf.webp","1f6d1.webp","1f6d2.webp","1f6d7.webp","1f6dd.webp","1f6de.webp","1f6e0.webp","1f6e1.webp","1f6e3.webp","1f6e4.webp","1f6eb.webp","1f6ec.webp","1f6f0.webp","1f6f3.webp","1f6f4.webp","1f6f7.webp","1f6f8.webp","1f6f9.webp","1f7e0.webp","1f7e1.webp","1f7e2.webp","1f7e3.webp","1f7e4.webp","1f7e5.webp","1f7e8.webp","1f7e9.webp","1f7f0.webp","1f90d.webp","1f90f.webp","1f911.webp","1f912.webp","1f913.webp","1f914.webp","1f915.webp","1f916.webp","1f917.webp","1f91d.webp","1f91e.webp","1f920.webp","1f922.webp","1f923.webp","1f924.webp","1f927.webp","1f928.webp","1f929.webp","1f92b.webp","1f930.webp","1f932.webp","1f933.webp","1f935.webp","1f937.webp","1f938.webp","1f939.webp","1f941.webp","1f942.webp","1f944.webp","1f945.webp","1f947.webp","1f948.webp","1f949.webp","1f94a.webp","1f94b.webp","1f950.webp","1f952.webp","1f953.webp","1f954.webp","1f955.webp","1f956.webp","1f957.webp","1f95a.webp","1f95b.webp","1f95c.webp","1f95e.webp","1f95f.webp","1f962.webp","1f963.webp","1f964.webp","1f966.webp","1f967.webp","1f969.webp","1f96a.webp","1f96c.webp","1f96d.webp","1f971.webp","1f973.webp","1f975.webp","1f976.webp","1f979.webp","1f97c.webp","1f97e.webp","1f981.webp","1f983.webp","1f984.webp","1f986.webp","1f987.webp","1f988.webp","1f989.webp","1f98a.webp","1f98b.webp","1f98c.webp","1f992.webp","1f993.webp","1f996.webp","1f998.webp","1f999.webp","1f99a.webp","1f99c.webp","1f9a0.webp","1f9a4.webp","1f9a5.webp","1f9aa.webp","1f9b4.webp","1f9b5.webp","1f9b6.webp","1f9b7.webp","1f9b8.webp","1f9b9.webp","1f9ba.webp","1f9c0.webp","1f9c1.webp","1f9c2.webp","1f9c3.webp","1f9c4.webp","1f9ca.webp","1f9cd-200d-2642.webp","1f9cd.webp","1f9d0.webp","1f9d1-200d-1f33e.webp","1f9d1-200d-1f373.webp","1f9d1-200d-1f3a8.webp","1f9d1-200d-1f3eb.webp","1f9d1-200d-1f4bb.webp","1f9d1-200d-1f4bc.webp","1f9d1-200d-1f527.webp","1f9d1-200d-1f52c.webp","1f9d1-200d-1f680.webp","1f9d1-200d-1f692.webp","1f9d1-200d-1f91d-200d-1f9d1.webp","1f9d1-200d-1f9b1.webp","1f9d1-200d-2695.webp","1f9d1-200d-2696.webp","1f9d1-200d-2708.webp","1f9d1.webp","1f9d2.webp","1f9d3.webp","1f9d4.webp","1f9d7.webp","1f9d8.webp","1f9dd.webp","1f9e0.webp","1f9e2.webp","1f9e3.webp","1f9e4.webp","1f9e5.webp","1f9e6.webp","1f9e9.webp","1f9ea.webp","1f9eb.webp","1f9ec.webp","1f9ed.webp","1f9ee.webp","1f9f0.webp","1f9f1.webp","1f9f3.webp","1f9f4.webp","1f9f6.webp","1f9f8.webp","1f9f9.webp","1f9fa.webp","1f9fc.webp","1f9fd.webp","1f9fe.webp","1fa71.webp","1fa73.webp","1fa78.webp","1fa79.webp","1fa7a.webp","1fa80.webp","1fa81.webp","1fa84.webp","1fa86.webp","1fa90.webp","1fa91.webp","1fa93.webp","1fa99.webp","1fa9c.webp","1fa9e.webp","1fa9f.webp","1faa2.webp","1faa4.webp","1faa5.webp","1faa7.webp","1faaa.webp","1faab.webp","1fab1.webp","1fab4.webp","1fab6.webp","1fab9.webp","1faba.webp","1fabd.webp","1fac1.webp","1fac2.webp","1fac3.webp","1fad2.webp","1fad8.webp","1fad9.webp","1faf3.webp","1faf6.webp","2194.webp","2197.webp","2198.webp","21a9.webp","231a.webp","231b.webp","2328.webp","23e9.webp","23ea.webp","23f0.webp","23f1.webp","23f3.webp","23f8.webp","25b6.webp","2600.webp","2601.webp","2602.webp","2603.webp","2604.webp","2614.webp","2615.webp","261d.webp","265f.webp","2668.webp","267b.webp","267e.webp","2693.webp","2694.webp","2695.webp","2696.webp","2699.webp","26a0.webp","26a1.webp","26aa.webp","26ab.webp","26bd.webp","26c4.webp","26c5.webp","26c8.webp","26d1.webp","26d3.webp","26d4.webp","26f0.webp","26f4.webp","26f5.webp","26f7.webp","26f8.webp","26fa.webp","26fd.webp","2702.webp","2705.webp","2708.webp","2709.webp","270a.webp","270b.webp","270d.webp","270f.webp","2714.webp","2716.webp","2728.webp","2744.webp","274c.webp","2753.webp","2754.webp","2757.webp","2764.webp","2795.webp","2796.webp","2797.webp","27a1.webp","2934.webp","2b05.webp","2b06.webp","2b07.webp","2b1b.webp","2b50.webp","30-20e3.webp","3030.webp","31-20e3.webp","32-20e3.webp","33-20e3.webp","34-20e3.webp","35-20e3.webp","36-20e3.webp","37-20e3.webp","38-20e3.webp","39-20e3.webp"];
+const EMOJI_KEYS=["1f0cf.webp","1f170.webp","1f193.webp","1f195.webp","1f198.webp","1f199.webp","1f1e6-1f1fa.webp","1f1e9-1f1ea.webp","1f1ea-1f1f8.webp","1f1eb-1f1f7.webp","1f1ec-1f1e7.webp","1f1ee-1f1f8.webp","1f1ef-1f1f5.webp","1f1f2-1f1fd.webp","1f1f5-1f1ed.webp","1f1f5-1f1f1.webp","1f300.webp","1f303.webp","1f305.webp","1f306.webp","1f307.webp","1f308.webp","1f309.webp","1f30a.webp","1f30b.webp","1f30c.webp","1f30d.webp","1f310.webp","1f313.webp","1f315.webp","1f319.webp","1f31e.webp","1f31f.webp","1f320.webp","1f321.webp","1f324.webp","1f326.webp","1f327.webp","1f328.webp","1f32a.webp","1f32b.webp","1f32c.webp","1f331.webp","1f332.webp","1f333.webp","1f334.webp","1f336.webp","1f337.webp","1f338.webp","1f339.webp","1f33a.webp","1f33b.webp","1f33c.webp","1f33e.webp","1f33f.webp","1f340.webp","1f341.webp","1f342.webp","1f343.webp","1f345.webp","1f347.webp","1f349.webp","1f34a.webp","1f34b.webp","1f34c.webp","1f34d.webp","1f34e.webp","1f34f.webp","1f350.webp","1f351.webp","1f352.webp","1f353.webp","1f354.webp","1f355.webp","1f357.webp","1f35a.webp","1f35b.webp","1f35d.webp","1f35e.webp","1f35f.webp","1f363.webp","1f366.webp","1f369.webp","1f36a.webp","1f36b.webp","1f36c.webp","1f36d.webp","1f36f.webp","1f370.webp","1f371.webp","1f372.webp","1f373.webp","1f375.webp","1f377.webp","1f37d.webp","1f37f.webp","1f380.webp","1f381.webp","1f382.webp","1f383.webp","1f384.webp","1f385.webp","1f386.webp","1f388.webp","1f389.webp","1f38a.webp","1f38e.webp","1f392.webp","1f393.webp","1f396.webp","1f399.webp","1f39a.webp","1f39e.webp","1f39f.webp","1f3a1.webp","1f3a3.webp","1f3a4.webp","1f3a5.webp","1f3a7.webp","1f3a8.webp","1f3a9.webp","1f3aa.webp","1f3ab.webp","1f3ac.webp","1f3ad.webp","1f3ae.webp","1f3af.webp","1f3b0.webp","1f3b2.webp","1f3b5.webp","1f3b6.webp","1f3b8.webp","1f3b9.webp","1f3be.webp","1f3bf.webp","1f3c0.webp","1f3c1.webp","1f3c3.webp","1f3c5.webp","1f3c6.webp","1f3ca.webp","1f3cb.webp","1f3ce.webp","1f3d0.webp","1f3d3.webp","1f3d4.webp","1f3d5.webp","1f3d6.webp","1f3d7.webp","1f3d8.webp","1f3d9.webp","1f3da.webp","1f3db.webp","1f3dc.webp","1f3dd.webp","1f3de.webp","1f3df.webp","1f3e0.webp","1f3e1.webp","1f3e2.webp","1f3e4.webp","1f3e5.webp","1f3e6.webp","1f3e7.webp","1f3e8.webp","1f3ea.webp","1f3eb.webp","1f3ed.webp","1f3ef.webp","1f3f0.webp","1f3f3.webp","1f3f4-200d-2620.webp","1f3f7.webp","1f3fa.webp","1f400.webp","1f401.webp","1f404.webp","1f405.webp","1f407.webp","1f408-200d-2b1b.webp","1f408.webp","1f409.webp","1f40a.webp","1f40b.webp","1f40d.webp","1f40e.webp","1f411.webp","1f412.webp","1f413.webp","1f414.webp","1f415.webp","1f416.webp","1f418.webp","1f419.webp","1f41a.webp","1f41c.webp","1f41d.webp","1f41f.webp","1f422.webp","1f423.webp","1f426.webp","1f427.webp","1f428.webp","1f42b.webp","1f42f.webp","1f430.webp","1f431.webp","1f432.webp","1f434.webp","1f436.webp","1f437.webp","1f438.webp","1f43a.webp","1f43b-200d-2744.webp","1f43b.webp","1f43c.webp","1f43e.webp","1f440.webp","1f441.webp","1f442.webp","1f443.webp","1f444.webp","1f446.webp","1f447.webp","1f449.webp","1f44b.webp","1f44c.webp","1f44d.webp","1f44e.webp","1f44f.webp","1f450.webp","1f451.webp","1f452.webp","1f453.webp","1f454.webp","1f455.webp","1f456.webp","1f457.webp","1f458.webp","1f45b.webp","1f45c.webp","1f45d.webp","1f45e.webp","1f45f.webp","1f462.webp","1f463.webp","1f464.webp","1f465.webp","1f466.webp","1f467.webp","1f468-200d-1f33e.webp","1f468-200d-1f373.webp","1f468-200d-1f469-200d-1f467-200d-1f466.webp","1f468-200d-1f469-200d-1f467.webp","1f468-200d-1f4bc.webp","1f468-200d-2696.webp","1f468.webp","1f469-200d-1f373.webp","1f469-200d-1f393.webp","1f469-200d-1f3eb.webp","1f469-200d-1f467.webp","1f469-200d-1f4bc.webp","1f469-200d-1f9b0.webp","1f469-200d-2695.webp","1f469.webp","1f46a.webp","1f46b.webp","1f46c.webp","1f46d.webp","1f46e.webp","1f46f.webp","1f470.webp","1f471.webp","1f474.webp","1f475.webp","1f476.webp","1f477.webp","1f479.webp","1f47b.webp","1f47c.webp","1f47d.webp","1f47e.webp","1f482.webp","1f483.webp","1f486.webp","1f487.webp","1f489.webp","1f48a.webp","1f48b.webp","1f48c.webp","1f48d.webp","1f48e.webp","1f491.webp","1f493.webp","1f494.webp","1f495.webp","1f496.webp","1f497.webp","1f49a.webp","1f49b.webp","1f49d.webp","1f49e.webp","1f4a1.webp","1f4a2.webp","1f4a4.webp","1f4a5.webp","1f4a6.webp","1f4a7.webp","1f4a8.webp","1f4aa.webp","1f4ab.webp","1f4ac.webp","1f4ad.webp","1f4af.webp","1f4b0.webp","1f4b3.webp","1f4b5.webp","1f4b6.webp","1f4b7.webp","1f4b8.webp","1f4bb.webp","1f4bc.webp","1f4be.webp","1f4c1.webp","1f4c3.webp","1f4c4.webp","1f4c5.webp","1f4c6.webp","1f4c7.webp","1f4c8.webp","1f4c9.webp","1f4ca.webp","1f4cb.webp","1f4cd.webp","1f4cf.webp","1f4d0.webp","1f4d1.webp","1f4d3.webp","1f4d4.webp","1f4d5.webp","1f4d6.webp","1f4d8.webp","1f4da.webp","1f4db.webp","1f4dc.webp","1f4dd.webp","1f4de.webp","1f4e1.webp","1f4e2.webp","1f4e3.webp","1f4e4.webp","1f4e6.webp","1f4e7.webp","1f4e8.webp","1f4f0.webp","1f4f1.webp","1f4f2.webp","1f4f4.webp","1f4f5.webp","1f4f7.webp","1f4f8.webp","1f4f9.webp","1f4fa.webp","1f4fb.webp","1f500.webp","1f501.webp","1f504.webp","1f507.webp","1f50a.webp","1f50b.webp","1f50c.webp","1f50d.webp","1f50e.webp","1f510.webp","1f511.webp","1f512.webp","1f513.webp","1f514.webp","1f515.webp","1f516.webp","1f517.webp","1f519.webp","1f51a.webp","1f51c.webp","1f51e.webp","1f51f.webp","1f522.webp","1f524.webp","1f525.webp","1f526.webp","1f527.webp","1f528.webp","1f52a.webp","1f52b.webp","1f52c.webp","1f52d.webp","1f52e.webp","1f530.webp","1f534.webp","1f535.webp","1f53b.webp","1f53c.webp","1f54a.webp","1f550.webp","1f552.webp","1f554.webp","1f555.webp","1f556.webp","1f557.webp","1f558.webp","1f55a.webp","1f55b.webp","1f55c.webp","1f562.webp","1f563.webp","1f56f.webp","1f570.webp","1f573.webp","1f575.webp","1f576.webp","1f58a.webp","1f58d.webp","1f590.webp","1f5a4.webp","1f5a5.webp","1f5a8.webp","1f5b1.webp","1f5bc.webp","1f5c2.webp","1f5d1.webp","1f5d2.webp","1f5d3.webp","1f5e1.webp","1f5e3.webp","1f5f3.webp","1f5fa.webp","1f5fc.webp","1f5fe.webp","1f5ff.webp","1f602.webp","1f605.webp","1f607.webp","1f60a.webp","1f60b.webp","1f60c.webp","1f60d.webp","1f60e.webp","1f610.webp","1f614.webp","1f615.webp","1f616.webp","1f618.webp","1f61c.webp","1f61e.webp","1f61f.webp","1f620.webp","1f621.webp","1f622.webp","1f623.webp","1f624.webp","1f629.webp","1f62c.webp","1f62e-200d-1f4a8.webp","1f62e.webp","1f630.webp","1f631.webp","1f632.webp","1f633.webp","1f634.webp","1f635-200d-1f4ab.webp","1f635.webp","1f637.webp","1f641.webp","1f642.webp","1f645.webp","1f646.webp","1f648.webp","1f64a.webp","1f64b.webp","1f64c.webp","1f64f.webp","1f680.webp","1f681.webp","1f682.webp","1f686.webp","1f687.webp","1f689.webp","1f68b.webp","1f68c.webp","1f68f.webp","1f693.webp","1f694.webp","1f695.webp","1f697.webp","1f699.webp","1f69a.webp","1f69c.webp","1f6a6.webp","1f6a7.webp","1f6a8.webp","1f6a9.webp","1f6aa.webp","1f6ab.webp","1f6ad.webp","1f6b2.webp","1f6b4.webp","1f6b6-200d-2640.webp","1f6b6-200d-2642.webp","1f6b6.webp","1f6b7.webp","1f6bd.webp","1f6bf.webp","1f6c1.webp","1f6c2.webp","1f6c4.webp","1f6cb.webp","1f6cc.webp","1f6cd.webp","1f6ce.webp","1f6cf.webp","1f6d1.webp","1f6d2.webp","1f6d7.webp","1f6dd.webp","1f6de.webp","1f6e0.webp","1f6e1.webp","1f6e3.webp","1f6e4.webp","1f6eb.webp","1f6ec.webp","1f6f0.webp","1f6f3.webp","1f6f4.webp","1f6f7.webp","1f6f8.webp","1f6f9.webp","1f7e0.webp","1f7e1.webp","1f7e2.webp","1f7e3.webp","1f7e4.webp","1f7e5.webp","1f7e8.webp","1f7e9.webp","1f7f0.webp","1f90d.webp","1f90f.webp","1f911.webp","1f912.webp","1f913.webp","1f914.webp","1f915.webp","1f916.webp","1f917.webp","1f91d.webp","1f91e.webp","1f920.webp","1f922.webp","1f923.webp","1f924.webp","1f927.webp","1f928.webp","1f929.webp","1f92b.webp","1f930.webp","1f932.webp","1f933.webp","1f935.webp","1f937.webp","1f938.webp","1f939.webp","1f941.webp","1f942.webp","1f944.webp","1f945.webp","1f947.webp","1f948.webp","1f949.webp","1f94a.webp","1f94b.webp","1f950.webp","1f952.webp","1f953.webp","1f954.webp","1f955.webp","1f956.webp","1f957.webp","1f95a.webp","1f95b.webp","1f95c.webp","1f95e.webp","1f95f.webp","1f962.webp","1f963.webp","1f964.webp","1f966.webp","1f967.webp","1f969.webp","1f96a.webp","1f96c.webp","1f96d.webp","1f971.webp","1f973.webp","1f975.webp","1f976.webp","1f979.webp","1f97c.webp","1f97e.webp","1f981.webp","1f983.webp","1f984.webp","1f986.webp","1f987.webp","1f988.webp","1f989.webp","1f98a.webp","1f98b.webp","1f98c.webp","1f992.webp","1f993.webp","1f996.webp","1f998.webp","1f999.webp","1f99a.webp","1f99c.webp","1f9a0.webp","1f9a4.webp","1f9a5.webp","1f9aa.webp","1f9b4.webp","1f9b5.webp","1f9b6.webp","1f9b7.webp","1f9b8.webp","1f9b9.webp","1f9ba.webp","1f9c0.webp","1f9c1.webp","1f9c2.webp","1f9c3.webp","1f9c4.webp","1f9ca.webp","1f9cd-200d-2642.webp","1f9cd.webp","1f9d0.webp","1f9d1-200d-1f33e.webp","1f9d1-200d-1f373.webp","1f9d1-200d-1f3a8.webp","1f9d1-200d-1f3eb.webp","1f9d1-200d-1f4bb.webp","1f9d1-200d-1f4bc.webp","1f9d1-200d-1f527.webp","1f9d1-200d-1f52c.webp","1f9d1-200d-1f680.webp","1f9d1-200d-1f692.webp","1f9d1-200d-1f91d-200d-1f9d1.webp","1f9d1-200d-1f9b1.webp","1f9d1-200d-2695.webp","1f9d1-200d-2696.webp","1f9d1-200d-2708.webp","1f9d1.webp","1f9d2.webp","1f9d3.webp","1f9d4.webp","1f9d7.webp","1f9d8.webp","1f9dd.webp","1f9e0.webp","1f9e2.webp","1f9e3.webp","1f9e4.webp","1f9e5.webp","1f9e6.webp","1f9e9.webp","1f9ea.webp","1f9eb.webp","1f9ec.webp","1f9ed.webp","1f9ee.webp","1f9f0.webp","1f9f1.webp","1f9f3.webp","1f9f4.webp","1f9f6.webp","1f9f8.webp","1f9f9.webp","1f9fa.webp","1f9fc.webp","1f9fd.webp","1f9fe.webp","1fa71.webp","1fa73.webp","1fa78.webp","1fa79.webp","1fa7a.webp","1fa80.webp","1fa81.webp","1fa84.webp","1fa86.webp","1fa90.webp","1fa91.webp","1fa93.webp","1fa99.webp","1fa9c.webp","1fa9e.webp","1fa9f.webp","1faa2.webp","1faa4.webp","1faa5.webp","1faa7.webp","1faaa.webp","1faab.webp","1fab1.webp","1fab4.webp","1fab6.webp","1fab9.webp","1faba.webp","1fabd.webp","1fac1.webp","1fac2.webp","1fac3.webp","1fad2.webp","1fad8.webp","1fad9.webp","1faf3.webp","1faf6.webp","2194.webp","2197.webp","2198.webp","21a9.webp","231a.webp","231b.webp","2328.webp","23e9.webp","23ea.webp","23ed.webp","23f0.webp","23f1.webp","23f3.webp","23f8.webp","23f9.webp","25b6.webp","2600.webp","2601.webp","2602.webp","2603.webp","2604.webp","2614.webp","2615.webp","261d.webp","265f.webp","2668.webp","267b.webp","267e.webp","2693.webp","2694.webp","2695.webp","2696.webp","2699.webp","26a0.webp","26a1.webp","26aa.webp","26ab.webp","26bd.webp","26c4.webp","26c5.webp","26c8.webp","26d1.webp","26d3.webp","26d4.webp","26f0.webp","26f4.webp","26f5.webp","26f7.webp","26f8.webp","26fa.webp","26fd.webp","2702.webp","2705.webp","2708.webp","2709.webp","270a.webp","270b.webp","270d.webp","270f.webp","2714.webp","2716.webp","2728.webp","2744.webp","274c.webp","2753.webp","2754.webp","2757.webp","2764.webp","2795.webp","2796.webp","2797.webp","27a1.webp","2934.webp","2b05.webp","2b06.webp","2b07.webp","2b1b.webp","2b50.webp","30-20e3.webp","3030.webp","31-20e3.webp","32-20e3.webp","33-20e3.webp","34-20e3.webp","35-20e3.webp","36-20e3.webp","37-20e3.webp","38-20e3.webp","39-20e3.webp"];
 const EMOJI_FILE=new Map(EMOJI_KEYS.map(f=>[f.replace(/\.\w+$/,''),f]));
 const EMOJI_SET={get size(){return EMOJI_FILE.size;},has:k=>EMOJI_FILE.has(k)};
 const EMOJI_RX=/\p{RI}\p{RI}|[#*0-9]️?⃣|\p{Extended_Pictographic}(?:️|\p{EMod})?(?:‍\p{Extended_Pictographic}(?:️|\p{EMod})?)*/gu;
 const EMOJI_SKIP='script,style,textarea,select,option,title,svg,.ej,[data-noemoji]';
-function emojiKey(m){if(!/\p{Emoji_Presentation}|️|⃣|\p{RI}/u.test(m))return null;
+function emojiKey(m){if(!/\p{Emoji_Presentation}|️|⃣|\p{RI}|[⏭⏱⏹👁]/u.test(m))return null;
   const k=[...m].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=='fe0f').join('-');return EMOJI_SET.has(k)?k:null;}
 function emojiFill(el,text){
   el.textContent='';let last=0;EMOJI_RX.lastIndex=0;let m;
   while(m=EMOJI_RX.exec(text)){const k=emojiKey(m[0]);if(!k)continue;
     if(m.index>last)el.appendChild(document.createTextNode(text.slice(last,m.index)));
     const im=document.createElement('img');im.className='emj';im.alt=m[0];im.draggable=false;im.decoding='async';im.src='emoji/'+EMOJI_FILE.get(k);
-    im.onerror=function(){this.replaceWith(document.createTextNode(this.alt));};
+    im.onerror=function(){if(!this._again){this._again=1;const u=this.src;setTimeout(()=>{this.src=u+(u.includes('?')?'&':'?')+'r=1';},1200);return;}this.replaceWith(document.createTextNode(this.alt));};
     el.appendChild(im);last=m.index+m[0].length;}
   if(last<text.length)el.appendChild(document.createTextNode(text.slice(last)));
 }
@@ -15452,6 +15460,27 @@ function emojify(root){
     if(!queued&&pend.size){queued=true;requestAnimationFrame(flush);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
   emojify(document.body);
 })();
+
+/* the Fortune Wheel is an SVG, so the swap above can't reach it: draw its pictures as SVG images.
+   Each picture is turned with its slice, so the winning one stands upright under the pointer. */
+buildWheelSVG=function(){
+  const n=FORTUNE_ITEMS.length,step=360/n,R=130,C=130,r=n>8?92:84,room=2*r*Math.sin(Math.PI/n)*.86;
+  const pt=(rad,deg)=>{const a=(deg-90)*Math.PI/180;return (C+rad*Math.cos(a)).toFixed(1)+','+(C+rad*Math.sin(a)).toFixed(1);};
+  const parts=e=>{ // "🏃🚌" → two pictures; own drawings (<img>) and plain text are kept too
+    const own=String(e||'').match(/<img[^>]+src="([^"]+)"/);if(own)return [{src:own[1]}];
+    const out=[];let last=0,m;EMOJI_RX.lastIndex=0;const txt=t=>{if(t.trim())out.push({t:t.trim()});};
+    while(m=EMOJI_RX.exec(e)){const k=emojiKey(m[0]);if(!k)continue;txt(e.slice(last,m.index));out.push({src:'emoji/'+EMOJI_FILE.get(k)});last=m.index+m[0].length;}
+    txt(String(e||'').slice(last));return out;};
+  let h='';
+  FORTUNE_ITEMS.forEach((it,i)=>{
+    h+=`<path d="M${C},${C} L${pt(R,i*step)} A${R},${R} 0 0,1 ${pt(R,(i+1)*step)} Z" fill="${i%2?'#ecb83a':'#050a30'}" stroke="#fff" stroke-width="2"/>`;
+    const p=parts(it.emoji),s=Math.min(30,room/Math.max(1,p.length)),x0=C-s*p.length/2;
+    h+=`<g transform="rotate(${((i+.5)*step).toFixed(2)} ${C} ${C})">`+p.map((q,k)=>q.src
+      ?`<image href="${q.src}" x="${(x0+k*s+s*.04).toFixed(1)}" y="${(C-r-s/2).toFixed(1)}" width="${(s*.92).toFixed(1)}" height="${(s*.92).toFixed(1)}"/>`
+      :`<text x="${(x0+k*s+s/2).toFixed(1)}" y="${C-r}" font-size="${(s*.7).toFixed(1)}" font-weight="800" fill="${i%2?'#050a30':'#fff'}" text-anchor="middle" dominant-baseline="middle">${q.t.replace(/</g,'&lt;')}</text>`).join('')+'</g>';
+  });
+  return `<svg class="wheel-svg" id="wheelSvg" viewBox="0 0 260 260" style="transform:rotate(${FW.rotation}deg)">${h}<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
+};
 
 /* ---------- Polish versions of lesson descriptions, instructions and grammar explanations ---------- */
 Object.assign(PL_UI,{
@@ -15638,7 +15667,7 @@ function myHomeHtml(p){
       <button class="chip-btn" onclick="nav('levels')">🔄 Change level</button></div>
       <div class="hero-leo">${renderLemur('big',t.id==='adults'?['Welcome back.','Ready for the next one?']:["Hi! I'm Leo! 👋","Let's keep going! 🚀"],t.id==='adults'?96:110)}</div></div>
     ${statsRow(ls)}
-    ${nxt?`<button class="btn btn-gold my-continue" onclick="openLesson('${nxt.id}')">${cont?'▶ Continue':'▶ Next lesson'}: ${nxt.num} · ${nxt.title} →</button>`
+    ${nxt?`<button class="btn btn-gold my-continue" onclick="openLesson('${nxt.id}')">${cont?'▶︎ Continue':'▶︎ Next lesson'}: ${nxt.num} · ${nxt.title} →</button>`
         :`<div class="my-done"><b>🏆 ${p.level} complete!</b>${nextL?`<button class="btn btn-gold" onclick="nav('${t.id}','${nextL}')">Go to ${nextL} →</button>`:''}</div>`}
   </div>${typeof installCard==='function'?installCard():''}${reviewCard(t.id)}`;
   COURSE.units.filter(u=>u.level===p.level&&u.track===t.id).forEach(u=>{h+=unitHtml(u);});
@@ -15803,7 +15832,8 @@ initCloud();
     el.style.fontSize='';
     if(el.classList.contains('big-opt')&&isTextual(el))el.classList.add('big-txt');
     let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
-    while(n++<30&&fs>12&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
+    const min=el.classList.contains('memory-front')?9:12;
+    while(n++<30&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1&&getComputedStyle(el).overflow!=='visible'&&el.clientHeight>0)){
       fs-=1;el.style.fontSize=fs+'px';
     }
   }
@@ -16532,9 +16562,9 @@ function shopItemCard(it){
   if(it.cat==='frame')pic=`<div class="rw-pic plain"><span class="rw-ava fr-${it.id.slice(2)}" style="--s:52px"><img src="${LEMUR_COIN}" alt=""></span></div>`;
   let btn;
   if(it.cat==='lesson'&&it.levels&&it.levels.length>1){const ls=it.levels;
-    btn=`<div class="rw-lvls"><small>${T2('Choose your level','Wybierz poziom')}</small>${ls.map(l=>owned(l.buy)?`<button class="btn ${lessonDone(l.id)?'secondary':'btn-gold'}" onclick="openLesson('${l.id}')">${lessonDone(l.id)?'↻':'▶'} ${l.lv.tag}</button>`:`<button class="btn secondary rw-buylv" ${coins()<l.price?'data-short="1"':''} onclick="buyItem('${l.buy}')">🔒 ${l.lv.tag} · 🪙 ${l.price}</button>`).join('')}</div>`;}
+    btn=`<div class="rw-lvls"><small>${T2('Choose your level','Wybierz poziom')}</small>${ls.map(l=>owned(l.buy)?`<button class="btn ${lessonDone(l.id)?'secondary':'btn-gold'}" onclick="openLesson('${l.id}')">${lessonDone(l.id)?'↻':'▶︎'} ${l.lv.tag}</button>`:`<button class="btn secondary rw-buylv" ${coins()<l.price?'data-short="1"':''} onclick="buyItem('${l.buy}')">🔒 ${l.lv.tag} · 🪙 ${l.price}</button>`).join('')}</div>`;}
   else if(it.cat==='lesson'&&own){const ls=BONUS_LESSONS.filter(x=>x.shop===it.id);
-    const l=ls[0],done=l&&lessonDone(l.id);btn=`<button class="btn btn-gold" onclick="openLesson('${l.id}')">${done?'↻ '+T2('Play again','Zagraj znowu'):'▶ '+T2('Start','Start')}</button>`;}
+    const l=ls[0],done=l&&lessonDone(l.id);btn=`<button class="btn btn-gold" onclick="openLesson('${l.id}')">${done?'↻ '+T2('Play again','Zagraj znowu'):'▶︎ '+T2('Start','Start')}</button>`;}
   else if(slot&&own)btn=`<button class="btn ${wearing?'btn-navy':'secondary'}" onclick="wearItem('${it.id}')">${wearing?(it.cat==='theme'?'✓ '+T2('In use','Używany'):'✓ '+T2('Wearing · take off','Założone · zdejmij')):(it.cat==='theme'?T2('Use','Użyj'):T2('Wear','Załóż'))}</button>`;
   else btn=`<button class="btn btn-gold" ${coins()<it.price?'data-short="1"':''} onclick="buyItem('${it.id}')">🪙 ${it.price}</button>`;
   const have=it.give?`<span class="rw-have">${T2('You have','Masz')}: <b>${shopCount(it.give[0])}</b></span>`:'';
@@ -16709,7 +16739,7 @@ const PREMIUM={
   price:{month:'24,99 zł',year:'199 zł'},
   row:null, loadedFor:null,
 };
-const _todayKey=()=>new Date().toISOString().slice(0,10);
+const _todayKey=()=>localDay();
 function premiumUntil(){
   const r=PREMIUM.row; if(!r) return 0;
   return Math.max(r.sub_until?Date.parse(r.sub_until):0, r.paid_until?Date.parse(r.paid_until):0);
@@ -17607,7 +17637,7 @@ function obHtml(){
     `<h2 class="title">${T2("You're ready!","Wszystko gotowe!")}</h2>
     <div class="ob-sum"><div><small>${T2('Course','Kurs')}</small><b>${tt.emoji} ${tt.id==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')}</b></div>
       <div><small>${T2('Level','Poziom')}</small><b>${p.level} · ${obLvName(L)}</b></div><div><small>${T2('Daily goal','Dzienny cel')}</small><b>🎯 ${goalMin()} min</b></div></div>
-    ${nx?`<button class="btn btn-gold ob-main" onclick="obFinish(true)">▶ ${T2('Start my first lesson','Zacznij pierwszą lekcję')}</button>`:''}
+    ${nx?`<button class="btn btn-gold ob-main" onclick="obFinish(true)">▶︎ ${T2('Start my first lesson','Zacznij pierwszą lekcję')}</button>`:''}
     <button class="ob-link ob-later" onclick="obFinish(false)">${T2('Look around first','Najpierw się rozejrzę')}</button>
     ${acc?`<p class="ob-acc">💾 ${T2('Want your progress on phone and PC?','Chcesz mieć postęp na telefonie i komputerze?')} <a href="#" onclick="openAuth('up');return false;">${T2('Create a free account','Załóż darmowe konto')}</a></p>`:''}`;
   } else { if(!TRACKS.some(x=>x.id===OB.track)) OB.track=null; OB.step=OB.step==='ready'?'start':'hello'; obSave(); return obHtml(); }
@@ -17668,6 +17698,8 @@ function obHtml(){
     [...t.querySelectorAll('.trail-dot')].forEach((d,i)=>d.setAttribute('data-n',i+1));
     // keep the current step in view when the menu scrolls (long lessons, short screens)
     const cur=t.querySelector('.trail-dot.current');
+    // phone and tablet: the steps are one sideways row
+    if(cur&&t.scrollWidth>t.clientWidth){const a=cur.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
     if(cur&&t.scrollHeight>t.clientHeight){const top=cur.offsetTop-h.offsetHeight-8,bot=cur.offsetTop+cur.offsetHeight+8-t.clientHeight;if(t.scrollTop>top)t.scrollTop=top;else if(t.scrollTop<bot)t.scrollTop=bot;}
   };
 })();
@@ -18508,7 +18540,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
   h+=`<div class="qb-info"><span class="qb-modepill m-${s.mode||'classic'}">${M[0]} ${T2(M[1],M[2])}</span><span>📚 ${qbLvlLabel(s)}</span>${(QB.host?qbTopicName(s):s.topic)?`<span>🏷️ ${_qe(QB.host?qbTopicName(s):s.topic)}</span>`:''}<span>❓ ${s.n} ${T2('questions','pytań')}</span><span>⏱️ ${s.mode==='turbo'?Math.max(5,s.sec/2):s.sec}s</span>${s.pu!==false?'<span>✨ '+T2('Power-ups','Bonusy')+'</span>':''}</div>
     <h3 class="qb-h3">${T2('Players','Gracze')} · ${n}</h3>${qbPlayersHtml(list)}`;
   if(QB.msg)h+=`<p class="qb-msg">${_qe(QB.msg)}</p>`;
-  if(QB.host)h+=`<div class="fr-btns qb-start"><button class="btn btn-gold big" onclick="qbStart()" ${n<2?'disabled':''}>▶ ${T2('Start the race','Zacznij wyścig')}</button>
+  if(QB.host)h+=`<div class="fr-btns qb-start"><button class="btn btn-gold big" onclick="qbStart()" ${n<2?'disabled':''}>▶︎ ${T2('Start the race','Zacznij wyścig')}</button>
     ${n<4?`<button class="btn secondary" onclick="qbAddBot()">🤖 ${T2('Add a Leo bot','Dodaj bota Leo')}</button>`:''}<button class="btn secondary" onclick="qbLeave()">${T2('Close game','Zamknij grę')}</button></div>
     ${n<2?`<p class="fr-note">${T2('You need at least 2 players.','Potrzeba co najmniej 2 graczy.')}</p>`:''}`;
   else h+=`<button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button>`;
@@ -23424,7 +23456,7 @@ function dlRender(i){const z=zones[i],s=st(i,()=>({show:!z.hide,playing:-1}));co
   const rows=z.lines.map(([who,t],k)=>{const side=names.indexOf(who)%2?'r':'l';
     return `<div class="shd-row ${side}${s.playing===k?' on':''}"><div class="shd-av">${z.cast[who]||'🙂'}</div><div class="shd-bub"><b>${who}</b><span>${s.show?t:'<i class="shd-hid">• • • • • • • •</i>'}</span></div><button class="shd-say" onclick="SH_dlSay(${i},${k})" aria-label="Listen">🔊</button></div>`;}).join('');
   return `${zoneTag(z.hide?'LISTENING':'DIALOGUE')}<h2 class="title">${z.title}</h2><p class="sub">${z.sub||''}</p>
-  <div class="shd-tools"><button class="btn btn-gold" onclick="SH_dlAll(${i})">▶ Play the whole dialogue</button>${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
+  <div class="shd-tools"><button class="btn btn-gold" onclick="SH_dlAll(${i})">▶︎ Play the whole dialogue</button>${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
   <div class="shd">${rows}</div>${navRow(true)}`;}
 window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];say(t,{voice:names.indexOf(who),pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
 window.SH_dlShow=i=>{const s=st(i,()=>({}));s.show=!s.show;rp();};
@@ -23470,20 +23502,20 @@ function utRender(i){const z=zones[i],s=st(i,()=>({phase:'intro',a:{},order:{}})
    <div class="reading-box"><p>${z.sections.map(x=>`<span class="lesson-chip">${x.name} · ${x.qs.length}</span>`).join(' ')}</p><p style="margin-top:10px;">⏱️ The clock starts when you tap <b>Start the test</b>. When the time is up, the test finishes on its own.</p><p>🎧 In the listening part, tap 🔊 to hear each recording (as many times as you like).</p></div>
    <div class="nav-row"><button class="btn secondary" onclick="go(current-1)">← Back</button><button class="btn btn-gold" onclick="SH_utStart(${i})">Start the test ⏱️</button></div>`;
   const done=s.phase==='done';
-  let h=`${zoneTag('UNIT TEST')}<div class="sht-bar"><b>${z.title}</b><span id="shtClock" class="sht-clock">${done?'✔ Finished':utClock(s)}</span></div>`;
+  let h=`${zoneTag('UNIT TEST')}<div class="sht-bar"><b>${z.title}</b><span id="shtClock" class="sht-clock">${done?'✔︎ Finished':utClock(s)}</span></div>`;
   if(done){const tot=all.length,ok=all.filter(x=>s.res[x.id]).length,p=Math.round(100*ok/tot);
     h+=`<div class="sht-score"><div class="sht-ring" style="--p:${p}"><b>${p}%</b></div><div><b>${ok} / ${tot} correct</b><span>${p>=90?'Excellent! You know this unit really well. 🏆':p>=70?'Good work! Look again at the red answers. 👍':'Have another look at the grammar boxes, then try again. 💪'}</span></div></div>
     <div class="sht-parts">${z.sections.map((sec,si)=>{const q=all.filter(x=>x.si===si),o=q.filter(x=>s.res[x.id]).length;return `<div><span>${sec.name}</span><i><em style="width:${Math.round(100*o/q.length)}%"></em></i><b>${o}/${q.length}</b></div>`;}).join('')}</div>`;}
   let n=0;
   z.sections.forEach((sec,si)=>{h+=`<h3 class="sht-sec">${sec.name}</h3>`;sec.qs.forEach((q,qi)=>{n++;const id=si+'-'+qi,v=s.a[id],res=done?(s.res[id]?' ok':' bad'):'';
     h+=`<div class="sht-q${res}"><p><span class="sht-n">${n}</span>${q.say?`<button class="shd-say" onclick="SH_utSay(${i},${si},${qi})">🔊</button> `:''}${q.q}</p>`;
-    if(q.type==='type'){h+=`<input type="text" class="gap-input" style="width:100%;max-width:340px;box-sizing:border-box;" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?'disabled':''} value="${esc(v||'')}" oninput="SH_utType(${i},'${id}',this.value)">${done&&!s.res[id]?`<div class="gap-msg ok">✔ ${esc(q.answers[0])}</div>`:''}`;}
+    if(q.type==='type'){h+=`<input type="text" class="gap-input" style="width:100%;max-width:340px;box-sizing:border-box;" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?'disabled':''} value="${esc(v||'')}" oninput="SH_utType(${i},'${id}',this.value)">${done&&!s.res[id]?`<div class="gap-msg ok">✔︎ ${esc(q.answers[0])}</div>`:''}`;}
     else{const ord=s.order[id]||(s.order[id]=shuffle(q.opts.map((_,k)=>k)));
       h+=`<div class="sht-opts">${ord.map(k=>`<button class="sht-opt${v===k?' on':''}${done&&k===q.correct?' right':''}${done&&v===k&&k!==q.correct?' wrong':''}" ${done?'disabled':''} onclick="SH_utPick(${i},'${id}',${k})">${q.opts[k]}</button>`).join('')}</div>`;}
     h+=`</div>`;});});
   const left=all.filter(x=>s.a[x.id]==null||s.a[x.id]==='').length;
   h+=done?`<div class="nav-row"><button class="btn secondary" onclick="SH_utAgain(${i})">🔁 Take the test again</button><button class="btn btn-gold" onclick="go(current+1)">Finish the lesson →</button></div>`
-   :`<div class="nav-row"><button class="btn secondary" onclick="go(current-1)">← Back</button><button class="btn btn-gold" onclick="SH_utEnd(${i})">✔ Finish the test${left?` (${left} empty)`:''}</button></div>`;
+   :`<div class="nav-row"><button class="btn secondary" onclick="go(current-1)">← Back</button><button class="btn btn-gold" onclick="SH_utEnd(${i})">✔︎ Finish the test${left?` (${left} empty)`:''}</button></div>`;
   return h;}
 function utClock(s){const r=Math.max(0,Math.round((s.end-Date.now())/1000));return '⏱️ '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0');}
 window.SH_utStart=i=>{const z=zones[i],s=SX[i];s.phase='run';s.end=Date.now()+z.minutes*60000;clearInterval(UT_TICK);
@@ -23644,7 +23676,7 @@ function gfRender(i){const z=zones[i],R=z.rounds,n=R.length,s=pst(i,()=>({k:0,c:
   return `${head("WHAT'S IN THE PRESENT?",z)}<div class="xg-bar"><span>🎁 ${s.k+1} / ${n}</span><span>⭐ ${s.score} points</span></div>
   <div class="gf-top"><div class="gf-box${s.got?' open':''}">${s.got?`<span class="gf-in">${ans[1]}</span>`:'<span class="gf-lid"></span><span class="gf-body"></span><span class="gf-bow">🎀</span>'}</div>
   <div class="gf-clues"><ol>${clues}</ol>${s.got?`<div class="gf-yes">✅ It's ${z.article===false?'':(/^[aeiou]/i.test(r.a)?'an ':'a ')}<b>${r.a}</b>! ${s.pts?`+${s.pts} ⭐`:''}</div>`:`<div class="gf-hint">${s.c<r.clues.length?`Guess now for <b>${4-s.c}</b> ⭐ — or wrong guess = next clue`:'Last clue! 1 ⭐'}</div>`}</div></div>
-  ${s.got?`<div class="xg-row"><button class="btn btn-gold" onclick="GF_next(${i})">${s.k+1<n?'Next present →':'Finish ✔'}</button></div>`:
+  ${s.got?`<div class="xg-row"><button class="btn btn-gold" onclick="GF_next(${i})">${s.k+1<n?'Next present →':'Finish ✔︎'}</button></div>`:
   `<div class="gf-ch">${C.map((c,j)=>`<button class="gf-c${s.wrong[j]?' wrong':''}" ${s.wrong[j]?'disabled':''} onclick="GF_pick(${i},${j})"><span>${c[1]}</span><b>${c[0]}</b></button>`).join('')}</div>`}
   ${navRow(true)}`;}
 window.GF_pick=(i,j)=>{const z=zones[i],s=PX[i],r=z.rounds[s.k];
@@ -23673,7 +23705,7 @@ function crRender(i){const z=zones[i],I=z.items,n=I.length,s=pst(i,()=>({k:0,ok:
   else{const ord=s.ord[s.k]||(s.ord[s.k]=shuffle(it.a.map((_,j)=>j)));
     body=`<div class="cr-wrap pulled"><div class="cr-crk open"><span class="cr-end l"></span><span class="cr-hat">👑</span><span class="cr-end r"></span></div></div>
     <div class="cr-joke"><span>📜</span><div>${it.q} <button class="xg-say" onclick="CR_say(${i})">🔊</button></div></div>
-    ${s.done?`<div class="cr-ans">😂 <b>${it.a[0]}</b></div><div class="cr-why">💡 ${it.why}</div><div class="xg-row"><button class="btn btn-gold" onclick="CR_next(${i})">${s.k+1<n?'Next cracker →':'Finish ✔'}</button></div>`
+    ${s.done?`<div class="cr-ans">😂 <b>${it.a[0]}</b></div><div class="cr-why">💡 ${it.why}</div><div class="xg-row"><button class="btn btn-gold" onclick="CR_next(${i})">${s.k+1<n?'Next cracker →':'Finish ✔︎'}</button></div>`
       :`<p class="xg-msg">Which answer is the punchline?</p>${optsHtml(i,'CR_pick',it.a,ord,s.wrong)}`}`;}
   return `${head('CHRISTMAS CRACKERS',z)}<div class="xg-bar"><span>💥 ${s.k+1} / ${n}</span></div>${body}${navRow(true)}`;}
 window.CR_pull=i=>{PX[i].pulled=true;try{sfx('pop');}catch(e){try{sfxCorrect();}catch(_){}}rp();};
@@ -23693,8 +23725,8 @@ renderZone=function(i){const z=zones[i];
   if(z&&z.type==='unittest'&&z.untimed){
     h=h.replace(` · ${z.minutes} minutes`,' · no time limit')
        .replace(/⏱️ The clock starts[^<]*<b>Start the test<\/b>[^<]*/,'🕊️ There is no clock — take your time. Tap <b>Finish the test</b> when you are ready.')
-       .replace(/<span id="shtClock" class="sht-clock">[^<]*<\/span>/,`<span class="sht-clock">${/✔ Finished/.test(h)?'✔ Finished':'🕊️ No time limit'}</span>`)
-       .replace('Start the test ⏱️','Start the test ▶');}
+       .replace(/<span id="shtClock" class="sht-clock">[^<]*<\/span>/,`<span class="sht-clock">${/✔︎ Finished/.test(h)?'✔︎ Finished':'🕊️ No time limit'}</span>`)
+       .replace('Start the test ⏱️','Start the test ▶︎');}
   return h;};
 const _st=window.SH_utStart;
 window.SH_utStart=function(i){const z=zones[i];if(z&&z.untimed){const m=z.minutes;z.minutes=1e6;try{_st(i);}finally{z.minutes=m;}}else _st(i);};
@@ -23707,7 +23739,7 @@ function snowOn(on){let sn=document.getElementById('xmSnow');
   document.body.classList.add('xmas-lesson');if(sn)return;
   sn=document.createElement('div');sn.id='xmSnow';sn.setAttribute('aria-hidden','true');let h='';
   for(let k=0;k<26;k++){const x=(k*37)%100,s=8+(k*7)%12,d=10+(k*5)%10,dl=-(k*1.7)%14,dx=((k*13)%60)-30;
-    h+=`<i style="left:${x}%;font-size:${s}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px">${k%3?'•':'❄'}</i>`;}
+    h+=`<i style="left:${x}%;font-size:${s}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px">${k%3?'•':'❄︎'}</i>`;}
   sn.innerHTML=h;document.body.prepend(sn);}
 const _olx=openLesson;openLesson=function(){const r=_olx.apply(this,arguments);try{const x=!!(activeLesson&&activeLesson.xmas);snowOn(x);if(x)CONFETTI.splice(0,CONFETTI.length,'❄️','🎄','⭐','🎁','🔔');}catch(e){}return r;};
 if(typeof showCourse==='function'){const _sc=showCourse;showCourse=function(){try{snowOn(false);}catch(e){}return _sc.apply(this,arguments);};}
@@ -23718,6 +23750,7 @@ body:not(.in-lesson) #xmSnow{display:none}
 #xmSnow i{position:absolute;top:-24px;color:#fff;opacity:.75;font-style:normal;text-shadow:0 0 4px #9ab;animation:xmFall linear infinite;will-change:transform}
 @keyframes xmFall{to{transform:translate3d(var(--dx),110vh,0)}}
 @media (prefers-reduced-motion:reduce){#xmSnow{display:none}}
+img.ffp{width:1.1em;height:1.1em;vertical-align:-.2em;object-fit:contain;display:inline-block}
 .xg-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 .xg-msg{text-align:center;font-weight:800;min-height:22px;margin:8px 0;color:var(--navy)}
 .xg-done{background:var(--gold-pale);border:2px solid var(--gold);border-radius:16px;padding:12px;text-align:center;font-size:17px;margin:12px 0;color:var(--navy)}

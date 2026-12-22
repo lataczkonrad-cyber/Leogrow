@@ -17,6 +17,8 @@
     [...t.querySelectorAll('.trail-dot')].forEach((d,i)=>d.setAttribute('data-n',i+1));
     // keep the current step in view when the menu scrolls (long lessons, short screens)
     const cur=t.querySelector('.trail-dot.current');
+    // phone and tablet: the steps are one sideways row
+    if(cur&&t.scrollWidth>t.clientWidth){const a=cur.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
     if(cur&&t.scrollHeight>t.clientHeight){const top=cur.offsetTop-h.offsetHeight-8,bot=cur.offsetTop+cur.offsetHeight+8-t.clientHeight;if(t.scrollTop>top)t.scrollTop=top;else if(t.scrollTop<bot)t.scrollTop=bot;}
   };
 })();

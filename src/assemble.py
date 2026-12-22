@@ -90,6 +90,9 @@ rep('const CONFETTI=["💻","📱","✨","🎧","📷"];','const CONFETTI=["⏰"
 rep('const lemurWelcomeMsgs=["Hi! I\'m Leo! 👋","Let\'s talk tech! 💻","Ready to explore?","Log in and let\'s go!"];','const lemurWelcomeMsgs=["Hi! I\'m Leo! 👋","Short and sweet — let\'s go!","Ready? 🚀","You can do it! 💪"];')
 rep('const lemurCertMsgs=["Amazing work today!","You\'re a tech expert! 💻","See you next time!","I\'m proud of you!"];','const lemurCertMsgs=["Amazing work today!","See you next time!","I\'m proud of you!"];')
 # persistence is replaced by the course layer
+rep("Which activity is it?","Which one is it?")
+# leaving the wheel while it spins must not write into the next lesson
+rep("const item=FORTUNE_ITEMS[idx];\n    card.innerHTML","const item=FORTUNE_ITEMS[idx];if(!item||!card.isConnected)return;\n    card.innerHTML")
 s=engine.index("const SAVE_KEY='lingrowTechProgress_v1';")
 e=engine.index("const $=id=>")
 engine=engine[:s]+engine[e:]
