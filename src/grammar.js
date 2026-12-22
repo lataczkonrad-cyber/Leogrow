@@ -57,7 +57,7 @@ let GC_TOPICS=[], GC_BY={};
   const gi=g=>GC_GROUPS.findIndex(x=>x.id===g);
   GC_TOPICS=GC_TOPICS.map((t,i)=>[t,i]).sort(([a,i],[b,j])=>gi(a.g)-gi(b.g)||GC_LV.indexOf(a.lv)-GC_LV.indexOf(b.lv)||i-j).map(x=>x[0]);
   GC_GROUPS.forEach(G=>{const ts=GC_TOPICS.filter(t=>t.g===G.id),ls=[];G.topics=ts;
-    ts.forEach(t=>{t.l={id:'gr-'+t.id,gram:t,bonus_lesson:true,num:'',title:t.t,emoji:t.e,zones:t.zones,bonus:null,
+    ts.forEach(t=>{t.l={id:'gr-'+t.id,gram:t,lv:{track:'adults',level:t.lv},bonus_lesson:true,num:'',title:t.t,emoji:t.e,zones:t.zones,bonus:null,
       unit:{id:'gr-'+G.id,track:'adults',level:t.lv,topic:'Grammar',title:'Grammar',badge:gcL(G.t),extra:true,lessons:ls}};ls.push(t.l);GC_BY[t.id]=t;});});
 })();
 function gcZones(n){return [
@@ -79,7 +79,7 @@ function gcWorkZones(w){return [
 /* ---------- mixed tests: a fresh mix from every new topic of a level, then the topics to go back to ---------- */
 const GC_TESTS=[{id:'m-b1',lv:'B1',from:['A2','B1'],t:'Mixed grammar test A2–B1'},{id:'m-b2',lv:'B2',from:['B2'],t:'Mixed grammar test B2'},{id:'m-c1',lv:'C1',from:['C1'],t:'Mixed grammar test C1'}];
 GC_TESTS.forEach(T=>{const t={id:T.id,g:'test',lv:T.lv,t:T.t,e:'📝',mix:T,d:'15 new questions every time, then a list of what to practise.¦Za każdym razem 15 innych pytań, a na koniec lista tematów do powtórki.'};
-  t.l={id:'gr-'+T.id,gram:t,bonus_lesson:true,test:false,num:'',title:T.t,emoji:'📝',zones:[],bonus:null,unit:{id:'gr-test',track:'adults',level:T.lv,topic:'Grammar',title:'Grammar',badge:'',extra:true,lessons:[{id:'__gt'}]}};GC_BY[T.id]=t;});
+  t.l={id:'gr-'+T.id,gram:t,lv:{track:'adults',level:T.lv},bonus_lesson:true,test:false,num:'',title:T.t,emoji:'📝',zones:[],bonus:null,unit:{id:'gr-test',track:'adults',level:T.lv,topic:'Grammar',title:'Grammar',badge:'',extra:true,lessons:[{id:'__gt'}]}};GC_BY[T.id]=t;});
 function gcMix(T){const ts=GC_TOPICS.filter(t=>t.n&&T.from.includes(t.lv)),q=[],k=[];
   ts.forEach(t=>{t.zones[1].items.forEach(x=>q.push([t.id,x]));t.zones[2].items.forEach(x=>k.push([t.id,x]));});
   const spread=(a,n)=>{const by={},out=[];shuffle(a).forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x));const ks=shuffle(Object.keys(by));for(let i=0;out.length<n;i++){const b=by[ks[i%ks.length]];if(b.length)out.push(b.pop());}return out;};

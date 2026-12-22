@@ -926,3 +926,78 @@ body.biz-page .bz-page button,.bzx button{touch-action:manipulation;}
   .bzpl-card .bzx-q b{font-size:16.5px;}
 }
 @media(prefers-reduced-motion:reduce){.bz-page *,.bzx *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}.bzx-row.turn .bzx-bub::before{animation-duration:var(--turn,3s)!important;}}
+
+/* ================= 2026-12-22: the vocabulary page (biz_vocab.js) ================= */
+.bzv-link{display:flex;align-items:center;gap:16px;width:100%;margin-top:14px;padding:15px 20px;border:0;border-radius:20px;background:linear-gradient(180deg,#fffdf7,#fbf5e6);color:var(--bzx-ink);text-align:left;font:inherit;cursor:pointer;box-shadow:var(--bz-sh2);transition:transform .24s var(--bz-ease);}
+.bzv-link .bzp-uic{color:var(--bzx-gold2);}
+.bzv-lt{flex:1;min-width:0;}
+.bzv-lt b{display:block;font-family:var(--bzx-h);font-weight:800;font-size:17px;line-height:1.25;}
+.bzv-lt small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5c6982;}
+.bzv-link>i{flex:0 0 38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e6c878,#c9a84c);color:var(--bzx-navy);}
+@media(hover:hover){.bzv-link:hover{transform:translateY(-2px);}}
+.bzv-link:active{transform:scale(.99);}
+.bzx-link.bzv-ul{margin-top:12px;font-size:13.5px;}
+.bzv-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+.bzv-tabs .bzp-lvr b{display:flex;}
+.bz-page .bzv-bar{margin:14px 0 0;padding:16px 18px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bzv-find{display:flex;gap:12px;}
+.bzv-find label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;border:1.5px solid #cfd7e4;background:#fff;color:var(--bzx-muted);}
+.bzv-find label:focus-within{border-color:var(--bzx-gold);box-shadow:0 0 0 3px rgba(224,195,111,.35);}
+.bzv-find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:11px 0;color:var(--bzx-ink);}
+.bzv-segs{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;}
+.bzv-segs .bzx-seg{margin:0;}
+.bzv-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 4px 10px;font-size:14px;color:#b8c4d9;}
+.bzv-sum b{color:#fff;}
+.bzv-sum .bzx-link{color:var(--bzx-gold2);}
+.bzv-g{margin-bottom:10px;border-radius:18px;background:#fff;color:var(--bzx-ink);box-shadow:var(--bz-sh2);overflow:hidden;}
+.bzv-gb{display:flex;align-items:center;gap:14px;width:100%;padding:13px 18px 13px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;}
+.bz-page .bzv-gb:focus-visible{outline-offset:-3px;}
+.bzv-let{font-family:var(--bzx-h);font-weight:800;font-size:20px;color:var(--bzx-gold2);}
+.bzv-gt{flex:1;min-width:0;}
+.bzv-gt small{display:block;font-size:12px;font-weight:600;color:#8a6d1c;}
+.bzv-gt b{display:block;font-family:var(--bzx-h);font-weight:800;font-size:16.5px;line-height:1.25;}
+.bzv-gt em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--bzx-muted);font-variant-numeric:tabular-nums;}
+.bzv-ch{color:#8391aa;transform:rotate(90deg);transition:transform .25s var(--bz-ease);}
+.bzv-g.open .bzv-ch{transform:rotate(-90deg);}
+.bzv-g.locked .bzv-ch{transform:none;}
+.bzv-les{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;background:#f1f4f9;font-size:13.5px;font-weight:600;}
+.bzv-les b{color:#8a6d1c;margin-right:4px;}
+.bzv-les .bzx-link{flex:0 0 auto;font-size:12.5px;}
+.bzv-row{display:flex;align-items:center;gap:14px;padding:11px 16px 11px 18px;border-top:1px solid #e8ecf3;content-visibility:auto;contain-intrinsic-size:auto 66px;}
+.bzv-row .bzx-say.in{flex:0 0 36px;width:36px;height:36px;margin:0;}
+.bzv-tx{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 22px;align-items:start;}
+.bzv-tx .bzv-en{font-size:15px;line-height:1.4;}.bzv-tx .bzv-en b{font-weight:600;}
+.bzv-pl{font-size:14.5px;line-height:1.4;color:#2f6147;}
+.bzv-pl{grid-row:span 2;}
+.bzv-tx small{grid-column:1;font-size:12.5px;line-height:1.45;color:var(--bzx-muted);}
+.bzv-tx small i{font-style:normal;font-weight:600;color:var(--bzx-blueb);}
+.bzv-row mark{background:#fbe7ab;color:inherit;border-radius:3px;}
+.bzv-ok{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1.5px solid #c3cddc;background:#fff;color:#a9b5c8;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s;}
+@media(hover:hover){.bzv-ok:hover{border-color:var(--bzx-ok);color:var(--bzx-ok);}}
+.bzv-row.known .bzv-ok{background:var(--bzx-ok);border-color:var(--bzx-ok);color:#fff;}
+.bzv-row .bzv-en b,.bzv-row .bzv-pl span{transition:opacity .22s;}
+.hide-pl .bzv-row:not(.peek) .bzv-pl span,.hide-en .bzv-row:not(.peek) .bzv-en b{opacity:.3;filter:blur(6px);user-select:none;}
+.hide-pl .bzv-row,.hide-en .bzv-row{cursor:pointer;}
+.bzv-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-top:1px solid #e8ecf3;background:#fdf7e6;color:#7a5d10;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.bzv-more.out{border:0;border-radius:16px;}
+.bz-page .bzv-none{text-align:center;margin-top:14px;padding:30px 20px;border-radius:20px;}
+.bzv-none b{font-family:var(--bzx-h);font-size:18px;}.bzv-none p{margin:6px 0 0;color:var(--bzx-muted);font-size:14.5px;}.bzv-none .bzx-btn{margin-top:16px;}
+.bz-page .bzv-deck{margin-top:14px;padding:20px 22px 26px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bzv-x{margin-left:auto;}
+.bzv-end{margin-top:8px;}
+@media(max-width:1100px){.bzv-tabs .bzp-lvt{flex-direction:column;text-align:center;gap:7px;padding:11px 6px;}.bzv-tabs .bzp-lvx b{font-size:13px;}}
+@media(max-width:760px){
+  .bzv-tabs .bzp-lvx b,.bzv-tabs small span{display:none;}
+  .bzv-tx{grid-template-columns:1fr;}.bzv-pl{grid-row:auto;}
+}
+@media(max-width:560px){
+  .bzv-link{padding:14px;gap:12px;}
+  .bz-page .bzv-bar{padding:14px 12px;}
+  .bzv-find{flex-direction:column;}
+  .bzv-segs{flex-direction:column;}
+  .bzv-row{gap:11px;padding:11px 12px;}
+  .bzv-les{padding:9px 12px;}
+  .bzv-gb{padding:12px;gap:12px;}
+  .bz-page .bzv-deck{padding:16px 14px 22px;}
+}
+#bzvMain{min-height:92vh;}   /* the page keeps its height between cards, so it never jumps */

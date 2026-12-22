@@ -1,5 +1,5 @@
 /* Leogrow — offline support. Bump VERSION when the app file changes. */
-const VERSION = 'leogrow-v133';
+const VERSION = 'leogrow-v136';
 const CORE = ['./lingrow-academy.html', './lingrow-config.js', './lingrow.webmanifest', './lingrow-icon-192.png', './lingrow-icon-512.png', './lingrow-icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -77,7 +77,7 @@ self.addEventListener('pushsubscriptionchange', e => {
     try {
       const old = e.oldSubscription, sub = e.newSubscription || await self.registration.pushManager.subscribe(old ? old.options : { userVisibleOnly: true, applicationServerKey: (await (await fetch('/.netlify/functions/push')).json()).key });
       let state = {};
-      try { const r = await (await caches.open('leogrow-state')).match('./__reminder'); if (r) { const st = await r.json(); state = { on: st.on, time: st.time, lang: st.lang, goal: st.goal, streak: st.streak, tz: st.tz }; } } catch (_) {}
+      try { const r = await (await caches.open('leogrow-state')).match('./__reminder'); if (r) { const st = await r.json(); state = { on: st.on, time: st.time, lang: st.lang, shield: st.shield, goal: st.goal, streak: st.streak, tz: st.tz }; } } catch (_) {}
       await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', sub: sub.toJSON(), state }) });
       if (old) await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'off', endpoint: old.endpoint }) });
     } catch (_) {}

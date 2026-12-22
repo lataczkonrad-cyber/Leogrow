@@ -3592,6 +3592,81 @@ body.biz-page .bz-page button,.bzx button{touch-action:manipulation;}
   .bzpl-card .bzx-q b{font-size:16.5px;}
 }
 @media(prefers-reduced-motion:reduce){.bz-page *,.bzx *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}.bzx-row.turn .bzx-bub::before{animation-duration:var(--turn,3s)!important;}}
+
+/* ================= 2026-12-22: the vocabulary page (biz_vocab.js) ================= */
+.bzv-link{display:flex;align-items:center;gap:16px;width:100%;margin-top:14px;padding:15px 20px;border:0;border-radius:20px;background:linear-gradient(180deg,#fffdf7,#fbf5e6);color:var(--bzx-ink);text-align:left;font:inherit;cursor:pointer;box-shadow:var(--bz-sh2);transition:transform .24s var(--bz-ease);}
+.bzv-link .bzp-uic{color:var(--bzx-gold2);}
+.bzv-lt{flex:1;min-width:0;}
+.bzv-lt b{display:block;font-family:var(--bzx-h);font-weight:800;font-size:17px;line-height:1.25;}
+.bzv-lt small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5c6982;}
+.bzv-link>i{flex:0 0 38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e6c878,#c9a84c);color:var(--bzx-navy);}
+@media(hover:hover){.bzv-link:hover{transform:translateY(-2px);}}
+.bzv-link:active{transform:scale(.99);}
+.bzx-link.bzv-ul{margin-top:12px;font-size:13.5px;}
+.bzv-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+.bzv-tabs .bzp-lvr b{display:flex;}
+.bz-page .bzv-bar{margin:14px 0 0;padding:16px 18px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bzv-find{display:flex;gap:12px;}
+.bzv-find label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;border:1.5px solid #cfd7e4;background:#fff;color:var(--bzx-muted);}
+.bzv-find label:focus-within{border-color:var(--bzx-gold);box-shadow:0 0 0 3px rgba(224,195,111,.35);}
+.bzv-find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:11px 0;color:var(--bzx-ink);}
+.bzv-segs{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;}
+.bzv-segs .bzx-seg{margin:0;}
+.bzv-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 4px 10px;font-size:14px;color:#b8c4d9;}
+.bzv-sum b{color:#fff;}
+.bzv-sum .bzx-link{color:var(--bzx-gold2);}
+.bzv-g{margin-bottom:10px;border-radius:18px;background:#fff;color:var(--bzx-ink);box-shadow:var(--bz-sh2);overflow:hidden;}
+.bzv-gb{display:flex;align-items:center;gap:14px;width:100%;padding:13px 18px 13px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;}
+.bz-page .bzv-gb:focus-visible{outline-offset:-3px;}
+.bzv-let{font-family:var(--bzx-h);font-weight:800;font-size:20px;color:var(--bzx-gold2);}
+.bzv-gt{flex:1;min-width:0;}
+.bzv-gt small{display:block;font-size:12px;font-weight:600;color:#8a6d1c;}
+.bzv-gt b{display:block;font-family:var(--bzx-h);font-weight:800;font-size:16.5px;line-height:1.25;}
+.bzv-gt em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--bzx-muted);font-variant-numeric:tabular-nums;}
+.bzv-ch{color:#8391aa;transform:rotate(90deg);transition:transform .25s var(--bz-ease);}
+.bzv-g.open .bzv-ch{transform:rotate(-90deg);}
+.bzv-g.locked .bzv-ch{transform:none;}
+.bzv-les{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;background:#f1f4f9;font-size:13.5px;font-weight:600;}
+.bzv-les b{color:#8a6d1c;margin-right:4px;}
+.bzv-les .bzx-link{flex:0 0 auto;font-size:12.5px;}
+.bzv-row{display:flex;align-items:center;gap:14px;padding:11px 16px 11px 18px;border-top:1px solid #e8ecf3;content-visibility:auto;contain-intrinsic-size:auto 66px;}
+.bzv-row .bzx-say.in{flex:0 0 36px;width:36px;height:36px;margin:0;}
+.bzv-tx{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 22px;align-items:start;}
+.bzv-tx .bzv-en{font-size:15px;line-height:1.4;}.bzv-tx .bzv-en b{font-weight:600;}
+.bzv-pl{font-size:14.5px;line-height:1.4;color:#2f6147;}
+.bzv-pl{grid-row:span 2;}
+.bzv-tx small{grid-column:1;font-size:12.5px;line-height:1.45;color:var(--bzx-muted);}
+.bzv-tx small i{font-style:normal;font-weight:600;color:var(--bzx-blueb);}
+.bzv-row mark{background:#fbe7ab;color:inherit;border-radius:3px;}
+.bzv-ok{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1.5px solid #c3cddc;background:#fff;color:#a9b5c8;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s;}
+@media(hover:hover){.bzv-ok:hover{border-color:var(--bzx-ok);color:var(--bzx-ok);}}
+.bzv-row.known .bzv-ok{background:var(--bzx-ok);border-color:var(--bzx-ok);color:#fff;}
+.bzv-row .bzv-en b,.bzv-row .bzv-pl span{transition:opacity .22s;}
+.hide-pl .bzv-row:not(.peek) .bzv-pl span,.hide-en .bzv-row:not(.peek) .bzv-en b{opacity:.3;filter:blur(6px);user-select:none;}
+.hide-pl .bzv-row,.hide-en .bzv-row{cursor:pointer;}
+.bzv-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-top:1px solid #e8ecf3;background:#fdf7e6;color:#7a5d10;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.bzv-more.out{border:0;border-radius:16px;}
+.bz-page .bzv-none{text-align:center;margin-top:14px;padding:30px 20px;border-radius:20px;}
+.bzv-none b{font-family:var(--bzx-h);font-size:18px;}.bzv-none p{margin:6px 0 0;color:var(--bzx-muted);font-size:14.5px;}.bzv-none .bzx-btn{margin-top:16px;}
+.bz-page .bzv-deck{margin-top:14px;padding:20px 22px 26px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bzv-x{margin-left:auto;}
+.bzv-end{margin-top:8px;}
+@media(max-width:1100px){.bzv-tabs .bzp-lvt{flex-direction:column;text-align:center;gap:7px;padding:11px 6px;}.bzv-tabs .bzp-lvx b{font-size:13px;}}
+@media(max-width:760px){
+  .bzv-tabs .bzp-lvx b,.bzv-tabs small span{display:none;}
+  .bzv-tx{grid-template-columns:1fr;}.bzv-pl{grid-row:auto;}
+}
+@media(max-width:560px){
+  .bzv-link{padding:14px;gap:12px;}
+  .bz-page .bzv-bar{padding:14px 12px;}
+  .bzv-find{flex-direction:column;}
+  .bzv-segs{flex-direction:column;}
+  .bzv-row{gap:11px;padding:11px 12px;}
+  .bzv-les{padding:9px 12px;}
+  .bzv-gb{padding:12px;gap:12px;}
+  .bz-page .bzv-deck{padding:16px 14px 22px;}
+}
+#bzvMain{min-height:92vh;}   /* the page keeps its height between cards, so it never jumps */
 /* ---------- Daily review (dailyreview.js) ---------- */
 .dr-card{display:flex;align-items:center;gap:12px;margin:0 0 14px;cursor:pointer;background:linear-gradient(135deg,#fffaf0,#fff3d6);border:2px solid var(--gold);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #b5891f;position:relative;}
 .dr-card:active{transform:translateY(2px);box-shadow:0 2px 0 #b5891f;}
@@ -3889,6 +3964,84 @@ body.theme-autumn{--navy:#2e140a;--navy2:#47200f;--navy-light:#6b3116;--gold:#ff
   .lw-stage .lemur-stage,.lw-stage #lemurWrap-big .lemur-stage{width:230px!important;}
   .lw-floor{width:240px;bottom:26px;}
   .lw-name{margin-top:-8px;}
+}
+/* ---------- Weekly parent report ---------- */
+.wr-sheet{background:#fff;color:var(--navy);border-radius:24px;padding:28px;max-width:860px;margin:0 auto 18px;font-weight:600;box-sizing:border-box;}
+.wr-sheet h2,.wr-sheet h3{font-family:'Baloo 2',sans-serif;margin:0;color:var(--navy);line-height:1.15;}
+.wr-sheet h3{font-size:19px;margin-bottom:10px;}
+.wr-sheet section{margin-top:28px;}
+.wr-head{display:flex;align-items:center;gap:16px;}
+.wr-head small{font-size:14px;color:#5c6080;font-weight:700;}
+.wr-head h2{font-size:32px;overflow-wrap:anywhere;}
+.wr-head p{margin:2px 0 0;font-size:15px;color:#5c6080;}
+.wr-sum{font-size:18px;line-height:1.45;margin:18px 0;max-width:60ch;}
+.wr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid #e6e2d4;border-bottom:1px solid #e6e2d4;padding:16px 0;}
+.wr-tile b{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1.1;}
+.wr-tile span{display:block;font-size:15px;}
+.wr-tile small{display:block;font-size:13px;color:#5c6080;margin-top:2px;}
+.wr-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+.wr-plot{height:132px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid #cfcab8;}
+.wr-plot b{font-size:14px;margin-bottom:4px;}
+.wr-plot i{display:block;flex:0 1 auto;width:24px;background:#c88a12;border-radius:4px 4px 0 0;}
+.wr-col small{display:block;text-align:center;font-size:13px;color:#5c6080;margin-top:6px;}
+.wr-col:not(.later):hover i{background:#a87008;}
+.wr-practise{background:var(--gold-pale);border-radius:18px;padding:18px 20px;}
+.wr-words{display:flex;flex-wrap:wrap;gap:8px;}
+.wr-words span{font-size:15px;padding:5px 12px;border-radius:10px;background:#f4f2ea;color:#5c6080;}
+.wr-words.hard span{background:#fff;}
+.wr-words b{color:var(--navy);margin-right:4px;}
+.wr-more{margin:8px 0 0;font-size:14px;color:#5c6080;}
+.wr-tips{margin:14px 0 0;padding-left:20px;font-size:16px;line-height:1.5;max-width:65ch;}
+.wr-tips li+li{margin-top:6px;}
+.wr-lessons{list-style:none;margin:0;padding:0;}
+.wr-lessons li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #eeeadd;font-size:16px;}
+.wr-lessons li:first-child{border-top:0;}
+.wr-lessons em{font-style:normal;color:#c88a12;white-space:nowrap;letter-spacing:2px;}
+.wr-lessons em i{font-style:normal;color:#dcd8c9;}
+.wr-sheet footer{margin-top:26px;font-size:13px;color:#5c6080;}
+.panel.wr-bar,.panel.wr-card{min-height:0;margin:0 auto 18px;box-sizing:border-box;}
+.panel.wr-bar{max-width:860px;}
+.wr-bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;}
+.wr-tabs{display:flex;gap:6px;}
+.wr-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy);}
+.wr-name input.auth-in{width:150px;margin:0;}
+.wr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.wr-note{margin:12px 0 0;font-size:13.5px;font-weight:600;color:#5c6080;}
+.panel.wr-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.habit-panel+.wr-card{margin-top:18px;}
+.wr-card>div{flex:1 1 260px;}
+.wr-card h3{margin:0;font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--navy);}
+.wr-card p{margin:2px 0 0;font-size:15px;font-weight:600;color:#5c6080;}
+.wr-line{display:flex;align-items:center;margin:0 0 14px;background:#fff;border-radius:16px;}
+.wr-line button{border:0;background:none;font:inherit;color:var(--navy);cursor:pointer;min-height:48px;}
+.wr-go{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:8px 6px 8px 16px;font-size:15px;}
+.wr-go span{font-weight:800;white-space:nowrap;color:#7a4d00;}
+.wr-x{width:48px;}
+/* opened from a parent's link: only the report, nothing of the app */
+.wr-linked body>*:not(#wrLink):not(#wrPrint){display:none!important;}
+#wrLink{position:relative;z-index:5;max-width:860px;margin:0 auto;padding:16px;box-sizing:border-box;}
+.wr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;}
+.wr-open{display:block;margin:0 auto 24px;}
+#wrPrint{display:none;}
+@media (max-width:560px){
+  .wr-sheet{padding:20px 16px;border-radius:20px;}
+  .wr-head h2{font-size:26px;}
+  .wr-tiles{gap:12px;}
+  .wr-tile b{font-size:23px;}.wr-tile span{font-size:13.5px;}.wr-tile small{font-size:12px;}
+  .wr-plot{height:110px;}
+  .wr-btns .btn{flex:1 1 100%;}
+  .wr-name{width:100%;}.wr-name input.auth-in{flex:1;width:auto;min-width:0;}
+}
+@media print{
+  @page{margin:14mm;}
+  html,body{background:#fff!important;padding:0!important;}
+  body.wr-printing>*:not(#wrPrint){display:none!important;}
+  body.wr-printing::before,body.wr-printing::after{display:none!important;}
+  body.wr-printing #wrPrint{display:block!important;}
+  #wrPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #wrPrint .wr-sheet{padding:0;max-width:none;}
+  #wrPrint .wr-practise,#wrPrint .wr-words span,#wrPrint li{break-inside:avoid;}#wrPrint h3{break-after:avoid;}
+  #wrPrint section{margin-top:20px;}
 }
 
 /* ===== Smoother motion (2026-12-20) =====
@@ -16131,7 +16284,7 @@ const SAVE_KEY=TESTER_SITE?'leogrowTesterProgress_v1':'lingrowCourse_dailyRoutin
    untagged progress) clears it, so the welcome screen starts fresh. Guest progress stays until the guest
    logs in, then it is added to their account. Log out clears it too. Tester copies (file / ?tester) skip all this. */
 const OWNER_KEY='leogrowOwner';
-const ACCOUNT_KEYS=[SAVE_KEY,'leogrowOnboard','lingrowView','leogrowPremium','leogrowDaily'];
+const ACCOUNT_KEYS=[SAVE_KEY,'leogrowOnboard','lingrowView','leogrowPremium','leogrowDaily',"leogrowReportName","leogrowReportSeen"];
 function _sbTokenKey(){try{const c=window.LINGROW_CONFIG||{};return c.supabaseUrl?'sb-'+new URL(c.supabaseUrl).hostname.split('.')[0]+'-auth-token':null;}catch(e){return null;}}
 function _ownerCloud(){const c=window.LINGROW_CONFIG||{};return !TESTER_SITE&&location.protocol!=='file:'&&!!(c.supabaseUrl&&c.supabaseAnonKey);}
 function _hasSession(){const k=_sbTokenKey();try{return !!(k&&localStorage.getItem(k));}catch(e){return false;}}
@@ -16944,7 +17097,7 @@ let PL_CAPS=null;
 function plCaps(t){if(!PL_CAPS){PL_CAPS={};[PL_UI,PL_HEAD].forEach(d=>{for(const k in d)PL_CAPS[k.toUpperCase()]=d[k].toUpperCase();});}
   const m=t.match(/^([ABC]\d) · (.+)$/),r=PL_CAPS[m?m[2]:t];return r?(m?m[1]+' · ':'')+r:null;}
 function plText(t,p){if(PL_UI[t]) return PL_UI[t];if(p){if(PL_HEAD[t]&&p.closest(HEAD_PL)) return PL_HEAD[t];if(p.closest('.zone-tag')){const r=plCaps(t);if(r) return r;}}if(t.length>320) return null;for(const [rx,rep] of PL_RX){if(rx.test(t)) return t.replace(rx,rep);}return null;}
-const SKIP_PL='.shd-bub,.sht-opts,.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,input,textarea';
+const SKIP_PL='.shd-bub,.sht-opts,.match-item,.memory-card,.unscramble-tile,.unscramble-slot,.reading-text,.lemur-bubble,.flashcard,.fc-card,.wd-grid,.wm-biz,.bzp-brand i,.bzv-en,.wr-en,input,textarea';
 function applyLang(root){
   if(LANG!=='pl') return;
   (root||document.body).querySelectorAll('span.ej').forEach(sp=>{if(sp.closest(SKIP_PL))return;const raw=sp.dataset.t,t=raw.trim(),r=plText(t);
@@ -17705,7 +17858,7 @@ async function enableReminder(){
 /* the service worker reads this to decide whether to remind you (it can wake up even when the app is closed, on Android) */
 function pushReminderState(){
   try{if(!('caches' in window))return;const c=reminderCfg();
-    const st={on:c.on,time:c.time,done:todayRec().g,today:localDay(),streak:streakOf(C.days),goal:goalMin(),lang:LANG,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return '';}})(),notified:localStorage.getItem('leogrowNotified')||''};
+    const st={on:c.on,time:c.time,done:todayRec().g,today:localDay(),streak:streakOf(C.days),goal:goalMin(),lang:LANG,shield:shieldsLeft()+_shopFreezes()>0,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return '';}})(),notified:localStorage.getItem('leogrowNotified')||''};
     caches.open('leogrow-state').then(ch=>ch.put('./__reminder',new Response(JSON.stringify(st),{headers:{'Content-Type':'application/json'}}))).catch(()=>{});}catch(e){}
 }
 function reminderText(){const n=streakOf(C.days),m=Math.max(0,goalMin()-todayMin());
@@ -17739,14 +17892,15 @@ setTimeout(pushReminderState,3000);
 
 /* ---------- Streak reminders by push: they arrive even when Leogrow is fully closed ----------
    Turning on the daily reminder also subscribes this device to push (Android, PC, and iPhone/iPad once Leogrow is on the Home Screen).
-   The server (netlify/functions/push-remind.mjs) sends at the chosen time if today's goal isn't reached yet.
+   The server (netlify/functions/push-remind.mjs) sends at the chosen time if today's goal isn't reached yet,
+   and "your streak ends tonight" at 21:00 if nothing was done all day.
    The app keeps the server up to date: time, goal, streak, and whether today's goal is done. */
 const PUSH_FN='/.netlify/functions/push';
 const pushSupported=()=>window.isSecureContext&&/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 function _b64ToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0));}
 function _lastDay(pred){const ks=[...activeSet()].filter(k=>k<=localDay()&&pred(k)).sort();return ks.pop()||'';}
 function pushStateNow(){const c=reminderCfg();let tz='Europe/Warsaw';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
-  return {on:c.on,time:c.time,tz,lang:LANG,goal:goalMin(),streak:streakOf(C.days),active_day:_lastDay(()=>true),done_day:todayRec().g?localDay():''};}
+  return {on:c.on,time:c.time,tz,lang:LANG,goal:goalMin(),shield:shieldsLeft()+_shopFreezes()>0,streak:streakOf(C.days),active_day:_lastDay(()=>true),done_day:todayRec().g?localDay():''};}
 async function _pushToken(){try{if(typeof SUPA!=='undefined'&&SUPA&&USER){const {data}=await SUPA.auth.getSession();return data.session&&data.session.access_token||'';}}catch(e){}return '';}
 async function _pushSub(make){
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
@@ -17756,7 +17910,7 @@ async function _pushSub(make){
 }
 async function _pushSave(sub,test){
   const tok=await _pushToken(),state=pushStateNow();
-  const r=await fetch(PUSH_FN,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:JSON.stringify({action:'save',sub:sub.toJSON(),state,test:!!test})});
+  const r=await fetch(PUSH_FN,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),keepalive:true,body:JSON.stringify({action:'save',sub:sub.toJSON(),state,test:!!test})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('push '+r.status));
   try{localStorage.setItem('leogrowPushSent',JSON.stringify({k:JSON.stringify(state),at:Date.now()}));localStorage.setItem('leogrowPush','on');}catch(e){}
   return j;
@@ -17764,7 +17918,12 @@ async function _pushSave(sub,test){
 /* called after the reminder is switched on (from the tap, so iPhone allows it) */
 async function pushSubscribe(){
   clearTimeout(_pushT);if(!pushSupported()||Notification.permission!=='granted')return false;
-  try{const sub=await _pushSub(true);await _pushSave(sub,true);return true;}
+  try{
+    let sub=await _pushSub(true),j=await _pushSave(sub,true);
+    // the push service refused this address (old or made with other keys): make a new one and try once more
+    if(j.test>=400){await sub.unsubscribe();sub=await _pushSub(true);j=await _pushSave(sub,true);}
+    if(j.test>=400)throw new Error('push test '+j.test);
+    return true;}
   catch(e){console.warn('Leogrow push:',e);try{localStorage.setItem('leogrowPush','fail');}catch(_){}return false;}
 }
 async function pushOff(){
@@ -17778,12 +17937,18 @@ async function pushOff(){
 let _pushT=0;
 function pushSync(){
   clearTimeout(_pushT);
+  // leaving the app: send now, a phone stops timers as soon as the app is closed
   _pushT=setTimeout(async()=>{
     const c=reminderCfg();if(!c.on||!pushSupported()||Notification.permission!=='granted')return;
     let last={};try{last=JSON.parse(localStorage.getItem('leogrowPushSent')||'{}');}catch(e){}
     if(last.k===JSON.stringify(pushStateNow())&&Date.now()-(last.at||0)<6*3600e3)return;
     try{const sub=await _pushSub(true);if(sub)await _pushSave(sub,false);}catch(e){console.warn('Leogrow push sync:',e);}
-  },1500);
+  },document.visibilityState==='hidden'?0:1500);
+}
+/* "Send a test" in the goal & reminder window */
+async function pushTest(btn){
+  btn.disabled=true;const ok=await pushSubscribe();btn.disabled=false;
+  _comboToastText(ok?T2('🔔 Test sent. It arrives in a few seconds.','🔔 Test wysłany. Przyjdzie za kilka sekund.'):T2('The test didn\'t go through. Try again in a moment.','Test się nie udał. Spróbuj ponownie za chwilę.'));
 }
 /* hook into the existing reminder settings */
 const _enableRemOld=enableReminder;
@@ -17803,7 +17968,8 @@ openHabits=function(){
   _openHabitsOld();const n=document.querySelector('#authModal .rem-note');if(!n)return;
   if(isIOS&&!isStandalone())n.innerHTML=T2('On iPhone and iPad, reminders work once Leogrow is on your Home Screen: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b>, open Leogrow from there and turn reminders on. The calendar reminder works everywhere.','Na iPhonie i iPadzie przypomnienia działają, gdy Leogrow jest na ekranie początkowym: stuknij <b>Udostępnij</b> ⬆️, potem <b>Do ekranu początkowego</b>, otwórz Leogrow stamtąd i włącz przypomnienia. Przypomnienie w kalendarzu działa wszędzie.');
   else if(reminderCfg().on&&Notification.permission==='granted'){let p='';try{p=localStorage.getItem('leogrowPush')||'';}catch(e){}
-    n.textContent=p==='on'?T2('🔔 Leo reminds you at this time, even when the app is closed, only if today\'s goal isn\'t done yet.','🔔 Leo przypomni o tej godzinie, nawet gdy aplikacja jest zamknięta, tylko jeśli dzisiejszy cel nie jest zrobiony.'):n.textContent;}
+    n.textContent=p==='on'?T2('🔔 Leo reminds you at this time, even when the app is closed, only if today\'s goal isn\'t done yet. If your streak is about to end, you also get a message at 21:00.','🔔 Leo przypomni o tej godzinie, nawet gdy aplikacja jest zamknięta, tylko jeśli dzisiejszy cel nie jest zrobiony. Jeśli Twoja seria ma się skończyć, dostaniesz też wiadomość o 21:00.'):n.textContent;
+    if(pushSupported())n.previousElementSibling.insertAdjacentHTML('beforeend',`<button class="btn secondary lesson-btn" onclick="pushTest(this)">🔔 ${T2('Send a test','Wyślij test')}</button>`);}
 };
 
 
@@ -29216,6 +29382,198 @@ function bzpResultHtml(){
     <p class="bzpl-note">${bzT(`You pass a level with ${BZP_PASS} of 12. ${BZP.stop?'The test stopped early because the next level would be too hard for now.':''}`,`Poziom zaliczasz przy ${BZP_PASS} z 12. ${BZP.stop?'Test zakończył się wcześniej, bo kolejny poziom byłby na razie za trudny.':''}`)}</p></section>`;
 }
 
+/* ---------- Leogrow Business · the vocabulary page (2026-12-22) ----------
+   Every phrase from every Business lesson in one place: tabs B1 / B2 / C1 and all levels together, by topic or A–Z,
+   search in English and Polish, "I know this" marks and a short round of flashcards.
+   Nothing is written here twice: the list is read from BIZ_UNITS_SRC, so new units appear on their own.
+   Page = VIEW {track:'business',level:'vocab'}; drawn by renderCourse in biz.js. Styles: end of biz.css.
+   Marks are kept in C.bv {phrase key: minutes since 2026, minus = taken back}, so the newest change wins between devices. */
+const BZVO={tab:null,sort:'topic',q:'',show:'all',hide:'',open:{},deck:null,all:null};
+const BZV_TABS=['B1','B2','C1','ALL'], BZV_DECK=15;
+const bzvFold=s=>String(s).toLowerCase().replace(/[ąćęłńóśźż’]/g,c=>'acelnoszz\''['ąćęłńóśźż’'.indexOf(c)]);
+function bzvKey(en){let h=5381;const t=String(en).toLowerCase();for(let i=0;i<t.length;i++)h=(Math.imul(h,33)^t.charCodeAt(i))>>>0;return h.toString(36);}
+function bzvAll(){
+  if(BZVO.all&&BZVO.lang===LANG)return BZVO.all;   // the notes that can be searched are the ones on screen, so they follow the language
+  const out=[];
+  BZ_UNITS.forEach(u=>u.lessons.forEach(l=>(l.phr||[]).forEach(p=>out.push({i:out.length,k:bzvKey(p.en),u,l,p,free:bzFreeLesson(l),
+    az:p.en.replace(/^[^A-Za-z]+/,'').toLowerCase(),find:bzvFold([p.en,p.pl,bzPl(p.note),bzPl(p.tag),l.title,u.title].join(' \n '))}))));
+  BZVO.lang=LANG;return BZVO.all=out;
+}
+/* ---- "I know this" ---- */
+const bzvKnown=x=>!!(C.bv&&C.bv[x.k]>0);
+function bzvSet(x,on){C.bv=C.bv||{};const t=Math.max(1,Math.floor((Date.now()-Date.UTC(2026,0,1))/60000),Math.abs(C.bv[x.k]||0)+1);C.bv[x.k]=on?t:-t;saveProgress();}
+(function(){
+  const _lp=loadProgress;loadProgress=function(){_lp.apply(this,arguments);try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(d&&d.C&&d.C.bv)C.bv=d.C.bv;}catch(e){}};
+  const _mp=mergeProgress;mergeProgress=function(a,b){const o=_mp(a,b),m={};
+    [a,b].forEach(s=>Object.entries((s.C&&s.C.bv)||{}).forEach(([k,t])=>{if(!m[k]||Math.abs(t)>Math.abs(m[k]))m[k]=t;}));
+    if(Object.keys(m).length)o.C.bv=m;return o;};
+})();
+/* ---- what is on the list now ---- */
+const bzvTab=()=>BZVO.tab||(BZVO.tab=bzLvNow());
+const bzvCan=x=>x.free||bzPrem();
+const bzvIn=t=>bzvAll().filter(x=>t==='ALL'||x.u.level===t);
+const bzvUniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.k)&&s.add(x.k));};
+const bzvN=n=>n.toLocaleString(LANG==='pl'?'pl-PL':'en-GB');
+const bzvPhr=n=>LANG!=='pl'?`${bzvN(n)} ${n===1?'phrase':'phrases'}`:`${bzvN(n)} ${n===1?'zwrot':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'zwroty':'zwrotów'}`;
+function bzvStats(a){const u=bzvUniq(a),d=u.filter(bzvKnown).length;return {n:u.length,d,p:u.length?Math.round(100*d/u.length):0};}
+const bzvQ=()=>{const q=bzvFold(BZVO.q).trim();return q.length>1?q.split(/\s+/):null;};
+function bzvList(){
+  const q=bzvQ();return bzvIn(bzvTab()).filter(x=>(!q||q.every(w=>x.find.includes(w)))&&(BZVO.show==='all'||bzvKnown(x)===(BZVO.show==='known')));
+}
+function bzvGroups(list){   // [{id, items, unit | letter}]
+  const m=new Map(),az=BZVO.sort==='az';
+  (az?bzvUniq(list.filter(bzvCan)).sort((a,b)=>a.az.localeCompare(b.az,'en')):list).forEach(x=>{const id=az?x.az[0].toUpperCase():x.u.id;if(!m.has(id))m.set(id,{id,unit:az?null:x.u,items:[]});m.get(id).items.push(x);});
+  return [...m.values()];
+}
+const bzvIsOpen=(g,k)=>bzvQ()?true:BZVO.open[g.id]!=null?BZVO.open[g.id]:k===0;
+/* ---- drawing ---- */
+function bzvMark(t){   // shows where the search words are
+  const q=bzvQ();if(!q)return bzE(t);
+  const f=bzvFold(t),on=[];q.forEach(w=>{for(let i=f.indexOf(w);i>-1;i=f.indexOf(w,i+w.length))for(let k=0;k<w.length;k++)on[i+k]=1;});
+  let h='',i=0;while(i<t.length){let j=i;while(j<t.length&&!!on[j]===!!on[i])j++;const s=bzE(t.slice(i,j));h+=on[i]?`<mark>${s}</mark>`:s;i=j;}return h;
+}
+function bzvRow(x){
+  const p=x.p,k=bzvKnown(x),note=bzPl(p.note);
+  return `<div class="bzv-row ${k?'known':''}" data-k="${x.k}" onclick="this.classList.toggle('peek')">
+    <button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzvAll()[${x.i}].p.en)">${BZ_ICON.ear}</button>
+    <div class="bzv-tx"><div class="bzv-en"><b>${bzvMark(p.en)}</b></div><div class="bzv-pl"><span>${bzvMark(p.pl)}</span></div>
+     <small><i>${bzE(bzTagName(bzPl(p.tag)))}</i>${note?' · '+bzvMark(note):''}</small></div>
+    <button class="bzv-ok" aria-pressed="${k}" title="${bzT('I know this','Znam to')}" aria-label="${bzT('I know this','Znam to')}" onclick="event.stopPropagation();bzvToggle(${x.i})">${bzI('check',16)}</button></div>`;
+}
+function bzvBody(g){
+  const can=g.items.filter(bzvCan),more=g.items.length-can.length;let last=null,h='';
+  can.forEach(x=>{if(g.unit&&x.l!==last){last=x.l;h+=`<div class="bzv-les"><span><b>${x.l.num}</b> <span class="bzv-en">${x.l.title}</span></span><button class="bzx-link" onclick="bzOpen('${x.l.id}')">${bzT('Open lesson','Otwórz lekcję')} ${bzI('arrow',13)}</button></div>`;}h+=bzvRow(x);});
+  if(more)h+=`<button class="bzv-more" onclick="openPremium('business')">${BZ_ICON.lock}<span>${bzT(`${bzvN(more)} more ${more===1?'phrase':'phrases'} with Premium`,`Jeszcze ${bzvPhr(more)} w Premium`)}</span></button>`;
+  return h;
+}
+function bzvGroup(g,k){
+  const open=bzvIsOpen(g,k),u=g.unit,s=bzvStats(g.items),lock=!g.items.some(bzvCan);
+  return `<section class="bzv-g ${open&&!lock?'open':''} ${lock?'locked':''}" data-g="${g.id}">
+    <div class="bzv-gh"><button class="bzv-gb" aria-expanded="${open&&!lock}" onclick="${lock?`openPremium('business')`:`bzvFold1('${g.id}')`}">${u?`<span class="bzp-uic">${BZ_UICON[u.id]||'📘'}</span>`:`<span class="bzp-uic bzv-let">${g.id}</span>`}
+      <span class="bzv-gt">${u?`<small>${u.level} · ${bzT('Unit','Dział')} ${u.n}</small><b class="bzv-en">${u.title}</b>`:`<b>${bzvPhr(s.n)}</b>`}<em>${lock?bzvPhr(s.n):bzvCount(s,!u)}</em></span>
+      <i class="bzv-ch">${lock?BZ_ICON.lock:bzI('arrow',16)}</i></button></div>
+    <div class="bzv-b">${open&&!lock?bzvBody(g):''}</div></section>`;
+}
+const bzvCount=(s,short)=>`${short?'':bzvPhr(s.n)+' · '}${s.d?`${bzvN(s.d)} ${bzT('known','znane')}`:bzT('none known yet','jeszcze żaden nie jest znany')}`;
+function bzvListHtml(){
+  const list=bzvList(),gs=bzvGroups(list),n=bzvUniq(list.filter(bzvCan)).length,shut=bzvUniq(list.filter(x=>!bzvCan(x))).length,q=bzvQ(),az=BZVO.sort==='az';
+  if(!gs.length&&!shut)return `<div class="bzx-card bzv-none"><b>${q?bzT('No phrases found','Nie znaleziono zwrotów'):BZVO.show==='known'?bzT('Nothing marked as known yet','Nie ma jeszcze znanych zwrotów'):bzT('You know every phrase here','Znasz tu wszystkie zwroty')}</b>
+    <p>${q?(bzvTab()==='ALL'?bzT('Try a shorter word, in English or Polish.','Spróbuj krótszego słowa, po angielsku lub po polsku.'):bzT('Try a shorter word, or look in all levels.','Spróbuj krótszego słowa albo poszukaj na wszystkich poziomach.')):BZVO.show==='known'?bzT('Tap the tick next to a phrase, or practise with the cards.','Dotknij znacznika obok zwrotu albo poćwicz z kartami.'):bzT('Choose “All” to see the whole list again.','Wybierz „Wszystkie”, aby znów zobaczyć całą listę.')}</p>
+    ${q&&bzvTab()!=='ALL'?`<button class="bzx-btn navy" onclick="bzvGoTab('ALL')">${bzT('Search all levels','Szukaj na wszystkich poziomach')}</button>`:''}</div>`;
+  const all=gs.every((g,k)=>bzvIsOpen(g,k)||!g.items.some(bzvCan));
+  return `<div class="bzv-sum"><span>${q?bzT('Found','Znaleziono')+': ':''}<b>${bzvPhr(n)}</b>${shut&&az?` · ${bzT(`${bzvN(shut)} more with Premium`,`jeszcze ${bzvN(shut)} w Premium`)}`:''}</span>${q||!n?'':`<button class="bzx-link" onclick="bzvOpenAll(${!all})">${all?bzT('Close all','Zwiń wszystkie'):bzT('Open all','Rozwiń wszystkie')}</button>`}</div>
+   ${gs.map(bzvGroup).join('')}${shut&&az?`<button class="bzv-more out" onclick="openPremium('business')">${BZ_ICON.lock}<span>${bzT('Unlock Business English to see them all','Odblokuj Business English, aby zobaczyć wszystkie')}</span></button>`:''}`;
+}
+function bzvTabsHtml(){
+  const t=bzvTab();
+  return BZV_TABS.map(k=>{const s=bzvStats(bzvIn(k)),all=k==='ALL';return `<button class="bzp-lvt ${k===t?'on':''}" role="tab" aria-selected="${k===t}" data-lv="${k}" onclick="bzvGoTab('${k}')"><span class="bzp-lvr">${bzRing(s.p,21,3)}<b>${all?bzI('layers',20):k}</b></span><span class="bzp-lvx"><b>${all?bzT('All levels','Wszystkie'):bzT(BZ_LV[k][0],BZ_LV[k][1])}</b><small>${bzvPhr(s.n).replace(' ',' <span>')}</span></small></span></button>`;}).join('');
+}
+const bzvSeg=(name,cur,o)=>`<div class="bzx-seg" role="group">${o.map(([v,t])=>`<button class="${cur===v?'on':''}" aria-pressed="${cur===v}" onclick="bzvOpt('${name}','${v}')">${t}</button>`).join('')}</div>`;
+function bzvSegs(){
+  return bzvSeg('sort',BZVO.sort,[['topic',bzT('By topic','Tematami')],['az','A–Z']])
+    +bzvSeg('show',BZVO.show,[['all',bzT('All','Wszystkie')],['new',bzT('Still learning','Do nauki')],['known',bzT('Known','Znane')]])
+    +bzvSeg('hide',BZVO.hide,[['',bzT('Show both','Pokaż oba')],['pl',bzT('Hide Polish','Ukryj polski')],['en',bzT('Hide English','Ukryj angielski')]]);
+}
+function bzvHtml(){
+  const s=bzvStats(bzvAll());
+  return `<button class="bz-backlink" onclick="nav('business')">${BZ_ICON.back}<span>Business English</span></button>
+   <section class="bzp-hero unit"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand">${bzLeoHead()}<b>Leogrow<i>Business</i></b></div>${bzPremLine()}</div>
+    <div class="bzp-split u"><div class="bzp-say"><h1>${bzT('Business vocabulary','Słownictwo biznesowe')}</h1><p>${bzT('Every phrase from every Business lesson, with its Polish meaning. Search it, listen to it and tick what you know.','Wszystkie zwroty z lekcji Business z polskim znaczeniem. Szukaj, słuchaj i zaznaczaj to, co już znasz.')}</p>
+      <div class="bzp-facts">${bzFact('voc',bzvN(s.n),bzT('phrases','zwrotów'))}${bzFact('layers',BZ_UNITS.length,bzT('topics','tematów'))}<span id="bzvDone">${bzvDone(s)}</span></div></div>
+     <div class="bzx-sring xl" id="bzvRing">${bzvRingHtml(s)}</div></div></div></section>
+   <div class="bzp-lvs bzv-tabs" id="bzvTabs" role="tablist">${bzvTabsHtml()}</div>
+   <div id="bzvMain">${bzvMainHtml()}</div>`;
+}
+const bzvDone=s=>`${bzI('checks',17)}<b>${bzvN(s.d)}</b> ${bzT('known','znanych')}`;
+const bzvRingHtml=s=>`${bzRing(s.p,44,5)}<b>${s.p}<i>%</i></b>`;
+function bzvMainHtml(){
+  if(BZVO.deck)return bzvDeckHtml();
+  return `<div class="bzx-card bzv-bar"><div class="bzv-find"><label>${bzI('find',18)}<input id="bzvQ" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" value="${bzE(BZVO.q)}" aria-label="${bzT('Search phrases','Szukaj zwrotów')}" placeholder="${bzT('Search in English or Polish','Szukaj po angielsku lub polsku')}" oninput="bzvType(this.value)"></label>
+     <button class="bzx-btn gold" onclick="bzvStart()">${bzI('fla',17)}<span>${bzT('Practise with cards','Ćwicz z kartami')}</span></button></div><div class="bzv-segs" id="bzvSegs">${bzvSegs()}</div></div>
+   <div id="bzvList" class="${BZVO.hide?'hide-'+BZVO.hide:''}">${bzvListHtml()}</div>`;
+}
+/* ---- small repaints: the search box keeps its focus, the page stays where it is ---- */
+function bzvDone2(el){try{emojify(el);}catch(e){}try{if(LANG==='pl')applyLang(el);}catch(e){}}
+function bzvPaint(rise){const l=document.getElementById('bzvList');if(!l)return;l.className=BZVO.hide?'hide-'+BZVO.hide:'';l.innerHTML=bzvListHtml();document.getElementById('bzvSegs').innerHTML=bzvSegs();bzvDone2(l);if(rise)bzReveal(l,'.bzv-sum,.bzv-g,.bzv-none',rise===true?0:rise);}
+function bzvNums(){   // counts and rings after a phrase was ticked
+  const s=bzvStats(bzvAll()),r=document.getElementById('bzvRing'),d=document.getElementById('bzvDone'),t=document.getElementById('bzvTabs');
+  if(r)r.innerHTML=bzvRingHtml(s);if(d)d.innerHTML=bzvDone(s);if(t)t.innerHTML=bzvTabsHtml();
+}
+function bzvMain(){const m=document.getElementById('bzvMain');if(!m)return renderCourse();m.innerHTML=bzvMainHtml();bzvDone2(m);}
+let bzvT=0;
+function bzvType(v){clearTimeout(bzvT);BZVO.q=v;bzvT=setTimeout(()=>bzvPaint(),140);}
+function bzvGoTab(t){
+  const x=BZV_TABS.indexOf(t)-BZV_TABS.indexOf(bzvTab());if(!x&&!BZVO.deck)return;
+  BZVO.tab=t;BZVO.deck=null;if(t!=='ALL')BZ_F=t;
+  document.getElementById('bzvTabs').innerHTML=bzvTabsHtml();bzvMain();bzReveal(document.getElementById('bzvList'),'.bzv-sum,.bzv-g,.bzv-none',x>0?30:-30);
+}
+function bzvOpt(name,v){if(BZVO[name]===v)return;BZVO[name]=v;if(name==='sort')BZVO.open={};
+  if(name==='hide'){const l=document.getElementById('bzvList');l.className=v?'hide-'+v:'';l.querySelectorAll('.peek').forEach(r=>r.classList.remove('peek'));document.getElementById('bzvSegs').innerHTML=bzvSegs();return;}
+  bzvPaint(true);}
+function bzvFold1(id){
+  const el=document.querySelector(`.bzv-g[data-g="${id}"]`);if(!el)return;const on=!el.classList.contains('open'),b=el.querySelector('.bzv-b');
+  BZVO.open[id]=on;el.classList.toggle('open',on);el.querySelector('.bzv-gb').setAttribute('aria-expanded',on);
+  if(on){const g=bzvGroups(bzvList()).find(g=>g.id===id);b.innerHTML=g?bzvBody(g):'';bzvDone2(b);bzRise(b,0,-10);}else b.innerHTML='';
+}
+function bzvOpenAll(on){bzvGroups(bzvList()).forEach(g=>BZVO.open[g.id]=on);bzvPaint();}
+function bzvToggle(i){
+  const x=bzvAll()[i],on=!bzvKnown(x);bzvSet(x,on);
+  document.querySelectorAll(`.bzv-row[data-k="${x.k}"]`).forEach(r=>{r.classList.toggle('known',on);const b=r.querySelector('.bzv-ok');b.setAttribute('aria-pressed',on);if(on)bzPop(b);
+    const g=r.closest('.bzv-g'),e=g&&g.querySelector('.bzv-gt em');if(e){const gi=bzvIn(bzvTab()).filter(y=>BZVO.sort==='az'?y.az[0].toUpperCase()===g.dataset.g:y.u.id===g.dataset.g);e.textContent=bzvCount(bzvStats(BZVO.show==='all'&&!bzvQ()?gi:bzvList().filter(y=>gi.includes(y))),BZVO.sort==='az');}});
+  bzvNums();
+}
+/* ---- flashcards from whatever is on the list ---- */
+function bzvStart(){
+  const can=bzvUniq(bzvList().filter(bzvCan)),fresh=can.filter(x=>!bzvKnown(x)),pool=fresh.length?fresh:can;
+  if(!can.length){if(bzvList().length)openPremium('business');return;}
+  const q=shuffle(pool).slice(0,BZV_DECK).map(x=>x.i);
+  BZVO.deck={q,n:q.length,known:0,again:0,miss:{},flip:false};bzvMain();bzvDeckUp(true);
+}
+function bzvStop(){BZVO.deck=null;bzHush();bzvMain();}
+function bzvDeckUp(first){
+  const m=document.getElementById('bzvMain'),c=m&&m.querySelector('.bzx-fc');if(!c){bzRise(m&&m.querySelector('.bzx-fdone'),0,14);if(m)bzRingIn(m,900);return;}
+  if(first){const r=m.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.45)window.scrollTo({top:scrollY+r.top-90,behavior:bzStill()?'auto':'smooth'});}
+  bzAnim(c,[{opacity:.4,transform:'translateY(14px) scale(.95)'},{opacity:1,transform:'none'}],340);
+}
+function bzvDeckHtml(){
+  const s=BZVO.deck,head=`<div class="bzx-ct"><span class="bzx-ki">${bzI('fla',16)}</span><b>${bzT('Practise with cards','Ćwicz z kartami')}</b><button class="bzx-btn sm out bzv-x" onclick="bzvStop()">${bzT('Close','Zamknij')}</button></div>`;
+  if(!s.q.length)return `<section class="bzx-card bzv-deck">${head}<div class="bzx-fdone"><div class="bzx-sring big">${bzRing(100*s.known/s.n,44,5)}<b>${s.known}<i>/${s.n}</i></b></div><b>${bzT('Round complete','Runda ukończona')}</b><span>${bzT(`You knew ${s.known} of ${s.n} the first time. They are ticked on your list.`,`Znane od razu: ${s.known} z ${s.n}. Są już zaznaczone na liście.`)}</span><div class="bzv-end"><button class="bzx-btn gold" onclick="bzvStart()"><span>${bzT('Next round','Następna runda')}</span>${BZ_ICON.arrow}</button></div></div></section>`;
+  const x=bzvAll()[s.q[0]],p=x.p,note=bzPl(p.note);
+  return `<section class="bzx-card bzv-deck">${head}
+   <p class="bzx-cs">${bzT('Say the Polish meaning, then flip the card. Phrases you did not know come back at the end.','Powiedz znaczenie po polsku i odwróć kartę. Nieznane zwroty wrócą na końcu.')}</p>
+   <div class="bzx-fstat"><span>${bzT('Cards left','Zostało')} <b>${s.q.length}</b></span><i><em style="transform:scaleX(${1-s.q.length/s.n})"></em></i><span class="k">${bzI('check',12)} <b>${s.known}</b></span><span class="a">${bzI('redo',12)} <b>${s.again}</b></span></div>
+   <div class="bzx-deck ${s.q.length>2?'d3':s.q.length>1?'d2':''}"><div class="bzx-fc" role="button" tabindex="0" aria-label="${bzT('Flip the card','Odwróć kartę')}" onclick="bzvFlip()" onkeydown="bzvDeckKey(event)"><div class="bzx-fin">
+     <div class="bzx-ff front"><span class="bzx-ftag">${bzE(bzPl(p.tag))}</span><b class="bzv-en">${bzE(p.en)}</b><small>${bzT('tap to flip','dotknij, aby odwrócić')}</small></div>
+     <div class="bzx-ff back"><span class="bzx-ftag">${bzT('In Polish','Po polsku')}</span><b>${bzE(p.pl)}</b>${note?`<small>${bzE(note)}</small>`:''}</div></div></div></div>
+   <div class="bzx-factions"><button class="bzx-fbtn again" disabled onclick="bzvNext(0)">${bzI('redo',15)}<span>${bzT('See again','Jeszcze raz')}</span></button><button class="bzx-fbtn skip" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzvAll()[${x.i}].p.en)">${bzI('ear',18)}</button><button class="bzx-fbtn knew" disabled onclick="bzvNext(1)">${bzI('check',15)}<span>${bzT('I knew it','Znam to')}</span></button></div></section>`;
+}
+function bzvFlip(){
+  const s=BZVO.deck,c=document.querySelector('.bzv-deck .bzx-fc');if(!s||!c||c._out)return;s.flip=!s.flip;c.classList.toggle('flip',s.flip);
+  document.querySelectorAll('.bzv-deck .again,.bzv-deck .knew').forEach(b=>b.disabled=!s.flip);
+}
+function bzvDeckKey(ev){const f=BZVO.deck&&BZVO.deck.flip;if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();bzvFlip();}else if(f&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){ev.preventDefault();bzvNext(ev.key==='ArrowRight'?1:0,true);}}
+function bzvNext(ok,key){
+  const s=BZVO.deck,c=document.querySelector('.bzv-deck .bzx-fc');if(!s||!s.flip||!c||c._out)return;
+  const done=()=>{if(BZVO.deck!==s)return;const i=s.q.shift(),x=bzvAll()[i];
+    if(ok){if(!s.miss[i]){s.known++;if(!bzvKnown(x))bzvSet(x,true);}}else{s.again++;s.miss[i]=1;s.q.push(i);if(bzvKnown(x))bzvSet(x,false);}
+    s.flip=false;bzvNums();bzvMain();bzvDeckUp();if(key){const n=document.querySelector('.bzv-deck .bzx-fc,.bzv-end button');if(n)n.focus({preventScroll:true});}};
+  const a=bzAnim(c,[{transform:'none',opacity:1},{transform:`translateX(${ok?'':'-'}70%) rotate(${ok?7:-7}deg)`,opacity:0}],280,{easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});
+  if(a){c._out=true;a.onfinish=done;}else done();
+}
+/* ---- ways in: a card on the Business page, a link on every unit page ---- */
+function bzvGo(unit){
+  const u=unit&&BZ_UNITS.find(x=>x.id===unit);
+  Object.assign(BZVO,{tab:u?u.level:bzLvNow(),deck:null,q:'',show:'all',sort:'topic',open:{}});
+  if(u){BZ_UNITS.forEach(x=>BZVO.open[x.id]=x===u);}
+  nav('business','vocab');
+  if(u)setTimeout(()=>{const g=document.querySelector(`.bzv-g[data-g="${u.id}"]`);if(g)window.scrollTo({top:scrollY+g.getBoundingClientRect().top-90,behavior:bzStill()?'auto':'smooth'});},350);
+}
+function bzvCardHtml(){
+  const s=bzvStats(bzvAll());
+  return `<button class="bzv-link" onclick="bzvGo()"><span class="bzp-uic">${bzI('voc',24)}</span><span class="bzv-lt"><b>${bzT('Business vocabulary','Słownictwo biznesowe')}</b><small>${bzT(`All ${bzvPhr(s.n)} from the lessons, B1 to C1, to search, hear and practise`,`Wszystkie zwroty z lekcji (${bzvN(s.n)}), od B1 do C1: szukaj, słuchaj i ćwicz`)}${s.d?` · ${bzvN(s.d)} ${bzT('known','znanych')}`:''}</small></span><i>${BZ_ICON.arrow}</i></button>`;
+}
+const bzvUnitLink=u=>`<button class="bzx-link bzv-ul" onclick="bzvGo('${u.id}')">${bzT(`See all ${bzvPhr(bzvStats(bzvAll().filter(x=>x.u===u)).n)} from this unit`,`Zobacz wszystkie zwroty z tego działu (${bzvStats(bzvAll().filter(x=>x.u===u)).n})`)} ${bzI('arrow',14)}</button>`;
+
 /* ---------- Leogrow Business: a premium Business English section ----------
    2026-11-24: first version (12 units, B1–C1). 2026-11-25: deeper and longer, in the style of the user's own
    "Business English B1" lessons: every lesson is a set of sections with tabs at the top (Warm-up, Dialogue,
@@ -29249,6 +29607,7 @@ const BZ_PATH={
   ear:'<path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   check:'<path stroke-width="2.6" d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path stroke-width="2.6" d="M7 7l10 10M17 7L7 17"/>',
+  find:'<circle cx="10.500" cy="10.500" r="6.500"/><path stroke-width="2" d="M15.500 15.500L20.500 20.500"/>',
   lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   arrow:'<path stroke-width="2.2" d="M5 12h14M13 6l6 6-6 6"/>', back:'<path stroke-width="2.2" d="M19 12H5M11 6l-6 6 6 6"/>',
   warm:'<path d="M12 3c.6 3.2 5.5 5.3 5.5 10.2A5.6 5.6 0 0 1 12 20.500a5.600 5.600 0 0 1-5.500-7.300c.5-1.700 1.700-2.500 2.200-4 1 .5 1.600 1.300 1.900 2.300C11.700 9.700 12.600 6.500 12 3z"/>',
@@ -29919,6 +30278,7 @@ function bzHomeHtml(){
     ${bzNextCard(bzUpNext())}</div></div></section>
   <section class="bzp-flow"><div class="bzp-flow-h"><b>${bzT('Every lesson, about 60 minutes','Każda lekcja, około 60 minut')}</b><small>${bzT(`plus ${cases} case studies and ${BZ_UNITS.length} unit tests`,`oraz ${cases} studiów przypadku i ${BZ_UNITS.length} testów`)}</small></div>
    <div class="bzp-steps">${BZ_FLOW.map(k=>`<div><span>${bzI(k,19)}</span><b>${bzT(BZ_SEC[k][1],BZ_SEC[k][2])}</b></div>`).join('')}</div></section>
+  ${bzvCardHtml()}
   <div class="bzp-lvs" role="tablist">${['B1','B2','C1'].map(k=>{const st=bzStats(BZ_UNITS.filter(u=>u.level===k).flatMap(u=>u.lessons));
     return `<button class="bzp-lvt ${k===lv?'on':''}" role="tab" aria-selected="${k===lv}" data-lv="${k}" onclick="bzLevel('${k}')"><span class="bzp-lvr">${bzRing(st.p,21,3)}<b>${k}</b></span><span class="bzp-lvx"><b>${bzT(BZ_LV[k][0],BZ_LV[k][1])}</b><small>${st.d?`${st.d} / ${st.n} ${bzT('done','ukończone')}`:bzT('10 units','10 działów')}${pl&&(pl===k||(pl==='C1+'&&k==='C1'))?` · <i>${bzT('your level','Twój poziom')}</i>`:''}</small></span></button>`;}).join('')}</div>
   <div id="bzLvPanel">${bzLvHtml(lv)}</div>`;
@@ -29944,7 +30304,7 @@ function bzUnitHtml(u){
    <section class="bzp-hero unit"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${BZ_UICON[u.id]||'📘'}</span><b>${u.level} · ${bzT('Unit','Dział')} ${u.n}</b></div>${bzPremLine()}</div>
     <div class="bzp-split u"><div class="bzp-say"><h1>${u.title}</h1><p>${bzT(u.sub,u.subPl||u.sub)}</p><div class="bzp-facts">${bzFact('test',u.lessons.length,bzT('parts','części'))}${bzFact('clock',bzHM(m),bzT('in total','razem'))}</div></div>
      <div class="bzx-sring xl">${bzRing(s.p,44,5)}<b>${s.p}<i>%</i></b></div></div></div></section>
-   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div></section>`:''}
+   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div>${bzvUnitLink(u)}</section>`:''}
    <div class="bzp-lessons">`;
   u.lessons.forEach(l=>{const d=lessonDone(l.id),r=C.lessons[l.id],lock=!prem&&!bzFreeLesson(l),run=runs[l.id],secs=[l.warm].concat(l.zones),sec=run&&secs[run.cur];
     h+=`<button class="bzp-lesson ${d?'done':''} k-${l.kind} ${lock?'locked':''} ${act===l?'act':''}" onclick="bzOpen('${l.id}')">
@@ -29969,11 +30329,11 @@ function bzHomeCard(){
       if(typeof PT!=='undefined')PT=null;
       document.body.classList.remove('adult','mh-on');document.body.classList.add('biz','biz-page');
       const u=VIEW.level&&BZ_UNITS.find(x=>x.id===VIEW.level);
-      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
+      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():VIEW.level==='vocab'?bzvHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
       try{emojify($('courseView'));}catch(e){}
       try{if(LANG==='pl')applyLang($('courseView'));}catch(e){}
       // a page comes in piece by piece when it is opened, and stays still when it is only refreshed
-      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzp-lvt,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
+      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzv-link,.bzp-lvt,.bzv-bar,.bzv-sum,.bzv-g,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
       return;
     }
     if(!activeLesson)document.body.classList.remove('biz');
@@ -30741,6 +31101,52 @@ function drDecorate(){
     return o;};
 })();
 
+
+/* ---------- Learning log: what was finished, when and how it went ----------
+   One entry per finished lesson, shared by teacher mode (teacher.js) and the weekly parent report.
+   C.hist[id] = {l:lesson id, k:'L' normal | 'B' Business | 'R' review, d:'YYYY-MM-DD' local day, t:ms,
+                 s:stars 1-3, p:percent of answers right (or null), m:seconds spent, f:1 = first time finished,
+                 w:[[en,pl],…] words missed in that run (max 12)}
+   Kept for 180 days and merged across devices. (C.ch.log stays as it is: chests and challenges count from it.) */
+const HIST_DAYS=180, HIST_WORDS=12;
+let _HL=null; // the lesson being done now: {id, first, ok, bad, w:Map, s0, key}
+function HIST(){return C.hist=C.hist||{};}
+function _histTrim(h){const keep=Date.now()-HIST_DAYS*864e5;Object.keys(h).forEach(k=>{if(!h[k]||(h[k].t||0)<keep)delete h[k];});return h;}
+/* entries oldest first; days are 'YYYY-MM-DD' and both are optional and included */
+function histList(from,to,C0){return Object.values((C0||C).hist||{}).filter(e=>(!from||e.d>=from)&&(!to||e.d<=to)).sort((a,b)=>a.t-b.t);}
+/* words missed most in that time: [{en,pl,n}] */
+function histWeak(from,to,max,C0){const m={};histList(from,to,C0).forEach(e=>(e.w||[]).forEach(([en,pl])=>{const x=m[en]||(m[en]={en,pl,n:0});x.n++;}));
+  return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,max||99);}
+function _histSave(kind,stars,pct,words){
+  const R=_HL,l=activeLesson;if(!R||!l||R.id!==l.id)return;
+  const h=HIST();if(!R.key)R.key=_uid();
+  h[R.key]={l:l.id,k:kind,d:localDay(),t:Date.now(),s:stars,p:pct,m:Math.max(0,(todayRec().s||0)-R.s0),f:R.first?1:0,w:words.slice(0,HIST_WORDS)};
+  _histTrim(h);saveProgress();
+}
+(function(){
+  const _ol=openLesson;openLesson=function(){const r=_ol.apply(this,arguments);
+    const l=activeLesson;_HL=l?{id:l.id,first:!l.review&&!lessonDone(l.id),ok:0,bad:0,w:new Map(),s0:todayRec().s||0,key:null}:null;return r;};
+  const _as=addScore;addScore=function(){if(_HL)_HL.ok++;return _as.apply(this,arguments);};
+  const _rw=registerWrongAnswer;registerWrongAnswer=function(){if(_HL)_HL.bad++;return _rw.apply(this,arguments);};
+  const _mw=missWord;missWord=function(w){if(_HL&&w&&w.en){const x=WORD_IDX.en[w.en.toLowerCase()]||w;if(x.pl)_HL.w.set(x.en,x.pl);}return _mw.apply(this,arguments);};
+  const _fin=rLessonFinish;rLessonFinish=function(){
+    const l=activeLesson,stars=l?lessonStarsNow():0,h=_fin.apply(this,arguments);
+    if(l&&_HL&&!_HL.key){const n=_HL.ok+_HL.bad;_histSave(l.review?'R':'L',stars,n?Math.round(100*_HL.ok/n):null,[..._HL.w]);}
+    return h;};
+  /* Business lessons have their own finish page; going back and correcting answers updates the same entry */
+  const _bf=bzFinish;bzFinish=function(){
+    const h=_bf.apply(this,arguments);let ok=0,n=0,any=false;
+    bzSecs().forEach((z,i)=>z.ex.forEach((e,j)=>{if(!e.g)return;const r=BZR[i+':'+j];if(r){any=true;ok+=r[0];n+=r[1];}else if(activeLesson.test)n+=bzItems(e);}));
+    const p=any&&n?Math.round(100*ok/n):null;
+    _histSave('B',p==null?1:p>=90?3:p>=70?2:1,p,BZ_MISS.map(x=>[x.en,x.pl]));
+    return h;};
+  const _lp=loadProgress;loadProgress=function(){_lp.apply(this,arguments);try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(d&&d.C&&d.C.hist)C.hist=d.C.hist;}catch(e){}};
+  const _mp=mergeProgress;mergeProgress=function(a,b){const o=_mp.apply(this,arguments);
+    const x=(a.C&&a.C.hist)||{},y=(b.C&&b.C.hist)||{},h=Object.assign({},y);
+    Object.entries(x).forEach(([k,e])=>{if(!h[k]||(e.t||0)>=(h[k].t||0))h[k]=e;});
+    o.C.hist=_histTrim(h);return o;};
+})();
+
 /* ---------- background music that keeps playing (loaded last, overrides the older helpers) ----------
    - Music notes go through their own volume knob (_musicBus), so they can be turned down
      while the lesson voice (Alyx clips or browser voice) is speaking, then back up.
@@ -31415,7 +31821,7 @@ let GC_TOPICS=[], GC_BY={};
   const gi=g=>GC_GROUPS.findIndex(x=>x.id===g);
   GC_TOPICS=GC_TOPICS.map((t,i)=>[t,i]).sort(([a,i],[b,j])=>gi(a.g)-gi(b.g)||GC_LV.indexOf(a.lv)-GC_LV.indexOf(b.lv)||i-j).map(x=>x[0]);
   GC_GROUPS.forEach(G=>{const ts=GC_TOPICS.filter(t=>t.g===G.id),ls=[];G.topics=ts;
-    ts.forEach(t=>{t.l={id:'gr-'+t.id,gram:t,bonus_lesson:true,num:'',title:t.t,emoji:t.e,zones:t.zones,bonus:null,
+    ts.forEach(t=>{t.l={id:'gr-'+t.id,gram:t,lv:{track:'adults',level:t.lv},bonus_lesson:true,num:'',title:t.t,emoji:t.e,zones:t.zones,bonus:null,
       unit:{id:'gr-'+G.id,track:'adults',level:t.lv,topic:'Grammar',title:'Grammar',badge:gcL(G.t),extra:true,lessons:ls}};ls.push(t.l);GC_BY[t.id]=t;});});
 })();
 function gcZones(n){return [
@@ -31437,7 +31843,7 @@ function gcWorkZones(w){return [
 /* ---------- mixed tests: a fresh mix from every new topic of a level, then the topics to go back to ---------- */
 const GC_TESTS=[{id:'m-b1',lv:'B1',from:['A2','B1'],t:'Mixed grammar test A2–B1'},{id:'m-b2',lv:'B2',from:['B2'],t:'Mixed grammar test B2'},{id:'m-c1',lv:'C1',from:['C1'],t:'Mixed grammar test C1'}];
 GC_TESTS.forEach(T=>{const t={id:T.id,g:'test',lv:T.lv,t:T.t,e:'📝',mix:T,d:'15 new questions every time, then a list of what to practise.¦Za każdym razem 15 innych pytań, a na koniec lista tematów do powtórki.'};
-  t.l={id:'gr-'+T.id,gram:t,bonus_lesson:true,test:false,num:'',title:T.t,emoji:'📝',zones:[],bonus:null,unit:{id:'gr-test',track:'adults',level:T.lv,topic:'Grammar',title:'Grammar',badge:'',extra:true,lessons:[{id:'__gt'}]}};GC_BY[T.id]=t;});
+  t.l={id:'gr-'+T.id,gram:t,lv:{track:'adults',level:T.lv},bonus_lesson:true,test:false,num:'',title:T.t,emoji:'📝',zones:[],bonus:null,unit:{id:'gr-test',track:'adults',level:T.lv,topic:'Grammar',title:'Grammar',badge:'',extra:true,lessons:[{id:'__gt'}]}};GC_BY[T.id]=t;});
 function gcMix(T){const ts=GC_TOPICS.filter(t=>t.n&&T.from.includes(t.lv)),q=[],k=[];
   ts.forEach(t=>{t.zones[1].items.forEach(x=>q.push([t.id,x]));t.zones[2].items.forEach(x=>k.push([t.id,x]));});
   const spread=(a,n)=>{const by={},out=[];shuffle(a).forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x));const ks=shuffle(Object.keys(by));for(let i=0;out.length<n;i++){const b=by[ks[i%ks.length]];if(b.length)out.push(b.pop());}return out;};
@@ -32063,6 +32469,180 @@ function _divSpan(h,from){const a=h.indexOf(from);if(a<0)return null;let d=0,i=a
   return `<div class="lw-spot" style="--acc:${LEO_ACC[s.key]||'#e8b43a'}"><div class="lw-stage"><span class="lw-glow"></span><span class="lw-floor"></span>${h}</div>
     <div class="lw-name"><b>${s.name}</b><span class="lw-lv">${LEO_N[s.key]||1}/5</span></div>
     <div class="lw-prog"><div class="lw-bar"><i style="width:${next?pct:100}%"></i></div><small>${next?T2(`${pct}% to ${next.name}`,`${pct}% do: ${next.name}`):T2('All grown up','Leo jest dorosły')}</small></div></div>`;};})();
+
+/* =====================================================================
+   Weekly parent report: time spent, words learned and what to practise, one calm page a week.
+   - wrBuild(C, weekStartDay, name) reads any learner's saved progress and returns a small plain object R.
+     Time comes from C.hab.daily, lessons from C.hist (learnlog.js), tricky words from C.review.
+   - wrSheet(R) draws R. The same drawing is used in the app, on paper and for the parent's link.
+   - The parent's link carries R inside the address after "#report=". That part of an address is never sent
+     to a server, so nothing is stored anywhere and the parent needs no account. Everything read from a link
+     is checked in wrDecode(): only the name is free text, words and lessons must exist in the course.
+   ===================================================================== */
+const WR_WORDS=24, WR_TRICKY=8, WR_NAME_KEY='leogrowReportName', WR_SEEN_KEY='leogrowReportSeen';
+let WR_WEEK=null, WR_LINK=null; // chosen week in the app · report opened from a parent's link
+
+/* ---------- small helpers ---------- */
+function wrPl(n,one,few,many){const a=n%10,b=n%100;return n===1?one:a>=2&&a<=4&&(b<12||b>14)?few:many;}
+function wrTime(min){const h=Math.floor(min/60),m=min%60;return h?`${h} ${T2('h','godz.')}${m?` ${m} min`:''}`:`${m} min`;}
+function wrDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12);}
+function wrRange(ws){const a=wrDate(ws),b=wrDate(_dayShift(ws,6)),loc=LANG==='pl'?'pl-PL':'en-GB',full={day:'numeric',month:'long'};
+  return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.toLocaleDateString(loc,full)}`:`${a.toLocaleDateString(loc,full)} – ${b.toLocaleDateString(loc,full)}`;}
+function wrLesson(id){return ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^gr-/.test(id)&&GC_BY[id.slice(3)]?GC_BY[id.slice(3)].l:null);}
+function wrWordsOf(l){return l&&!l.test?(l.bonus||[]).concat(...l.zones.filter(z=>z.type==='cards').map(z=>z.cards)).filter(w=>w&&w.en&&w.pl):[];}
+const wrWord=en=>WORD_IDX.en[String(en).toLowerCase()];
+
+/* ---------- the numbers ---------- */
+function wrBuild(c,ws,name){
+  const days=weekDays(ws),inWeek=new Set(days),daily=(c.hab&&c.hab.daily)||{},prof=c.profile||{};
+  const mins=ds=>ds.map(d=>Math.round(((daily[d]||{}).s||0)/60));
+  const week=histList(ws,days[6],c);
+  const log=Object.values((c.ch&&c.ch.log)||{}).filter(e=>inWeek.has(e.d)&&!e.r); // counts lessons from before the lesson log existed
+  const runs=week.filter(e=>e.k!=='R');
+  /* one line per lesson, with its best result this week */
+  const best={};runs.forEach(e=>{const o=best[e.l]||(best[e.l]={s:0,f:0});o.s=Math.max(o.s,e.s||0);if(e.f)o.f=1;});
+  /* new words: taught in lessons finished for the first time, not met in an earlier lesson, not on the tricky list */
+  const review=c.review||{},old=new Set(),seen=new Set(),fresh=[];
+  Object.keys(c.lessons||{}).forEach(id=>{if(c.lessons[id].done&&!(best[id]&&best[id].f))wrWordsOf(wrLesson(id)).forEach(w=>old.add(w.en.toLowerCase()));});
+  Object.keys(best).filter(id=>best[id].f).forEach(id=>wrWordsOf(wrLesson(id)).forEach(w=>{const k=w.en.toLowerCase();
+    if(old.has(k)||seen.has(k)||review[w.en])return;seen.add(k);fresh.push(w.en);}));
+  /* tricky words: the ones missed this week first, then the ones missed most often */
+  const missed=new Set();week.forEach(e=>(e.w||[]).forEach(w=>missed.add(String(w[0]).toLowerCase())));
+  const tricky=Object.keys(review).filter(en=>(!prof.track||review[en].t===prof.track)&&wrWord(en)&&wrWord(en).pl)
+    .sort((a,b)=>missed.has(b.toLowerCase())-missed.has(a.toLowerCase())||(review[b].n||0)-(review[a].n||0)).slice(0,WR_TRICKY);
+  const active=days.filter(d=>(daily[d]||{}).s>=60||week.some(e=>e.d===d)||log.some(e=>e.d===d)).length;
+  return {v:1,n:String(name||'').slice(0,20),t:prof.track||'kids',lv:prof.level||'',w:ws,m:mins(days),
+    pm:mins(weekDays(_dayShift(ws,-7))).reduce((a,b)=>a+b,0),a:active,c:Math.max(runs.length,log.length),
+    ls:Object.keys(best).map(id=>[id,best[id].s]),nw:fresh.length,nl:fresh.slice(0,WR_WORDS),k:tricky};
+}
+const wrTotal=R=>R.m.reduce((a,b)=>a+b,0);
+const wrEmpty=R=>!wrTotal(R)&&!R.c&&!R.a;
+
+/* ---------- the parent's link ---------- */
+function wrEncode(R){const b=new TextEncoder().encode(JSON.stringify(Object.assign({l:LANG},R)));let s='';b.forEach(x=>s+=String.fromCharCode(x));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function wrDecode(s){
+  try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+    const int=(x,max)=>Math.max(0,Math.min(max,Math.floor(Number(x))||0)),list=x=>Array.isArray(x)?x:[];
+    if(o.v!==1||!/^\d{4}-\d\d-\d\d$/.test(o.w)||isNaN(wrDate(o.w)))return null;
+    const t=TRACKS.find(x=>x.id===o.t)||TRACKS[0];
+    return {v:1,l:o.l==='pl'?'pl':'en',n:String(o.n||'').slice(0,20),t:t.id,lv:t.levels.includes(o.lv)?o.lv:'',w:o.w,
+      m:[0,1,2,3,4,5,6].map(i=>int(list(o.m)[i],1440)),pm:int(o.pm,10080),a:int(o.a,7),c:int(o.c,999),
+      ls:list(o.ls).slice(0,60).filter(x=>Array.isArray(x)).map(x=>[String(x[0]),int(x[1],3)]),
+      nw:int(o.nw,9999),nl:list(o.nl).slice(0,WR_WORDS).filter(wrWord),k:list(o.k).slice(0,WR_TRICKY).filter(wrWord)};
+  }catch(e){return null;}
+}
+const wrUrl=R=>siteUrl()+'#report='+wrEncode(R);
+
+/* ---------- drawing ---------- */
+function wrChart(R){
+  const max=Math.max(...R.m,10),names=LANG==='pl'?['Pn','Wt','Śr','Cz','Pt','So','Nd']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],today=localDay();
+  return `<div class="wr-chart" role="img" aria-label="${T2('Minutes of learning each day','Minuty nauki każdego dnia')}: ${R.m.map((m,i)=>names[i]+' '+m).join(', ')}">${R.m.map((m,i)=>{const later=_dayShift(R.w,i)>today;
+    return `<div class="wr-col${later?' later':''}" title="${names[i]}: ${m} min"><div class="wr-plot"><b>${later?'':m}</b><i style="height:calc((100% - 28px)*${(m/max).toFixed(3)})"></i></div><small>${names[i]}</small></div>`;}).join('')}</div>`;
+}
+function wrDelta(R){if(!R.pm)return '';const d=wrTotal(R)-R.pm;
+  if(R.w===weekStart())return T2(`${wrTime(R.pm)} last week`,`${wrTime(R.pm)} w zeszłym tygodniu`);
+  return !d?T2('same as the week before','tyle co tydzień wcześniej'):T2(`${wrTime(Math.abs(d))} ${d>0?'more':'less'} than the week before`,`${wrTime(Math.abs(d))} ${d>0?'więcej':'mniej'} niż tydzień wcześniej`);}
+function wrSummary(R){
+  if(wrEmpty(R))return T2('No learning this week yet. One short lesson is enough to get going.','W tym tygodniu nie było jeszcze nauki. Na początek wystarczy jedna krótka lekcja.');
+  const d=R.a;
+  return d>=4?T2(`Learned on ${d} days. That is a strong, steady rhythm.`,`Nauka przez ${d} dni. To świetny, regularny rytm.`)
+    :T2(`Learned on ${d} ${d===1?'day':'days'} this week.`,`Nauka przez ${d} ${d===1?'dzień':'dni'} w tym tygodniu.`);
+}
+function wrTips(R){
+  const out=[],kid=R.t==='kids';
+  if(R.k.length)out.push(kid?T2('Say the Polish word and ask for the English one. Five words at breakfast or in the car is plenty.','Powiedz słowo po polsku i zapytaj, jak jest po angielsku. Pięć słów przy śniadaniu lub w samochodzie w zupełności wystarczy.')
+    :T2('The daily review in Leogrow brings these words back at the right time. It takes about 5 minutes.','Codzienna powtórka w Leogrow przypomina te słowa we właściwym momencie. Zajmuje około 5 minut.'));
+  const weak=R.ls.map(([id,s])=>[wrLesson(id),s]).filter(x=>x[0]&&x[1]===1)[0];
+  if(weak)out.push(T2(`Play the lesson “<span class="wr-en">${_fe(weak[0].title)}</span>” again. It was the hardest one this week.`,`Warto powtórzyć lekcję „<span class="wr-en">${_fe(weak[0].title)}</span>”. W tym tygodniu była najtrudniejsza.`));
+  if(R.a<3)out.push(T2('Short and often works best: 10 minutes on four days beats one long session.','Najlepiej działa krótko, a często: 10 minut przez cztery dni daje więcej niż jedna długa sesja.'));
+  if(!out.length)out.push(T2('Nothing to catch up on. Keep the same rhythm next week.','Nie ma zaległości. W przyszłym tygodniu wystarczy utrzymać ten rytm.'));
+  return `<ul class="wr-tips">${out.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+function wrChips(list,cls){return `<div class="wr-words ${cls||''}">${list.map(en=>{const w=wrWord(en);return `<span class="wr-en"><b>${_fe(w.en)}</b> ${_fe(w.pl)}</span>`;}).join('')}</div>`;}
+function wrSheet(R){
+  const st=typeof leoStage==='function'&&R.lv&&leoStage(R.t,R.lv),lessons=R.ls.map(([id,s])=>[wrLesson(id),s]).filter(x=>x[0]);
+  const tile=(v,label,sub)=>`<div class="wr-tile"><b>${v}</b><span>${label}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  const more=R.nw-R.nl.length;
+  return `<article class="wr-sheet">
+    <header class="wr-head">${frLeoImg(st?st.key:'kid','big')}<div><small>${T2('Weekly English report','Tygodniowy raport z angielskiego')}</small>
+      <h2>${_fe(R.n)||T2('Learner','Uczeń')}</h2><p>${wrRange(R.w)}${R.lv?` · ${T2('level','poziom')} ${R.lv}`:''}</p></div></header>
+    <p class="wr-sum">${wrSummary(R)}</p>
+    <div class="wr-tiles">${tile(wrTime(wrTotal(R)),T2('time spent','czas nauki'),wrDelta(R))}
+      ${tile(R.c,T2(R.c===1?'lesson finished':'lessons finished',wrPl(R.c,'ukończona lekcja','ukończone lekcje','ukończonych lekcji')))}
+      ${tile(R.nw,T2(R.nw===1?'new word':'new words',wrPl(R.nw,'nowe słowo','nowe słowa','nowych słów')))}</div>
+    <section><h3>${T2('Minutes each day','Minuty każdego dnia')}</h3>${wrChart(R)}</section>
+    <section class="wr-practise"><h3>${T2('What to practise','Co warto poćwiczyć')}</h3>${R.k.length?wrChips(R.k,'hard'):''}${wrTips(R)}</section>
+    ${R.nl.length?`<section><h3>${T2('Words learned','Poznane słowa')}</h3>${wrChips(R.nl)}${more>0?`<p class="wr-more">${T2(`and ${more} more`,`i jeszcze ${more}`)}</p>`:''}</section>`:''}
+    ${lessons.length?`<section><h3>${T2('Lessons','Lekcje')}</h3><ul class="wr-lessons">${lessons.map(([l,s])=>`<li><span class="wr-en">${_fe(l.title)}</span><em aria-label="${s}/3">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></em></li>`).join('')}</ul></section>`:''}
+    <footer>Leogrow · ${location.host||'leogrow.netlify.app'}</footer></article>`;
+}
+
+/* ---------- the page in the app ---------- */
+function wrName(){let n='';try{n=localStorage.getItem(WR_NAME_KEY)||'';}catch(e){}return n||(USER?frMyName():'');}
+function wrSetName(v){v=String(v).trim().slice(0,20);try{v?localStorage.setItem(WR_NAME_KEY,v):localStorage.removeItem(WR_NAME_KEY);}catch(e){}renderCourse();}
+/* early in the week the finished week is the useful one, so it opens first until this week has something in it */
+function wrPickWeek(){const now=weekStart(),prev=_dayShift(now,-7);if(WR_WEEK===now||WR_WEEK===prev)return WR_WEEK;
+  return wrEmpty(wrBuild(C,now,''))&&!wrEmpty(wrBuild(C,prev,''))?prev:now;}
+const wrCurrent=()=>wrBuild(C,wrPickWeek(),wrName());
+function wrPageHtml(){
+  const now=weekStart(),prev=_dayShift(now,-7),ws=wrPickWeek(),R=wrCurrent();
+  const tab=(k,label)=>`<button class="seg ${ws===k?'on':''}" aria-pressed="${ws===k}" onclick="WR_WEEK='${k}';renderCourse()">${label}</button>`;
+  const named=R.ls.length||!R.c;
+  return `<div class="panel wr-bar"><div class="wr-bar-row"><div class="wr-tabs">${tab(now,T2('This week','Ten tydzień'))}${tab(prev,T2('Last week','Zeszły tydzień'))}</div>
+      <label class="wr-name">${T2('Name on the report','Imię na raporcie')} <input class="auth-in" maxlength="20" autocomplete="off" value="${_fe(wrName())}" placeholder="${T2('First name','Imię')}" onchange="wrSetName(this.value)"></label></div>
+    <div class="wr-btns"><button class="btn btn-gold" onclick="wrShare()">${T2('Send to a parent','Wyślij rodzicowi')}</button>
+      <button class="btn secondary" onclick="wrPrint(wrCurrent())">${T2('Print or save as PDF','Drukuj lub zapisz PDF')}</button></div>
+    <p class="wr-note">${T2('The parent opens a link and needs no account. Anyone who has the link can see this report.','Rodzic otwiera link i nie potrzebuje konta. Raport zobaczy każdy, kto ma ten link.')}${named?'':' '+T2('Lesson names and words appear for lessons finished from now on.','Nazwy lekcji i słowa pojawią się przy lekcjach ukończonych od teraz.')}</p></div>${wrSheet(R)}`;
+}
+async function wrShare(){
+  const R=wrCurrent(),url=wrUrl(R),who=R.n?R.n+': ':'',n=R.nw,l=R.c;
+  const text=who+T2(`English this week in Leogrow. ${wrTime(wrTotal(R))}, ${l} ${l===1?'lesson':'lessons'}, ${n} new ${n===1?'word':'words'}.`,
+    `angielski w tym tygodniu w Leogrow. ${wrTime(wrTotal(R))}, ${l} ${wrPl(l,'lekcja','lekcje','lekcji')}, ${n} ${wrPl(n,'nowe słowo','nowe słowa','nowych słów')}.`);
+  if(navigator.share){try{await navigator.share({title:T2('Weekly English report','Tygodniowy raport z angielskiego'),text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  frCopy(text+' '+url,T2('📋 Report link copied. Paste it in a message.','📋 Link do raportu skopiowany. Wklej go w wiadomości.'));
+}
+function wrPrint(R){let p=document.getElementById('wrPrint');if(!p){p=document.createElement('div');p.id='wrPrint';document.body.appendChild(p);}
+  p.innerHTML=wrSheet(R);document.body.classList.add('wr-printing');
+  window.addEventListener('afterprint',()=>{document.body.classList.remove('wr-printing');p.innerHTML='';},{once:true});
+  setTimeout(()=>window.print(),60);}
+
+/* ---------- a report opened from a link ---------- */
+function wrFromHash(){const m=location.hash.match(/^#report=([\w-]+)$/);return m?wrDecode(m[1]):null;}
+function wrShowLink(){
+  let o=document.getElementById('wrLink');if(!o){o=document.createElement('div');o.id='wrLink';document.body.appendChild(o);}
+  const b=(l,t)=>`<button class="seg ${LANG===l?'on':''}" onclick="LANG='${l}';wrShowLink()">${t}</button>`;
+  o.innerHTML=`<div class="wr-top"><div class="wr-tabs">${b('pl','Polski')}${b('en','English')}</div><button class="btn secondary" onclick="wrPrint(WR_LINK)">${T2('Print','Drukuj')}</button></div>
+    ${wrSheet(WR_LINK)}<button class="btn btn-gold wr-open" onclick="wrCloseLink()">${T2('Open Leogrow','Otwórz Leogrow')}</button>`;
+}
+function wrOpenLink(){const R=wrFromHash();if(!R)return false;WR_LINK=R;LANG=R.l;document.documentElement.classList.add('wr-linked');wrShowLink();return true;}
+function wrCloseLink(){WR_LINK=null;history.replaceState(null,'',location.pathname+location.search);const o=document.getElementById('wrLink');if(o)o.remove();
+  document.documentElement.classList.remove('wr-linked');try{LANG=localStorage.getItem('lingrowLang')||'en';}catch(e){LANG='en';}restoreLang();markLang();if(!activeLesson)renderCourse();window.scrollTo(0,0);}
+if(wrFromHash()){document.documentElement.classList.add('wr-linked');setTimeout(wrOpenLink,0);}
+window.addEventListener('hashchange',wrOpenLink);
+
+/* ---------- ways in: My progress, Settings, and one line on the kids' home on Sunday and Monday ---------- */
+function wrOpen(ws){WR_WEEK=ws||null;if(typeof PT!=='undefined')PT=null;VIEW={track:'me',level:null,tab:'report'};renderCourse();window.scrollTo(0,0);}
+function wrSeen(ws){try{if(ws)localStorage.setItem(WR_SEEN_KEY,ws);return localStorage.getItem(WR_SEEN_KEY)||'';}catch(e){return '';}}
+function wrHomeLine(){
+  const p=PROF(),day=new Date().getDay();if(!p||p.track!=='kids'||day>1)return '';
+  const ws=day===0?weekStart():_dayShift(weekStart(),-7);if(wrSeen()>=ws||wrEmpty(wrBuild(C,ws,'')))return '';
+  return `<div class="wr-line"><button class="wr-go" onclick="wrOpen('${ws}')"><b>${T2('The weekly report for parents is ready','Tygodniowy raport dla rodziców jest gotowy')}</b><span>${T2('See it','Zobacz')} →</span></button>
+    <button class="wr-x" aria-label="${T2('Hide','Ukryj')}" onclick="wrSeen('${ws}');this.parentNode.remove()">✕</button></div>`;
+}
+(function(){
+  /* the report is a tab of My progress, so the menu, right column and page motion work like on every other page */
+  const _cr=crumbs;crumbs=function(){return VIEW.track==='me'&&VIEW.tab==='report'?`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 ${T2('Home','Start')}</a><span>›</span><a href="#" onclick="nav('me');return false;">📊 ${T2('My progress','Mój postęp')}</a><span>›</span><b>${T2('Weekly report','Raport tygodniowy')}</b></div>`:_cr.apply(this,arguments);};
+  const _rc=renderCourse;renderCourse=function(){
+    const r=_rc.apply(this,arguments);
+    if(!VIEW.track){const main=document.querySelector('#courseView .course-main.mh'),at=main&&(main.querySelector('.dr-card')||main.querySelector('.my-hero'));if(at&&!main.querySelector('.wr-line'))at.insertAdjacentHTML('afterend',wrHomeLine());}
+    return r;};
+  const _ph=progressHtml;progressHtml=function(){if(VIEW.tab==='report'){wrSeen(wrPickWeek());return wrPageHtml();}const h=_ph(),i=h.indexOf('<h2 class="section-title">'),
+    card=`<div class="panel wr-card"><div><h3>${T2('Weekly report for parents','Tygodniowy raport dla rodziców')}</h3><p>${T2('Time spent, words learned and what to practise. Send it or print it.','Czas nauki, poznane słowa i co warto poćwiczyć. Do wysłania lub wydruku.')}</p></div><button class="btn btn-gold" onclick="wrOpen()">${T2('Open the report','Otwórz raport')}</button></div>`;
+    return i<0?h+card:h.slice(0,i)+card+h.slice(i);};
+  const _os=openSettings;openSettings=function(){_os.apply(this,arguments);const l=document.querySelector('#authModal .set-list');if(!l||!PROF())return;
+    const r=document.createElement('div');r.className='set-row';r.innerHTML=`<b>📄 ${T2('Report for parents','Raport dla rodziców')}</b><div class="set-ctl"><button class="seg" onclick="closeAuth();wrOpen()">${T2('Open','Otwórz')}</button></div>`;l.appendChild(r);};
+})();
 
 
 /* ===== Smoother motion (2026-12-20) =====

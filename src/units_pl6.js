@@ -42,3 +42,4 @@ Object.assign(MORE_PL,{
  "Article":"Artykuł","Your review":"Twoja recenzja","Your view":"Twoje zdanie",
  "THE PRESS":"PRASA","FAKE NEWS":"FAKE NEWSY","RELATIVE CLAUSES":"ZDANIA WZGLĘDNE","ART":"SZTUKA","CREATIVITY":"KREATYWNOŚĆ","HAPPINESS":"SZCZĘŚCIE","VALUES":"WARTOŚCI","WITHOUT IF":"BEZ IF",
 });
+MORE_HEAD.Art="Sztuka";MORE_PL["WHATEVER, HOWEVER"]="WHATEVER, HOWEVER";

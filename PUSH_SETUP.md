@@ -2,6 +2,7 @@
 
 Learners who turn on **🎯 Goal & reminder → 🔔 Turn on reminders** now get their reminder even when Leogrow is fully closed.
 Leo only reminds them if they haven't reached today's goal yet, once a day, at the time they picked.
+If they have done nothing all day and a streak of 2+ days would be lost (no shield), a second message at 21:00 says "Your streak ends tonight!".
 
 ## 1. Supabase: make the reminder tables
 1. Open supabase.com → your Leogrow project → **SQL Editor** → **New query**.
