@@ -41,6 +41,17 @@
 .tc-n{text-align:center;}
 .tc-n>b{font-family:'Baloo 2',sans-serif;font-size:18px;line-height:1.1;}
 .tc-n.bad>b{color:#b3264a;}
+/* students added by name */
+.tc-add{padding:12px 14px 10px;border-radius:16px;background:#fff7dc;border:2px solid var(--gold);}
+.tc-add label{margin-top:0;}
+.tc .tc-add .auth-in{text-transform:none;letter-spacing:normal;text-align:left;font-weight:600;}
+.tc-add>small{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:#5b5130;}
+.tc-stu.byname{grid-template-columns:minmax(0,1.7fr) minmax(0,3fr) minmax(0,1fr) 16px;}
+.tc-peek{min-width:0;font-size:13px;font-weight:600;color:#4a4a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tc-peek .tc-raw{color:inherit;}
+.tc-tick{flex:none;font:inherit;font-weight:800;font-size:13.5px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #cfc7ae;background:#fff;color:var(--navy);cursor:pointer;}
+.tc-tick.on{background:#dff3e3;border-color:#58b26a;color:#1f6b33;}
+.tc textarea.auth-in{resize:vertical;min-height:110px;line-height:1.45;}
 /* one student */
 .tc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
 .tc-tile{padding:10px;border-radius:16px;background:#fff;border:2px solid #ece4cc;text-align:center;}
@@ -124,6 +135,7 @@
 .tc button:focus-visible,.tc summary:focus-visible{outline:3px solid #6f86ff;outline-offset:2px;}
 @media (max-width:640px){
   .tc-stu{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;padding:11px 10px;position:relative;}
+  .tc-stu.byname{grid-template-columns:minmax(0,3fr) minmax(0,1fr);}
   .tc-who{grid-column:1/-1;padding-right:22px;}
   .tc-stu>i{position:absolute;right:12px;top:8px;}
   .tc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}
