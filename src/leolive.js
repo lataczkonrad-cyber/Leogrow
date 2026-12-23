@@ -127,13 +127,13 @@ const LeoLive=(function(){
     constructor(m,key){this.m=m;this.t=rnd(0,20);this.seat=/sitting|baby/.test(key);
       const S=()=>({x:0,v:0});Object.assign(this,{yaw:S(),pitch:S(),roll:S(),sway:S(),earL:S(),earR:S(),arm:S(),wrist:S(),jaw:S(),crouch:S(),mood:S(),cape:S()});
       this.eye={x:0,y:0};this.gaze={x:0,y:0};this.twitch={l:9,r:9};this.look={x:0,y:0,till:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,11),tail:rnd(3,8)};
-      this.hang=false;this.swing=0;this.act=null;this.jump=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.last=0;this.seen=0;}
+      this.act=null;this.jump=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.last=0;this.seen=0;}
     play(n){if(n==='wave'&&!this.m.arm)n='nod';if(this.act&&this.act.n===n&&this.act.t<.35)return;this.act={n,t:0};}
     /* something happened: a tap, a right or a wrong answer */
     feel(n){if(n==='good'){this.play(Math.random()<.55?'hop':'nod');this.next.act=rnd(5,10);}
       else if(n==='bad'){this.play('sad');this.next.act=rnd(6,10);}
       else if(n==='hello'){this.play('wave');}
-      else{const a=this.m.arm?['wave','hop','tilt','laugh']:['hop','tilt','laugh','nod'];if(this.hang)a.push('swing','swing');let k;do k=a[Math.floor(Math.random()*a.length)];while(k===this.lastTap);this.lastTap=k;this.play(k);}}
+      else{const a=this.m.arm?['wave','hop','tilt','laugh']:['hop','tilt','laugh','nod'];let k;do k=a[Math.floor(Math.random()*a.length)];while(k===this.lastTap);this.lastTap=k;this.play(k);}}
     lookAt(x,y,s){this.follow=s||2.2;this.look.x=x;this.look.y=y;}
     update(dt){this.t+=dt;const t=this.t,N=this.next;for(const k in N)N[k]-=dt;
       /* now and then, on his own */
@@ -143,22 +143,19 @@ const LeoLive=(function(){
       if(N.shift<=0){this.lean=rnd(-1,1)*(this.seat?.55:1);N.shift=rnd(3.5,8);}
       if(N.ear<=0){this.twitch[Math.random()<.5?'l':'r']=0;N.ear=Math.random()<.3?.42:rnd(2.5,7);}
       if(N.tail<=0){this.flick=1;N.tail=rnd(5,12);}
-      if(N.act<=0&&!this.act){const a=['tilt','sniff','perk','nod'];if(this.m.arm)a.push('wave','wave','wave');if(this.hang)a.push('swing','swing');this.play(a[Math.floor(Math.random()*a.length)]);N.act=rnd(7,14);}
+      if(N.act<=0&&!this.act){const a=['tilt','sniff','perk','nod'];if(this.m.arm)a.push('wave','wave','wave');this.play(a[Math.floor(Math.random()*a.length)]);N.act=rnd(7,14);}
       /* small movements */
-      const W=this.twitch,tw=k=>{W[k]+=dt;return W[k]<.4?Math.pow(Math.sin(Math.PI*W[k]/.4),2)*.2:0;};let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012,earL=-tw('l'),earR=tw('r'),arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,jaw=0,cr=0,mood=.25,jump=0,dr=0,sw=this.hang?(.012+.006*Math.sin(t*.23))*Math.sin(t*1.7):0;
+      const W=this.twitch,tw=k=>{W[k]+=dt;return W[k]<.4?Math.pow(Math.sin(Math.PI*W[k]/.4),2)*.2:0;};let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012,earL=-tw('l'),earR=tw('r'),arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,jaw=0,cr=0,mood=.25,jump=0,dr=0;
       const A=this.act;if(A){A.t+=dt;const a=A.t,on=(l,i,o)=>Math.min(step(0,i,a),1-step(l-o,l,a));
         if(A.n==='wave'){const k=on(2.9,.55,.8);arm=k*(Math.sin(a*7)*.25-.03);wrist=k*Math.sin(a*7-1)*.3;roll+=k*.06;pitch-=k*.03;jaw=k*.55;mood=1;this.look.x*=Math.exp(-dt*1.5);if(a>2.9)this.act=null;}
         else if(A.n==='hop'){cr=.052*bump(a,.2,.1)-.03*bump(a,.42,.12)+.045*bump(a,.86,.1)-.008*bump(a,1.1,.12);
           if(a>.27&&a<.79)jump=Math.pow(Math.sin(Math.PI*(a-.27)/.52),1.4)*(this.seat?.035:.06);jaw=on(1.35,.3,.6)*.8;earL-=on(1.2,.3,.5)*.12;earR+=on(1.2,.3,.5)*.12;mood=1.4;if(a>1.5)this.act=null;}
-        else if(A.n==='swing'){const k=on(6.4,1.6,2.8);sw+=k*.085*Math.sin(a*2.45);jaw=on(6,.6,1.5)*.5;mood=1.2;if(a>6.4)this.act=null;}
         else if(A.n==='nod'){const k=on(1.7,.35,.6);pitch+=k*Math.sin(a*7.4)*.2;jaw=k*.4;mood=.9;if(a>1.7)this.act=null;}
         else if(A.n==='tilt'){const k=on(2.5,.7,.8);roll+=k*(A.s=A.s||(Math.random()<.5?-1:1))*.17;yaw+=k*A.s*.06;pitch-=k*.03;earL+=k*.1;earR-=k*.1;if(a>2.5)this.act=null;}
         else if(A.n==='laugh'){const k=on(2,.4,.7);jaw=k*(.7+.35*Math.sin(a*13));cr=k*.006*Math.sin(a*13);pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;dr=k*.35;if(a>2)this.act=null;}
         else if(A.n==='sniff'){const k=on(1.8,.5,.6);pitch-=k*(.1+.03*Math.sin(a*11));if(a>1.8)this.act=null;}
         else if(A.n==='perk'){const k=on(2,.35,.7);cr=-k*.014;pitch-=k*.05;earL-=k*.13;earR+=k*.13;yaw*=1+k*.4;if(a>2)this.act=null;}
         else if(A.n==='sad'){const k=on(2.4,.5,.8);pitch+=k*.13;yaw+=k*Math.sin(a*5)*(1-step(.9,1.6,a))*.17;earL-=k*.2;earR+=k*.2;cr=k*.016;dr=k*.3;mood=.05;if(a>2.4)this.act=null;}}
-      /* hanging from the branch: he can't jump, so he pulls himself up instead, and he swings like a pendulum */
-      if(this.hang){jump=0;if(A&&A.n==='hop')cr=.085*bump(A.t,.6,.3)-.012*bump(A.t,1.15,.18);roll+=sw*1.4;}const swv=dt?(sw-this.swing)/dt:0;this.swing=sw;
       /* the eyes jump first, the head follows, ears and tail come last: that order is what makes him look alive */
       const fast=1-Math.exp(-dt*26),G=this.gaze,glide=1-Math.exp(-dt*30);const hx=this.yaw.x/.24,hy=this.pitch.x/.17;
       G.x+=(clamp(this.look.x*.34+(this.look.x-hx)*.2,-.34,.34)-G.x)*glide;G.y+=(clamp(this.look.y*.2+(this.look.y-hy)*.14,-.24,.24)-G.y)*glide;
@@ -175,7 +172,7 @@ const LeoLive=(function(){
       this.shut=Math.max(clamp(shut,0,1),this.drow);
       /* the tail: a slow wave runs from root to tip, quicker when he is happy; a flick snaps the tip */
       this.wave+=dt*(1.15+this.mood.x*1.9);if(this.flick>0)this.flick=Math.max(0,this.flick-dt*1.1);
-      const amp=.035+.03*this.mood.x,push=-this.sway.v*1.4-swv*.9-this.yaw.v*.012,fu=1-this.flick,fl=Math.sin(fu*8)*Math.pow(Math.sin(Math.PI*fu),2)*.12;
+      const amp=.035+.03*this.mood.x,push=-this.sway.v*1.4-this.yaw.v*.012,fu=1-this.flick,fl=Math.sin(fu*8)*Math.pow(Math.sin(Math.PI*fu),2)*.12;
       for(let i=0;i<BONES;i++){const u=i/(BONES-1);spring(this.tail[i],amp*(.35+u*1.1)*Math.sin(this.wave-u*2.7)+.02*Math.sin(t*.37+u*2)+fl*u*u+push*u,62-24*u,12-3*u,dt,16);}}
   }
   const minds=new Map();
@@ -201,9 +198,8 @@ const LeoLive=(function(){
     else{const s=el.getAttribute('src')||'';k=KNOWN.get(short(s));if(!k)return;}
     if(!start())return;
     const it={el,isRig,k,R:loadRig(k.rig),on:!seer,cv:null};if(k.eq)it.W=null;el._leo=it;items.push(it);if(seer)seer.observe(el);
-    it.hang=!!el.closest('.lw-hang');
     it.mind=mindFor(k.rig,k.age+(isRig?':rig':':'+k.kind+el.className+'|'+el.parentNode.className.split(' ')[0]));
-    it.mind.hang=it.hang;if(isRig){const w=el.closest('.lemur-wrap');if(w)it.wrap=w;}}
+    if(isRig){const w=el.closest('.lemur-wrap');if(w)it.wrap=w;}}
   function drop(it){const i=items.indexOf(it);if(i>=0)items.splice(i,1);it.mind.busy=false;it.el._leo=null;if(seer)seer.unobserve(it.el);if(it.cv)it.cv.remove();
     it.el.classList.remove('live','leo-still');if(it.wrap)it.wrap.classList.remove('alive');}
   /* put the canvas exactly over the picture */
@@ -213,8 +209,7 @@ const LeoLive=(function(){
     if(!w||!h)return false;
     if(k.kind==='full'){const s=Math.min(w/v[2],h/v[3]),W=v[2]*s,H=v[3]*s;x+=(w-W)/2;y+=h-H;w=W;h=H;} // object-fit: contain, standing on the floor
     const s=w/v[2],box=[x-pad[0]*s,y-pad[1]*s,P[2]*s,P[3]*s],r=el.getBoundingClientRect(),z=r.width/(el.offsetWidth||1)||1;
-    let px=Math.min(1000,Math.round(box[2]*z*Math.min(2,window.devicePixelRatio||1)));if(it.px&&Math.abs(px-it.px)<it.px*.05)px=it.px; // the branch tilts a little: that is no new size
-    const py=Math.max(1,Math.round(px*P[3]/P[2]));
+    const px=Math.min(1000,Math.round(box[2]*z*Math.min(2,window.devicePixelRatio||1))),py=Math.max(1,Math.round(px*P[3]/P[2]));
     if(!it.cv){it.cv=document.createElement('canvas');it.cv.className='leo-live';it.cv.setAttribute('aria-hidden','true');it.cx=it.cv.getContext('2d');}
     const key=box.map(n=>n.toFixed(1)).join()+px;if(key!==it.key){it.key=key;it.cv.width=px;it.cv.height=py;it.dirty=true;const st=it.cv.style;st.left=box[0]+'px';st.top=box[1]+'px';st.width=box[2]+'px';st.height=box[3]+'px';}
     it.view=P;it.px=px;it.py=py;it.small=px<200;return true;}
@@ -225,7 +220,7 @@ const LeoLive=(function(){
   const BB=new Float32Array(BONES*4),RR=new Float32Array(BONES*2);
   function bones(R,M){const J=R.tm.J,b=M.m.body,foot=M.m.foot,h=clamp((foot-J[0][1])/(foot-M.m.head[1]),0,1);
     // the root rides on the body, then every joint turns a little more than the one before
-    let x=J[0][0]+(M.sway.x+M.swing)*(Math.pow(h,1.5)-.55*Math.exp(-Math.pow((h-.42)/.2,2))),y=foot+(J[0][1]-foot)*(1-M.crouch.x)-M.jump,a=0;
+    let x=J[0][0]+M.sway.x*(Math.pow(h,1.5)-.55*Math.exp(-Math.pow((h-.42)/.2,2))),y=foot+(J[0][1]-foot)*(1-M.crouch.x)-M.jump,a=0;
     for(let i=0;i<BONES;i++){if(i){const dx=J[i][0]-J[i-1][0],dy=J[i][1]-J[i-1][1],c=Math.cos(a),s=Math.sin(a);x+=dx*c-dy*s;y+=dx*s+dy*c;}
       a+=M.tail[i].x+(i<2?0:M.jump*.9);BB.set([x,y,Math.cos(a),Math.sin(a)],i*4);RR.set(J[i],i*2);}}
   function bind(mesh,sizes,part){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.i);const st=sizes.reduce((a,b)=>a+b)*4;let o=0;
@@ -235,7 +230,7 @@ const LeoLive=(function(){
     const mesh=it.small?R.small:R.big,U=PB.u;
     const body=(tex,wear,kind,layer)=>{gl.useProgram(PB.p);const part=wear?mesh.full:mesh.lean;bind(mesh,[2,4,4],part);gl.uniform4fv(U.uView,V);gl.uniform4fv(U.uHead,m.head);gl.uniform4f(U.uEar,m.ears[0][0],m.ears[0][1],m.ears[1][0],m.ears[1][1]);
       gl.uniform4fv(U.uArm,m.arm||[0,0,0,0]);gl.uniform4f(U.uBody,m.body[0],m.body[1],m.body[2],m.foot);gl.uniform2fv(U.uNeck,m.np);
-      gl.uniform4f(U.uPose,M.breath,M.sway.x+M.swing,M.crouch.x,M.jump);gl.uniform4f(U.uTurn,M.h.yaw,M.h.pitch,M.h.roll,M.earL.x);gl.uniform4f(U.uLimb,M.arm.x,M.wrist.x,M.jaw.x*.012,M.earR.x);gl.uniform1f(U.uCape,layer==='cape'?M.cape.x*4:0);
+      gl.uniform4f(U.uPose,M.breath,M.sway.x,M.crouch.x,M.jump);gl.uniform4f(U.uTurn,M.h.yaw,M.h.pitch,M.h.roll,M.earL.x);gl.uniform4f(U.uLimb,M.arm.x,M.wrist.x,M.jaw.x*.012,M.earR.x);gl.uniform1f(U.uCape,layer==='cape'?M.cape.x*4:0);
       gl.uniform4fv(U.uEye,m.eyes.flat());gl.uniform4f(U.uLook,M.eye.x,M.eye.y,M.shut,M.shut);gl.uniform3f(U.uKind,kind,wear?1:0,0);
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wear||R.front);gl.uniform1i(U.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
       gl.drawElements(gl.TRIANGLES,part.n,gl.UNSIGNED_SHORT,0);};
@@ -279,8 +274,8 @@ const LeoLive=(function(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
   window.addEventListener('resize',()=>{check=0;});
   /* he looks at the mouse or the finger */
-  const see=e=>{if(!items.length)return;for(const it of items){if(!it.on||!it.cv)continue;const r=it.cv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width*.45),dy=e.clientY-(r.top+r.height*(it.hang?.68:.32)),d=Math.hypot(dx,dy)+1,k=Math.min(1,d/(r.width*.8+60));
-      const s=it.hang?-1:1;it.mind.lookAt(dx/d*k*s,clamp(dy/d*k*s,-.8,.8),e.type==='pointerdown'?2.6:1.6);}};
+  const see=e=>{if(!items.length)return;for(const it of items){if(!it.on||!it.cv)continue;const r=it.cv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width*.45),dy=e.clientY-(r.top+r.height*.32),d=Math.hypot(dx,dy)+1,k=Math.min(1,d/(r.width*.8+60));
+      it.mind.lookAt(dx/d*k,clamp(dy/d*k,-.8,.8),e.type==='pointerdown'?2.6:1.6);}};
   let seen=0;window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.timeStamp-seen<60)return;seen=e.timeStamp;see(e);},{passive:true});
   window.addEventListener('pointerdown',see,{passive:true});
   setTimeout(scan,0);
