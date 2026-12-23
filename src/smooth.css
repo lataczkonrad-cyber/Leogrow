@@ -29,6 +29,7 @@ html{-webkit-tap-highlight-color:transparent;}
 
 /* shine across gold buttons: slides with transform instead of moving `left` (no layout each frame) */
 .btn-gold::after{left:-60%;will-change:transform;}
+.btn-gold.no-shine::after{animation:none;}
 @keyframes btnShine{0%,30%{transform:translateX(0) skewX(-20deg);}70%,100%{transform:translateX(543%) skewX(-20deg);}}
 
 /* balloons rise with translate (field is 360px tall: from -90px to 112% = 493px) */
