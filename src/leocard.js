@@ -35,11 +35,15 @@ function _divSpan(h,from){const a=h.indexOf(from);if(a<0)return null;let d=0,i=a
   const _sp=sidePanels;sidePanels=function(){let h=_sp.apply(this,arguments);const p=PROF(),sp=p&&_divSpan(h,'<div class="sp-card sp-leo"');
     if(sp)h=h.slice(0,sp[0])+leoCardHtml(p.track,p.level,'sm sp-lcd')+h.slice(sp[1]);return h;};
 })();
-/* lessons: the start page shows Leo standing beside the title on a soft gold floor, with his name and
-   progress to the next Leo (user picked "option 1" 2026-12-21; the navy card looked out of place there) */
+/* lessons: the start and finish pages show Leo hanging from a tree branch by his feet, as lemurs do (user, 2026-12-24:
+   "making the lemur hang on a tree"; before that he stood on a gold base). Baby Leo sits on the branch.
+   Under him: his name and progress to the next Leo. Each leaf: [place along the branch, up/down, angle, size]. */
+const lwLeaf=([x,y,a,k],i)=>`<i class="lw-leaf" style="--x:${x};--y:${y};--a:${a}deg;--k:${k};--d:${(i*-1.3).toFixed(1)}s"></i>`;
+const LW_LEAVES=[[-.62,-.01,200,.8],[-.5,-.03,238,.9],[-.44,-.03,292,.7],[.34,-.04,250,.85],[.42,-.05,298,1],[.52,-.04,330,.8],[.95,-.05,262,.95],[1.02,-.05,312,.9]].map(lwLeaf).join('');
+const LW_NEAR=[[-.66,.01,166,.85],[-.55,.03,118,.75],[.46,.05,58,.8],[.56,.04,24,.7]].map(lwLeaf).join('');
 (function(){const _rl=renderLemur;renderLemur=function(id){const h=_rl.apply(this,arguments);
   const u=id==='big'&&typeof activeLesson!=='undefined'&&activeLesson&&activeLesson.unit;if(!u)return h;
   const I=leoCardInfo(u.track,u.level);if(!I)return h;const {s,pct,next}=I;
-  return `<div class="lw-spot" style="--acc:${LEO_ACC[s.key]||'#e8b43a'}"><div class="lw-stage"><span class="lw-glow"></span><span class="lw-floor"></span>${h}</div>
+  return `<div class="lw-spot" style="--acc:${LEO_ACC[s.key]||'#e8b43a'};--s:${LEO_STAGES[u.track][u.level][0]}"><div class="lw-stage ${s.key==='baby'?'lw-sit':'lw-hang'}"><span class="lw-glow"></span><div class="lw-bough"><span class="lw-tree">${LW_LEAVES}<i class="lw-branch"></i></span>${h}<span class="lw-tree lw-near">${LW_NEAR}</span></div></div>
     <div class="lw-name"><b>${s.name}</b><span class="lw-lv">${LEO_N[s.key]||1}/5</span></div>
     <div class="lw-prog"><div class="lw-bar"><i style="width:${next?pct:100}%"></i></div><small>${next?T2(`${pct}% to ${next.name}`,`${pct}% do: ${next.name}`):T2('All grown up','Leo jest dorosły')}</small></div></div>`;};})();

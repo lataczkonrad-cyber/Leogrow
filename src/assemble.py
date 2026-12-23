@@ -35,6 +35,8 @@ _first={}; _alias=''
 for n,r in _RIGS.items():
     if id(r) in _first: _alias+='LEO_AGES.%s=LEO_AGES.%s;'%(n,_first[id(r)])
     else: _first[id(r)]=n
+def _tree(n,size): b=io.BytesIO();im=Image.open(os.path.join(HERE,'brand','tree',n));im.thumbnail(size,Image.LANCZOS);im.save(b,'WEBP',quality=80,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+css_course=css_course.replace('TREE_BRANCH',_tree('branch.png',(2560,240))).replace('TREE_LEAF',_tree('leaf.png',(240,100)))   # the tree Leo hangs from in lessons (tree_art.py)
 LEO_LINEUP=_imuri(lemurs.lineup(300),1400,q=84)
 course_js=course_js.replace('const LEO_AGES={};','const LEO_AGES='+__import__('json').dumps({n:v for n,v in LEO_AGES.items() if n in _first.values()})+';for(const k in LEO_AGES)LEO_AGES[k].b=LEO_AGES[k].f;'+_alias+'const LEO_LINEUP="'+LEO_LINEUP+'";'+'const LEO_FULL='+__import__('json').dumps({st:_imuri(lemurs.full(lemurs.STAGES[st]),420,q=86) for st in ['baby','little','kid','adult','senior']})+';',1)
 LEO_NEW=LEO_AGES['adult']['w']; BADGE=_uri('badge-mini.png',256); BADGE_SM=_uri('badge-mini.png',96)
