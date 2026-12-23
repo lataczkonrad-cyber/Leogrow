@@ -25,18 +25,25 @@ POSES={
 #  ears  base -> tip, left and right; nose = x, y, size; jaw = x, y, half size
 #  arm   elbow, wrist and the line (y, x) that keeps the raised hand apart from the head (waving Leos only)
 #  body  middle x, shoulders y, hips y, half width; foot = ground y; tail = its middle line from root to tip
+def _capbox(a,cfg,X,Y,L):
+    """the blue cap in the picture, as a tilted box [middle x, middle y, half width, half height, tilt]: it must move as one stiff piece"""
+    r,g,b=(a[...,i].astype(float) for i in range(3)); blue=(a[...,3]>120)&(b>r*1.35)&(b>g*1.15)&(b>45)
+    cx,cy,w,ang=cfg['cap']; ys,xs=np.nonzero(blue); t=np.radians(ang); near=(np.abs(xs-cx)<w*.8)&(ys<min(e[1] for e in cfg['eyes'])); xs,ys=xs[near],ys[near]
+    u=(xs-cx)*np.cos(t)+(ys-cy)*np.sin(t); v=-(xs-cx)*np.sin(t)+(ys-cy)*np.cos(t)
+    (u0,u1),(v0,v1)=np.percentile(u,(.5,99.5)),np.percentile(v,(.5,99.5)); um,vm=(u0+u1)/2,(v0+v1)/2
+    return [float(q) for q in (X(cx+um*np.cos(t)-vm*np.sin(t)),Y(cy+um*np.sin(t)+vm*np.cos(t)),L((u1-u0)/2),L((v1-v0)/2),round(float(t),4))]
 MOVES={
- 'sitting':      dict(iris=[(94.5,97.5,16,15),(148.7,78.5,14.8,15)],head=(122,92,82,70),hy=(142,182),np=(135,165),ears=[(60,98,24,74),(164,48,178,6)],nose=(130,108,34),jaw=(132,142,30,18),
+ 'sitting':      dict(mouth=[(105,124),(159,104),(132,124),(136,142)],iris=[(94.5,97.5,16,15),(148.7,78.5,14.8,15)],head=(122,92,82,70),hy=(142,182),np=(135,165),ears=[(60,98,24,74),(164,48,178,6)],nose=(130,108,34),jaw=(132,142,30,18),
                       body=(140,175,250,70),foot=288,tw=44,tail=[(84,268),(58,266),(34,244),(30,214),(48,186),(70,180)]),
- 'waving-small': dict(iris=[(97.6,93.5,12.5,14.2),(154,88.1,15.8,14.6)],head=(124,92,80,72),hy=(146,184),np=(136,168),ears=[(76,72,57,38),(180,66,206,24)],nose=(118,118,32),jaw=(130,142,30,18),
-                      arm=(64,184,40,150),armline=[(0,-20),(88,-20),(100,53),(142,56),(165,96),(230,100)],body=(150,180,340,70),foot=446,tw=46,
+ 'waving-small': dict(mouth=[(100,123),(160,115),(125,128),(125,150)],iris=[(97.6,93.5,12.5,14.2),(154,88.1,15.8,14.6)],head=(124,92,80,72),hy=(146,184),np=(136,168),ears=[(76,72,57,38),(180,66,206,24)],nose=(118,118,32),jaw=(130,142,30,18),
+                      arm=(64,184,40,150),reach=.34,armline=[(0,-20),(88,-20),(100,53),(142,56),(165,96),(230,100)],body=(150,180,340,70),foot=446,tw=46,
                       tail=[(205,362),(240,358),(272,325),(282,275),(270,220),(246,180),(236,155)]),
- 'arms-crossed': dict(iris=[(64.1,101,12,14.6),(126.5,98,17,14.6)],head=(100,98,84,76),hy=(162,206),np=(104,190),ears=[(44,76,26,38),(166,76,192,30)],nose=(86,126,32),jaw=(92,158,30,18),
+ 'arms-crossed': dict(mouth=[(64,133),(131,128),(84,143),(94,164)],iris=[(64.1,101,12,14.6),(126.5,98,17,14.6)],head=(100,98,84,76),hy=(162,206),np=(104,190),ears=[(44,76,26,38),(166,76,192,30)],nose=(86,126,32),jaw=(92,158,30,18),
                       body=(105,205,430,72),foot=630,tw=50,tail=[(200,482),(238,484),(272,452),(280,398),(262,345),(234,295),(228,255)]),
- 'waving-tall':  dict(iris=[(134.5,113.5,14.5,16.2),(207,120,19.8,16.6)],head=(180,120,98,92),hy=(196,246),np=(182,226),ears=[(118,88,96,34),(254,98,296,54)],nose=(152,150,40),jaw=(162,186,38,22),
-                      arm=(76,276,42,208),armline=[(0,-20),(100,-20),(116,76),(215,79),(240,112),(320,116)],body=(185,240,540,105),foot=772,tw=60,
+ 'waving-tall':  dict(mouth=[(125,149),(208,156),(151,165),(165,192)],iris=[(134.5,113.5,14.5,16.2),(207,120,19.8,16.6)],head=(180,120,98,92),hy=(196,246),np=(182,226),ears=[(118,88,96,34),(254,98,296,54)],nose=(152,150,40),jaw=(162,186,38,22),
+                      arm=(76,276,42,208),reach=.36,armline=[(0,-20),(100,-20),(116,76),(215,79),(240,112),(320,116)],body=(185,240,540,105),foot=772,tw=60,
                       tail=[(300,604),(352,602),(408,570),(424,505),(414,435),(384,368),(346,314),(340,280)]),
- 'hand-on-hip':  dict(iris=[(72,100,12.8,8.8),(133.7,111.8,15.5,9)],head=(116,98,84,82),hy=(168,220),np=(108,204),ears=[(56,62,40,24),(174,82,212,56)],nose=(80,126,32),jaw=(96,156,32,16),
+ 'hand-on-hip':  dict(mouth=[(59,126),(134,139),(83,146),(91,160)],iris=[(72,100,12.8,8.8),(133.7,111.8,15.5,9)],head=(116,98,84,82),hy=(168,220),np=(108,204),ears=[(56,62,40,24),(174,82,212,56)],nose=(80,126,32),jaw=(96,156,32,16),
                       body=(105,215,480,85),foot=742,tw=46,tail=[(190,606),(222,602),(252,566),(262,505),(252,448),(238,408),(234,380)]),
 }
 def load(pose):
@@ -96,7 +103,9 @@ def make(pose,size=512):
        'ears':[[X(a),Y(b),X(c),Y(d)] for a,b,c,d in mv['ears']],'nose':[X(mv['nose'][0]),Y(mv['nose'][1]),L(mv['nose'][2])],
        'jaw':[X(mv['jaw'][0]),Y(mv['jaw'][1]),L(mv['jaw'][2]),L(mv['jaw'][3])],'body':[X(mv['body'][0]),Y(mv['body'][1]),Y(mv['body'][2]),L(mv['body'][3])],
        'foot':Y(mv['foot']),'tail':[[X(x),Y(y)] for x,y in mv['tail']],'eyes':[[X(x),Y(y),L(rx),L(ry)] for x,y,rx,ry in mv['iris']]}
-    if 'arm' in mv: a_=mv['arm']; m['arm']=[X(a_[0]),Y(a_[1]),X(a_[2]),Y(a_[3])]; m['armline']=[[Y(y),X(x)] for y,x in mv['armline']]
+    m['mouth']=[[X(x),Y(y)] for x,y in mv['mouth']]   # left corner, right corner, upper lip, lowest point
+    m['cap']=_capbox(a,cfg,X,Y,L)
+    if 'arm' in mv: a_=mv['arm']; m['reach']=mv['reach']; m['arm']=[X(a_[0]),Y(a_[1]),X(a_[2]),Y(a_[3])]; m['armline']=[[Y(y),X(x)] for y,x in mv['armline']]
     bb=cut.getbbox()   # what full() keeps
     m['vh']=[X(head_box[0]),Y(head_box[1]),L(hs)]; m['vf']=[X(bb[0]),Y(bb[1]),L(bb[2]-bb[0]),L(bb[3]-bb[1])]
     big=max(size,min(720,S)); fit=lambda im:im.resize((big,big),Image.LANCZOS)   # the moving layers are sharper: they are shown large in lessons

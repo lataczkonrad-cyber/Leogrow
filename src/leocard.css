@@ -34,23 +34,20 @@
 .lt-leo img,.lh-leo img{border-radius:18px!important;}
 /* lesson start page: Leo beside the title (tablet/PC), above the activities on phones.
    2026-12-22: Leo bigger, text bigger and centred in the card's height */
-.lw-spot{display:flex;flex-direction:column;align-items:center;margin:4px auto 6px;--lw:150px;--pw:200px;}
-.lw-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:6px 0 calc(var(--pw)*.165);}
-.lw-stage .lemur-wrap{position:relative;z-index:3;zoom:1!important;}
+.lw-spot{display:flex;flex-direction:column;align-items:center;margin:4px auto 6px;--lw:165px;--pw:140px;}
+.lw-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:6px 0 calc(var(--pw)*.283 - var(--lw)*.13);}
+.lw-stage .lemur-wrap{position:relative;z-index:3;zoom:1!important;margin:0!important;padding:0!important;min-height:0!important;}
 .lw-stage .lemur-stage,.lw-stage #lemurWrap-big .lemur-stage{width:var(--lw)!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;}
 .lw-stage .leo-age{display:none!important;}
 .lw-stage .leo-rig{filter:drop-shadow(0 12px 12px rgba(11,18,64,.16));}
 /* soft warm light behind him */
 .lw-glow{position:absolute;left:50%;max-width:100%;bottom:calc(var(--pw)*.12);width:calc(var(--lw)*1.5);height:calc(var(--lw)*1.15);transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,rgba(245,205,95,.30),rgba(245,205,95,.10) 60%,rgba(245,205,95,0));z-index:0;pointer-events:none;}
-/* he stands on a real-looking tree stump (tree_art.py draws it; user asked 2026-12-24, instead of the gold base) */
-.lw-floor{position:absolute;left:50%;bottom:0;width:var(--pw);aspect-ratio:1000/510;transform:translateX(-50%);z-index:1;pointer-events:none;background:url(TREE_STUMP) center/100% 100% no-repeat;}
-.lw-floor::before{content:"";position:absolute;left:-3%;right:-3%;bottom:-6%;height:36%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(30,34,20,.42),rgba(30,34,20,.16) 65%,rgba(30,34,20,0));}
-.lw-floor::after{content:"";position:absolute;left:50%;top:19%;width:50%;height:22%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(50,28,8,.5),rgba(50,28,8,0));}
-/* a few young leaves growing from the roots, moving a little in the air */
-.lw-floor i{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:360/150;background:url(TREE_LEAF) center/100% 100% no-repeat;transform-origin:0 47%;transform:rotate(var(--r));animation:lwLeaf 4.6s ease-in-out var(--d) infinite alternate;}
-@keyframes lwLeaf{from{transform:rotate(calc(var(--r) - 3deg));}to{transform:rotate(calc(var(--r) + 4deg));}}
-@media (prefers-reduced-motion:reduce){.lw-floor i{animation:none;}}
+/* he stands on a small, quiet tree stump (tree_art.py draws it; user asked 2026-12-24, instead of the gold base) */
+.lw-floor{position:absolute;left:50%;bottom:0;width:var(--pw);aspect-ratio:1000/430;transform:translateX(-50%);z-index:1;pointer-events:none;background:url(TREE_STUMP) center/100% 100% no-repeat;}
+.lw-floor::before{content:"";position:absolute;left:-4%;right:-4%;bottom:-8%;height:36%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(30,34,20,.26),rgba(30,34,20,.10) 65%,rgba(30,34,20,0));}
+/* the shadow under his feet: leolive.js moves it with him, and it fades when he jumps */
+.lw-shade{position:absolute;left:20%;top:21%;width:60%;height:25%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,34,12,.55),rgba(60,34,12,.22) 60%,rgba(60,34,12,0));}
 .lw-name{display:flex;align-items:center;gap:8px;margin-top:16px;background:#fff5d6;border:2px solid #e8b43a;border-radius:99px;padding:3px 6px 3px 16px;box-shadow:0 3px 0 #d9b35c;}
 .lw-name b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:var(--navy);line-height:1.2;}
 .lw-lv{font-size:11px;font-weight:800;letter-spacing:.05em;color:#f5d77a;background:var(--navy);border-radius:99px;padding:2px 8px;position:relative;}
@@ -59,7 +56,7 @@
 .lw-bar{height:7px;border-radius:99px;background:#ece3c8;overflow:hidden;}
 .lw-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8b43a,#f5cf63);}
 .lw-prog small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#8a90ad;}
-@media (max-width:700px){.lw-spot{--lw:165px;--pw:212px;}}
+@media (max-width:700px){.lw-spot{--lw:180px;--pw:146px;}}
 /* tablet and PC: two columns, text on the left, big Leo on the right, everything centred in the card's height */
 @media (min-width:768px){
   #panel[data-zone="welcome"]:has(.lw-spot){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,40%);column-gap:34px;
@@ -73,10 +70,10 @@
   #panel[data-zone="welcome"]:has(.lw-spot)>.lesson-chips .lesson-chip{font-size:16px;padding:6px 14px;border-radius:12px;}
   #panel[data-zone="welcome"]:has(.lw-spot)>p:not(.sub){grid-row:6;text-align:left!important;font-size:16px!important;margin-top:10px;}
   #panel[data-zone="welcome"]:has(.lw-spot)>.nav-row{grid-row:8;grid-column:1/-1;}
-  .lw-spot{--lw:225px;--pw:255px;}
+  .lw-spot{--lw:240px;--pw:180px;}
   .lw-name{margin-top:20px;padding:5px 8px 5px 20px;}.lw-name b{font-size:22px;}.lw-lv{font-size:12.5px;padding:3px 10px;}
   .lw-prog{width:230px;margin-top:12px;}.lw-bar{height:9px;}.lw-prog small{font-size:13px;}
 }
-@media (min-width:768px) and (max-width:1023px){.lw-spot{--lw:205px;--pw:232px;}}
-@media (min-width:1280px){.lw-spot{--lw:235px;--pw:262px;}}
-@media (min-width:1280px) and (max-height:920px){.lw-spot{--lw:200px;--pw:226px;}}
+@media (min-width:768px) and (max-width:1023px){.lw-spot{--lw:225px;--pw:168px;}}
+@media (min-width:1280px){.lw-spot{--lw:260px;--pw:188px;}}
+@media (min-width:1280px) and (max-height:920px){.lw-spot{--lw:220px;--pw:162px;}}
