@@ -1,0 +1,280 @@
+/* ---------- Leo moves like a real animal (2026-12-23) ----------
+   The five Leo pictures are bent with WebGL instead of being moved as flat pictures: the chest breathes, the head
+   turns in depth and follows the finger, the eyes look around and blink, the ears twitch, the waving Leos wave from the
+   elbow and wrist, the weight shifts from foot to foot (the feet stay on the ground) and the tail bends along its length.
+   - Where to bend each Leo: MOVES in lemurs.py (rig.m). Clothes are drawn on the same mesh, so they follow him.
+   - One hidden WebGL canvas (GL) draws every Leo; each place on the page gets a small 2D canvas (.leo-live) on top of
+     its still picture. No WebGL, or "reduce motion" switched on: the still picture stays.
+   - A "mind" (LeoMind) decides what he does. It outlives redraws of the page, so a re-render never makes him jump. */
+const LeoLive=(function(){
+  const off={poke(){},feel(){},scan(){},items:[]};
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return off;
+  const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a),ease=t=>t*t*(3-2*t),step=(a,b,x)=>ease(clamp((x-a)/(b-a),0,1));
+
+  /* ===== drawing ===== */
+  /* the mesh covers more than the picture's square: room for the tail, tall hats and jumps */
+  const DOM={x0:-.2,y0:-.5,x1:1.2,y1:1.06},WEAR={x:-25,y:-50,s:150},BONES=9;
+  const VS_BODY=`attribute vec2 aP;attribute vec4 aW;attribute vec4 aV;varying vec2 vP;
+    uniform vec4 uView,uHead,uEar,uArm,uBody,uPose,uTurn,uLimb;uniform vec2 uNeck,uNose;uniform float uCape;
+    vec2 rot(vec2 p,vec2 c,float a){float s=sin(a),k=cos(a);p-=c;return c+vec2(p.x*k-p.y*s,p.x*s+p.y*k);}
+    // the whole-body part: breathing, leaning, crouching, jumping (the feet stay where they are)
+    vec2 whole(vec2 p){float h=clamp((uBody.w-p.y)/(uBody.w-uHead.y),0.,1.25);
+      float chest=smoothstep(uBody.z,mix(uBody.z,uBody.y,.55),p.y)*(1.-smoothstep(uBody.y+.02,uBody.y-.06,p.y));
+      p.x+=(p.x-uBody.x)*chest*uPose.x*.05;p.y-=uPose.x*.0075*smoothstep(0.,.75,h);
+      p.x+=uPose.y*pow(h,1.5)-uPose.y*.55*exp(-pow((h-.42)/.2,2.));p.y+=abs(uPose.y)*.12*h;
+      p.x=mix(p.x,uBody.x+(p.x-uBody.x)*(1.+uPose.z*.45),1.);p.y=uBody.w+(p.y-uBody.w)*(1.-uPose.z);p.y-=uPose.w;return p;}
+    void main(){vec2 p=aP;vP=aP;
+      p=rot(p,uEar.xy,uTurn.w*aW.y);p=rot(p,uEar.zw,uLimb.w*aW.z);
+      p.y+=aV.y*uLimb.z;
+      p=rot(p,uArm.zw,uLimb.y*aV.x);p=rot(p,uArm.xy,uLimb.x*aW.w);
+      // the head is an egg shape turned in depth: the nose moves most, the ears a little the other way
+      vec2 q=(aP-uHead.xy)/uHead.zw;float r=dot(q,q);
+      float z=sqrt(max(0.,1.-min(r,1.)))*.62-.16*smoothstep(.8,1.5,r)+aV.z*.42;
+      p+=aW.x*uHead.zw*vec2(z*uTurn.x-(1.-cos(uTurn.x))*q.x,z*uTurn.y-(1.-cos(uTurn.y))*q.y);
+      p=rot(p,uNeck,uTurn.z*aW.x);
+      p.x+=uCape*aV.w;
+      p=whole(p);gl_Position=vec4((p-uView.xy)/uView.zw*2.-1.,0.,1.);gl_Position.y*=-1.;}`;
+  const VS_TAIL=`attribute vec2 aP;attribute float aU;varying vec2 vP;uniform vec4 uView,uBone[${BONES}];uniform vec2 uRest[${BONES}];
+    vec2 b(int i,vec2 p){vec2 d=p-uRest[i];vec4 t=uBone[i];return t.xy+vec2(d.x*t.z-d.y*t.w,d.x*t.w+d.y*t.z);}
+    void main(){vP=aP;float f=clamp(aU,0.,${BONES-1}.);int i=int(min(floor(f),${BONES-2}.));vec2 p=mix(b(i,aP),b(i+1,aP),f-float(i));
+      gl_Position=vec4((p-uView.xy)/uView.zw*2.-1.,0.,1.);gl_Position.y*=-1.;}`;
+  /* the eyes: the iris slides inside the dark eye patch, and the lids close over it */
+  const FS=`precision highp float;varying vec2 vP;uniform sampler2D uTex,uWear;uniform vec4 uEye[2];uniform vec4 uLook;uniform vec3 uKind;
+    vec4 eye(vec4 c,vec4 e,float shut){vec2 q=(vP-e.xy-uLook.xy*e.zw*.5)/(e.zw*vec2(1.42,1.42));float r=length(q);
+      // the lid stays inside the dark eye patch: white fur next to it is left alone
+      float in1=(1.-smoothstep(.93,1.08,r))*(1.-smoothstep(.74,.9,r)*smoothstep(.25,.6,min(c.r,min(c.g,c.b))));
+      float curve=.34*(1.-q.x*q.x),top=mix(-1.25,.14+curve,shut),low=mix(1.3,.18+curve,shut);
+      float lid=max(1.-smoothstep(top-.07,top+.07,q.y),smoothstep(low-.05,low+.05,q.y))*in1*step(.002,shut);
+      float lash=exp(-pow((q.y-top)/.085,2.))*in1*shut;
+      vec3 skin=mix(vec3(.07,.06,.062),vec3(.36,.31,.29),smoothstep(-.95,.4,q.y)*(1.-smoothstep(.35,1.,abs(q.x))));skin*=mix(1.,.42,smoothstep(top,top+.2,q.y));
+      c.rgb=mix(c.rgb,skin*c.a,lid*.97);c.rgb*=1.-.8*lash;return c;}
+    void main(){vec2 u=vP;vec4 c=vec4(0.);
+      if(uKind.x<1.5){
+        if(uKind.x>.5)for(int i=0;i<2;i++){vec4 e=uEye[i];float d=length((vP-e.xy)/e.zw);u-=uLook.xy*e.zw*(1.-smoothstep(.95,1.95,d));}
+        if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c=texture2D(uTex,u);
+        if(uKind.x>.5){c=eye(c,uEye[0],uLook.z);c=eye(c,uEye[1],uLook.w);}
+      }
+      if(uKind.y>.5){vec2 w=(vP*100.-vec2(${WEAR.x}.,${WEAR.y}.))/${WEAR.s}.;vec4 o=texture2D(uWear,w);c=o+c*(1.-o.a);}
+      gl_FragColor=c;}`;
+  let gl=null,cv=null,PB=null,PT=null,dead=false,two=false;
+  function prog(vs,fs,attrs){const p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+      if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(o));gl.attachShader(p,o);});
+    attrs.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)||0;
+    for(let i=0;i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k.replace('[0]','')]=gl.getUniformLocation(p,k);}return {p,u};}
+  function start(){if(gl)return true;if(dead)return false;
+    try{cv=document.createElement('canvas');cv.width=cv.height=1024;const o={alpha:true,premultipliedAlpha:true,antialias:true,depth:false,stencil:false,powerPreference:'low-power'};
+      gl=cv.getContext('webgl2',o);two=!!gl;if(!gl)gl=cv.getContext('webgl',o);if(!gl){dead=true;return false;}
+      PB=prog(VS_BODY,FS,['aP','aW','aV']);PT=prog(VS_TAIL,FS,['aP','aU']);
+      gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);
+      // the phone took the graphics memory back: show the still pictures, start again when it returns
+      cv.addEventListener('webglcontextlost',e=>{e.preventDefault();items.slice().forEach(drop);RIGS.clear();gl=null;dead=true;});
+      cv.addEventListener('webglcontextrestored',()=>{dead=false;gl=null;setTimeout(scan,50);});
+      return true;}
+    catch(e){console.warn('Leo stays still:',e.message);dead=true;gl=null;return false;}}
+  function texture(im){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    if(two)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,two?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);return t;}
+  const picture=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+  function buffer(data,type){const b=gl.createBuffer(),t=type||gl.ARRAY_BUFFER;gl.bindBuffer(t,b);gl.bufferData(t,data,gl.STATIC_DRAW);return b;}
+
+  /* one Leo picture ready to move: two meshes with how strongly each point follows each joint */
+  const RIGS=new Map();
+  const lerpLine=(L,y)=>{if(y<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(y<=L[i][0]){const [a,b]=[L[i-1],L[i]];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}return L[L.length-1][1];};
+  function grid(x0,y0,x1,y1,nx,ny,f){const at=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)f(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny,at);
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,a+1,b,b+1);}
+    return {v:buffer(new Float32Array(at)),i:buffer(new Uint16Array(ix),gl.ELEMENT_ARRAY_BUFFER),n:ix.length};}
+  function bodyMesh(m,n){const H=m.head,E=m.ears,N=m.nose,J=m.jaw,A=m.arm;
+    return grid(DOM.x0,DOM.y0,DOM.x1,DOM.y1,n,Math.round(n*(DOM.y1-DOM.y0)/(DOM.x1-DOM.x0)),(x,y,o)=>{
+      let arm=0,wrist=0,free=1;
+      if(A){const dx=A[2]-A[0],dy=A[3]-A[1],L=Math.hypot(dx,dy),t=((x-A[0])*dx+(y-A[1])*dy)/L/L;
+        const side=1-step(-.004,.008,x-lerpLine(m.armline,y));
+        arm=step(-.25,.75,t)*side;wrist=step(.8,1.35,t)*side;free=1-side*(y<A[1]?1:0);}
+      const head=(1-step(m.hy[0],m.hy[1],y))*free;
+      const ear=([a,b,c,d])=>{const dx=c-a,dy=d-b,L=Math.hypot(dx,dy),t=((x-a)*dx+(y-b)*dy)/L/L,s=((x-a)*dy-(y-b)*dx)/L/L;return step(0,.9,t)*Math.exp(-Math.pow(s/.75,4))*free;};
+      const g=(c,rx,ry)=>Math.exp(-Math.pow((x-c[0])/rx,2)-Math.pow((y-c[1])/ry,2));
+      const cape=step(m.body[1],m.foot,y)*step(0,.16,Math.abs(x-m.body[0]))+.5*step(m.body[1],m.foot,y);
+      o.push(x,y,head,ear(E[0]),ear(E[1]),arm,wrist,g(J,J[2],J[3]*1.5)*head,g(N,N[2],N[2])*head,cape);});}
+  function tailMesh(m,al,S){ // resample the middle line into evenly spaced joints, then tie every point to its nearest place on it
+    const T=m.tail,seg=[];let tot=0;for(let i=1;i<T.length;i++){const l=Math.hypot(T[i][0]-T[i-1][0],T[i][1]-T[i-1][1]);seg.push(l);tot+=l;}
+    const J=[];for(let k=0;k<BONES;k++){let d=tot*k/(BONES-1),i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++;}const t=clamp(d/seg[i],0,1);J.push([T[i][0]+(T[i+1][0]-T[i][0])*t,T[i][1]+(T[i+1][1]-T[i][1])*t]);}
+    const xs=T.map(p=>p[0]),ys=T.map(p=>p[1]),pad=.13,x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+    const near=(x,y)=>{let w=0,s=0;for(let i=0;i<BONES-1;i++){const [a,b]=[J[i],J[i+1]],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);
+        const d=Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t),k=Math.exp(-d*70);w+=k;s+=k*(i+t);}return w>1e-9?s/w:0;};
+    return {J,mesh:grid(x0,y0,x1,y1,30,Math.round(30*(y1-y0)/(x1-x0)),(x,y,o)=>o.push(x,y,near(x,y)))};}
+  function loadRig(rig){let R=RIGS.get(rig);if(R)return R;R={rig,m:rig.m,ready:false,wear:new Map()};RIGS.set(rig,R);
+    R.p=Promise.all([picture(rig.t),picture(rig.f)]).then(([t,f])=>{if(!start()||RIGS.get(rig)!==R)return;
+      R.tail=texture(t);R.front=texture(f);R.big=bodyMesh(rig.m,110);R.small=bodyMesh(rig.m,48);R.tm=tailMesh(rig.m);R.ready=true;}).catch(()=>{R.bad=true;});return R;}
+  /* clothes: drawn once into a picture that covers the mesh, then worn like a skin */
+  function loadWear(R,eq){const k=JSON.stringify([eq.head,eq.face,eq.neck,eq.back]);let w=R.wear.get(k);if(w)return w;w={ready:false};
+    if(R.wear.size>12){const [k0,old]=R.wear.entries().next().value;[old.front,old.back].forEach(t=>t&&gl.deleteTexture(t));R.wear.delete(k0);}
+    R.wear.set(k,w);
+    const draw=slots=>{const s=outfitSvg(R.rig.o,eq,slots);if(!s)return Promise.resolve(null);
+      return picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${WEAR.x} ${WEAR.y} ${WEAR.s} ${WEAR.s}" width="1024" height="1024">${OUTFIT_DEFS}${s}</svg>`))
+        .then(im=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=7;x.shadowOffsetY=5;x.drawImage(im,0,0,1024,1024);return c;});};
+    Promise.all([draw(['back']),draw(['neck','face','head'])]).then(([b,f])=>{if(!gl)return;w.back=b&&texture(b);w.front=f&&texture(f);w.ready=true;}).catch(()=>{w.ready=true;});return w;}
+
+  /* ===== what Leo does ===== */
+  const spring=(s,to,k,d,dt)=>{s.v+=((to-s.x)*k-s.v*d)*dt;s.x+=s.v*dt;return s.x;};
+  class LeoMind{
+    constructor(m,key){this.m=m;this.t=rnd(0,20);this.seat=/sitting|baby/.test(key);
+      const S=()=>({x:0,v:0});Object.assign(this,{yaw:S(),pitch:S(),roll:S(),sway:S(),earL:S(),earR:S(),arm:S(),wrist:S(),jaw:S(),crouch:S(),mood:S(),cape:S()});
+      this.eye={x:0,y:0};this.look={x:0,y:0,till:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,11),tail:rnd(3,8)};
+      this.act=null;this.jump=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.last=0;this.seen=0;}
+    play(n){if(n==='wave'&&!this.m.arm)n='nod';if(this.act&&this.act.n===n&&this.act.t<.35)return;this.act={n,t:0};}
+    /* something happened: a tap, a right or a wrong answer */
+    feel(n){if(n==='good'){this.play(Math.random()<.55?'hop':'nod');this.next.act=rnd(5,10);}
+      else if(n==='bad'){this.play('sad');this.next.act=rnd(6,10);}
+      else if(n==='hello'){this.play('wave');}
+      else{const a=this.m.arm?['wave','hop','tilt','laugh']:['hop','tilt','laugh','nod'];let k;do k=a[Math.floor(Math.random()*a.length)];while(k===this.lastTap);this.lastTap=k;this.play(k);}}
+    lookAt(x,y,s){this.follow=s||2.2;this.look.x=x;this.look.y=y;}
+    update(dt){this.t+=dt;const t=this.t,N=this.next;for(const k in N)N[k]-=dt;
+      /* now and then, on his own */
+      if(this.follow>0)this.follow-=dt;
+      else if(N.look<=0){const home=Math.random()<.45;this.look.x=home?0:rnd(-1,1);this.look.y=home?0:rnd(-.55,.6);N.look=home?rnd(1.6,4):rnd(.8,2.6);if(Math.abs(this.look.x)>.6&&Math.random()<.6)N.blink=Math.min(N.blink,.05);}
+      if(N.blink<=0){this.blink=0;N.blink=Math.random()<.16?.3:rnd(2,5.5);}
+      if(N.shift<=0){this.lean=rnd(-1,1)*(this.seat?.55:1);N.shift=rnd(3.5,8);}
+      if(N.ear<=0){const e=Math.random()<.5?this.earL:this.earR;e.v+=(e===this.earL?-1:1)*rnd(5,9);N.ear=Math.random()<.3?.22:rnd(2.5,7);}
+      if(N.tail<=0){this.flick=1;N.tail=rnd(5,12);}
+      if(N.act<=0&&!this.act){const a=['tilt','sniff','perk','nod'];if(this.m.arm)a.push('wave','wave','wave');this.play(a[Math.floor(Math.random()*a.length)]);N.act=rnd(7,14);}
+      /* small movements */
+      let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012,earL=0,earR=0,arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,jaw=0,cr=0,mood=.25,jump=0,dr=0;
+      const A=this.act;if(A){A.t+=dt;const a=A.t,on=(l,i,o)=>Math.min(step(0,i,a),1-step(l-o,l,a));
+        if(A.n==='wave'){const k=on(2.5,.3,.5);arm=k*(Math.sin(a*8.4)*.2-.03);wrist=k*Math.sin(a*8.4-1)*.24;roll+=k*.06;pitch-=k*.03;jaw=k*.55;mood=1;this.look.x*=.97;if(a>2.5)this.act=null;}
+        else if(A.n==='hop'){cr=a<.17?.055*ease(a/.17):a<.27?.055-.09*ease((a-.17)/.1):a<.62?-.035*(1-ease((a-.27)/.35)):a<.74?.05*ease((a-.62)/.12):.05*(1-step(.74,1,a));
+          if(a>.22&&a<.64){const u=(a-.22)/.42;jump=4*u*(1-u)*(this.seat?.035:.06);}jaw=on(1.1,.2,.4)*.8;earL=-on(1,.15,.3)*.12;earR=-earL;mood=1.4;if(a>1.15)this.act=null;}
+        else if(A.n==='nod'){const k=on(1.25,.12,.3);pitch+=k*Math.sin(a*10.5)*.17;jaw=k*.4;mood=.9;if(a>1.25)this.act=null;}
+        else if(A.n==='tilt'){const k=on(2,.35,.5);roll+=k*(A.s=A.s||(Math.random()<.5?-1:1))*.17;yaw+=k*A.s*.06;pitch-=k*.03;earL=k*.1;earR=-k*.1;if(a>2)this.act=null;}
+        else if(A.n==='laugh'){const k=on(1.7,.2,.45);jaw=k*(.7+.4*Math.sin(a*19));cr=k*.007*Math.sin(a*19);pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;dr=k*.35;if(a>1.7)this.act=null;}
+        else if(A.n==='sniff'){const k=on(1.5,.3,.4);pitch-=k*(.1+.035*Math.sin(a*17));if(a>1.5)this.act=null;}
+        else if(A.n==='perk'){const k=on(1.6,.12,.5);cr=-k*.014;pitch-=k*.05;earL=-k*.13;earR=k*.13;yaw*=1+k*.4;if(a>1.6)this.act=null;}
+        else if(A.n==='sad'){const k=on(2,.3,.6);pitch+=k*.13;yaw+=k*Math.sin(a*6)*(1-step(.9,1.3,a))*.16;earL=-k*.2;earR=k*.2;cr=k*.016;dr=k*.3;mood=.05;if(a>2)this.act=null;}}
+      /* the eyes jump first, the head follows, ears and tail come last: that order is what makes him look alive */
+      const fast=1-Math.exp(-dt*22);const hx=this.yaw.x/.24,hy=this.pitch.x/.17;
+      this.eye.x+=(clamp(this.look.x*.34+(this.look.x-hx)*.2,-.34,.34)-this.eye.x)*fast;this.eye.y+=(clamp(this.look.y*.2+(this.look.y-hy)*.14,-.24,.24)-this.eye.y)*fast;
+      const n=(f,p)=>Math.sin(t*f+p)*.6+Math.sin(t*f*1.73+p*2.1)*.4;
+      this.h={yaw:spring(this.yaw,yaw+n(.5,1)*.018,46,11,dt),pitch:spring(this.pitch,pitch+n(.62,4)*.014,A&&A.n==='nod'?190:60,A&&A.n==='nod'?20:12,dt),roll:spring(this.roll,roll+n(.41,2)*.012,38,9,dt)};
+      spring(this.sway,sway+n(.33,3)*.0028,9,5,dt);
+      spring(this.earL,earL-this.yaw.v*.05,210,15,dt);spring(this.earR,earR-this.yaw.v*.05,210,15,dt);
+      spring(this.arm,arm,240,24,dt);spring(this.wrist,wrist-this.arm.v*.02,190,17,dt);spring(this.jaw,jaw,120,18,dt);spring(this.mood,mood,3,3,dt);
+      this.crouch.x=cr;this.jump=jump;spring(this.cape,-this.sway.v*.8+n(.7,1)*.006,26,4,dt);
+      this.drow+=(dr-this.drow)*(1-Math.exp(-dt*9));
+      const b=(t%3.7)/3.7;this.breath=b<.42?ease(b/.42):1-ease((b-.42)/.58);
+      let shut=0;if(this.blink>=0){this.blink+=dt;const a=this.blink;shut=a<.07?a/.07:a<.11?1:1-(a-.11)/.13;if(a>.24){this.blink=-1;shut=0;}}
+      this.shut=Math.max(clamp(shut,0,1),this.drow);
+      /* the tail: a slow wave runs from root to tip, quicker when he is happy; a flick snaps the tip */
+      this.wave+=dt*(1.15+this.mood.x*1.9);if(this.flick>0)this.flick=Math.max(0,this.flick-dt*1.1);
+      const amp=.035+.03*this.mood.x,push=-this.sway.v*1.4-this.yaw.v*.012,fl=Math.sin((1-this.flick)*9)*this.flick*.1;
+      for(let i=0;i<BONES;i++){const u=i/(BONES-1);spring(this.tail[i],amp*(.35+u*1.1)*Math.sin(this.wave-u*2.7)+.02*Math.sin(t*.37+u*2)+fl*u*u+push*u,70-26*u,11-3*u,dt);}}
+  }
+  const minds=new Map();
+  function mindFor(rig,key){let k=key,i=0;const now=performance.now();while(minds.has(k)&&minds.get(k).busy)k=key+'#'+(++i);
+    let m=minds.get(k);if(!m||now-m.seen>4000){m=new LeoMind(rig.m,key);minds.set(k,m);m.hello=true;}m.busy=true;return m;}
+
+  /* ===== the Leos on this page ===== */
+  const items=[],KNOWN=new Map(),short=s=>s.length+s.slice(-48);
+  function know(){for(const k in LEO_AGES){const r=LEO_AGES[k];if(!r||!r.m||KNOWN.has(short(r.w)))continue;
+      KNOWN.set(short(r.w),{rig:r,kind:'w',age:k});KNOWN.set(short(r.h),{rig:r,kind:'h',age:k});if(typeof LEO_FULL!=='undefined'&&LEO_FULL[k])KNOWN.set(short(LEO_FULL[k]),{rig:r,kind:'full',age:k});}}
+  {const _ds=leoDressedSrc;leoDressedSrc=function(rig,kind,eq){const s=_ds.apply(this,arguments),base=KNOWN.get(short(rig.w));
+    if(base&&!KNOWN.has(short(s)))KNOWN.set(short(s),{rig,kind,age:base.age,eq:{...eq},ext:outfitTop(kind==='h'?rig.oh:rig.o,eq)/100});return s;};}
+  /* pictures that come alive: menus, level pages, the profile card, the shop and the welcome screen */
+  const SEL='.leo-rig,img.lcd-leo,.lt-leo img,.lh-leo img,img.sn-leo,img.lc-leo,.th-leo img,img.ow-big,.ow-leo img,.ob-mate img';
+  const seer='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const it=e.target._leo;if(it)it.on=e.isIntersecting;}),{rootMargin:'40px'}):null;
+  /* the part of Leo's square that a picture shows: [x, y, width, height], then how much room to add around it */
+  function viewOf(k){const m=k.rig.m;let v;
+    if(k.kind==='h'){const [x,y,s]=m.vh,e=(k.ext||0)*s;v=[x-e/2,y-e,s+e,s+e];}
+    else if(k.kind==='full')v=m.vf;else{const e=k.ext||0;v=[-e/2,-e,1+e,1+e];}
+    return v;}
+  function add(el){if(el._leo||!el.isConnected||el.closest('.lemur-corner'))return;const isRig=el.classList.contains('leo-rig');let k;
+    if(isRig){const im=el.querySelector('.lemur-img'),age=im&&im.dataset.age,rig=LEO_AGES[age];if(!rig||!rig.m)return;const eq=typeof leoEq==='function'?leoEq(true):{};k={rig,kind:'w',age,eq:_eqAny(eq)&&el.classList.contains('dressed')?eq:null};}
+    else{const s=el.getAttribute('src')||'';k=KNOWN.get(short(s));if(!k)return;}
+    if(!start())return;
+    const it={el,isRig,k,R:loadRig(k.rig),on:!seer,cv:null};if(k.eq)it.W=null;el._leo=it;items.push(it);if(seer)seer.observe(el);
+    it.mind=mindFor(k.rig,k.age+(isRig?':rig':':'+k.kind+el.className+'|'+el.parentNode.className.split(' ')[0]));
+    if(isRig){const w=el.closest('.lemur-wrap');if(w)it.wrap=w;}}
+  function drop(it){const i=items.indexOf(it);if(i>=0)items.splice(i,1);it.mind.busy=false;it.el._leo=null;if(seer)seer.unobserve(it.el);if(it.cv)it.cv.remove();
+    it.el.classList.remove('live','leo-still');if(it.wrap)it.wrap.classList.remove('alive');}
+  /* put the canvas exactly over the picture */
+  function place(it){const {el,k,isRig}=it,v=viewOf(k),head=k.kind==='h';
+    const pad=head?[0,0,0,0]:[.13,k.eq&&k.eq.head?.34:.09,.15,.03],P=[v[0]-pad[0],v[1]-pad[1],v[2]+pad[0]+pad[2],v[3]+pad[1]+pad[3]];
+    let x=0,y=0,w,h;if(isRig){w=el.offsetWidth;h=el.offsetHeight;}else{x=el.offsetLeft;y=el.offsetTop;w=el.offsetWidth;h=el.offsetHeight;}
+    if(!w||!h)return false;
+    if(k.kind==='full'){const s=Math.min(w/v[2],h/v[3]),W=v[2]*s,H=v[3]*s;x+=(w-W)/2;y+=h-H;w=W;h=H;} // object-fit: contain, standing on the floor
+    const s=w/v[2],box=[x-pad[0]*s,y-pad[1]*s,P[2]*s,P[3]*s],r=el.getBoundingClientRect(),z=r.width/(el.offsetWidth||1)||1;
+    const px=Math.min(1000,Math.round(box[2]*z*Math.min(2,window.devicePixelRatio||1))),py=Math.max(1,Math.round(px*P[3]/P[2]));
+    if(!it.cv){it.cv=document.createElement('canvas');it.cv.className='leo-live';it.cv.setAttribute('aria-hidden','true');it.cx=it.cv.getContext('2d');}
+    const key=box.map(n=>n.toFixed(1)).join()+px;if(key!==it.key){it.key=key;it.cv.width=px;it.cv.height=py;it.dirty=true;const st=it.cv.style;st.left=box[0]+'px';st.top=box[1]+'px';st.width=box[2]+'px';st.height=box[3]+'px';}
+    it.view=P;it.px=px;it.py=py;it.small=px<200;return true;}
+  function show(it){if(it.cv.isConnected)return;if(it.isRig){it.el.appendChild(it.cv);it.el.classList.add('live');if(it.wrap)it.wrap.classList.add('alive');}
+    else{it.el.after(it.cv);it.el.classList.add('leo-still');}
+    if(it.mind.hello){it.mind.hello=false;if(!it.small)setTimeout(()=>it.mind.play('wave'),rnd(500,900));}}
+
+  const BB=new Float32Array(BONES*4),RR=new Float32Array(BONES*2);
+  function bones(R,M){const J=R.tm.J,b=M.m.body,foot=M.m.foot,h=clamp((foot-J[0][1])/(foot-M.m.head[1]),0,1);
+    // the root rides on the body, then every joint turns a little more than the one before
+    let x=J[0][0]+M.sway.x*(Math.pow(h,1.5)-.55*Math.exp(-Math.pow((h-.42)/.2,2))),y=foot+(J[0][1]-foot)*(1-M.crouch.x)-M.jump,a=0;
+    for(let i=0;i<BONES;i++){if(i){const dx=J[i][0]-J[i-1][0],dy=J[i][1]-J[i-1][1],c=Math.cos(a),s=Math.sin(a);x+=dx*c-dy*s;y+=dx*s+dy*c;}
+      a+=M.tail[i].x+(i<2?0:M.jump*.9);BB.set([x,y,Math.cos(a),Math.sin(a)],i*4);RR.set(J[i],i*2);}}
+  function bind(mesh,sizes){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.i);const st=sizes.reduce((a,b)=>a+b)*4;let o=0;
+    for(let i=0;i<3;i++){if(i<sizes.length){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sizes[i],gl.FLOAT,false,st,o);o+=sizes[i]*4;}else gl.disableVertexAttribArray(i);}}
+  function paint(it,x,y){const R=it.R,M=it.mind,m=R.m,V=it.view,W=it.W,back=W&&W.back,front=W&&W.front;
+    gl.viewport(x,y,it.px,it.py);gl.scissor(x,y,it.px,it.py);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    const mesh=it.small?R.small:R.big,U=PB.u;
+    const body=(tex,wear,kind,layer)=>{gl.useProgram(PB.p);bind(mesh,[2,4,4]);gl.uniform4fv(U.uView,V);gl.uniform4fv(U.uHead,m.head);gl.uniform4f(U.uEar,m.ears[0][0],m.ears[0][1],m.ears[1][0],m.ears[1][1]);
+      gl.uniform4fv(U.uArm,m.arm||[0,0,0,0]);gl.uniform4f(U.uBody,m.body[0],m.body[1],m.body[2],m.foot);gl.uniform2fv(U.uNeck,m.np);
+      gl.uniform4f(U.uPose,M.breath,M.sway.x,M.crouch.x,M.jump);gl.uniform4f(U.uTurn,M.h.yaw,M.h.pitch,M.h.roll,M.earL.x);gl.uniform4f(U.uLimb,M.arm.x,M.wrist.x,M.jaw.x*.012,M.earR.x);gl.uniform1f(U.uCape,layer==='cape'?M.cape.x*4:0);
+      gl.uniform4fv(U.uEye,m.eyes.flat());gl.uniform4f(U.uLook,M.eye.x,M.eye.y,M.shut,M.shut);gl.uniform3f(U.uKind,kind,wear?1:0,0);
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wear||R.front);gl.uniform1i(U.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
+      gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_SHORT,0);};
+    if(it.k.kind!=='h'){if(back)body(R.front,back,2,'cape');
+      const T=PT.u;gl.useProgram(PT.p);bind(R.tm.mesh,[2,1]);bones(R,M);gl.uniform4fv(T.uView,V);gl.uniform4fv(T.uBone,BB);gl.uniform2fv(T.uRest,RR);gl.uniform3f(T.uKind,0,0,0);
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uTex,0);gl.drawElements(gl.TRIANGLES,R.tm.mesh.n,gl.UNSIGNED_SHORT,0);}
+    body(R.front,front,1);}
+  function copy(it,x,y){const c=it.cx,w=it.px,h=it.py;c.clearRect(0,0,w,h);
+    if(it.k.kind==='h'){ // a round navy badge; a hat may stick out at the top
+      const [vx,vy,vs]=it.R.m.vh,V=it.view,s=w/V[2],cx=(vx-V[0]+vs/2)*s,cy=(vy-V[1]+vs/2)*s,r=vs/2*s;c.save();c.fillStyle='#000b3b';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();
+      c.beginPath();c.arc(cx,cy,r,0,7);if(it.k.eq&&it.k.eq.head)c.rect(0,0,w,cy*.72);c.clip();}
+    c.drawImage(cv,x,cv.height-y-h,w,h,0,0,w,h);if(it.k.kind==='h')c.restore();it.dirty=false;}
+  /* draw all of them: as many as fit side by side on the hidden canvas, then hand each its piece */
+  function render(list){let x=0,y=0,row=0,batch=[];const flush=()=>{gl.flush();batch.forEach(([it,a,b])=>{copy(it,a,b);show(it);});batch=[];x=y=row=0;};
+    list.forEach(it=>{const w=it.px,h=it.py,need=Math.max(w,h);if(need>cv.width){if(batch.length)flush();cv.width=cv.height=Math.min(2048,need+8);}
+      if(x+w>cv.width){x=0;y+=row+2;row=0;}if(y+h>cv.height){flush();}
+      paint(it,x,y);batch.push([it,x,y]);x+=w+2;row=Math.max(row,h);});if(batch.length)flush();}
+
+  /* ===== the clock: runs only while a Leo is on the screen, and slows down on weak phones ===== */
+  let raf=0,last=0,cost=0,gap=0,tick=0,check=0;
+  const ready=it=>it.R.ready&&!it.R.bad&&(!it.k.eq||(it.W=loadWear(it.R,it.k.eq)).ready);
+  function frame(now){raf=0;if(!gl||document.hidden)return;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));
+    for(const it of items.slice())if(!it.el.isConnected)drop(it);
+    if(!items.length)return;
+    raf=requestAnimationFrame(frame);
+    if(now-last<gap)return;last=now;tick++;const t0=performance.now(),re=now-check>500;if(re)check=now;
+    const list=[];for(const it of items){if(!it.on||!ready(it))continue;if((re||!it.key)&&!place(it))continue;
+      it.mind.seen=t0;it.acc=(it.acc||0)+dt;if(it.small&&!it.dirty&&(tick+items.indexOf(it))%2)continue; // small heads: every other frame
+      let d=it.acc;it.acc=0;while(d>0){it.mind.update(Math.min(d,.02));d-=.02;}list.push(it);}
+    if(list.length)try{render(list);}catch(e){console.warn('Leo stays still:',e.message);dead=true;items.slice().forEach(drop);gl=null;return;}
+    cost=cost*.95+(performance.now()-t0)*.05;gap=cost>14?64:cost>7?31:0;}
+  function wake(){if(!raf&&items.length&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(frame);}}
+  function scan(root){(root||document).querySelectorAll(SEL).forEach(add);
+    // a redraw of the page shows the moving Leo straight away, without a flash of the still picture
+    if(gl){const l=items.filter(it=>!it.key&&it.mind.h&&ready(it)&&place(it));if(l.length)try{render(l);}catch(e){}}wake();}
+  know();
+  new MutationObserver(ms=>{let hit=false;for(const m of ms){for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL))){hit=true;break;}
+      if(hit)break;}if(hit){items.slice().forEach(it=>{if(!it.el.isConnected)drop(it);});scan();}}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+  window.addEventListener('resize',()=>{check=0;});
+  /* he looks at the mouse or the finger */
+  const see=e=>{if(!items.length)return;for(const it of items){if(!it.on||!it.cv)continue;const r=it.cv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width*.45),dy=e.clientY-(r.top+r.height*.32),d=Math.hypot(dx,dy)+1,k=Math.min(1,d/(r.width*.8+60));
+      it.mind.lookAt(dx/d*k,clamp(dy/d*k,-.8,.8),e.type==='pointerdown'?2.6:1.6);}};
+  let seen=0;window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.timeStamp-seen<60)return;seen=e.timeStamp;see(e);},{passive:true});
+  window.addEventListener('pointerdown',see,{passive:true});
+  setTimeout(scan,0);
+  const each=(f,root)=>items.forEach(it=>{if(it.on&&it.cv&&(!root||root.contains(it.el)))f(it.mind);});
+  return {poke(root){each(m=>m.feel('tap'),root);},feel(n){each(m=>m.feel(n));},scan,items,Mind:LeoMind};
+})();
+/* a tap on Leo: he waves, hops, laughs or tilts his head; right and wrong answers move him too */
+(function(){
+  const _lw=lemurWave;lemurWave=function(id){const r=_lw.apply(this,arguments);LeoLive.poke(document.getElementById('lemurWrap-'+id)||null);return r;};
+  let quiet=0;const _rw=registerWrongAnswer;registerWrongAnswer=function(){quiet=performance.now();LeoLive.feel('bad');return _rw.apply(this,arguments);};
+  const _as=addScore;addScore=function(n){if(n>0&&performance.now()-quiet>50)LeoLive.feel('good');return _as.apply(this,arguments);};
+})();
