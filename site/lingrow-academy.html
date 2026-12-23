@@ -2152,14 +2152,14 @@ body.lg-open{overflow:hidden}
   .mh-ring *{font-size:0;}
   .mh-ring text{display:none;}
 
-  /* 3) shortcuts: one row of round gold-ringed icons */
-  .mh-dock{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;margin:0 0 20px;}
+  /* 3) shortcuts: one row of four round icons */
+  .mh-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px;}
   .mh-tile{font:inherit;cursor:pointer;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#dfe2f5;}
   .mh-ic{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,#1c2a78,#0b1450);border:2px solid var(--gold);box-shadow:0 3px 0 #b5891f;}
   .mh-ic .emj{width:28px;height:28px;}
   .mh-ic>i{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--navy);font-style:normal;font-weight:800;font-size:11px;line-height:20px;text-align:center;box-shadow:0 1px 0 #b5891f;}
-  .mh-tile.hot .mh-ic>i{background:#ff7a59;color:#fff;box-shadow:none;}
-  .mh-tile.prem .mh-ic{background:linear-gradient(160deg,#ffd76a,#ecb83a);}
+  .mh-ic svg{width:28px;height:28px;fill:var(--gold-light);}
+  .mh-dot{position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:var(--gold);}
   .mh-tile small{font-size:12px;font-weight:800;letter-spacing:.2px;white-space:nowrap;}
   .mh-tile:active .mh-ic{transform:translateY(2px);box-shadow:0 1px 0 #b5891f;}
 
@@ -2209,12 +2209,6 @@ body.lg-open{overflow:hidden}
   .mh-stats b{font-size:18px;}
   .mh-stats small{font-size:13.5px;}
   .mh-stats .mh-pill{padding:4px 18px;}
-  .mh-dock{display:flex;justify-content:space-around;gap:10px;margin-bottom:26px;}
-  .mh-tile{min-width:84px;gap:6px;}
-  .mh-tile:hover .mh-ic{transform:translateY(-2px);}
-  .mh-ic{width:66px;height:66px;font-size:32px;transition:transform .15s;}
-  .mh-ic .emj{width:36px;height:36px;}
-  .mh-tile small{font-size:14px;}
   .course-main.mh .unit-block.mh-closed{padding:12px 10px;}
   .course-main.mh .lesson-card{padding:14px 16px;min-width:0;}
   .course-main.mh .lesson-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;}
@@ -2238,8 +2232,6 @@ body.lg-open{overflow:hidden}
   body.mh-on .course-main.mh .my-hero .hero-leo .lemur-wrap{--leo-s:.7!important;}
   body.mh-on .course-main.mh .my-hero-text .title{font-size:28px;}
   body.mh-on .course-main.mh .my-hero .hero-stats{gap:20px;}
-  body.mh-on .mh-ic{width:58px;height:58px;font-size:28px;}
-  body.mh-on .mh-tile{min-width:0;}
 }
 /* when the right column is on screen it already shows streak, coins and energy */
 @media (min-width:1440px){.mh-stats{display:none;}}
@@ -2354,6 +2346,25 @@ body.lg-open{overflow:hidden}
   .side-panels.eqh>.sp-goal{justify-content:space-between;}
   .side-panels.eqh>.qb-side-card{display:flex;align-items:center;}
 }
+
+/* phone home, 2026-12-23: only the streak on its row; coins and energy are at the top of the More sheet */
+@media (max-width:1023px){
+  .course-main.mh .mh-stats .mh-pill{display:none;}
+  .course-main.mh .dr-card{margin-bottom:18px;}
+  .course-main.mh .mh-dock{margin-bottom:26px;}
+}
+.mh-mstats{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 4px 14px;font-size:14px;font-weight:600;color:#565b7d;}
+.mh-mstats b{color:var(--navy);}
+.mh-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.mh-more button{font:inherit;display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 12px;border:0;border-radius:18px;background:#fff;color:var(--navy);text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(5,10,48,.07);-webkit-tap-highlight-color:transparent;}
+.mh-more button:active{background:#f3f1e8;}
+.mh-more button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.mh-more button>span:last-child{min-width:0;}
+.mh-mic{flex:none;display:flex;font-size:28px;line-height:1;}
+.mh-mic img{width:30px!important;height:30px!important;}
+.mh-more b{display:block;font-family:'Baloo 2',sans-serif;font-size:17px;line-height:1.15;}
+.mh-more small{display:block;font-size:12.5px;line-height:1.3;font-weight:600;color:#565b7d;}
+@media (max-width:350px){.mh-more{gap:8px;}.mh-more button{gap:8px;padding:10px 8px;}.mh-more b{font-size:16px;}.mh-mic img{width:26px!important;height:26px!important;}}
 /* ===== Quiz battle ⚔️ (battle.js) ===== */
 .qb-stage{max-width:980px;margin:0 auto;}
 .qb-stage .panel{text-align:center;min-height:0;}
@@ -2477,7 +2488,7 @@ body.adult .qb-radar span{animation-duration:3s;}
 .qb-hc-go{font-size:30px;color:#ffd873;font-weight:800;flex:0 0 auto;}
 
 /* right column copy (tablet + PC, user asked 2026-11-30): smaller, same look */
-body.qb-side .course-main .qb-homecard{display:none;}
+
 .side-panels .qb-side-card{margin:0;padding:11px 13px;gap:11px;border-radius:20px;box-shadow:0 4px 0 #c88a12;flex:0 0 auto;}
 .side-panels .qb-side-card .qb-hc-ic{font-size:30px;}
 .side-panels .qb-side-card .qb-hc-ic img{width:34px;height:34px;}
@@ -2488,6 +2499,8 @@ body.qb-side .course-main .qb-homecard{display:none;}
 /* home with the right column: Quiz battle sits on the right and Settings is the gear in the top bar,
    so the left menu drops both on every page (user asked 2026-11-30) */
 .side-nav .sn-item[onclick^="nav('battle')"],.side-nav .sn-item[onclick^="openSettings"]{display:none;}
+/* small PC windows have no right column (and no Leo Race card), so there the menu keeps the item */
+@media (min-width:1024px) and (max-width:1099px) and (hover:hover) and (pointer:fine){.side-nav .sn-item[onclick^="nav('battle')"]{display:flex;}}
 
 /* ===== Quiz battle 2 (2026-12-20): modes, power-ups, Leo race, spelling + listening ===== */
 .qb-modepill{border-radius:999px;font-weight:800;background:#f3f5ff;color:#1c2670;}
@@ -2724,13 +2737,7 @@ body.biz .bz-page,body.biz #lessonView .panel{font-family:var(--bz-sans);}
 .bz-page{max-width:1080px;margin:0 auto;color:#fff;}
 .bz-leo{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bz-gold);background:#0b1430;object-fit:cover;}
 .bz-backlink{background:transparent;border:0;color:var(--bz-gold2);font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0 12px;}
-/* home card + side menu item */
-.bz-homecard{position:relative;display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin:14px 0 6px;padding:16px 54px 16px 18px;border-radius:16px;cursor:pointer;font:inherit;
-  background:linear-gradient(135deg,#0f1b33 0%,#1a2e4a 100%);border:1px solid rgba(201,168,76,.6);color:#f4efe0;box-shadow:0 8px 20px rgba(0,0,0,.3);}
-.bz-hc-tag{font-family:'Montserrat',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--bz-gold);}
-.bz-homecard b{font-family:var(--bz-serif);font-weight:600;font-size:22px;color:#fff;}
-.bz-homecard small{font-size:13px;color:#c9cfdb;line-height:1.4;}
-.bz-hc-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--bz-gold);color:var(--bz-gold);}
+/* side menu item */
 .sn-item .bz-sn-tag{font-family:'Montserrat',sans-serif;font-size:9.5px!important;font-weight:800;letter-spacing:.1em;color:var(--bz-ink)!important;background:var(--bz-gold);padding:2px 6px;border-radius:5px;}
 
 /* ---- lesson frame in Business mode ---- */
@@ -2788,7 +2795,6 @@ body.biz .trail-head{grid-template-columns:1fr!important;}
 /* phones */
 @media(max-width:560px){
   .bz-model{padding:12px 14px;font-size:15px;}
-  .bz-homecard b{font-size:20px;}
 }
 @media(min-width:1024px){body.biz.in-lesson #lessonView>.panel,body.biz.in-lesson #lessonView>.trail{grid-row:2;}}
 body.biz-page .side-panels,body.biz-page .sp-col{display:none;}
@@ -3250,8 +3256,6 @@ body.biz.in-lesson .topbar-controls>*{zoom:.84;}
 .bzpl-note{margin:14px 0 0;font-size:13px;color:var(--bzx-muted);}
 @media (max-width:600px){.bzpl-big b{font-size:42px;}.bzpl-card .bzx-q b{font-size:15.5px;}.bzpl-foot .bzx-btn{width:100%;}}
 .bzpl-row .bzp-lvb{width:38px;height:38px;font-size:13px;border-radius:10px;box-shadow:none;}
-/* tablet + PC home (level already chosen): no Business card in the middle; the left menu has Business (user asked 2026-11-30) */
-@media (min-width:1024px){.course-main .bz-homecard{display:none!important;}}
 /* ---- Placement test: deeper card with Leogrow navy + gold (user 2026-12-09: "looks plain") ---- */
 .bz-page .bzx-card.bzpl-card,.bzx-card.bzpl-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf7 0%,#fbf6ea 100%);border:1.5px solid rgba(201,163,65,.55);border-top:4px solid var(--bzx-gold);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 0 rgba(201,163,65,.35),0 18px 40px rgba(6,10,40,.45),inset 0 1px 0 #fff;}
 .bzx-card.bzpl-card:before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:radial-gradient(420px 120px at 0% 0%,rgba(236,184,58,.16),transparent 70%);pointer-events:none;}
@@ -3911,7 +3915,6 @@ body.adult .dr-plan>div{box-shadow:none;}
   .tc-bars{gap:3px;}
   .tc-gr{align-items:flex-start;}
   .tc-les{flex-wrap:wrap;}.tc-les>div{flex:1 1 60%;}
-  .mh-dock.two-rows{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;}
 }
 @media (prefers-reduced-motion:reduce){.tc-ref.spin{animation:none;}}
 
@@ -3984,11 +3987,6 @@ body.adult .dr-plan>div{box-shadow:none;}
 .gc-tbtn,.gc-tscore{text-align:center;}
 .gc-weak{margin:10px 0 16px;}
 .gc-weak .gc-row{background:#fff;}
-@media(max-width:1023px){
-  /* more than six shortcuts: two calm rows instead of a cut-off one */
-  .mh-dock.gc-two{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;}
-  .mh-dock.gc-two .mh-tile{flex:0 0 25%;min-width:0;}
-}
 @media(max-width:560px){
   .gc-lv{flex-wrap:nowrap;width:100%;gap:4px;}
   .gc-lv .seg{flex:1 1 auto;padding:7px 4px;font-size:13px;}
@@ -18234,11 +18232,18 @@ initCloud();
     else if(p){if(typeof PT!=='undefined')PT=null;nav(p[0],p[1]);}
     updateBack();
   };
+  /* the "More" sheet on the phone home is a step of its own: Back closes it, and Back from a page opened in it returns to it */
+  let skipPop=false;
+  window.lgMoreIn=function(){if(!ready||popping)return;try{history.pushState({lg:'m'},'');depth++;}catch(e){}};
+  window.lgMoreOut=function(){if(popping||!history.state||history.state.lg!=='m')return;skipPop=true;history.back();};
   window.addEventListener('popstate',e=>{
     const s=e.state;if(!s||!s.lg)return;
     popping=true;depth=Math.max(0,depth-1);
+    if(skipPop){skipPop=false;popping=false;return;}
     try{
-      if(s.lg==='l'){if(!activeLesson||activeLesson.id!==s.id){if(activeLesson)showCourse();openLesson(s.id);}}
+      if(typeof exSheetOff==='function')exSheetOff(true);
+      if(s.lg==='m'){if(activeLesson)showCourse();if(typeof PT!=='undefined')PT=null;nav();mhMore();}
+      else if(s.lg==='l'){if(!activeLesson||activeLesson.id!==s.id){if(activeLesson)showCourse();openLesson(s.id);}}
       else{if(activeLesson)showCourse();if(typeof PT!=='undefined')PT=null;nav(s.t,s.l);}
     }catch(err){}
     popping=false;updateBack();
@@ -20400,8 +20405,8 @@ function takeAllOff(){const e=W().eq;['head','face','neck','back'].forEach(s=>e[
 /* ---------- calm home (phone, tablet and PC) ----------
    The home screen on phones keeps only what matters for today:
    1) your Leo + level + the big "next lesson" button,
-   2) one slim row: goal ring, streak, coins, energy,
-   3) one row of round shortcuts (chests, league, shop, review, premium),
+   2) the streak, then the daily review card (dailyreview.js),
+   3) four round icons: Business, Race, Exams, More (see mhDockHtml),
    4) the level path, with only the current unit open and short lesson cards.
    The full-size cards that used to stack on top (Premium banner, wallet, chests, league,
    daily card, review card) are hidden on this screen; their pages are one tap away.
@@ -20418,20 +20423,48 @@ function mhStatsHtml(){
     ${ev===null?'':`<button class="mh-pill" onclick="nav('shop')" title="${T2('Energy','Energia')}"><b>⚡ ${ef?'∞':ev+'/'+EN_MAX}</b></button>`}
   </div>`;
 }
-function mhDockHtml(main){
-  const it=[];
-  const tile=(ic,label,act,badge,cls)=>`<button class="mh-tile ${cls||''}" onclick="${act}"><span class="mh-ic">${ic}${badge?`<i>${badge}</i>`:''}</span><small>${label}</small></button>`;
-  const ch=_mhSafe(()=>chestsUnopened().length,0), st=_mhSafe(()=>challengeState(),[]);
-  if(typeof chestsUnopened==='function') it.push(tile('🎁',T2('Chests','Skrzynie'),"nav('chests')",ch||'',ch?'hot':''));
-  if(_mhSafe(()=>frOn(),false)) it.push(tile('🏆',T2('League','Liga'),"nav('friends')",_mhSafe(()=>frMyRank(),'')||''));
-  it.push(tile('🛍️',T2('Shop','Sklep'),"nav('shop')",''));
-  const rv=main.querySelector('.review-card:not(.empty)'), rn=rv?(parseInt(rv.textContent,10)||''):'';
-  it.push(tile('🔁',T2('Review','Powtórka'),rv?"mhReview()":"_comboToastText(T2('Words you get wrong will collect here 🔁','Tu zbiorą się słowa, w których robisz błędy 🔁'))",rn,rv?'hot':''));
-  if(main.querySelector('#premBanner')) it.push(tile('👑','Premium',"openPremium()",'','prem'));
-  else it.push(tile('📊',T2('Progress','Postęp'),"nav('me')",''));
-  return `<div class="mh-dock" style="--n:${it.length}">${it.join('')}</div>`;
+/* 3) four round icons (user picked "4 icons + More", 2026-12-23): Business, Race, Exams, More.
+   Young learners have no exams, so theirs are Race, Chests, Shop, More. Everything else opens in the More sheet.
+   A new page gets a tile in mhMoreTiles(), not a card or an icon on the home page. */
+const MH_DOTS='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="5.5" cy="14" r="2.9"/><circle cx="14" cy="14" r="2.9"/><circle cx="22.5" cy="14" r="2.9"/></svg>';
+const mhKids=()=>{const p=PROF();return !!p&&p.track==='kids';};
+const mhChests=()=>_mhSafe(()=>chestsUnopened().length,0);
+/* a small dot on More only when chests have come in since it was last opened */
+const mhSeen=()=>+_mhSafe(()=>localStorage.getItem('lg_more_seen'),0)||0;
+function mhDockHtml(){
+  const tile=(ic,label,act,extra)=>`<button class="mh-tile" onclick="${act}"><span class="mh-ic">${ic}${extra||''}</span><small>${label}</small></button>`;
+  const race=tile('🏁',T2('Race','Wyścig'),"nav('battle')"),ch=mhChests(),kids=mhKids();
+  const it=kids?[race,tile('🎁',T2('Chests','Skrzynie'),"nav('chests')",ch?`<i>${ch}</i>`:''),tile('🛍️',T2('Shop','Sklep'),"nav('shop')")]
+    :[tile('💼','Business',"nav('business')"),race,tile('🎯',T2('Exams','Egzaminy'),"nav('exam')")];
+  it.push(tile(MH_DOTS,T2('More','Więcej'),'mhMore()',!kids&&ch>mhSeen()?`<em class="mh-dot"></em>`:''));
+  return `<div class="mh-dock">${it.join('')}</div>`;
 }
-function mhReview(){const r=document.querySelector('#courseView .review-card:not(.empty)');if(r)r.click();}
+/* [picture, name, short note, what it opens] */
+function mhMoreTiles(){
+  const t=[],kids=mhKids(),ch=mhChests(),n=(k,en,pl)=>k?T2(en,pl):'';
+  if(gcAdult())t.push(['📐',T2('Grammar','Gramatyka'),T2('Rules and practice','Zasady i ćwiczenia'),"nav('grammar')"]);
+  const w=Object.keys(C.review||{}).length;
+  t.push(['🔁',T2('Review','Powtórka'),w?T2(`Words saved: ${w}`,`Zapisane słowa: ${w}`):T2('5 minutes a day','5 minut dziennie'),'openDailyReview(drDoneToday())']);
+  t.push(['📊',T2('Progress','Postęp'),T2('Your results','Twoje wyniki'),"nav('me')"]);
+  if(tcShown()){const o=tcMyOpen().length;t.push(['🎓',tcLabel(),o?T2(`Homework: ${o}`,`Prace domowe: ${o}`):TC_ME.teacher?T2('Students and homework','Uczniowie i zadania'):T2('Homework','Prace domowe'),'tcOpenPage()']);}
+  if(!kids)t.push(['🎁',T2('Chests','Skrzynie'),ch?T2(`${ch} to open`,`Do otwarcia: ${ch}`):T2('Weekly challenges','Wyzwania tygodnia'),"nav('chests')"]);
+  if(_mhSafe(()=>frOn(),false)){const r=_mhSafe(()=>frMyRank(),'');t.push(['🏆',T2('League','Liga'),r?T2(`You are ${r}`,`Twoje miejsce: ${r}`):T2('Play with friends','Graj ze znajomymi'),"nav('friends')"]);}
+  if(!kids)t.push(['🛍️',T2('Shop','Sklep'),T2('Spend your coins','Wydaj monety'),"nav('shop')"]);
+  if(kids){t.push(['💼','Business',T2('English for work','Angielski do pracy'),"nav('business')"]);if(gcAdult())t.push(['🎯',T2('Exams','Egzaminy'),T2('Practice and mock tests','Ćwiczenia i próbne testy'),"nav('exam')"]);}
+  if(document.querySelector('#courseView #premBanner'))t.push(['👑','Premium',T2('All lessons','Wszystkie lekcje'),'openPremium()']);
+  return t;
+}
+function mhMore(){
+  const c=_mhSafe(()=>coins(),null),ef=_mhSafe(()=>energyFree(),false),ev=_mhSafe(()=>energyNow(),null);
+  const pills=`<div class="mh-mstats">${c===null?'':`<span>🪙 <b>${c}</b> ${T2('coins','monet')}</span>`}${ev===null?'':`<span>⚡ <b>${ef?'∞':ev+'/'+EN_MAX}</b> ${T2('energy','energii')}</span>`}</div>`;
+  exSheet(T2('More','Więcej'),pills+`<div class="mh-more">${mhMoreTiles().map(([ic,l,s,act])=>`<button onclick="mhGo(()=>${act})"><span class="mh-mic">${ic}</span><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>`,()=>{if(typeof lgMoreOut==='function'&&!MH_GOING)lgMoreOut();});
+  try{localStorage.setItem('lg_more_seen',mhChests());}catch(e){}
+  document.querySelectorAll('.mh-dot').forEach(d=>d.remove());
+  if(typeof lgMoreIn==='function')lgMoreIn();
+}
+/* open a page from the sheet; if it was only a message or a window, the sheet's own history step is taken back */
+let MH_GOING=false;
+function mhGo(open){MH_GOING=true;try{exSheetOff(true);open();}finally{MH_GOING=false;}if(typeof lgMoreOut==='function')lgMoreOut();}
 function mhToggleUnit(head){const b=head.closest('.unit-block');if(!b)return;const k=b.dataset.mh;
   const open=b.classList.toggle('mh-closed')===false; if(open)MH_OPEN.add(k);else MH_OPEN.delete(k);
   if(open)setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),60);}
@@ -20446,7 +20479,7 @@ function mhDecorate(){
   const pb=main.querySelector('#premBanner>span');
   if(pb&&!hero.querySelector('.mh-plan'))hero.insertAdjacentHTML('beforeend',`<div class="mh-plan">${pb.innerHTML}</div>`);
   // 2) slim status row + 3) shortcuts
-  hero.insertAdjacentHTML('afterend',mhStatsHtml()+mhDockHtml(main));
+  hero.insertAdjacentHTML('afterend',mhStatsHtml()+mhDockHtml());
   // the "get the app" tip goes to the very end
   const ins=main.querySelector('.install-card'), ln=main.querySelector('.level-nav');
   if(ins&&ln)ln.after(ins);
@@ -21073,13 +21106,10 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     document.body.classList.remove('qb-live');
     _rc();
-    /* a clear "Quiz battle" card on the home page, right under the round shortcuts (user couldn't find the small tile) */
+    /* tablet + PC: a card in the right column, under Friends league (user asked 2026-11-30).
+       Phones have the round Race icon only: the big card in the middle was too much (user, 2026-12-23) */
     try{const main=document.querySelector('#courseView .course-main');
-      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
-        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);
-        /* tablet + PC: the card also sits in the right column, under Friends league (user asked 2026-11-30);
-           the middle copy is hidden whenever the right column is on screen (body.qb-side, set in fitSidePanels) */
+      if(main&&!VIEW.track&&main.querySelector('.my-hero')){
         const sp=document.querySelector('#courseView .side-panels');
         if(sp&&!sp.querySelector('.qb-homecard')){const fr=sp.querySelector('.fr-sp'),pr=sp.querySelector('.sp-prem-big,.sp-prem');
           const html=qbHomeCard().replace('class="qb-homecard"','class="qb-homecard qb-side-card"');
@@ -21089,17 +21119,8 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>🏁</span><b>${T2('Leo Race','Wyścig Leo')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
     const i=h.indexOf(`<b>${T2('Friends','Znajomi')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
-  if(typeof mhDockHtml==='function'){const _dk=mhDockHtml;mhDockHtml=function(main){const h=_dk(main);
-    const t=`<button class="mh-tile qb-tile" onclick="nav('battle')"><span class="mh-ic">🏁</span><small>${T2('Race','Wyścig')}</small></button>`;
-    const n=(h.match(/class="mh-tile/g)||[]).length+1;
-    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<button class="mh-tile[^"]*" onclick="nav\('shop'\)")/,t+'$1');};}
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
-/* is the right column on screen? then the Quiz battle card lives there, not in the middle */
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){
-  const sp=document.querySelector('#courseView .side-panels');
-  document.body.classList.toggle('qb-side',!!(sp&&getComputedStyle(sp).display!=='none'&&sp.querySelector('.qb-side-card')));
-  return _f.apply(this,arguments);};})();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa","🏁 Leo Race":"🏁 Wyścig Leo"});
 
 /* ---------- Leogrow Business · B1 units (content for biz.js) ----------
@@ -31000,12 +31021,7 @@ function bzUnitHtml(u){
   return h;
 }
 let BZ_UPH=[],BZ_PAGE='';
-/* home: one quiet card that leads to the section; side menu: its own item */
-function bzHomeCard(){
-  const s=bzStats(BZ_LESSONS);
-  return `<button class="bz-homecard" onclick="nav('business')"><span class="bz-hc-tag">LEOGROW BUSINESS · PREMIUM</span><b>Business English</b>
-    <small>${bzT(`${BZ_UNITS.length} units for work · long lessons, case studies, meetings, emails, negotiations`,`${BZ_UNITS.length} działów do pracy · długie lekcje, studia przypadków, spotkania, e-maile, negocjacje`)}${s.d?` · ${s.p}%`:''}</small><span class="bz-hc-go">${BZ_ICON.arrow}</span></button>`;
-}
+/* side menu: its own item; on phones a round icon on the home page (mobilehome.js) */
 (function(){
   const _rc=renderCourse;
   renderCourse=function(){
@@ -31022,15 +31038,7 @@ function bzHomeCard(){
     }
     if(!activeLesson)document.body.classList.remove('biz');
     document.body.classList.remove('biz-page');BZ_PAGE='';
-    const r=_rc.apply(this,arguments);
-    try{
-      const main=document.querySelector('#courseView .course-main');
-      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.bz-homecard')){
-        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',bzHomeCard());
-      }
-    }catch(e){console.warn('business card',e);}
-    return r;
+    return _rc.apply(this,arguments);
   };
   const _sn=sideNav;
   sideNav=function(){let h=_sn.apply(this,arguments);const on=VIEW&&VIEW.track==='business';
@@ -31765,11 +31773,8 @@ function drCardHtml(){
 function drDecorate(){
   const main=document.querySelector('#courseView .course-main.mh'); if(!main||main.querySelector('.dr-card'))return;
   const h=drCardHtml(); if(!h)return;
-  const at=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero'); if(!at)return;
+  const at=main.querySelector('.mh-stats')||main.querySelector('.my-hero'); if(!at)return;
   at.insertAdjacentHTML('afterend',h);
-  /* the round Review shortcut opens the daily review too, so there is one way in */
-  const tile=[...main.querySelectorAll('.mh-dock .mh-tile')].find(b=>/mhReview|Words you get wrong/.test(b.getAttribute('onclick')||''));
-  if(tile&&!main.querySelector('.dr-card.empty'))tile.setAttribute('onclick',`openDailyReview(${drDoneToday()})`);
   if(typeof applyLang==='function'&&LANG==='pl')applyLang(main);
 }
 (function(){
@@ -32305,8 +32310,6 @@ function tcHomeCard(){const o=tcMyOpen()[0];if(!o)return '';const i=o.s.rs.findI
   const _sn=sideNav;sideNav=function(){const h=_sn.apply(this,arguments);if(!tcShown())return h;const n=tcMyOpen().length;
     const it=`<a href="#" class="sn-item ${VIEW.track==='class'?'on':''}" onclick="tcOpenPage();return false;"><span>🎓</span><b>${tcLabel()}</b>${n?`<small>📌 ${n}</small>`:''}</a>`,k=h.indexOf('</a>');
     return k<0?h:h.slice(0,k+4)+it+h.slice(k+4);};
-  const _dk=mhDockHtml;mhDockHtml=function(){const h=_dk.apply(this,arguments);if(!tcShown())return h;const n=(h.match(/class="mh-tile/g)||[]).length+1,o=tcMyOpen().length;
-    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace('class="mh-dock"',n>6?'class="mh-dock two-rows"':'class="mh-dock"').replace(/(<div class="mh-dock[^>]*>)/,`$1<button class="mh-tile ${o?'hot':''}" onclick="tcOpenPage()"><span class="mh-ic">🎓${o?`<i>${o}</i>`:''}</span><small>${TC_ME.teacher?T2('Classes','Klasy'):T2('Class','Klasa')}</small></button>`);};
   const _os=openSettings;openSettings=function(){const r=_os.apply(this,arguments);
     if(tcOn()&&!TC.setup){const l=document.querySelector('#authModal .set-list .set-row.danger');if(l)l.insertAdjacentHTML('beforebegin',`<div class="set-row"><b>🎓 ${T2('Class','Klasa')}</b><div class="set-ctl"><button class="seg" onclick="closeAuth();tcOpenPage()">${tcShown()?tcLabel():T2('Join with a code','Dołącz z kodem')}</button></div></div>`);}
     return r;};
@@ -33201,7 +33204,7 @@ function gcTopicHtml(t){
 (function(){
   const _rc=renderCourse;renderCourse=function(){
     const m=VIEW&&/^grammar(?:\/(.+))?$/.exec(VIEW.track||'');
-    if(!m){const r=_rc.apply(this,arguments);try{gcHomeLinks();}catch(e){console.warn('grammar',e);}return r;}
+    if(!m)return _rc.apply(this,arguments);
     if(typeof PT!=='undefined')PT=null;const t=m[1]&&GC_BY[m[1]];if(m[1]&&(!t||t.mix)){VIEW.track='grammar';}
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('adult');
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page">${t&&!t.mix?gcTopicHtml(t):gcHomeHtml()}</div>`);
@@ -33210,10 +33213,6 @@ function gcTopicHtml(t){
     const it=`<a href="#" class="sn-item gc-sn ${VIEW&&/^grammar/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('grammar');return false;"><span>📐</span><b>${T2('Grammar','Gramatyka')}</b></a>`;
     const k=h.indexOf('</a>');return k>-1?h.slice(0,k+4)+it+h.slice(k+4):h;};
 })();
-/* phones: one more round shortcut on the home page */
-function gcHomeLinks(){if(!gcAdult()||VIEW.track)return;const d=document.querySelector('#courseView .mh-dock');if(!d||d.querySelector('.gc-tile'))return;
-  d.insertAdjacentHTML('afterbegin',`<button class="mh-tile gc-tile" onclick="nav('grammar')"><span class="mh-ic">📐</span><small>${T2('Grammar','Gramatyka')}</small></button>`);
-  d.style.setProperty('--n',d.children.length);d.classList.toggle('gc-two',d.children.length>6);}
 Object.assign(PL_UI,{"The rule":"Zasada","Choose":"Wybierz","Type it":"Wpisz","Collocations":"Kolokacje","Word building":"Słowotwórstwo","Gap text":"Tekst z lukami","Say it another way":"Powiedz inaczej","What next?":"Co dalej?"});
 
 /* =====================================================================
@@ -34182,14 +34181,14 @@ function exReveal(box){if(!box||exStill())return;
   box.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{if(!e.isConnected)return;const k=Math.min(1,(t-t0)/1000);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};e.textContent=0;requestAnimationFrame(f);setTimeout(()=>{e.textContent=n;},1200);});}
 /* a sheet from the bottom on phones, a small window on bigger screens */
 let EX_SHEET=null;
-function exSheet(title,html){exSheetOff(true);const back=document.activeElement,d=document.createElement('div');d.className='ex-sheet';
+function exSheet(title,html,off){exSheetOff(true);const back=document.activeElement,d=document.createElement('div');d.className='ex-sheet';
   d.innerHTML=`<div class="ex-shade"></div><div class="ex-shbox" role="dialog" aria-modal="true" aria-label="${exEsc(title)}" tabindex="-1"><div class="ex-shh"><h3>${title}</h3><button class="ex-x" aria-label="${T2('Close','Zamknij')}">✕</button></div><div class="ex-shc">${html}</div></div>`;
-  document.body.appendChild(d);exEmo(d);const box=d.querySelector('.ex-shbox');EX_SHEET={d,box,back};
+  document.body.appendChild(d);exEmo(d);const box=d.querySelector('.ex-shbox');EX_SHEET={d,box,back,off};
   d.querySelector('.ex-shade').onclick=d.querySelector('.ex-x').onclick=()=>exSheetOff();
   d.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();exSheetOff();}else if(e.key==='Tab'){const f=[...box.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}}};
   exAnim(d.querySelector('.ex-shade'),[{opacity:0},{opacity:1}],{duration:220});exAnim(box,innerWidth<700?[{transform:'translateY(100%)'},{transform:'none'}]:[{opacity:0,transform:'translateY(18px) scale(.97)'},{opacity:1,transform:'none'}],{duration:340});
   (box.querySelector('.ex-pk.on')||box).focus({preventScroll:true});}
-function exSheetOff(now){const S=EX_SHEET;EX_SHEET=null;if(!S)return;try{if(S.back&&S.back.isConnected)S.back.focus({preventScroll:true});}catch(e){}
+function exSheetOff(now){const S=EX_SHEET;EX_SHEET=null;if(!S)return;if(S.off)S.off();try{if(S.back&&S.back.isConnected)S.back.focus({preventScroll:true});}catch(e){}
   S.d.style.pointerEvents='none';if(now||exStill()){S.d.remove();return;}
   exAnim(S.box,innerWidth<700?[{transform:'none'},{transform:'translateY(100%)'}]:[{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});exAnim(S.d.querySelector('.ex-shade'),[{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});setTimeout(()=>S.d.remove(),190);}
 
@@ -34507,7 +34506,7 @@ function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
    <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}${X.id==='mr'?' '+T2('There is no minimum score at the extended level. Universities look at your result in percent.','Na poziomie rozszerzonym nie ma progu zdania. Dla uczelni liczy się wynik w procentach.'):''}</p></div></section>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){const m=VIEW&&/^exam(?:\/(.+))?$/.exec(VIEW.track||'');
-    if(!m){const r=_rc.apply(this,arguments);try{exHomeLink();}catch(e){console.warn('exam',e);}return r;}
+    if(!m)return _rc.apply(this,arguments);
     if(typeof PT!=='undefined')PT=null;const X=m[1]&&EXAMS[m[1]];if(m[1]&&!X)VIEW.track='exam';
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('adult');
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page ex-page">${X?exPage(X):exHome()}</div>`);
@@ -34516,11 +34515,6 @@ function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
     const it=`<a href="#" class="sn-item ex-sn ${VIEW&&/^exam/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('exam');return false;"><span>🎯</span><b>${T2('Exam prep','Egzaminy')}</b></a>`;
     const g=h.indexOf('gc-sn'),k=h.indexOf('</a>',g<0?0:g);return k>-1?h.slice(0,k+4)+it+h.slice(k+4):h;};
 })();
-/* phones: one more round shortcut on the home page */
-function exHomeLink(){if(!gcAdult()||VIEW.track)return;const d=document.querySelector('#courseView .mh-dock');if(!d||d.querySelector('.ex-tile'))return;
-  const g=d.querySelector('.gc-tile'),b=`<button class="mh-tile ex-tile" onclick="nav('exam')"><span class="mh-ic">🎯</span><small>${T2('Exams','Egzaminy')}</small></button>`;
-  if(g)g.insertAdjacentHTML('afterend',b);else d.insertAdjacentHTML('afterbegin',b);
-  d.style.setProperty('--n',d.children.length);d.classList.toggle('gc-two',d.children.length>6);}
 
 /* =====================================================================
    Word lists: the teacher types 10–20 words, Leogrow turns them into games and a quiz.

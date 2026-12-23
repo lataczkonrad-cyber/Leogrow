@@ -1,8 +1,8 @@
 /* ---------- calm home (phone, tablet and PC) ----------
    The home screen on phones keeps only what matters for today:
    1) your Leo + level + the big "next lesson" button,
-   2) one slim row: goal ring, streak, coins, energy,
-   3) one row of round shortcuts (chests, league, shop, review, premium),
+   2) the streak, then the daily review card (dailyreview.js),
+   3) four round icons: Business, Race, Exams, More (see mhDockHtml),
    4) the level path, with only the current unit open and short lesson cards.
    The full-size cards that used to stack on top (Premium banner, wallet, chests, league,
    daily card, review card) are hidden on this screen; their pages are one tap away.
@@ -19,20 +19,48 @@ function mhStatsHtml(){
     ${ev===null?'':`<button class="mh-pill" onclick="nav('shop')" title="${T2('Energy','Energia')}"><b>⚡ ${ef?'∞':ev+'/'+EN_MAX}</b></button>`}
   </div>`;
 }
-function mhDockHtml(main){
-  const it=[];
-  const tile=(ic,label,act,badge,cls)=>`<button class="mh-tile ${cls||''}" onclick="${act}"><span class="mh-ic">${ic}${badge?`<i>${badge}</i>`:''}</span><small>${label}</small></button>`;
-  const ch=_mhSafe(()=>chestsUnopened().length,0), st=_mhSafe(()=>challengeState(),[]);
-  if(typeof chestsUnopened==='function') it.push(tile('🎁',T2('Chests','Skrzynie'),"nav('chests')",ch||'',ch?'hot':''));
-  if(_mhSafe(()=>frOn(),false)) it.push(tile('🏆',T2('League','Liga'),"nav('friends')",_mhSafe(()=>frMyRank(),'')||''));
-  it.push(tile('🛍️',T2('Shop','Sklep'),"nav('shop')",''));
-  const rv=main.querySelector('.review-card:not(.empty)'), rn=rv?(parseInt(rv.textContent,10)||''):'';
-  it.push(tile('🔁',T2('Review','Powtórka'),rv?"mhReview()":"_comboToastText(T2('Words you get wrong will collect here 🔁','Tu zbiorą się słowa, w których robisz błędy 🔁'))",rn,rv?'hot':''));
-  if(main.querySelector('#premBanner')) it.push(tile('👑','Premium',"openPremium()",'','prem'));
-  else it.push(tile('📊',T2('Progress','Postęp'),"nav('me')",''));
-  return `<div class="mh-dock" style="--n:${it.length}">${it.join('')}</div>`;
+/* 3) four round icons (user picked "4 icons + More", 2026-12-23): Business, Race, Exams, More.
+   Young learners have no exams, so theirs are Race, Chests, Shop, More. Everything else opens in the More sheet.
+   A new page gets a tile in mhMoreTiles(), not a card or an icon on the home page. */
+const MH_DOTS='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="5.5" cy="14" r="2.9"/><circle cx="14" cy="14" r="2.9"/><circle cx="22.5" cy="14" r="2.9"/></svg>';
+const mhKids=()=>{const p=PROF();return !!p&&p.track==='kids';};
+const mhChests=()=>_mhSafe(()=>chestsUnopened().length,0);
+/* a small dot on More only when chests have come in since it was last opened */
+const mhSeen=()=>+_mhSafe(()=>localStorage.getItem('lg_more_seen'),0)||0;
+function mhDockHtml(){
+  const tile=(ic,label,act,extra)=>`<button class="mh-tile" onclick="${act}"><span class="mh-ic">${ic}${extra||''}</span><small>${label}</small></button>`;
+  const race=tile('🏁',T2('Race','Wyścig'),"nav('battle')"),ch=mhChests(),kids=mhKids();
+  const it=kids?[race,tile('🎁',T2('Chests','Skrzynie'),"nav('chests')",ch?`<i>${ch}</i>`:''),tile('🛍️',T2('Shop','Sklep'),"nav('shop')")]
+    :[tile('💼','Business',"nav('business')"),race,tile('🎯',T2('Exams','Egzaminy'),"nav('exam')")];
+  it.push(tile(MH_DOTS,T2('More','Więcej'),'mhMore()',!kids&&ch>mhSeen()?`<em class="mh-dot"></em>`:''));
+  return `<div class="mh-dock">${it.join('')}</div>`;
 }
-function mhReview(){const r=document.querySelector('#courseView .review-card:not(.empty)');if(r)r.click();}
+/* [picture, name, short note, what it opens] */
+function mhMoreTiles(){
+  const t=[],kids=mhKids(),ch=mhChests(),n=(k,en,pl)=>k?T2(en,pl):'';
+  if(gcAdult())t.push(['📐',T2('Grammar','Gramatyka'),T2('Rules and practice','Zasady i ćwiczenia'),"nav('grammar')"]);
+  const w=Object.keys(C.review||{}).length;
+  t.push(['🔁',T2('Review','Powtórka'),w?T2(`Words saved: ${w}`,`Zapisane słowa: ${w}`):T2('5 minutes a day','5 minut dziennie'),'openDailyReview(drDoneToday())']);
+  t.push(['📊',T2('Progress','Postęp'),T2('Your results','Twoje wyniki'),"nav('me')"]);
+  if(tcShown()){const o=tcMyOpen().length;t.push(['🎓',tcLabel(),o?T2(`Homework: ${o}`,`Prace domowe: ${o}`):TC_ME.teacher?T2('Students and homework','Uczniowie i zadania'):T2('Homework','Prace domowe'),'tcOpenPage()']);}
+  if(!kids)t.push(['🎁',T2('Chests','Skrzynie'),ch?T2(`${ch} to open`,`Do otwarcia: ${ch}`):T2('Weekly challenges','Wyzwania tygodnia'),"nav('chests')"]);
+  if(_mhSafe(()=>frOn(),false)){const r=_mhSafe(()=>frMyRank(),'');t.push(['🏆',T2('League','Liga'),r?T2(`You are ${r}`,`Twoje miejsce: ${r}`):T2('Play with friends','Graj ze znajomymi'),"nav('friends')"]);}
+  if(!kids)t.push(['🛍️',T2('Shop','Sklep'),T2('Spend your coins','Wydaj monety'),"nav('shop')"]);
+  if(kids){t.push(['💼','Business',T2('English for work','Angielski do pracy'),"nav('business')"]);if(gcAdult())t.push(['🎯',T2('Exams','Egzaminy'),T2('Practice and mock tests','Ćwiczenia i próbne testy'),"nav('exam')"]);}
+  if(document.querySelector('#courseView #premBanner'))t.push(['👑','Premium',T2('All lessons','Wszystkie lekcje'),'openPremium()']);
+  return t;
+}
+function mhMore(){
+  const c=_mhSafe(()=>coins(),null),ef=_mhSafe(()=>energyFree(),false),ev=_mhSafe(()=>energyNow(),null);
+  const pills=`<div class="mh-mstats">${c===null?'':`<span>🪙 <b>${c}</b> ${T2('coins','monet')}</span>`}${ev===null?'':`<span>⚡ <b>${ef?'∞':ev+'/'+EN_MAX}</b> ${T2('energy','energii')}</span>`}</div>`;
+  exSheet(T2('More','Więcej'),pills+`<div class="mh-more">${mhMoreTiles().map(([ic,l,s,act])=>`<button onclick="mhGo(()=>${act})"><span class="mh-mic">${ic}</span><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>`,()=>{if(typeof lgMoreOut==='function'&&!MH_GOING)lgMoreOut();});
+  try{localStorage.setItem('lg_more_seen',mhChests());}catch(e){}
+  document.querySelectorAll('.mh-dot').forEach(d=>d.remove());
+  if(typeof lgMoreIn==='function')lgMoreIn();
+}
+/* open a page from the sheet; if it was only a message or a window, the sheet's own history step is taken back */
+let MH_GOING=false;
+function mhGo(open){MH_GOING=true;try{exSheetOff(true);open();}finally{MH_GOING=false;}if(typeof lgMoreOut==='function')lgMoreOut();}
 function mhToggleUnit(head){const b=head.closest('.unit-block');if(!b)return;const k=b.dataset.mh;
   const open=b.classList.toggle('mh-closed')===false; if(open)MH_OPEN.add(k);else MH_OPEN.delete(k);
   if(open)setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),60);}
@@ -47,7 +75,7 @@ function mhDecorate(){
   const pb=main.querySelector('#premBanner>span');
   if(pb&&!hero.querySelector('.mh-plan'))hero.insertAdjacentHTML('beforeend',`<div class="mh-plan">${pb.innerHTML}</div>`);
   // 2) slim status row + 3) shortcuts
-  hero.insertAdjacentHTML('afterend',mhStatsHtml()+mhDockHtml(main));
+  hero.insertAdjacentHTML('afterend',mhStatsHtml()+mhDockHtml());
   // the "get the app" tip goes to the very end
   const ins=main.querySelector('.install-card'), ln=main.querySelector('.level-nav');
   if(ins&&ln)ln.after(ins);

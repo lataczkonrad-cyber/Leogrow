@@ -154,7 +154,6 @@
   .tc-bars{gap:3px;}
   .tc-gr{align-items:flex-start;}
   .tc-les{flex-wrap:wrap;}.tc-les>div{flex:1 1 60%;}
-  .mh-dock.two-rows{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;}
 }
 @media (prefers-reduced-motion:reduce){.tc-ref.spin{animation:none;}}
 

@@ -741,12 +741,7 @@ function bzUnitHtml(u){
   return h;
 }
 let BZ_UPH=[],BZ_PAGE='';
-/* home: one quiet card that leads to the section; side menu: its own item */
-function bzHomeCard(){
-  const s=bzStats(BZ_LESSONS);
-  return `<button class="bz-homecard" onclick="nav('business')"><span class="bz-hc-tag">LEOGROW BUSINESS · PREMIUM</span><b>Business English</b>
-    <small>${bzT(`${BZ_UNITS.length} units for work · long lessons, case studies, meetings, emails, negotiations`,`${BZ_UNITS.length} działów do pracy · długie lekcje, studia przypadków, spotkania, e-maile, negocjacje`)}${s.d?` · ${s.p}%`:''}</small><span class="bz-hc-go">${BZ_ICON.arrow}</span></button>`;
-}
+/* side menu: its own item; on phones a round icon on the home page (mobilehome.js) */
 (function(){
   const _rc=renderCourse;
   renderCourse=function(){
@@ -763,15 +758,7 @@ function bzHomeCard(){
     }
     if(!activeLesson)document.body.classList.remove('biz');
     document.body.classList.remove('biz-page');BZ_PAGE='';
-    const r=_rc.apply(this,arguments);
-    try{
-      const main=document.querySelector('#courseView .course-main');
-      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.bz-homecard')){
-        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',bzHomeCard());
-      }
-    }catch(e){console.warn('business card',e);}
-    return r;
+    return _rc.apply(this,arguments);
   };
   const _sn=sideNav;
   sideNav=function(){let h=_sn.apply(this,arguments);const on=VIEW&&VIEW.track==='business';

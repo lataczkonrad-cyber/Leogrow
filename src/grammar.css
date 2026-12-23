@@ -61,11 +61,6 @@
 .gc-tbtn,.gc-tscore{text-align:center;}
 .gc-weak{margin:10px 0 16px;}
 .gc-weak .gc-row{background:#fff;}
-@media(max-width:1023px){
-  /* more than six shortcuts: two calm rows instead of a cut-off one */
-  .mh-dock.gc-two{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;}
-  .mh-dock.gc-two .mh-tile{flex:0 0 25%;min-width:0;}
-}
 @media(max-width:560px){
   .gc-lv{flex-wrap:nowrap;width:100%;gap:4px;}
   .gc-lv .seg{flex:1 1 auto;padding:7px 4px;font-size:13px;}
