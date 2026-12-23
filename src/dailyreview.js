@@ -177,11 +177,8 @@ function drCardHtml(){
 function drDecorate(){
   const main=document.querySelector('#courseView .course-main.mh'); if(!main||main.querySelector('.dr-card'))return;
   const h=drCardHtml(); if(!h)return;
-  const at=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero'); if(!at)return;
+  const at=main.querySelector('.mh-stats')||main.querySelector('.my-hero'); if(!at)return;
   at.insertAdjacentHTML('afterend',h);
-  /* the round Review shortcut opens the daily review too, so there is one way in */
-  const tile=[...main.querySelectorAll('.mh-dock .mh-tile')].find(b=>/mhReview|Words you get wrong/.test(b.getAttribute('onclick')||''));
-  if(tile&&!main.querySelector('.dr-card.empty'))tile.setAttribute('onclick',`openDailyReview(${drDoneToday()})`);
   if(typeof applyLang==='function'&&LANG==='pl')applyLang(main);
 }
 (function(){

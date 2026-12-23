@@ -575,13 +575,10 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     document.body.classList.remove('qb-live');
     _rc();
-    /* a clear "Quiz battle" card on the home page, right under the round shortcuts (user couldn't find the small tile) */
+    /* tablet + PC: a card in the right column, under Friends league (user asked 2026-11-30).
+       Phones have the round Race icon only: the big card in the middle was too much (user, 2026-12-23) */
     try{const main=document.querySelector('#courseView .course-main');
-      if(main&&!VIEW.track&&main.querySelector('.my-hero')&&!main.querySelector('.qb-homecard')){
-        const after=main.querySelector('.mh-dock')||main.querySelector('.mh-stats')||main.querySelector('.my-hero');
-        after.insertAdjacentHTML('afterend',qbHomeCard());if(LANG==='pl'&&typeof applyLang==='function')applyLang(main);
-        /* tablet + PC: the card also sits in the right column, under Friends league (user asked 2026-11-30);
-           the middle copy is hidden whenever the right column is on screen (body.qb-side, set in fitSidePanels) */
+      if(main&&!VIEW.track&&main.querySelector('.my-hero')){
         const sp=document.querySelector('#courseView .side-panels');
         if(sp&&!sp.querySelector('.qb-homecard')){const fr=sp.querySelector('.fr-sp'),pr=sp.querySelector('.sp-prem-big,.sp-prem');
           const html=qbHomeCard().replace('class="qb-homecard"','class="qb-homecard qb-side-card"');
@@ -591,15 +588,6 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>🏁</span><b>${T2('Leo Race','Wyścig Leo')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
     const i=h.indexOf(`<b>${T2('Friends','Znajomi')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
-  if(typeof mhDockHtml==='function'){const _dk=mhDockHtml;mhDockHtml=function(main){const h=_dk(main);
-    const t=`<button class="mh-tile qb-tile" onclick="nav('battle')"><span class="mh-ic">🏁</span><small>${T2('Race','Wyścig')}</small></button>`;
-    const n=(h.match(/class="mh-tile/g)||[]).length+1;
-    return h.replace(/style="--n:\d+"/,`style="--n:${n}"`).replace(/(<button class="mh-tile[^"]*" onclick="nav\('shop'\)")/,t+'$1');};}
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
-/* is the right column on screen? then the Quiz battle card lives there, not in the middle */
-(function(){if(typeof fitSidePanels!=='function')return;const _f=fitSidePanels;fitSidePanels=function(){
-  const sp=document.querySelector('#courseView .side-panels');
-  document.body.classList.toggle('qb-side',!!(sp&&getComputedStyle(sp).display!=='none'&&sp.querySelector('.qb-side-card')));
-  return _f.apply(this,arguments);};})();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa","🏁 Leo Race":"🏁 Wyścig Leo"});

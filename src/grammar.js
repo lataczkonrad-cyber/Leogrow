@@ -230,7 +230,7 @@ function gcTopicHtml(t){
 (function(){
   const _rc=renderCourse;renderCourse=function(){
     const m=VIEW&&/^grammar(?:\/(.+))?$/.exec(VIEW.track||'');
-    if(!m){const r=_rc.apply(this,arguments);try{gcHomeLinks();}catch(e){console.warn('grammar',e);}return r;}
+    if(!m)return _rc.apply(this,arguments);
     if(typeof PT!=='undefined')PT=null;const t=m[1]&&GC_BY[m[1]];if(m[1]&&(!t||t.mix)){VIEW.track='grammar';}
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('adult');
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page">${t&&!t.mix?gcTopicHtml(t):gcHomeHtml()}</div>`);
@@ -239,8 +239,4 @@ function gcTopicHtml(t){
     const it=`<a href="#" class="sn-item gc-sn ${VIEW&&/^grammar/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('grammar');return false;"><span>📐</span><b>${T2('Grammar','Gramatyka')}</b></a>`;
     const k=h.indexOf('</a>');return k>-1?h.slice(0,k+4)+it+h.slice(k+4):h;};
 })();
-/* phones: one more round shortcut on the home page */
-function gcHomeLinks(){if(!gcAdult()||VIEW.track)return;const d=document.querySelector('#courseView .mh-dock');if(!d||d.querySelector('.gc-tile'))return;
-  d.insertAdjacentHTML('afterbegin',`<button class="mh-tile gc-tile" onclick="nav('grammar')"><span class="mh-ic">📐</span><small>${T2('Grammar','Gramatyka')}</small></button>`);
-  d.style.setProperty('--n',d.children.length);d.classList.toggle('gc-two',d.children.length>6);}
 Object.assign(PL_UI,{"The rule":"Zasada","Choose":"Wybierz","Type it":"Wpisz","Collocations":"Kolokacje","Word building":"Słowotwórstwo","Gap text":"Tekst z lukami","Say it another way":"Powiedz inaczej","What next?":"Co dalej?"});

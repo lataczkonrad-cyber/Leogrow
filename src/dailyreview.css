@@ -20,13 +20,15 @@
 .dr-day.today i{box-shadow:0 0 0 2px rgba(236,184,58,.45);}
 .dr-day small{font-size:10px;font-weight:800;letter-spacing:0;color:#8b8ba0;}
 .dr-card.done .dr-day.on i{background:#58b26a;border-color:#3d8a4e;color:#fff;}
+/* phones: one slim row (user asked 2026-12-23). The words and the 7 days are on the review's own pages. */
 @media (max-width:720px){
-  .dr-card{flex-wrap:wrap;}
-  .dr-card .dr-txt{flex:1 1 0;}
-  .dr-card .dr-week{order:5;flex:1 1 100%;justify-content:space-between;padding:8px 4px 0;border-top:1px dashed #e3d6ae;}
-  .dr-card .dr-go{padding:8px 14px;}
+  .dr-card,.dr-card.tc-home{padding:8px 8px 8px 10px;gap:10px;}
+  .dr-card .dr-ic{width:36px;height:36px;border-radius:11px;font-size:20px;box-shadow:none;}
+  .dr-card small{font-size:10px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dr-card b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dr-card p,.dr-card .dr-week{display:none;}
+  .dr-card .dr-go{padding:6px 14px;font-size:15px;min-height:40px;}
 }
-@media (max-width:380px){.dr-card .dr-ic{width:40px;height:40px;font-size:22px;}.dr-card b{font-size:16px;}}
 /* lesson screens */
 .dr-plan{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 6px;}
 .dr-plan>div{background:#fff;border:2px solid var(--navy-light,#2a2f6b);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--navy);box-shadow:0 2px 0 var(--gold);}

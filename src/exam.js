@@ -141,14 +141,14 @@ function exReveal(box){if(!box||exStill())return;
   box.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{if(!e.isConnected)return;const k=Math.min(1,(t-t0)/1000);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};e.textContent=0;requestAnimationFrame(f);setTimeout(()=>{e.textContent=n;},1200);});}
 /* a sheet from the bottom on phones, a small window on bigger screens */
 let EX_SHEET=null;
-function exSheet(title,html){exSheetOff(true);const back=document.activeElement,d=document.createElement('div');d.className='ex-sheet';
+function exSheet(title,html,off){exSheetOff(true);const back=document.activeElement,d=document.createElement('div');d.className='ex-sheet';
   d.innerHTML=`<div class="ex-shade"></div><div class="ex-shbox" role="dialog" aria-modal="true" aria-label="${exEsc(title)}" tabindex="-1"><div class="ex-shh"><h3>${title}</h3><button class="ex-x" aria-label="${T2('Close','Zamknij')}">✕</button></div><div class="ex-shc">${html}</div></div>`;
-  document.body.appendChild(d);exEmo(d);const box=d.querySelector('.ex-shbox');EX_SHEET={d,box,back};
+  document.body.appendChild(d);exEmo(d);const box=d.querySelector('.ex-shbox');EX_SHEET={d,box,back,off};
   d.querySelector('.ex-shade').onclick=d.querySelector('.ex-x').onclick=()=>exSheetOff();
   d.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();exSheetOff();}else if(e.key==='Tab'){const f=[...box.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}}};
   exAnim(d.querySelector('.ex-shade'),[{opacity:0},{opacity:1}],{duration:220});exAnim(box,innerWidth<700?[{transform:'translateY(100%)'},{transform:'none'}]:[{opacity:0,transform:'translateY(18px) scale(.97)'},{opacity:1,transform:'none'}],{duration:340});
   (box.querySelector('.ex-pk.on')||box).focus({preventScroll:true});}
-function exSheetOff(now){const S=EX_SHEET;EX_SHEET=null;if(!S)return;try{if(S.back&&S.back.isConnected)S.back.focus({preventScroll:true});}catch(e){}
+function exSheetOff(now){const S=EX_SHEET;EX_SHEET=null;if(!S)return;if(S.off)S.off();try{if(S.back&&S.back.isConnected)S.back.focus({preventScroll:true});}catch(e){}
   S.d.style.pointerEvents='none';if(now||exStill()){S.d.remove();return;}
   exAnim(S.box,innerWidth<700?[{transform:'none'},{transform:'translateY(100%)'}]:[{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});exAnim(S.d.querySelector('.ex-shade'),[{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});setTimeout(()=>S.d.remove(),190);}
 
@@ -466,7 +466,7 @@ function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
    <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}${X.id==='mr'?' '+T2('There is no minimum score at the extended level. Universities look at your result in percent.','Na poziomie rozszerzonym nie ma progu zdania. Dla uczelni liczy się wynik w procentach.'):''}</p></div></section>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){const m=VIEW&&/^exam(?:\/(.+))?$/.exec(VIEW.track||'');
-    if(!m){const r=_rc.apply(this,arguments);try{exHomeLink();}catch(e){console.warn('exam',e);}return r;}
+    if(!m)return _rc.apply(this,arguments);
     if(typeof PT!=='undefined')PT=null;const X=m[1]&&EXAMS[m[1]];if(m[1]&&!X)VIEW.track='exam';
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('adult');
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page ex-page">${X?exPage(X):exHome()}</div>`);
@@ -475,8 +475,3 @@ function exPage(X){const P=X.tasks.reduce((a,r)=>a+r[2],0);
     const it=`<a href="#" class="sn-item ex-sn ${VIEW&&/^exam/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('exam');return false;"><span>🎯</span><b>${T2('Exam prep','Egzaminy')}</b></a>`;
     const g=h.indexOf('gc-sn'),k=h.indexOf('</a>',g<0?0:g);return k>-1?h.slice(0,k+4)+it+h.slice(k+4):h;};
 })();
-/* phones: one more round shortcut on the home page */
-function exHomeLink(){if(!gcAdult()||VIEW.track)return;const d=document.querySelector('#courseView .mh-dock');if(!d||d.querySelector('.ex-tile'))return;
-  const g=d.querySelector('.gc-tile'),b=`<button class="mh-tile ex-tile" onclick="nav('exam')"><span class="mh-ic">🎯</span><small>${T2('Exams','Egzaminy')}</small></button>`;
-  if(g)g.insertAdjacentHTML('afterend',b);else d.insertAdjacentHTML('afterbegin',b);
-  d.style.setProperty('--n',d.children.length);d.classList.toggle('gc-two',d.children.length>6);}

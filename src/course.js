@@ -3742,11 +3742,18 @@ initCloud();
     else if(p){if(typeof PT!=='undefined')PT=null;nav(p[0],p[1]);}
     updateBack();
   };
+  /* the "More" sheet on the phone home is a step of its own: Back closes it, and Back from a page opened in it returns to it */
+  let skipPop=false;
+  window.lgMoreIn=function(){if(!ready||popping)return;try{history.pushState({lg:'m'},'');depth++;}catch(e){}};
+  window.lgMoreOut=function(){if(popping||!history.state||history.state.lg!=='m')return;skipPop=true;history.back();};
   window.addEventListener('popstate',e=>{
     const s=e.state;if(!s||!s.lg)return;
     popping=true;depth=Math.max(0,depth-1);
+    if(skipPop){skipPop=false;popping=false;return;}
     try{
-      if(s.lg==='l'){if(!activeLesson||activeLesson.id!==s.id){if(activeLesson)showCourse();openLesson(s.id);}}
+      if(typeof exSheetOff==='function')exSheetOff(true);
+      if(s.lg==='m'){if(activeLesson)showCourse();if(typeof PT!=='undefined')PT=null;nav();mhMore();}
+      else if(s.lg==='l'){if(!activeLesson||activeLesson.id!==s.id){if(activeLesson)showCourse();openLesson(s.id);}}
       else{if(activeLesson)showCourse();if(typeof PT!=='undefined')PT=null;nav(s.t,s.l);}
     }catch(err){}
     popping=false;updateBack();

@@ -8,13 +8,7 @@ body.biz .bz-page,body.biz #lessonView .panel{font-family:var(--bz-sans);}
 .bz-page{max-width:1080px;margin:0 auto;color:#fff;}
 .bz-leo{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bz-gold);background:#0b1430;object-fit:cover;}
 .bz-backlink{background:transparent;border:0;color:var(--bz-gold2);font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0 12px;}
-/* home card + side menu item */
-.bz-homecard{position:relative;display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;margin:14px 0 6px;padding:16px 54px 16px 18px;border-radius:16px;cursor:pointer;font:inherit;
-  background:linear-gradient(135deg,#0f1b33 0%,#1a2e4a 100%);border:1px solid rgba(201,168,76,.6);color:#f4efe0;box-shadow:0 8px 20px rgba(0,0,0,.3);}
-.bz-hc-tag{font-family:'Montserrat',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--bz-gold);}
-.bz-homecard b{font-family:var(--bz-serif);font-weight:600;font-size:22px;color:#fff;}
-.bz-homecard small{font-size:13px;color:#c9cfdb;line-height:1.4;}
-.bz-hc-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--bz-gold);color:var(--bz-gold);}
+/* side menu item */
 .sn-item .bz-sn-tag{font-family:'Montserrat',sans-serif;font-size:9.5px!important;font-weight:800;letter-spacing:.1em;color:var(--bz-ink)!important;background:var(--bz-gold);padding:2px 6px;border-radius:5px;}
 
 /* ---- lesson frame in Business mode ---- */
@@ -72,7 +66,6 @@ body.biz .trail-head{grid-template-columns:1fr!important;}
 /* phones */
 @media(max-width:560px){
   .bz-model{padding:12px 14px;font-size:15px;}
-  .bz-homecard b{font-size:20px;}
 }
 @media(min-width:1024px){body.biz.in-lesson #lessonView>.panel,body.biz.in-lesson #lessonView>.trail{grid-row:2;}}
 body.biz-page .side-panels,body.biz-page .sp-col{display:none;}
@@ -534,8 +527,6 @@ body.biz.in-lesson .topbar-controls>*{zoom:.84;}
 .bzpl-note{margin:14px 0 0;font-size:13px;color:var(--bzx-muted);}
 @media (max-width:600px){.bzpl-big b{font-size:42px;}.bzpl-card .bzx-q b{font-size:15.5px;}.bzpl-foot .bzx-btn{width:100%;}}
 .bzpl-row .bzp-lvb{width:38px;height:38px;font-size:13px;border-radius:10px;box-shadow:none;}
-/* tablet + PC home (level already chosen): no Business card in the middle; the left menu has Business (user asked 2026-11-30) */
-@media (min-width:1024px){.course-main .bz-homecard{display:none!important;}}
 /* ---- Placement test: deeper card with Leogrow navy + gold (user 2026-12-09: "looks plain") ---- */
 .bz-page .bzx-card.bzpl-card,.bzx-card.bzpl-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf7 0%,#fbf6ea 100%);border:1.5px solid rgba(201,163,65,.55);border-top:4px solid var(--bzx-gold);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 0 rgba(201,163,65,.35),0 18px 40px rgba(6,10,40,.45),inset 0 1px 0 #fff;}
 .bzx-card.bzpl-card:before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:radial-gradient(420px 120px at 0% 0%,rgba(236,184,58,.16),transparent 70%);pointer-events:none;}
