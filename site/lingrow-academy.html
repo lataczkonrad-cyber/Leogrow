@@ -4742,69 +4742,113 @@ html{-webkit-tap-highlight-color:transparent;}
 /* empty and filled letter boxes sit on one line */
 .unscramble-slot,.unscramble-tile{vertical-align:middle;}
 
-/* ===== One outline for the whole app (2026-12-23, user: "more outlined, same style") =====
-   Loaded last. Three weights only, all made from the theme's own gold, so the shop's colour themes keep working:
-     --ol    full gold: every big box, light or dark
-     --ol-d  dark gold: gold things (buttons, level badges, pills), so they have an edge on a light box
-     --ol-s  soft gold: small quiet controls on dark blue, and tiles inside a light box
-   Business English keeps its thinner, calmer line (bottom of this file). */
-:root,body{--ol:var(--gold);--ol-d:#94690f;--ol-s:#dcb65a;}
-@supports (color:color-mix(in srgb,red,blue)){:root,body{--ol-d:color-mix(in srgb,var(--gold) 60%,#1a0f00);--ol-s:color-mix(in srgb,var(--gold) 72%,var(--navy-light));}}
+/* ===== Clean look for the whole app (2026-12-23) =====
+   User: "outlined = cleaner, smoother", after liking the Leo Race main page. Loaded last.
+   The rules, taken from that page:
+   - a box is a flat colour with a soft shadow; it has no hard edge and no thick coloured lip under it
+   - a line is only used where it says something: the next lesson, a chosen answer, a text field
+   - gold is for the one thing to press; everything else is navy, cream or a quiet sand colour
+   Base rules use one class on purpose, so states (.correct, .wrong, .selected, .done…) still win. */
+:root{--cl-sand:#ebe8dd;--cl-line:#e0dccd;--cl-ink:#565b7d;--cl-lip:0 3px 0 #c08f22;--cl-soft:0 10px 26px rgba(0,0,0,.24);--cl-dark:rgba(8,13,56,.9);--cl-dline:rgba(255,216,115,.2);}
+@supports (color:color-mix(in srgb,red,blue)){:root,body{--cl-lip:0 3px 0 color-mix(in srgb,var(--gold) 78%,#3a2400);--cl-dark:color-mix(in srgb,var(--navy) 90%,transparent);--cl-dline:color-mix(in srgb,var(--gold-light) 20%,transparent);}}
 
-/* big light boxes */
-body:not(.biz) .panel,.s2-goal,.qh-card{border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol-d),0 14px 28px rgba(0,0,0,.28);}
-.dr-card,.ex-card,.level-card.current,.qh-hero,.ex-hero{border:3px solid var(--ol);}
-.ex-shbox{border:3px solid var(--ol);}
+/* ---------- light boxes ---------- */
+body:not(.biz) .panel{border:0;border-radius:24px;box-shadow:var(--cl-soft);}
+.lesson-card,.level-card,.rw-item,.gc-row,.ex-card,.tc-class,.tc-msg,.s2-goal,.dr-card,.dr-card.empty{border-radius:22px;border-color:transparent;box-shadow:var(--cl-soft);}
+.panel .tc-class,.panel .gc-row,.panel .ex-card{border:1.5px solid var(--cl-line);box-shadow:none;background:#fff;}
+.lesson-card.locked{border:0;box-shadow:none;}
+.lesson-card.next,.level-card.current{border-color:var(--gold);}
+.lesson-card.test:not(.locked){border-color:transparent;background:var(--gold-pale);}
+.lesson-card.test.next{border-color:var(--gold);}
 
-/* lesson and shop cards: soft gold, so the next lesson and the test (full gold) still stand out */
-.lesson-card:not(.locked):not(.next):not(.test),.rw-item:not(.s2-deal){border-color:var(--ol-s);}
-.lesson-card.locked{border-color:rgba(255,255,255,.34);}
-.level-card:not(.current),.gc-row{border-color:var(--ol-s);}
-.gc-row{border-width:3px;}
+/* ---------- dark boxes: top bar, side menu, right column ---------- */
+.topbar,.side-nav,.sp-stats,.tc-bar,.leo-card,.side-panels .sp-card,.side-panels .sp-card.sp-goal,.side-panels .qb-side-card,.qb-homecard,.placement-card,.tester-bar.on{border:1px solid var(--cl-dline)!important;box-shadow:none!important;}
+.side-panels .sp-card:not(.sp-goal):not(.sp-next){box-shadow:var(--cl-soft)!important;}
+.course-layout .sn-item{border-color:transparent;}
+.course-layout .sn-item.on{border-color:transparent;background:rgba(255,255,255,.1);}
+.back-course,.app-back,.lang-switch,.sound-toggle,.s2-tile,.rw-tab{border-color:transparent;}
+.mh-ic{border:0;box-shadow:none;background:rgba(255,255,255,.1);}
+.mh-tile:active .mh-ic{box-shadow:none;}
+.mh-stats button{border-color:transparent;background:rgba(255,255,255,.08);}
+.unit-block.mh-closed{border-color:transparent;}
 
-/* dark boxes: the side menu, stats and bars get the same full line as the cards next to them */
-.side-nav,.sp-stats,.tc-bar,.side-panels>*{border-color:var(--ol)!important;}
-.unit-block{border-color:var(--ol-s)!important;}
-.s2-tile,.rw-tab:not(.on),.rw-meter,.lang-switch,.back-course,.app-back,.sound-toggle,.trail-dot:not(.done):not(.current){border-color:var(--ol-s);}
+/* ---------- buttons ---------- */
+.btn{border-radius:15px;}
+.btn-gold,.btn-gold.my-continue,.obx-start,.gap-check{box-shadow:var(--cl-lip);}
+.btn.secondary{background:var(--cl-sand);box-shadow:none;}
+.btn.secondary:hover{box-shadow:none;background:#e2decf;filter:none;}
+.btn-navy{box-shadow:none;}
+.gap-show-btn{border-color:var(--cl-line);}
+.seg{border-color:transparent;background:var(--cl-sand);border-radius:13px;transition:background-color .22s,color .22s;}
+.seg.on{border-color:transparent;background:var(--navy);color:var(--gold-light);box-shadow:none;}
+.rw-tab.on{box-shadow:none;}
 
-/* buttons */
-.btn:not(.bzx-btn),.gap-check,.spin-btn{border:2px solid var(--ol-d);}
-.btn.secondary{border-color:#8486ad;}
-.btn.btn-navy{border-color:var(--ol);}
-.gap-show-btn,.seg:not(.on),.gc-search{border-color:var(--navy-light);}
-.seg.on,.rw-tab.on{border-color:var(--ol-d);}
+/* ---------- small labels ---------- */
+body .zone-tag,body.adult .zone-tag{background:none;border:0;box-shadow:none;padding:0;border-radius:0;color:#8a5f0c;font-size:13px;letter-spacing:.03em;}
+.level-code,.unit-num,.lc-emoji,.lesson-card.done .lc-emoji,.lesson-card.test .lc-emoji{box-shadow:none;}
+.level-code{background:var(--gold);}
+.timer-pill{box-shadow:none;}
+.sub{color:var(--cl-ink);}
 
-/* badges and pills */
-.zone-tag,.timer-pill,.cur-pill,.my-course,.bonus-badge,.unit-num,.level-code,.lesson-card.done .lc-emoji,.lesson-card.test .lc-emoji{border:2px solid var(--ol-d);}
-.lc-emoji,.dr-ic,.qh-badge,.memory-back,.flash-front.navy,.rw-pic{border:2px solid var(--ol);}
-.lesson-card.locked .lc-emoji{border-color:rgba(255,255,255,.3);}
-.flash-front.gold{border:2px solid var(--ol-d);}
-
-/* tiles inside a light box */
-.ch-task:not(.ch-final),.ch-type:not(.ch-legend):not(.ch-crystal),.s2-coll,.tc-msg,.tc-stu,.tc-tile,.tc-hwt,.tc-units,.wl-card,.gc-warn,.ex-tip,.balloon-field,.mole-question,.build-line{border:2px solid var(--ol-s);}
-.ex-opt,.ex-l,.ex-pk,.ex-chip,.ex-topic,.tc-pick,.tc-tick{border-color:rgba(28,38,112,.55);}
-.qh-seg,.qh-sel{box-shadow:inset 0 0 0 2px var(--ol-s);}
-.qh-mode:not(.on),.qh-type:not(.on),.qh-pin{border-color:var(--ol-s);}
-.qh-mode.on,.qh-type.on{border-color:var(--ol-d);}
-
-/* Business English: same idea, thinner */
-.bzp-flow,.bzv-link,.bzp-unit,.bzx-card{border:1.5px solid rgba(201,168,76,.85);}
-.bzp-lvt{border-color:rgba(224,195,111,.45);}
-.bzp-hero.home,.bzp-next{border-color:rgba(224,195,111,.8);}
-
-/* phone + tablet lesson steps */
-@media (max-width:1023px){.trail-dot{border:1.5px solid var(--ol-s);}.trail-dot.done,.trail-dot.current{border-color:var(--ol-d);}}
+/* ---------- inside lessons ---------- */
+.opt,.match-item,.tile,.chip,.wordbank-word,.unscramble-tile,.opinion-btn,.bonus-opt,.pic-card{border-color:var(--cl-line);border-radius:15px;box-shadow:0 2px 0 var(--cl-line);}
 .bonus-opt{font-family:inherit;}
-.lesson-chip{box-shadow:inset 0 0 0 1.5px rgba(28,38,112,.3);}
+.tf-card,.gap-card,.reading-box,.move-card,.opinion-card,.sp-card,.mole-question,.habit-strip,.hero-stats div,.build-line{border:1.5px solid var(--cl-line);border-radius:18px;box-shadow:none;}
+.gap-input,.auth-in,.write-area,.gc-search{border-color:#cdc8b6;border-radius:13px;}
+.gap-input:focus,.auth-in:focus,.write-area:focus,.gc-search:focus{border-color:var(--gold);outline:none;}
+.unscramble-slot{border-color:#cdc8b6;border-radius:13px;}
+.flash-face{border-radius:18px;}
+.flash-front.navy,.flash-front.gold{box-shadow:0 6px 16px rgba(5,10,48,.16);}
+.flash-back{border-color:var(--gold);box-shadow:none;}
+.memory-front{border-color:var(--gold);box-shadow:none;}
 
-/* welcome steps: the picture runs to the edge, so the line sits around the box instead of inside it */
-body .ob-wrap .ob-panel.ob-hx{box-shadow:0 0 0 3px var(--ol),0 8px 0 0 var(--ol-d),0 24px 60px rgba(3,8,40,.35);}
-.obx-start{border:2px solid var(--ol-d)!important;}
-.obx-lang{border:1.5px solid var(--ol-s);}
-/* pop-ups (log in, settings) look the same over every page, Business too */
-.auth-overlay .panel,.auth-overlay .auth-card{border:3px solid var(--ol)!important;}
-.set-row,.ob-lv{border:2px solid var(--ol-s);}
-.ob-hx .ob-biz,.obx-biz{border-color:var(--ol)!important;}
+/* the list of steps: only the current one is filled */
+@media (min-width:1024px){
+  body.in-lesson:not(.biz) .trail{background:var(--cl-dark);border:1px solid var(--cl-dline);box-shadow:none;gap:2px;}
+  body.in-lesson:not(.biz) .trail-head{background:none;border-bottom:1px solid var(--cl-dline);position:static;}
+  body.in-lesson:not(.biz) .trail-dot{background:none;border-color:transparent;box-shadow:none;color:#d5daf6;}
+  body.in-lesson:not(.biz) .trail-dot:hover{background:rgba(255,255,255,.08);}
+  body.in-lesson:not(.biz) .trail-dot::before{background:rgba(255,255,255,.1);border-color:transparent;color:#d5daf6;}
+  body.in-lesson:not(.biz) .trail-dot.done{background:none;color:#fff;}
+  body.in-lesson:not(.biz) .trail-dot.done::before{background:rgba(236,184,58,.2);color:var(--gold-light);}
+  body.in-lesson:not(.biz) .trail-dot.current{background:var(--gold);color:var(--navy);}
+  body.in-lesson:not(.biz) .trail-dot.current::before{background:var(--navy);color:var(--gold-light);}
+}
+@media (max-width:1023px){
+  .trail{background:none;padding:4px 0;}
+  .trail-dot{background:rgba(255,255,255,.09);color:#d5daf6;border-radius:12px;}
+  .trail-dot.done{background:rgba(236,184,58,.2);color:var(--gold-light);}
+  .trail-dot.current{background:var(--gold);color:var(--navy);box-shadow:none;}
+  .trail-dot.current::after{display:none;}
+}
+.score-hud,.rw-chip{border-color:transparent;background:rgba(255,255,255,.09);}
+.rw-meter{border-color:transparent;}
+
+/* ---------- other pages ---------- */
+.ch-task,.ch-type,.s2-coll,.tc-stu,.tc-tile,.tc-hwt,.tc-units,.wl-card,.set-row,.ob-lv,.ob-row{border-color:var(--cl-line);box-shadow:none;}
+.set-row{background:none;border-width:0 0 1.5px;border-style:solid;border-radius:0;}
+.set-row:last-child{border-bottom:0;}
+.qh-hero{border:1px solid var(--cl-dline);}
+.qh .btn{border-radius:15px;}
+
+/* floating badges in the background stay, but quieter */
+.sparkle-field{opacity:.45;}
+@media (hover:hover){.opt:hover,.match-item:not(.matched):hover,.tile:hover,.chip:hover,.bonus-opt:hover{border-color:var(--gold);box-shadow:0 2px 0 var(--gold);}}
+
+/* leftovers that still had a hard line */
+.prog-stats div,.habit-stats div{border:0;border-radius:16px;background:#f3f1e8;box-shadow:none;}
+.rw-meter{height:18px;}
+.rw-meter i{background:#48cf95;}
+.rw-meter span{line-height:17px;font-size:12px;}
+.wordle-cell{border-color:#cdc8b6;border-radius:10px;}
+.wordle-key{background:var(--cl-sand);border-radius:9px;}
+.crumbs a{border-color:transparent;background:rgba(255,255,255,.09);}
+.crumbs b{background:none;color:#fff;padding:4px 2px;}
+.chip-btn{border-color:transparent;background:var(--cl-sand);box-shadow:none;}
+.my-course{background:none;padding-left:0;}
+.lesson-chip{background:var(--cl-sand);}
+.bonus-modal{border:0;border-radius:24px;}
+.rw-mob,.ch-mob{border-color:var(--cl-dline)!important;}
 
 body:not(.in-lesson) .lemur-corner{display:none;}
 
