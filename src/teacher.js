@@ -255,8 +255,16 @@ async function tcSaveClass(id){const n=$('tcName').value.trim(),t=$('tcTeacher')
   const r=await tcAct('class_save',{p_class:id||null,p_name:n,p_teacher:t});if(!r)return;TC.form=null;await tcLoad(true);if(id)renderCourse();else tcGo(r.id,'invite');}
 async function tcNewCode(){if(!confirm(T2('Make a new code? The old code and link will stop working. Students already in the class stay.','Utworzyć nowy kod? Stary kod i link przestaną działać. Uczniowie, którzy już są w klasie, zostają.')))return;
   if(await tcAct('class_new_code',{p_class:TC.cid},T2('🔑 New code ready','🔑 Nowy kod gotowy'))){await tcLoad(true);renderCourse();}}
-async function tcDelClass(){const c=tcClass();if(!c||!confirm(T2(`Delete ${c.name} and its homework? Students keep their own progress.`,`Usunąć klasę ${c.name} i jej prace domowe? Uczniowie zachowają swój postęp.`)))return;
-  if(await tcAct('class_delete',{p_class:c.id})){await tcLoad(true);tcGo(null);}}
+/* delete a class: from the bin on the My classes page or from the class's Invite tab; a sheet says what goes with it */
+function tcDelClass(id){const c=(TC_ME.classes||[]).find(x=>x.id===(id||TC.cid));if(!c)return;
+  const n=c.students,li=(e,t)=>`<li>${e} ${t}</li>`;
+  exSheet(T2('Delete this class?','Usunąć tę klasę?'),`<div class="tc-del"><b class="tc-delname">${tcRaw(c.name)}</b><p>${T2('This will be deleted for good:','To zniknie na zawsze:')}</p>
+    <ul>${li('👥',n?T2(`the student list (${n}) and your notes`,`lista uczniów (${n}) i Twoje notatki`):T2('the class and its code','klasa i jej kod'))}${li('📌',T2('homework, word lists and the lessons you saved here','prace domowe, listy słów i zapisane tu lekcje'))}</ul>
+    <p>${T2('Students with their own account keep their account and progress.','Uczniowie z własnym kontem zachowają konto i postęp.')}</p>
+    <div class="tc-delbtns"><button class="btn secondary" onclick="exSheetOff()">${T2('Keep it','Zostaw')}</button><button class="btn tc-delgo" onclick="tcDelClassNow('${c.id}',this)">🗑️ ${T2('Delete','Usuń')}</button></div></div>`);}
+async function tcDelClassNow(id,b){if(b.disabled)return;b.disabled=true;b.textContent='⏳';
+  const r=await tcAct('class_delete',{p_class:id},T2('🗑️ Class deleted','🗑️ Klasa usunięta'));exSheetOff();
+  if(r){await tcLoad(true);tcGo(null);}}
 async function tcKick(sid){const v=TC.view[TC.cid],s=v&&(v.st||[]).find(x=>x.id===sid);if(!s||!confirm(T2(`Remove ${s.name} from this class?`,`Usunąć z klasy: ${s.name}?`)))return;
   if(await tcAct('class_remove_student',{p_class:TC.cid,p_student:sid})){const id=TC.cid;await tcLoadClass(id,true);await tcLoad(true);tcGo(id);}}
 function tcInvite(c,nm){return siteUrl()+'?class='+(nm||c).code;}
@@ -382,7 +390,7 @@ function tcTeacherHtml(){
   const L=TC_ME.classes||[];
   return tcHero(T2('TEACHER','NAUCZYCIEL'),T2('My classes','Moje klasy')+' 🎓',T2('Set homework and see how each student is doing.','Zadawaj prace domowe i sprawdzaj, jak idzie każdemu uczniowi.'),
     (TC.form==='class'?tcClassForm():`<button class="btn btn-gold" onclick="TC.form='class';renderCourse();setTimeout(()=>$('tcName').focus(),50)">＋ ${T2('New class','Nowa klasa')}</button>`)
-    +(L.length?`<div class="tc-classes">${L.map(x=>`<button class="tc-class" onclick="tcGo('${x.id}')"><b>${tcRaw(x.name)}</b><span>👥 ${tcN(x.students,'student','students','uczeń','uczniów','uczniów')}</span><span>📌 ${tcN(tcFresh(x.homework).length,'homework task','homework tasks','praca domowa','prace domowe','prac domowych')}</span><i>›</i></button>`).join('')}</div>`
+    +(L.length?`<div class="tc-classes">${L.map(x=>`<div class="tc-cwrap"><button class="tc-class" onclick="tcGo('${x.id}')"><b>${tcRaw(x.name)}</b><span>👥 ${tcN(x.students,'student','students','uczeń','uczniów','uczniów')}</span><span>📌 ${tcN(tcFresh(x.homework).length,'homework task','homework tasks','praca domowa','prace domowe','prac domowych')}</span></button><button class="tc-bin" onclick="tcDelClass('${x.id}')" title="${T2('Delete the class','Usuń klasę')}" aria-label="${T2('Delete the class','Usuń klasę')}: ${_te(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.3 11v5M13.7 11v5"/></svg></button></div>`).join('')}</div>`
       :TC.form==='class'?'':`<ol class="tc-steps"><li>${T2('Make a class and give it a name.','Utwórz klasę i nadaj jej nazwę.')}</li><li>${T2('Type your students\' names, or send them the invite link.','Wpisz imiona uczniów albo wyślij im link z zaproszeniem.')}</li><li>${T2('Set homework and watch the results come in.','Zadaj pracę domową i obserwuj wyniki.')}</li></ol>`))
     +(L.length?tcMsgBox():'')+`<button class="tc-back" onclick="TC.asStudent=true;TC.msg='';renderCourse()">${T2('Join a class as a student','Dołącz do klasy jako uczeń')} →</button>`;}
 function tcClassHtml(c){
