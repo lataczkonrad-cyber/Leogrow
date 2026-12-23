@@ -35759,7 +35759,7 @@ let TRY=null;   // the trial being done: {id, keep: the learner's own profile an
 const LeoLive=(function(){
   const off={poke(){},feel(){},scan(){},items:[]};
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return off;
-  const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a),ease=t=>t*t*(3-2*t),step=(a,b,x)=>ease(clamp((x-a)/(b-a),0,1));
+  const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a),ease=t=>t*t*t*(t*(t*6-15)+10),bump=(t,c,w)=>Math.exp(-(t-c)*(t-c)/w/w),step=(a,b,x)=>ease(clamp((x-a)/(b-a),0,1));
 
   /* ===== drawing ===== */
   /* the mesh covers more than the picture's square: room for the tail, tall hats and jumps */
@@ -35812,7 +35812,7 @@ const LeoLive=(function(){
     attrs.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)||0;
     for(let i=0;i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k.replace('[0]','')]=gl.getUniformLocation(p,k);}return {p,u};}
   function start(){if(gl)return true;if(dead)return false;
-    try{cv=document.createElement('canvas');cv.width=cv.height=1024;const o={alpha:true,premultipliedAlpha:true,antialias:true,depth:false,stencil:false,powerPreference:'low-power'};
+    try{cv=document.createElement('canvas');cv.width=cv.height=256;const o={alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'};
       gl=cv.getContext('webgl2',o);two=!!gl;if(!gl)gl=cv.getContext('webgl',o);if(!gl){dead=true;return false;}
       PB=prog(VS_BODY,FS,['aP','aW','aV']);PT=prog(VS_TAIL,FS,['aP','aU']);
       gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);
@@ -35825,16 +35825,20 @@ const LeoLive=(function(){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     if(two)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,two?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);return t;}
-  const picture=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+  const picture=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>ok(i),()=>ok(i)):ok(i);i.onerror=no;i.src=src;});
   function buffer(data,type){const b=gl.createBuffer(),t=type||gl.ARRAY_BUFFER;gl.bindBuffer(t,b);gl.bufferData(t,data,gl.STATIC_DRAW);return b;}
 
   /* one Leo picture ready to move: two meshes with how strongly each point follows each joint */
   const RIGS=new Map();
   const lerpLine=(L,y)=>{if(y<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(y<=L[i][0]){const [a,b]=[L[i-1],L[i]];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}return L[L.length-1][1];};
-  function grid(x0,y0,x1,y1,nx,ny,f){const at=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)f(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny,at);
-    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,a+1,b,b+1);}
-    return {v:buffer(new Float32Array(at)),i:buffer(new Uint16Array(ix),gl.ELEMENT_ARRAY_BUFFER),n:ix.length};}
-  function bodyMesh(m,n){const H=m.head,E=m.ears,N=m.nose,J=m.jaw,A=m.arm;
+  /* full = every cell; lean = only the cells with something of Leo in them (about a third), used when he wears nothing extra */
+  function grid(x0,y0,x1,y1,nx,ny,f,seen){const at=[],ix=[],lean=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)f(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny,at);
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1,c=[a,b,a+1,a+1,b,b+1];ix.push(...c);if(!seen||seen(x0+(x1-x0)*(i+.5)/nx,y0+(y1-y0)*(j+.5)/ny))lean.push(...c);}
+    return {v:buffer(new Float32Array(at)),full:{i:buffer(new Uint16Array(ix),gl.ELEMENT_ARRAY_BUFFER),n:ix.length},lean:{i:buffer(new Uint16Array(lean),gl.ELEMENT_ARRAY_BUFFER),n:lean.length}};}
+  /* where a picture is not empty, on a coarse 64 x 64 map with a margin of one square */
+  function mapOf(im){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,64,64);const d=x.getImageData(0,0,64,64).data;
+    return (u,v)=>{const a=Math.floor(u*64),b=Math.floor(v*64);for(let j=b-1;j<=b+1;j++)for(let i=a-1;i<=a+1;i++)if(i>=0&&j>=0&&i<64&&j<64&&d[(j*64+i)*4+3]>0)return true;return false;};}
+  function bodyMesh(m,n,seen){const H=m.head,E=m.ears,N=m.nose,J=m.jaw,A=m.arm;
     return grid(DOM.x0,DOM.y0,DOM.x1,DOM.y1,n,Math.round(n*(DOM.y1-DOM.y0)/(DOM.x1-DOM.x0)),(x,y,o)=>{
       let arm=0,wrist=0,free=1;
       if(A){const dx=A[2]-A[0],dy=A[3]-A[1],L=Math.hypot(dx,dy),t=((x-A[0])*dx+(y-A[1])*dy)/L/L;
@@ -35844,17 +35848,19 @@ const LeoLive=(function(){
       const ear=([a,b,c,d])=>{const dx=c-a,dy=d-b,L=Math.hypot(dx,dy),t=((x-a)*dx+(y-b)*dy)/L/L,s=((x-a)*dy-(y-b)*dx)/L/L;return step(0,.9,t)*Math.exp(-Math.pow(s/.75,4))*free;};
       const g=(c,rx,ry)=>Math.exp(-Math.pow((x-c[0])/rx,2)-Math.pow((y-c[1])/ry,2));
       const cape=step(m.body[1],m.foot,y)*step(0,.16,Math.abs(x-m.body[0]))+.5*step(m.body[1],m.foot,y);
-      o.push(x,y,head,ear(E[0]),ear(E[1]),arm,wrist,g(J,J[2],J[3]*1.5)*head,g(N,N[2],N[2])*head,cape);});}
-  function tailMesh(m,al,S){ // resample the middle line into evenly spaced joints, then tie every point to its nearest place on it
+      o.push(x,y,head,ear(E[0]),ear(E[1]),arm,wrist,g(J,J[2],J[3]*1.5)*head,g(N,N[2],N[2])*head,cape);},seen);}
+  function tailMesh(m,seen){ // resample the middle line into evenly spaced joints, then tie every point to its nearest place on it
     const T=m.tail,seg=[];let tot=0;for(let i=1;i<T.length;i++){const l=Math.hypot(T[i][0]-T[i-1][0],T[i][1]-T[i-1][1]);seg.push(l);tot+=l;}
     const J=[];for(let k=0;k<BONES;k++){let d=tot*k/(BONES-1),i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++;}const t=clamp(d/seg[i],0,1);J.push([T[i][0]+(T[i+1][0]-T[i][0])*t,T[i][1]+(T[i+1][1]-T[i][1])*t]);}
     const xs=T.map(p=>p[0]),ys=T.map(p=>p[1]),pad=.13,x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
     const near=(x,y)=>{let w=0,s=0;for(let i=0;i<BONES-1;i++){const [a,b]=[J[i],J[i+1]],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);
         const d=Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t),k=Math.exp(-d*70);w+=k;s+=k*(i+t);}return w>1e-9?s/w:0;};
-    return {J,mesh:grid(x0,y0,x1,y1,30,Math.round(30*(y1-y0)/(x1-x0)),(x,y,o)=>o.push(x,y,near(x,y)))};}
+    return {J,mesh:grid(x0,y0,x1,y1,30,Math.round(30*(y1-y0)/(x1-x0)),(x,y,o)=>o.push(x,y,near(x,y)),seen)};}
   function loadRig(rig){let R=RIGS.get(rig);if(R)return R;R={rig,m:rig.m,ready:false,wear:new Map()};RIGS.set(rig,R);
-    R.p=Promise.all([picture(rig.t),picture(rig.f)]).then(([t,f])=>{if(!start()||RIGS.get(rig)!==R)return;
-      R.tail=texture(t);R.front=texture(f);R.big=bodyMesh(rig.m,110);R.small=bodyMesh(rig.m,48);R.tm=tailMesh(rig.m);R.ready=true;}).catch(()=>{R.bad=true;});return R;}
+    R.p=Promise.all([picture(rig.t),picture(rig.f)]).then(async([t,f])=>{ // one piece at a time, so getting Leo ready never holds up the page
+      const seen=mapOf(f);for(const job of [()=>{R.tail=texture(t);},()=>{R.front=texture(f);},()=>{R.big=bodyMesh(rig.m,110,seen);},()=>{R.small=bodyMesh(rig.m,48,seen);R.tm=tailMesh(rig.m,mapOf(t));}]){
+        await new Promise(r=>setTimeout(r,0));if(!start()||RIGS.get(rig)!==R)return;job();}
+      R.ready=true;}).catch(()=>{R.bad=true;});return R;}
   /* clothes: drawn once into a picture that covers the mesh, then worn like a skin */
   function loadWear(R,eq){const k=JSON.stringify([eq.head,eq.face,eq.neck,eq.back]);let w=R.wear.get(k);if(w)return w;w={ready:false};
     if(R.wear.size>12){const [k0,old]=R.wear.entries().next().value;[old.front,old.back].forEach(t=>t&&gl.deleteTexture(t));R.wear.delete(k0);}
@@ -35865,11 +35871,12 @@ const LeoLive=(function(){
     Promise.all([draw(['back']),draw(['neck','face','head'])]).then(([b,f])=>{if(!gl)return;w.back=b&&texture(b);w.front=f&&texture(f);w.ready=true;}).catch(()=>{w.ready=true;});return w;}
 
   /* ===== what Leo does ===== */
-  const spring=(s,to,k,d,dt)=>{s.v+=((to-s.x)*k-s.v*d)*dt;s.x+=s.v*dt;return s.x;};
+  /* a spring whose goal glides instead of jumping (r = how quickly), so no movement ever starts or stops with a jerk */
+  const spring=(s,to,k,d,dt,r)=>{if(s.g===undefined)s.g=to;s.g+=(to-s.g)*(1-Math.exp(-dt*(r||9)));s.v+=((s.g-s.x)*k-s.v*d)*dt;s.x+=s.v*dt;return s.x;};
   class LeoMind{
     constructor(m,key){this.m=m;this.t=rnd(0,20);this.seat=/sitting|baby/.test(key);
       const S=()=>({x:0,v:0});Object.assign(this,{yaw:S(),pitch:S(),roll:S(),sway:S(),earL:S(),earR:S(),arm:S(),wrist:S(),jaw:S(),crouch:S(),mood:S(),cape:S()});
-      this.eye={x:0,y:0};this.look={x:0,y:0,till:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,11),tail:rnd(3,8)};
+      this.eye={x:0,y:0};this.gaze={x:0,y:0};this.twitch={l:9,r:9};this.look={x:0,y:0,till:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,11),tail:rnd(3,8)};
       this.act=null;this.jump=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.last=0;this.seen=0;}
     play(n){if(n==='wave'&&!this.m.arm)n='nod';if(this.act&&this.act.n===n&&this.act.t<.35)return;this.act={n,t:0};}
     /* something happened: a tap, a right or a wrong answer */
@@ -35884,38 +35891,39 @@ const LeoLive=(function(){
       else if(N.look<=0){const home=Math.random()<.45;this.look.x=home?0:rnd(-1,1);this.look.y=home?0:rnd(-.55,.6);N.look=home?rnd(1.6,4):rnd(.8,2.6);if(Math.abs(this.look.x)>.6&&Math.random()<.6)N.blink=Math.min(N.blink,.05);}
       if(N.blink<=0){this.blink=0;N.blink=Math.random()<.16?.3:rnd(2,5.5);}
       if(N.shift<=0){this.lean=rnd(-1,1)*(this.seat?.55:1);N.shift=rnd(3.5,8);}
-      if(N.ear<=0){const e=Math.random()<.5?this.earL:this.earR;e.v+=(e===this.earL?-1:1)*rnd(5,9);N.ear=Math.random()<.3?.22:rnd(2.5,7);}
+      if(N.ear<=0){this.twitch[Math.random()<.5?'l':'r']=0;N.ear=Math.random()<.3?.42:rnd(2.5,7);}
       if(N.tail<=0){this.flick=1;N.tail=rnd(5,12);}
       if(N.act<=0&&!this.act){const a=['tilt','sniff','perk','nod'];if(this.m.arm)a.push('wave','wave','wave');this.play(a[Math.floor(Math.random()*a.length)]);N.act=rnd(7,14);}
       /* small movements */
-      let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012,earL=0,earR=0,arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,jaw=0,cr=0,mood=.25,jump=0,dr=0;
+      const W=this.twitch,tw=k=>{W[k]+=dt;return W[k]<.4?Math.pow(Math.sin(Math.PI*W[k]/.4),2)*.2:0;};let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012,earL=-tw('l'),earR=tw('r'),arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,jaw=0,cr=0,mood=.25,jump=0,dr=0;
       const A=this.act;if(A){A.t+=dt;const a=A.t,on=(l,i,o)=>Math.min(step(0,i,a),1-step(l-o,l,a));
-        if(A.n==='wave'){const k=on(2.5,.3,.5);arm=k*(Math.sin(a*8.4)*.2-.03);wrist=k*Math.sin(a*8.4-1)*.24;roll+=k*.06;pitch-=k*.03;jaw=k*.55;mood=1;this.look.x*=.97;if(a>2.5)this.act=null;}
-        else if(A.n==='hop'){cr=a<.17?.055*ease(a/.17):a<.27?.055-.09*ease((a-.17)/.1):a<.62?-.035*(1-ease((a-.27)/.35)):a<.74?.05*ease((a-.62)/.12):.05*(1-step(.74,1,a));
-          if(a>.22&&a<.64){const u=(a-.22)/.42;jump=4*u*(1-u)*(this.seat?.035:.06);}jaw=on(1.1,.2,.4)*.8;earL=-on(1,.15,.3)*.12;earR=-earL;mood=1.4;if(a>1.15)this.act=null;}
-        else if(A.n==='nod'){const k=on(1.25,.12,.3);pitch+=k*Math.sin(a*10.5)*.17;jaw=k*.4;mood=.9;if(a>1.25)this.act=null;}
-        else if(A.n==='tilt'){const k=on(2,.35,.5);roll+=k*(A.s=A.s||(Math.random()<.5?-1:1))*.17;yaw+=k*A.s*.06;pitch-=k*.03;earL=k*.1;earR=-k*.1;if(a>2)this.act=null;}
-        else if(A.n==='laugh'){const k=on(1.7,.2,.45);jaw=k*(.7+.4*Math.sin(a*19));cr=k*.007*Math.sin(a*19);pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;dr=k*.35;if(a>1.7)this.act=null;}
-        else if(A.n==='sniff'){const k=on(1.5,.3,.4);pitch-=k*(.1+.035*Math.sin(a*17));if(a>1.5)this.act=null;}
-        else if(A.n==='perk'){const k=on(1.6,.12,.5);cr=-k*.014;pitch-=k*.05;earL=-k*.13;earR=k*.13;yaw*=1+k*.4;if(a>1.6)this.act=null;}
-        else if(A.n==='sad'){const k=on(2,.3,.6);pitch+=k*.13;yaw+=k*Math.sin(a*6)*(1-step(.9,1.3,a))*.16;earL=-k*.2;earR=k*.2;cr=k*.016;dr=k*.3;mood=.05;if(a>2)this.act=null;}}
+        if(A.n==='wave'){const k=on(2.9,.55,.8);arm=k*(Math.sin(a*7)*.25-.03);wrist=k*Math.sin(a*7-1)*.3;roll+=k*.06;pitch-=k*.03;jaw=k*.55;mood=1;this.look.x*=Math.exp(-dt*1.5);if(a>2.9)this.act=null;}
+        else if(A.n==='hop'){cr=.052*bump(a,.2,.1)-.03*bump(a,.42,.12)+.045*bump(a,.86,.1)-.008*bump(a,1.1,.12);
+          if(a>.27&&a<.79)jump=Math.pow(Math.sin(Math.PI*(a-.27)/.52),1.4)*(this.seat?.035:.06);jaw=on(1.35,.3,.6)*.8;earL-=on(1.2,.3,.5)*.12;earR+=on(1.2,.3,.5)*.12;mood=1.4;if(a>1.5)this.act=null;}
+        else if(A.n==='nod'){const k=on(1.7,.35,.6);pitch+=k*Math.sin(a*7.4)*.2;jaw=k*.4;mood=.9;if(a>1.7)this.act=null;}
+        else if(A.n==='tilt'){const k=on(2.5,.7,.8);roll+=k*(A.s=A.s||(Math.random()<.5?-1:1))*.17;yaw+=k*A.s*.06;pitch-=k*.03;earL+=k*.1;earR-=k*.1;if(a>2.5)this.act=null;}
+        else if(A.n==='laugh'){const k=on(2,.4,.7);jaw=k*(.7+.35*Math.sin(a*13));cr=k*.006*Math.sin(a*13);pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;dr=k*.35;if(a>2)this.act=null;}
+        else if(A.n==='sniff'){const k=on(1.8,.5,.6);pitch-=k*(.1+.03*Math.sin(a*11));if(a>1.8)this.act=null;}
+        else if(A.n==='perk'){const k=on(2,.35,.7);cr=-k*.014;pitch-=k*.05;earL-=k*.13;earR+=k*.13;yaw*=1+k*.4;if(a>2)this.act=null;}
+        else if(A.n==='sad'){const k=on(2.4,.5,.8);pitch+=k*.13;yaw+=k*Math.sin(a*5)*(1-step(.9,1.6,a))*.17;earL-=k*.2;earR+=k*.2;cr=k*.016;dr=k*.3;mood=.05;if(a>2.4)this.act=null;}}
       /* the eyes jump first, the head follows, ears and tail come last: that order is what makes him look alive */
-      const fast=1-Math.exp(-dt*22);const hx=this.yaw.x/.24,hy=this.pitch.x/.17;
-      this.eye.x+=(clamp(this.look.x*.34+(this.look.x-hx)*.2,-.34,.34)-this.eye.x)*fast;this.eye.y+=(clamp(this.look.y*.2+(this.look.y-hy)*.14,-.24,.24)-this.eye.y)*fast;
+      const fast=1-Math.exp(-dt*26),G=this.gaze,glide=1-Math.exp(-dt*30);const hx=this.yaw.x/.24,hy=this.pitch.x/.17;
+      G.x+=(clamp(this.look.x*.34+(this.look.x-hx)*.2,-.34,.34)-G.x)*glide;G.y+=(clamp(this.look.y*.2+(this.look.y-hy)*.14,-.24,.24)-G.y)*glide;
+      this.eye.x+=(G.x-this.eye.x)*fast;this.eye.y+=(G.y-this.eye.y)*fast;
       const n=(f,p)=>Math.sin(t*f+p)*.6+Math.sin(t*f*1.73+p*2.1)*.4;
-      this.h={yaw:spring(this.yaw,yaw+n(.5,1)*.018,46,11,dt),pitch:spring(this.pitch,pitch+n(.62,4)*.014,A&&A.n==='nod'?190:60,A&&A.n==='nod'?20:12,dt),roll:spring(this.roll,roll+n(.41,2)*.012,38,9,dt)};
-      spring(this.sway,sway+n(.33,3)*.0028,9,5,dt);
-      spring(this.earL,earL-this.yaw.v*.05,210,15,dt);spring(this.earR,earR-this.yaw.v*.05,210,15,dt);
-      spring(this.arm,arm,240,24,dt);spring(this.wrist,wrist-this.arm.v*.02,190,17,dt);spring(this.jaw,jaw,120,18,dt);spring(this.mood,mood,3,3,dt);
+      this.h={yaw:spring(this.yaw,yaw+n(.5,1)*.018,46,12,dt,8),pitch:spring(this.pitch,pitch+n(.62,4)*.014,75,14,dt,A&&A.n==='nod'?22:9),roll:spring(this.roll,roll+n(.41,2)*.012,38,10.5,dt,7)};
+      spring(this.sway,sway+n(.33,3)*.0028,9,5.4,dt,3);
+      spring(this.earL,earL-this.yaw.v*.05,190,20,dt,22);spring(this.earR,earR-this.yaw.v*.05,190,20,dt,22);
+      spring(this.arm,arm,200,26,dt,24);spring(this.wrist,wrist-this.arm.v*.02,150,20,dt,22);spring(this.jaw,jaw,120,20,dt,16);spring(this.mood,mood,3,3,dt);
       this.crouch.x=cr;this.jump=jump;spring(this.cape,-this.sway.v*.8+n(.7,1)*.006,26,4,dt);
       this.drow+=(dr-this.drow)*(1-Math.exp(-dt*9));
       const b=(t%3.7)/3.7;this.breath=b<.42?ease(b/.42):1-ease((b-.42)/.58);
-      let shut=0;if(this.blink>=0){this.blink+=dt;const a=this.blink;shut=a<.07?a/.07:a<.11?1:1-(a-.11)/.13;if(a>.24){this.blink=-1;shut=0;}}
+      let shut=0;if(this.blink>=0){this.blink+=dt;const a=this.blink;shut=a<.09?ease(a/.09):a<.12?1:1-ease((a-.12)/.2);if(a>.32){this.blink=-1;shut=0;}}
       this.shut=Math.max(clamp(shut,0,1),this.drow);
       /* the tail: a slow wave runs from root to tip, quicker when he is happy; a flick snaps the tip */
       this.wave+=dt*(1.15+this.mood.x*1.9);if(this.flick>0)this.flick=Math.max(0,this.flick-dt*1.1);
-      const amp=.035+.03*this.mood.x,push=-this.sway.v*1.4-this.yaw.v*.012,fl=Math.sin((1-this.flick)*9)*this.flick*.1;
-      for(let i=0;i<BONES;i++){const u=i/(BONES-1);spring(this.tail[i],amp*(.35+u*1.1)*Math.sin(this.wave-u*2.7)+.02*Math.sin(t*.37+u*2)+fl*u*u+push*u,70-26*u,11-3*u,dt);}}
+      const amp=.035+.03*this.mood.x,push=-this.sway.v*1.4-this.yaw.v*.012,fu=1-this.flick,fl=Math.sin(fu*8)*Math.pow(Math.sin(Math.PI*fu),2)*.12;
+      for(let i=0;i<BONES;i++){const u=i/(BONES-1);spring(this.tail[i],amp*(.35+u*1.1)*Math.sin(this.wave-u*2.7)+.02*Math.sin(t*.37+u*2)+fl*u*u+push*u,62-24*u,12-3*u,dt,16);}}
   }
   const minds=new Map();
   function mindFor(rig,key){let k=key,i=0;const now=performance.now();while(minds.has(k)&&minds.get(k).busy)k=key+'#'+(++i);
@@ -35965,20 +35973,20 @@ const LeoLive=(function(){
     let x=J[0][0]+M.sway.x*(Math.pow(h,1.5)-.55*Math.exp(-Math.pow((h-.42)/.2,2))),y=foot+(J[0][1]-foot)*(1-M.crouch.x)-M.jump,a=0;
     for(let i=0;i<BONES;i++){if(i){const dx=J[i][0]-J[i-1][0],dy=J[i][1]-J[i-1][1],c=Math.cos(a),s=Math.sin(a);x+=dx*c-dy*s;y+=dx*s+dy*c;}
       a+=M.tail[i].x+(i<2?0:M.jump*.9);BB.set([x,y,Math.cos(a),Math.sin(a)],i*4);RR.set(J[i],i*2);}}
-  function bind(mesh,sizes){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.i);const st=sizes.reduce((a,b)=>a+b)*4;let o=0;
+  function bind(mesh,sizes,part){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.i);const st=sizes.reduce((a,b)=>a+b)*4;let o=0;
     for(let i=0;i<3;i++){if(i<sizes.length){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sizes[i],gl.FLOAT,false,st,o);o+=sizes[i]*4;}else gl.disableVertexAttribArray(i);}}
   function paint(it,x,y){const R=it.R,M=it.mind,m=R.m,V=it.view,W=it.W,back=W&&W.back,front=W&&W.front;
     gl.viewport(x,y,it.px,it.py);gl.scissor(x,y,it.px,it.py);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     const mesh=it.small?R.small:R.big,U=PB.u;
-    const body=(tex,wear,kind,layer)=>{gl.useProgram(PB.p);bind(mesh,[2,4,4]);gl.uniform4fv(U.uView,V);gl.uniform4fv(U.uHead,m.head);gl.uniform4f(U.uEar,m.ears[0][0],m.ears[0][1],m.ears[1][0],m.ears[1][1]);
+    const body=(tex,wear,kind,layer)=>{gl.useProgram(PB.p);const part=wear?mesh.full:mesh.lean;bind(mesh,[2,4,4],part);gl.uniform4fv(U.uView,V);gl.uniform4fv(U.uHead,m.head);gl.uniform4f(U.uEar,m.ears[0][0],m.ears[0][1],m.ears[1][0],m.ears[1][1]);
       gl.uniform4fv(U.uArm,m.arm||[0,0,0,0]);gl.uniform4f(U.uBody,m.body[0],m.body[1],m.body[2],m.foot);gl.uniform2fv(U.uNeck,m.np);
       gl.uniform4f(U.uPose,M.breath,M.sway.x,M.crouch.x,M.jump);gl.uniform4f(U.uTurn,M.h.yaw,M.h.pitch,M.h.roll,M.earL.x);gl.uniform4f(U.uLimb,M.arm.x,M.wrist.x,M.jaw.x*.012,M.earR.x);gl.uniform1f(U.uCape,layer==='cape'?M.cape.x*4:0);
       gl.uniform4fv(U.uEye,m.eyes.flat());gl.uniform4f(U.uLook,M.eye.x,M.eye.y,M.shut,M.shut);gl.uniform3f(U.uKind,kind,wear?1:0,0);
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wear||R.front);gl.uniform1i(U.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
-      gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_SHORT,0);};
+      gl.drawElements(gl.TRIANGLES,part.n,gl.UNSIGNED_SHORT,0);};
     if(it.k.kind!=='h'){if(back)body(R.front,back,2,'cape');
-      const T=PT.u;gl.useProgram(PT.p);bind(R.tm.mesh,[2,1]);bones(R,M);gl.uniform4fv(T.uView,V);gl.uniform4fv(T.uBone,BB);gl.uniform2fv(T.uRest,RR);gl.uniform3f(T.uKind,0,0,0);
-      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uTex,0);gl.drawElements(gl.TRIANGLES,R.tm.mesh.n,gl.UNSIGNED_SHORT,0);}
+      const T=PT.u;gl.useProgram(PT.p);bind(R.tm.mesh,[2,1],R.tm.mesh.lean);bones(R,M);gl.uniform4fv(T.uView,V);gl.uniform4fv(T.uBone,BB);gl.uniform2fv(T.uRest,RR);gl.uniform3f(T.uKind,0,0,0);
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uTex,0);gl.drawElements(gl.TRIANGLES,R.tm.mesh.lean.n,gl.UNSIGNED_SHORT,0);}
     body(R.front,front,1);}
   function copy(it,x,y){const c=it.cx,w=it.px,h=it.py;c.clearRect(0,0,w,h);
     if(it.k.kind==='h'){ // a round navy badge; a hat may stick out at the top
@@ -35986,25 +35994,27 @@ const LeoLive=(function(){
       c.beginPath();c.arc(cx,cy,r,0,7);if(it.k.eq&&it.k.eq.head)c.rect(0,0,w,cy*.72);c.clip();}
     c.drawImage(cv,x,cv.height-y-h,w,h,0,0,w,h);if(it.k.kind==='h')c.restore();it.dirty=false;}
   /* draw all of them: as many as fit side by side on the hidden canvas, then hand each its piece */
-  function render(list){let x=0,y=0,row=0,batch=[];const flush=()=>{gl.flush();batch.forEach(([it,a,b])=>{copy(it,a,b);show(it);});batch=[];x=y=row=0;};
-    list.forEach(it=>{const w=it.px,h=it.py,need=Math.max(w,h);if(need>cv.width){if(batch.length)flush();cv.width=cv.height=Math.min(2048,need+8);}
-      if(x+w>cv.width){x=0;y+=row+2;row=0;}if(y+h>cv.height){flush();}
-      paint(it,x,y);batch.push([it,x,y]);x+=w+2;row=Math.max(row,h);});if(batch.length)flush();}
+  function render(list){const W=Math.max(1024,...list.map(it=>it.px));let x=0,y=0,row=0,w=0,h=0,batch=[];
+    const flush=()=>{if(!batch.length)return;const up=n=>Math.ceil(n/128)*128; // the hidden canvas is only as big as needed: a smaller one is quicker to hand over
+      if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,up(w));cv.height=Math.max(cv.height,up(h));}
+      batch.forEach(([it,a,b])=>paint(it,a,b));gl.flush();batch.forEach(([it,a,b])=>{copy(it,a,b);show(it);});batch=[];x=y=row=w=h=0;};
+    list.forEach(it=>{if(x+it.px>W){x=0;y+=row+2;row=0;}if(y+it.py>2048)flush();batch.push([it,x,y]);x+=it.px+2;row=Math.max(row,it.py);w=Math.max(w,x);h=Math.max(h,y+row);});flush();}
 
   /* ===== the clock: runs only while a Leo is on the screen, and slows down on weak phones ===== */
-  let raf=0,last=0,cost=0,gap=0,tick=0,check=0;
+  let raf=0,last=0,beat=1/60,cost=0,every=1,held=0,tick=0,check=0;
   const ready=it=>it.R.ready&&!it.R.bad&&(!it.k.eq||(it.W=loadWear(it.R,it.k.eq)).ready);
-  function frame(now){raf=0;if(!gl||document.hidden)return;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));
+  function frame(now){raf=0;if(!gl||document.hidden)return;
     for(const it of items.slice())if(!it.el.isConnected)drop(it);
     if(!items.length)return;
     raf=requestAnimationFrame(frame);
-    if(now-last<gap)return;last=now;tick++;const t0=performance.now(),re=now-check>500;if(re)check=now;
+    // the time step is evened out, so an uneven frame does not show up as a jerk
+    beat+=(Math.min(.05,Math.max(.001,(now-last)/1000))-beat)*.25;last=now;tick++;held+=beat;if(tick%every)return;const dt=Math.min(.1,held);held=0;
+    const t0=performance.now(),re=now-check>1000;if(re)check=now;
     const list=[];for(const it of items){if(!it.on||!ready(it))continue;if((re||!it.key)&&!place(it))continue;
-      it.mind.seen=t0;it.acc=(it.acc||0)+dt;if(it.small&&!it.dirty&&(tick+items.indexOf(it))%2)continue; // small heads: every other frame
-      let d=it.acc;it.acc=0;while(d>0){it.mind.update(Math.min(d,.02));d-=.02;}list.push(it);}
+      it.mind.seen=t0;const n=Math.ceil(dt*120);for(let i=0;i<n;i++)it.mind.update(dt/n);list.push(it);}
     if(list.length)try{render(list);}catch(e){console.warn('Leo stays still:',e.message);dead=true;items.slice().forEach(drop);gl=null;return;}
-    cost=cost*.95+(performance.now()-t0)*.05;gap=cost>14?64:cost>7?31:0;}
-  function wake(){if(!raf&&items.length&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(frame);}}
+    cost=cost*.95+(performance.now()-t0)*.05;every=cost>16?3:cost>(every>1?6:10)?2:1;}
+  function wake(){if(!raf&&items.length&&!document.hidden){last=performance.now()-16;held=0;raf=requestAnimationFrame(frame);}}
   function scan(root){(root||document).querySelectorAll(SEL).forEach(add);
     // a redraw of the page shows the moving Leo straight away, without a flash of the still picture
     if(gl){const l=items.filter(it=>!it.key&&it.mind.h&&ready(it)&&place(it));if(l.length)try{render(l);}catch(e){}}wake();}
