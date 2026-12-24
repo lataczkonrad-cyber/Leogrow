@@ -1,0 +1,19 @@
+
+/* ===== Leo moves (leolive.js): a canvas drawn over the still picture, which stays underneath as the fallback ===== */
+.leo-live{position:absolute;pointer-events:none;z-index:2;max-width:none!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;}
+/* the still picture keeps its box (and its card background) but shows nothing itself */
+img.leo-still{object-fit:none!important;object-position:-9999px 0!important;filter:none!important;animation:none!important;}
+.leo-rig.live{overflow:visible;animation:none!important;filter:none!important;}
+.leo-rig.live>:not(.leo-live){visibility:hidden;animation:none!important;}
+/* he jumps, nods and tilts by himself now: the old moves of the whole picture are off */
+.lemur-wrap.alive[class] .lemur-stage{animation:none!important;}
+.lt-leo:hover .leo-live{transform:translateY(-3px) scale(1.04);}
+.lt-leo .leo-live{transition:transform .18s;}
+.ob-mate{position:relative;}
+
+/* three right answers in a row: he pops up at the bottom for three seconds and goes away again (never in the way of a tap) */
+.leo-peek{position:fixed;left:50%;bottom:0;width:170px;height:150px;margin-left:-85px;clip-path:inset(-80px -40px 0);overflow:visible;z-index:70;pointer-events:none;}
+.leo-peek .lt-leo{position:relative;display:block;width:170px;margin:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;animation:leoPeek 3.2s cubic-bezier(.3,.9,.3,1) both;}
+.leo-peek img{display:block;width:170px!important;height:170px!important;max-width:none;background:none!important;border:0!important;box-shadow:none!important;}
+@keyframes leoPeek{0%{transform:translateY(190px);}15%,80%{transform:translateY(12px);}100%{transform:translateY(200px);}}
+@media (min-width:768px){.leo-peek{width:220px;height:195px;margin-left:-110px;}.leo-peek .lt-leo{width:220px;}.leo-peek img{width:220px!important;height:220px!important;}}
