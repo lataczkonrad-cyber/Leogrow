@@ -256,7 +256,7 @@ const LeoLive=(function(){
   {const _ds=leoDressedSrc;leoDressedSrc=function(rig,kind,eq){const s=_ds.apply(this,arguments),base=KNOWN.get(short(rig.w));
     if(base&&!KNOWN.has(short(s)))KNOWN.set(short(s),{rig,kind,age:base.age,eq:{...eq},ext:outfitTop(kind==='h'?rig.oh:rig.o,eq)/100});return s;};}
   /* pictures that come alive: menus, level pages, the profile card, the shop and the welcome screen */
-  const SEL='.leo-rig,img.lcd-leo,.lt-leo img,.lh-leo img,img.sn-leo,img.lc-leo,.th-leo img,img.ow-big,.ow-leo img,.ob-mate img';
+  const SEL='.leo-rig,img.lcd-leo,.lt-leo img,.lh-leo img,img.sn-leo,img.lc-leo,.th-leo img,img.ow-big,.ow-leo img,.ob-mate img,.px-leo img';
   const seer='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const it=e.target._leo;if(it)it.on=e.isIntersecting;}),{rootMargin:'40px'}):null;
   /* the part of Leo's square that a picture shows: [x, y, width, height], then how much room to add around it */
   function viewOf(k){const m=k.rig.m;let v;
