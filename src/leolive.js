@@ -5,7 +5,8 @@
    - Where to bend each Leo: MOVES in lemurs.py (rig.m). Clothes are drawn on the same mesh, so they follow him.
    - One hidden WebGL canvas (GL) draws every Leo; each place on the page gets a small 2D canvas (.leo-live) on top of
      its still picture. No WebGL, or "reduce motion" switched on: the still picture stays.
-   - His face (smile, open or closed mouth, eyebrows, wide or happy eyes) is bent inside the picture, in the fragment shader.
+   - The eyes and eyebrows move inside the picture, in the fragment shader. His mouth never moves: it is always the drawn one
+     (user, 2026-12-27: "bliking is okay, eyes are okay, delete mouth shit").
    - CHAR: every Leo has his own character. He gets sleepy when nobody touches the screen.
    - A "mind" (LeoMind) decides what he does. It outlives redraws of the page, so a re-render never makes him jump. */
 const LeoLive=(function(){
@@ -43,20 +44,13 @@ const LeoLive=(function(){
     void main(){vP=aP;vCap=0.;vFur=.5+aU*.09;float f=clamp(aU,0.,${BONES-1}.);int i=int(min(floor(f),${BONES-2}.));vec2 p=mix(b(i,aP),b(i+1,aP),f-float(i));
       gl_Position=vec4((p-uView.xy)/uView.zw*2.-1.,0.,1.);gl_Position.y*=-1.;}`;
   /* the eyes: the iris slides inside the dark eye patch, and the lids close over it */
-  const FS=`precision highp float;varying vec2 vP;varying float vFur,vCap;uniform vec4 uMouth[2],uFace,uBrow,uAir;uniform float uCheek,uCapA;uniform vec4 uCap;uniform vec2 uLine[6];
-    // the raised arm is a layer of its own, cut out along uLine, so it can pass in front of his face (uFace.w: 1 = only the arm, -1 = all but the arm)
+  const FS=`precision highp float;varying vec2 vP;varying float vFur,vCap;uniform vec4 uBrow,uAir;uniform float uWide,uPart;uniform float uCheek,uCapA;uniform vec4 uCap;uniform vec2 uLine[6];
+    // the raised arm is a layer of its own, cut out along uLine, so it can pass in front of his face (uPart: 1 = only the arm, -1 = all but the arm)
     float armSide(vec2 p){float x=uLine[0].y;for(int i=0;i<5;i++)x=mix(x,mix(uLine[i].y,uLine[i+1].y,clamp((p.y-uLine[i].x)/(uLine[i+1].x-uLine[i].x),0.,1.)),step(uLine[i].x,p.y));
-      float d=p.x-x,low=smoothstep(uFace.w>0.?uLine[1].x+.02:9.,uLine[1].x+.05,p.y)*.016;return uFace.w>0.?1.-smoothstep(low-.001,low+.002,d):smoothstep(-.002,.001,d);}
-    // the mouth: corners up or down (uFace.x), open or closed (uFace.y). Returns where in the picture to look
-    vec2 mouth(vec2 u){vec2 o=(uMouth[0].xy+uMouth[0].zw)*.5,d=uMouth[0].zw-uMouth[0].xy;float a=length(d)*.5;vec2 ax=d/(2.*a),ay=vec2(-ax.y,ax.x),q=vec2(dot(u-o,ax),dot(u-o,ay)),s=q;
-      vec2 lip=vec2(dot(uMouth[1].xy-o,ax),dot(uMouth[1].xy-o,ay)),low=vec2(dot(uMouth[1].zw-o,ax),dot(uMouth[1].zw-o,ay));float X=q.x/a,mx=low.x/a;
-      float H=max(low.y-lip.y,.018),k=1.+uFace.y,y=q.y-lip.y*(1.-X*X),w=exp(-pow((X-mx*.7)/.85,4.)),m=H*(k-1.)*w;
-      s.y-=m*smoothstep(0.,1.,y/(H*k))*(1.-smoothstep(1.1,4.2,y/H-max(k-1.,0.)));
-      float g=exp(-pow((abs(X)-1.)/.5,2.)-pow((q.y+uFace.x*a*.1)/(a*.55),2.));s.y+=uFace.x*a*.24*g;s.x-=sign(X)*uFace.x*a*.09*g;
-      return u+ax*(s.x-q.x)+ay*(s.y-q.y);}
-    // the eyebrows are the dark fur above the eyes: up (uBrow.x) or inner ends up (uBrow.y). uFace.z = eyes wide open
+      float d=p.x-x,low=smoothstep(uPart>0.?uLine[1].x+.02:9.,uLine[1].x+.05,p.y)*.016;return uPart>0.?1.-smoothstep(low-.001,low+.002,d):smoothstep(-.002,.001,d);}
+    // the eyebrows are the dark fur above the eyes: up (uBrow.x) or inner ends up (uBrow.y). uWide = eyes wide open
     vec2 brow(vec2 u,vec4 e,float side){vec2 q=(vP-e.xy)/e.zw;float g=exp(-pow(q.x/1.7,4.)-pow((q.y+1.75)/.95,2.))*(1.-vCap);
-      u.y+=g*e.w*(uBrow.x*.5+uBrow.y*side*clamp(q.x,-1.3,1.3)*.42);u-=(vP-e.xy)*uFace.z*.17*(1.-smoothstep(.95,1.75,length(q)));return u;}
+      u.y+=g*e.w*(uBrow.x*.5+uBrow.y*side*clamp(q.x,-1.3,1.3)*.42);u-=(vP-e.xy)*uWide*.17*(1.-smoothstep(.95,1.75,length(q)));return u;}
     uniform sampler2D uTex,uWear;uniform vec4 uEye[2];uniform vec4 uLook;uniform vec3 uKind;
     vec4 eye(vec4 c,vec4 e,float shut){vec2 q=(vP-e.xy-uLook.xy*e.zw*.5)/(e.zw*vec2(1.42,1.42));float r=length(q);
       // the lid stays inside the dark eye patch: white fur next to it is left alone
@@ -70,12 +64,12 @@ const LeoLive=(function(){
       if(uKind.x<1.5){
         // fur: a light breeze, and it trails a little behind every movement
         float sy=sin(u.y*43.+uAir.x*1.7+sin(u.x*31.)*1.3);u+=vFur*(uAir.yz*(.65+.35*sin(u.x*90.+u.y*70.))+vec2(sy,sin(u.x*47.-uAir.x*1.3+u.y*23.)*.6)*.0021);
-        if(uKind.x>.5){u+=mouth(vP)-vP;u=brow(u,uEye[0],1.);u=brow(u,uEye[1],-1.);}
+        if(uKind.x>.5){u=brow(u,uEye[0],1.);u=brow(u,uEye[1],-1.);}
         if(uKind.x>.5)for(int i=0;i<2;i++){vec4 e=uEye[i];float d=length((vP-e.xy)/e.zw);u-=uLook.xy*e.zw*(1.-smoothstep(.95,1.95,d));}
         if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c=texture2D(uTex,u);
         if(uKind.x>.5){c=eye(c,uEye[0],uLook.z);c=eye(c,uEye[1],uLook.w);}
       }
-      if(uFace.w!=0.)c*=armSide(vP);
+      if(uPart!=0.)c*=armSide(vP);
       // under a hat from the shop his own cap is taken off, or it would stick out behind it
       if(uBrow.z>.5){vec2 d=vP-uCap.xy;float s=sin(uCapA),k=cos(uCapA);d=vec2(d.x*k+d.y*s,d.y*k-d.x*s)/uCap.zw;c*=1.-(1.-smoothstep(1.12,1.2,abs(d.x)))*(1.-smoothstep(.0,.12,d.y))*step(-2.,d.y);}
       // light falling through leaves, only on the lesson pages
@@ -149,20 +143,20 @@ const LeoLive=(function(){
   /* ===== what Leo does ===== */
   /* a spring whose goal glides instead of jumping (r = how quickly), so no movement ever starts or stops with a jerk */
   const spring=(s,to,k,d,dt,r)=>{if(s.g===undefined)s.g=to;s.g+=(to-s.g)*(1-Math.exp(-dt*(r||9)));s.v+=((s.g-s.x)*k-s.v*d)*dt;s.x+=s.v*dt;return s.x;};
-  /* every Leo has his own character: how quickly he does things (pace), how far he looks around (look), how much he smiles,
-     how far his mouth can open (gape: Master Leo is drawn with it closed), how closed his mouth is at rest (shut), how sure he is on his feet (wob) and what he likes to do when nothing happens */
+  /* every Leo has his own character: how quickly he does things (pace), how far he looks around (look),
+     how sure he is on his feet (wob) and what he likes to do when nothing happens */
   const CHAR={
-    baby:{pace:1.1,look:1.15,smile:.15,shut:[0,-.2,-.6],wob:1.7,quiet:[5,10],likes:['wobble','tilt','tilt','sniff','yawn','perk','rub']},
-    little:{pace:1.15,look:1.1,smile:.2,shut:[0,0,-.4],wob:1.25,quiet:[5,10],likes:['wave','hop','tilt','scratch','shake','perk','sniff']},
-    kid:{pace:.9,look:.85,smile:.05,shut:[-.5,-.65,0],wob:.9,quiet:[7,13],likes:['cool','cool','tilt','shake','nod','curl']},
-    adult:{pace:1,look:1,smile:.1,shut:[0,-.35,-.6],wob:1,quiet:[7,13],likes:['wave','wave','scratch','curl','tilt','shake','sniff','perk']},
-    senior:{gape:.35,pace:.78,look:.75,smile:.12,shut:[0],wob:.7,quiet:[8,15],likes:['nod','curl','curl','tilt','yawn','sniff']}};
+    baby:{pace:1.1,look:1.15,wob:1.7,quiet:[5,10],likes:['wobble','tilt','tilt','sniff','perk','rub']},
+    little:{pace:1.15,look:1.1,wob:1.25,quiet:[5,10],likes:['wave','hop','tilt','scratch','shake','perk','sniff']},
+    kid:{pace:.9,look:.85,wob:.9,quiet:[7,13],likes:['cool','cool','tilt','shake','nod','curl']},
+    adult:{pace:1,look:1,wob:1,quiet:[7,13],likes:['wave','wave','scratch','curl','tilt','shake','sniff','perk']},
+    senior:{pace:.78,look:.75,wob:.7,quiet:[8,15],likes:['nod','curl','curl','tilt','sniff']}};
   CHAR.teen=CHAR.kid;
   let touched=performance.now();const SLEEPY=28;   // seconds without a touch before he gets sleepy
   class LeoMind{
     constructor(m,key){this.m=m;this.t=rnd(0,20);const who=(/^[a-z]+/.exec(key)||[''])[0];this.C=CHAR[who]||CHAR.adult;this.seat=who==='baby';
-      for(const k of ['yaw','pitch','roll','sway','earL','earR','arm','wrist','lift','crouch','mood','cape','smile','open','wide','brow','worry','cheek'])this[k]={x:0,v:0};
-      this.eye={x:0,y:0};this.gaze={x:0,y:0};this.twitch={l:9,r:9};this.look={x:0,y:0};this.follow=0;this.lean=0;this.blink=-1;this.rest=0;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,9),tail:rnd(3,8),face:rnd(2,5)};
+      for(const k of ['yaw','pitch','roll','sway','earL','earR','arm','wrist','lift','crouch','mood','cape','wide','brow','worry','cheek'])this[k]={x:0,v:0};
+      this.eye={x:0,y:0};this.gaze={x:0,y:0};this.twitch={l:9,r:9};this.look={x:0,y:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,9),tail:rnd(3,8)};
       this.ex={yaw:{x:0,v:0},pitch:{x:0,v:0},roll:{x:0,v:0}};this.act=null;this.jump=0;this.rise=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.sleep=0;this.seen=0;this.h={yaw:0,pitch:0,roll:0,yawV:0,pitchV:0};}
     play(n){if(!this.m.arm)n={wave:'nod',scratch:'rub'}[n]||n;if(this.act&&this.act.n===n&&this.act.t<.35)return;if(this.act&&this.now)this.left={...this.now,t:0};this.act={n,t:0,s:Math.random()<.5?-1:1};} // what is left of the move he was in fades out under the new one
     /* something happened: a tap, a right or a wrong answer, three in a row, the end of a lesson */
@@ -176,7 +170,7 @@ const LeoLive=(function(){
     update(dt){const C=this.C;this.t+=dt;const t=this.t,N=this.next;for(const k in N)N[k]-=dt*(k==='blink'?1:C.pace);
       /* nobody there? he slowly gets sleepy; the first touch wakes him up */
       const tired=(performance.now()-touched)/1000>SLEEPY&&!this.act;
-      if(tired){if(this.sleep===0)this.play('yawn');this.sleep=Math.min(1,this.sleep+dt/7);}
+      if(tired){this.sleep=Math.min(1,this.sleep+dt/7);}
       else if(this.sleep>0&&(performance.now()-touched)/1000<SLEEPY){if(this.sleep>.3)this.play('wake');this.sleep=0;}
       const zz=this.zz=(this.zz||0)+(ease(this.sleep)-(this.zz||0))*(1-Math.exp(-dt*(this.sleep?1.5:6)));
       /* now and then, on his own */
@@ -187,42 +181,40 @@ const LeoLive=(function(){
       if(N.shift<=0){this.lean=rnd(-1,1)*(this.seat?.55:1);N.shift=rnd(3.5,8);}
       if(N.ear<=0){this.twitch[Math.random()<.5?'l':'r']=0;N.ear=Math.random()<.3?.42:rnd(2.5,7);}
       if(N.tail<=0){this.flick=1;N.tail=rnd(5,12);}
-      if(N.face<=0){this.rest=C.shut[Math.floor(Math.random()*C.shut.length)];N.face=rnd(3,8);}
       if(N.act<=0&&!this.act){if(this.sleep===0){let a;do a=C.likes[Math.floor(Math.random()*C.likes.length)];while(a===this.lastAct);this.lastAct=a;this.play(a);}N.act=rnd(...C.quiet);}
       /* small movements */
       const W=this.twitch,tw=k=>{W[k]+=dt;return W[k]<.4?Math.pow(Math.sin(Math.PI*W[k]/.4),2)*.2:0;};let yaw=this.look.x*.24,pitch=this.look.y*.17,roll=this.look.x*.035+this.lean*-.03,sway=this.lean*.012*C.wob,earL=-tw('l'),earR=tw('r'),arm=Math.sin(t*1.3)*.03,wrist=Math.sin(t*1.3-.7)*.05,cr=0,mood=.25,jump=0,dr=0,curl=0,lift=0;
-      /* the face: smile (or sorry mouth), open or closed mouth, wide eyes, eyebrows up, worried eyebrows, cheeks pushed up by a big smile */
-      const F={smile:C.smile,open:this.rest,wide:0,brow:Math.max(0,-this.look.y)*.35,worry:0,cheek:0},X={yaw:0,pitch:0,roll:0};
+      /* the face: wide eyes, eyebrows up, worried eyebrows, happy eyes (cheek). Never the mouth */
+      const F={wide:0,brow:Math.max(0,-this.look.y)*.35,worry:0,cheek:0},X={yaw:0,pitch:0,roll:0};
       const face=(k,o)=>{for(const n in o)F[n]+=(o[n]-F[n])*k;},hop=(a,at,h)=>{const u=(a-at)/.52;return u>0&&u<1?Math.pow(Math.sin(Math.PI*u),1.4)*h:0;},dip=(a,at)=>.052*bump(a,at-.07,.1)-.03*bump(a,at+.15,.12)+.045*bump(a,at+.59,.1)-.008*bump(a,at+.83,.12);
       const A=this.act;if(A){A.t+=dt*(.5+.5*C.pace);const a=A.t,s=A.s,up=this.seat?.035:.06,on=(l,i,o)=>Math.min(step(0,i,a),1-step(l-o,l,a));let end=2;
-        if(A.n==='wave'){end=2.9;const k=on(2.9,.55,.8);arm=k*(Math.sin(a*6)*.24-.03);wrist=k*Math.sin(a*6-1)*.28;roll+=k*.06;pitch-=k*.03;mood=1;face(k,{smile:.9,open:.25,cheek:.45,brow:.5});this.look.x*=Math.exp(-dt*1.5);}
-        else if(A.n==='hop'){end=1.5;cr=dip(a,.27);jump=hop(a,.27,up);const k=on(1.5,.3,.6);earL-=k*.12;earR+=k*.12;mood=1.4;face(k,{smile:1,open:.45,cheek:.7,brow:.7});}
-        else if(A.n==='cheer'){end=2.5;cr=dip(a,.3)+dip(a,1.12);jump=hop(a,.3,up*1.1)+hop(a,1.12,up*1.25);const k=on(2.5,.3,.6);arm=k*Math.sin(a*7)*.22;wrist=k*Math.sin(a*7-1)*.28;earL-=k*.14;earR+=k*.14;X.roll=k*Math.sin(a*5)*.04;mood=1.6;face(k,{smile:1.1,open:.6,cheek:.85,brow:.9});}
-        else if(A.n==='party'){end=5;for(const at of [.35,1.15,1.95]){cr+=dip(a,at);jump+=hop(a,at,up*1.25);}const k=on(5,.3,.9),w=step(2.6,3.1,a)*k;arm=k*Math.sin(a*6.4)*.25;wrist=k*Math.sin(a*6.4-1)*.3;earL-=k*.12;earR+=k*.12;X.roll=k*Math.sin(a*4.2)*.055;sway+=k*Math.sin(a*2.6)*.012;pitch-=w*.08;mood=1.7;face(k,{smile:1.1,open:.6+.12*Math.sin(a*8)*w,cheek:.9,brow:.9});this.look.x*=Math.exp(-dt*2);}
-        else if(A.n==='nod'){end=1.7;const k=on(1.7,.35,.6);pitch+=k*Math.sin(a*6.2)*.17;mood=.9;face(k,{smile:.8,open:-.1,cheek:.4});}
-        else if(A.n==='tilt'){end=2.5;const k=on(2.5,.7,.8);roll+=k*s*.17;yaw+=k*s*.06;pitch-=k*.03;earL+=k*.1;earR-=k*.1;face(k,{open:-.45,brow:.7,wide:.35,worry:.2});}
-        else if(A.n==='laugh'){const k=on(2,.4,.7),q=Math.sin(a*9.5);cr=k*.005*q;pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;face(k,{smile:1.1,open:.55+.25*q,cheek:1,brow:.5});}
-        else if(A.n==='sniff'){end=1.8;const k=on(1.8,.5,.6);pitch-=k*(.1+.025*Math.sin(a*8));face(k,{open:-.65,smile:.1+.2*Math.sin(a*10),brow:.35});}
-        else if(A.n==='perk'){const k=on(2,.35,.7);cr=-k*.014;pitch-=k*.05;earL-=k*.13;earR+=k*.13;yaw*=1+k*.4;face(k,{wide:.6,brow:.8,open:-.4});}
-        else if(A.n==='surprise'){const k=on(2,.34,.8);cr=-k*.014;pitch-=k*.07;earL-=k*.16;earR+=k*.16;mood=1;face(k,{wide:1,brow:1.1,open:.7,smile:-.35});if(a>1.1)face(step(1.1,1.5,a),{smile:.9,open:.2,wide:.2,cheek:.4});}
-        else if(A.n==='wake'){end=2;const k=on(2,.4,.8);cr=-k*.016;pitch-=k*.06;earL-=k*.16;earR+=k*.16;X.yaw=on(1.5,.4,.7)*Math.sin(a*11)*.06;face(k,{wide:.8,brow:1,open:-.2,smile:.3});}
-        /* a mistake: sorry for a moment, then a kind smile that says "try again" */
-        else if(A.n==='sad'){end=3.2;const k=on(3.2,.4,.8),kind=step(1.2,1.9,a);pitch+=k*(.13-.13*kind);yaw+=k*(1-kind)*Math.sin(a*4)*(1-step(.7,1.4,a))*.13;roll+=k*kind*s*.12;earL-=k*(.2-.12*kind);earR+=k*(.2-.12*kind);cr=k*.014*(1-kind);dr=k*.18*(1-kind);mood=.05+.6*kind;face(k,{worry:1.1-.6*kind,brow:.25,smile:-.9+1.5*kind,open:-.65+.45*kind,cheek:.35*kind});}
-        else if(A.n==='yawn'){end=3.4;const k=on(3.4,.9,1),q=step(.5,1.2,a)*(1-step(2.1,2.8,a));pitch-=k*.13;roll+=k*s*.05;earL-=q*.2;earR+=q*.2;cr=-q*.012;dr=q;mood=.1;face(k,{open:.95*q-.3*(1-q),smile:-.25*q,brow:.9*q});}
-        else if(A.n==='shake'){end=2.2;const k=on(2.2,.6,.8),q=Math.sin(a*12);X.roll=k*q*.07;X.yaw=k*Math.sin(a*12+.9)*.09;earL+=k*Math.sin(a*12-1)*.2;earR+=k*Math.sin(a*12-1)*.2;sway-=k*q*.004;dr=k*.95;pitch+=k*.05;face(k,{open:-.65,cheek:.5});}
+        if(A.n==='wave'){end=2.9;const k=on(2.9,.55,.8);arm=k*(Math.sin(a*6)*.24-.03);wrist=k*Math.sin(a*6-1)*.28;roll+=k*.06;pitch-=k*.03;mood=1;face(k,{cheek:.45,brow:.5});this.look.x*=Math.exp(-dt*1.5);}
+        else if(A.n==='hop'){end=1.5;cr=dip(a,.27);jump=hop(a,.27,up);const k=on(1.5,.3,.6);earL-=k*.12;earR+=k*.12;mood=1.4;face(k,{cheek:.7,brow:.7});}
+        else if(A.n==='cheer'){end=2.5;cr=dip(a,.3)+dip(a,1.12);jump=hop(a,.3,up*1.1)+hop(a,1.12,up*1.25);const k=on(2.5,.3,.6);arm=k*Math.sin(a*7)*.22;wrist=k*Math.sin(a*7-1)*.28;earL-=k*.14;earR+=k*.14;X.roll=k*Math.sin(a*5)*.04;mood=1.6;face(k,{cheek:.85,brow:.9});}
+        else if(A.n==='party'){end=5;for(const at of [.35,1.15,1.95]){cr+=dip(a,at);jump+=hop(a,at,up*1.25);}const k=on(5,.3,.9),w=step(2.6,3.1,a)*k;arm=k*Math.sin(a*6.4)*.25;wrist=k*Math.sin(a*6.4-1)*.3;earL-=k*.12;earR+=k*.12;X.roll=k*Math.sin(a*4.2)*.055;sway+=k*Math.sin(a*2.6)*.012;pitch-=w*.08;mood=1.7;face(k,{cheek:.9,brow:.9});this.look.x*=Math.exp(-dt*2);}
+        else if(A.n==='nod'){end=1.7;const k=on(1.7,.35,.6);pitch+=k*Math.sin(a*6.2)*.17;mood=.9;face(k,{cheek:.4});}
+        else if(A.n==='tilt'){end=2.5;const k=on(2.5,.7,.8);roll+=k*s*.17;yaw+=k*s*.06;pitch-=k*.03;earL+=k*.1;earR-=k*.1;face(k,{brow:.7,wide:.35,worry:.2});}
+        else if(A.n==='laugh'){const k=on(2,.4,.7),q=Math.sin(a*9.5);cr=k*.005*q;pitch-=k*.12;roll+=k*.05*Math.sin(a*4);mood=1.3;face(k,{cheek:1,brow:.5});}
+        else if(A.n==='sniff'){end=1.8;const k=on(1.8,.5,.6);pitch-=k*(.1+.025*Math.sin(a*8));face(k,{brow:.35});}
+        else if(A.n==='perk'){const k=on(2,.35,.7);cr=-k*.014;pitch-=k*.05;earL-=k*.13;earR+=k*.13;yaw*=1+k*.4;face(k,{wide:.6,brow:.8});}
+        else if(A.n==='surprise'){const k=on(2,.34,.8);cr=-k*.014;pitch-=k*.07;earL-=k*.16;earR+=k*.16;mood=1;face(k,{wide:1,brow:1.1});if(a>1.1)face(step(1.1,1.5,a),{wide:.2,cheek:.4});}
+        else if(A.n==='wake'){end=2;const k=on(2,.4,.8);cr=-k*.016;pitch-=k*.06;earL-=k*.16;earR+=k*.16;X.yaw=on(1.5,.4,.7)*Math.sin(a*11)*.06;face(k,{wide:.8,brow:1});}
+        /* a mistake: sorry for a moment, then a kind look that says "try again" */
+        else if(A.n==='sad'){end=3.2;const k=on(3.2,.4,.8),kind=step(1.2,1.9,a);pitch+=k*(.13-.13*kind);yaw+=k*(1-kind)*Math.sin(a*4)*(1-step(.7,1.4,a))*.13;roll+=k*kind*s*.12;earL-=k*(.2-.12*kind);earR+=k*(.2-.12*kind);cr=k*.014*(1-kind);dr=k*.18*(1-kind);mood=.05+.6*kind;face(k,{worry:1.1-.6*kind,brow:.25,cheek:.35*kind});}
+        else if(A.n==='shake'){end=2.2;const k=on(2.2,.6,.8),q=Math.sin(a*12);X.roll=k*q*.07;X.yaw=k*Math.sin(a*12+.9)*.09;earL+=k*Math.sin(a*12-1)*.2;earR+=k*Math.sin(a*12-1)*.2;sway-=k*q*.004;dr=k*.95;pitch+=k*.05;face(k,{cheek:.5});}
         /* the arm lifts from the shoulder until the fingers reach the head, he leans into it, eyes half shut, and scratches */
-        else if(A.n==='scratch'){end=4;const k=on(4,1.1,1.1),q=step(.95,1.4,a)*(1-step(2.75,3.15,a)),z=Math.sin((a-.95)*12);lift=k*this.m.reach[0];arm=k*this.m.reach[1]+q*z*.045;wrist=k*.1+q*Math.sin((a-.95)*12-.9)*.13;roll-=k*.09;yaw+=k*.04;pitch+=k*.03;X.roll=q*z*.006;earL+=k*.04+q*z*.045;dr=k*.6;mood=1;face(k,{smile:.8,open:-.45,cheek:.6});}
-        else if(A.n==='rub'){end=2.6;const k=on(2.6,.6,.7);roll+=k*(.16+.05*Math.sin(a*5.5));pitch+=k*.05;earR-=k*.12;dr=k*.85;mood=1.1;face(k,{smile:.8,open:-.55,cheek:.6});}
+        else if(A.n==='scratch'){end=4;const k=on(4,1.1,1.1),q=step(.95,1.4,a)*(1-step(2.75,3.15,a)),z=Math.sin((a-.95)*12);lift=k*this.m.reach[0];arm=k*this.m.reach[1]+q*z*.045;wrist=k*.1+q*Math.sin((a-.95)*12-.9)*.13;roll-=k*.09;yaw+=k*.04;pitch+=k*.03;X.roll=q*z*.006;earL+=k*.04+q*z*.045;dr=k*.6;mood=1;face(k,{cheek:.6});}
+        else if(A.n==='rub'){end=2.6;const k=on(2.6,.6,.7);roll+=k*(.16+.05*Math.sin(a*5.5));pitch+=k*.05;earR-=k*.12;dr=k*.85;mood=1.1;face(k,{cheek:.6});}
         /* he brings his tail round and has a look at it */
-        else if(A.n==='curl'){end=4.2;const k=on(4.2,1.1,1.2);curl=k;yaw+=k*(this.m.tail[4][0]>this.m.body[0]?1:-1)*.2;pitch+=k*.07;this.look.x*=1-k*.05;face(k,{open:-.5,smile:.45,brow:.3});mood=.5;}
-        /* he almost loses his balance, looks surprised and laughs about it */
-        else if(A.n==='wobble'){end=3;const k=on(1.7,.35,.6);sway+=k*Math.sin(a*4.6)*.026;X.roll=k*Math.sin(a*4.6-.7)*.075;earL-=k*.12;earR+=k*.12;face(k,{wide:.9,brow:1,open:.35,smile:-.3});const g=step(1.4,1.8,a)*(1-step(2.4,3,a));face(g,{smile:1,open:.4+.18*Math.sin(a*9.5),cheek:.9});}
-        else if(A.n==='cool'){end=2.6;const k=on(2.6,.6,.8);pitch-=k*.07;roll+=k*s*.05;yaw+=k*s*.05;dr=k*.42;face(k,{smile:.75,open:-.6,brow:.25});}
+        else if(A.n==='curl'){end=4.2;const k=on(4.2,1.1,1.2);curl=k;yaw+=k*(this.m.tail[4][0]>this.m.body[0]?1:-1)*.2;pitch+=k*.07;this.look.x*=1-k*.05;face(k,{brow:.3});mood=.5;}
+        /* he almost loses his balance, and looks surprised */
+        else if(A.n==='wobble'){end=3;const k=on(1.7,.35,.6);sway+=k*Math.sin(a*4.6)*.026;X.roll=k*Math.sin(a*4.6-.7)*.075;earL-=k*.12;earR+=k*.12;face(k,{wide:.9,brow:1});const g=step(1.4,1.8,a)*(1-step(2.4,3,a));face(g,{cheek:.9});}
+        else if(A.n==='cool'){end=2.6;const k=on(2.6,.6,.8);pitch-=k*.07;roll+=k*s*.05;yaw+=k*s*.05;dr=k*.42;face(k,{brow:.25});}
         if(a>end)this.act=null;}
       for(const k in X)X[k]=spring(this.ex[k],X[k],420,38,dt,34);
       const O=this.left;if(O){O.t+=dt;const f=1-step(0,.38,O.t);cr+=O.cr*f;jump+=O.jump*f;if(f<=0)this.left=null;}
       this.now={cr,jump};
-      if(zz>.001){pitch+=zz*(.12+.02*Math.sin(t*.9));roll+=zz*.05*Math.sin(t*.45);dr=Math.max(dr,zz*(.72+.2*Math.sin(t*.8)));mood*=1-zz*.7;earL+=zz*-.1;earR+=zz*.1;face(zz,{open:-.65,smile:.1,brow:0,wide:0});}
+      if(zz>.001){pitch+=zz*(.12+.02*Math.sin(t*.9));roll+=zz*.05*Math.sin(t*.45);dr=Math.max(dr,zz*(.72+.2*Math.sin(t*.8)));mood*=1-zz*.7;earL+=zz*-.1;earR+=zz*.1;face(zz,{brow:0,wide:0});}
       /* the eyes jump first, the head follows, ears and tail come last: that order is what makes him look alive */
       const fast=1-Math.exp(-dt*26),G=this.gaze,glide=1-Math.exp(-dt*30);const hx=this.yaw.x/.24,hy=this.pitch.x/.17;
       G.x+=(clamp(this.look.x*.34+(this.look.x-hx)*.2,-.34,.34)-G.x)*glide;G.y+=(clamp(this.look.y*.2+(this.look.y-hy)*.14,-.24,.24)-G.y)*glide;
@@ -233,7 +225,6 @@ const LeoLive=(function(){
       spring(this.sway,sway+n(.33,3)*.0028*C.wob,9,5.4,dt,3);
       spring(this.earL,earL-this.yaw.v*.05,190,20,dt,22);spring(this.earR,earR-this.yaw.v*.05,190,20,dt,22);
       spring(this.arm,arm,200,26,dt,24);spring(this.wrist,wrist-this.arm.v*.02,150,20,dt,22);spring(this.lift,lift,60,15,dt,9);spring(this.mood,mood,3,3,dt);
-      F.open*=F.open>0?C.gape||1:1;
       for(const k in F)spring(this[k],F[k],130,23,dt,k==='wide'||k==='brow'?20:14);
       this.rise+=((jump-this.jump)/dt-this.rise)*q;this.crouch.x=cr;this.jump=jump;spring(this.cape,-this.sway.v*.8+n(.7,1)*.006,26,4,dt);
       this.drow+=(dr-this.drow)*(1-Math.exp(-dt*9));
@@ -309,7 +300,7 @@ const LeoLive=(function(){
       gl.uniform4fv(U.uArm,m.arm||[0,0,0,0]);gl.uniform4f(U.uBody,m.body[0],m.body[1],m.body[2],m.foot);gl.uniform2fv(U.uNeck,m.np);
       gl.uniform4f(U.uPose,M.breath,M.sway.x,M.crouch.x,M.jump);gl.uniform4f(U.uTurn,M.h.yaw,M.h.pitch,M.h.roll,M.earL.x);gl.uniform4f(U.uLimb,M.arm.x,M.wrist.x,M.lift.x,M.earR.x);gl.uniform2fv(U.uSh,m.sh||[0,0]);gl.uniform1f(U.uCape,layer==='cape'?M.cape.x*4:0);gl.uniform4f(U.uCap,...m.cap.slice(0,4));gl.uniform1f(U.uCapA,m.cap[4]);gl.uniform1f(U.uHat,layer==='hat'?1:0);gl.uniform1f(U.uLayer,layer==='arm'?1:0);if(m.arm)gl.uniform2fv(U.uLine,m.armline.flat());
       gl.uniform4fv(U.uEye,m.eyes.flat());gl.uniform4f(U.uLook,M.eye.x,M.eye.y,M.shut,M.shut);gl.uniform3f(U.uKind,kind,wear?1:0,0);
-      gl.uniform4fv(U.uMouth,m.mouth.flat());gl.uniform4f(U.uFace,M.smile.x,clamp(M.open.x,-.7,1.5),M.wide.x,layer==='arm'?1:layer==='rest'?-1:0);gl.uniform4f(U.uBrow,M.brow.x,M.worry.x,bare?1:0,0);gl.uniform1f(U.uCheek,clamp(M.cheek.x,0,1));air(U);
+      gl.uniform1f(U.uWide,M.wide.x);gl.uniform1f(U.uPart,layer==='arm'?1:layer==='rest'?-1:0);gl.uniform4f(U.uBrow,M.brow.x,M.worry.x,bare?1:0,0);gl.uniform1f(U.uCheek,clamp(M.cheek.x,0,1));air(U);
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wear||R.front);gl.uniform1i(U.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
       gl.drawElements(gl.TRIANGLES,part.n,gl.UNSIGNED_SHORT,0);};
     if(it.k.kind!=='h'){if(back)body(R.front,back,2,'cape');
