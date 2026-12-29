@@ -32,7 +32,7 @@ const tcLesson=id=>wlLesson(id)||ALL_LESSONS.find(l=>l.id===id&&!l.unit.extra)||
 /* also grammar, extra and bonus lessons: they can't be homework, but their results are shown */
 const tcAnyLesson=id=>tcLesson(id)||(/^gr-/.test(id)&&(GC_BY[id.slice(3)]||{}).l)||EX_BY[id]||ALL_LESSONS.find(l=>l.id===id)||BONUS_LESSONS.find(l=>l.id===id)||(/^wl-/.test(id)?wlGone(id):null);
 const tcTitle=l=>`${l.emoji?l.emoji+' ':''}${tcRaw(l.title)}`;
-const tcPlace=l=>l.wl?T2('Word list','Lista słów'):l.exam?`${T2('Exam prep','Egzaminy')} · ${l.unit.level}`:l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
+const tcPlace=l=>l.wl?T2('Word list','Lista słów'):l.exam?`${l.exam.X.cam?'Cambridge':T2('Exam prep','Egzaminy')} · ${l.exam.X.show||l.unit.level}`:l.gram?`${T2('Grammar','Gramatyka')} · ${l.unit.level}`:l.bonus_lesson||l.unit.extra?T2('Bonus lesson','Lekcja bonusowa'):`${l.biz?'Business':l.unit.track==='kids'?T2('Kids','Dzieci'):T2('Teens & Adults','Młodzież i dorośli')} · ${l.unit.level} · ${l.num}`;
 const tcCode=c=>{c=String(c||'');return c.length===6?c.slice(0,3)+'-'+c.slice(3):c;};
 const tcClean=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,12);
 const tcClass=()=>TC_ME&&(TC_ME.classes||[]).find(c=>c.id===TC.cid);
