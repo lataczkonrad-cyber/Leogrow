@@ -25,9 +25,18 @@ window.lgClip=(t,o)=>{const f=clipOf(t);if(!f)return null;o=o||{};
   a.onended=()=>{if(over)return;over=true;free();if(o.onend)o.onend();};
   const p=a.play();if(p&&p.catch)p.catch(e=>{if(!e||e.name!=='AbortError')bad();});return a;};
 const DL_TONE=[1,0.91,1.07,0.95,1.04];
+/* who speaks with the woman's voice (Alyx, the main voice, is a man). Her clips are in VOICE_CLIPS under "w:" + the line. */
+const V_WOMEN=new Set('agata agnieszka ana ania anna asia ciara claire elena ewa hannah helena joanna julia karen karolina kasia katarzyna kinga laura lena magda maria marta martyna maya monika natalia ola sara sofia sophie zofia ms mrs mia emma helen priya reception maja tilly emily mum kate zoe'.split(' '));
+const V_ANY=/^(receptionist|journalist|interviewer|audience|team|board)$/;   // no name: the other voice than the partner's
+window.vWoman=n=>{n=String(n||'').toLowerCase();return !/ and /.test(n)&&(n.startsWith('dr patel')||n.replace(/^commentator /,'').split(/[\s,(]+/).slice(0,1).some(w=>V_WOMEN.has(w)));};
+/* names in order → [{w: woman?, tone}]; two people with the same voice get different tones */
+window.vCast=names=>{const L=names.map(n=>V_ANY.test(String(n).toLowerCase())?null:vWoman(n)),k=[0,0];
+  return L.map(w=>{if(w===null)w=L.some(x=>x===true)?false:true;const c=k[+w]++;return {w,tone:c?DL_TONE[c%5]:0};});};
+window.vText=(t,w)=>w&&clipOf('w:'+String(t).trim())?'w:'+String(t).trim():t;
 function say(text,opt){opt=opt||{};try{
   DL_RUN++;
   if(!opt.queue&&(opt.slow||opt.pitch)&&lgClip(text,opt.slow?{rate:.7}:{tone:opt.tone}))return;
+  if(opt.plain)text=opt.plain;
   if(!opt.queue)speechSynthesis.cancel();
   if(!opt.slow&&!opt.pitch&&!opt.queue&&typeof speak==='function'){speak(text);return;}
   const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=opt.slow?0.6:0.9;u.pitch=opt.pitch||1;
@@ -45,15 +54,15 @@ function dlRender(i){const z=zones[i],s=st(i,()=>({show:!z.hide,playing:-1}));co
   return `${zoneTag(z.hide?'LISTENING':'DIALOGUE')}<h2 class="title">${z.title}</h2><p class="sub">${z.sub||''}</p>
   <div class="shd-tools"><button class="btn btn-gold" onclick="SH_dlAll(${i})">▶ Play the whole dialogue</button>${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
   <div class="shd">${rows}</div>${navRow(true)}`;}
-window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];say(t,{voice:names.indexOf(who),tone:DL_TONE[names.indexOf(who)%5],pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
+window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];const v=vCast(names)[names.indexOf(who)];say(vText(t,v.w),{voice:names.indexOf(who),tone:v.tone,plain:t,pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
 window.SH_dlShow=i=>{const s=st(i,()=>({}));s.show=!s.show;rp();};
 window.SH_dlAll=i=>{const z=zones[i],names=Object.keys(z.cast),s=st(i,()=>({}));try{speechSynthesis.cancel();}catch(e){}
   const mark=k=>{s.playing=k;document.querySelectorAll('.shd-row').forEach((r,j)=>r.classList.toggle('on',j===k));const r=document.querySelectorAll('.shd-row')[k];if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest',behavior:'smooth'});};
-  const my=++DL_RUN;let k=0;
+  const my=++DL_RUN,V=vCast(names);let k=0;
   const next=()=>{if(my!==DL_RUN||!document.querySelector('.shd-row')||zones[i]!==z)return;if(k>=z.lines.length){mark(-1);return;}
     const [who,t]=z.lines[k],n=names.indexOf(who),j=k++;
     const go=()=>setTimeout(next,250),tts=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.9;u.pitch=[1,1.15,0.9,1.25,0.8][n%5];const vs=voiceEn();if(vs.length)u.voice=vs[n%Math.min(vs.length,3)];u.onend=go;window._dlU=u;speechSynthesis.speak(u);}catch(e){}};
-    mark(j);if(!lgClip(t,{tone:DL_TONE[n%5],onend:go,onfail:tts}))tts();};
+    mark(j);if(!lgClip(vText(t,V[n].w),{tone:V[n].tone,onend:go,onfail:tts}))tts();};
   next();};
 
 /* ---- dictation ---- */

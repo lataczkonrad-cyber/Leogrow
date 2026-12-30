@@ -172,12 +172,13 @@ function exPlay(id){
   if(EX_PLAY&&EX_PLAY.id===id){exStop();return;}exStop();
   if(exLeft(id)===0)return;const lines=exRec(id),P=EX_PLAY={id};
   /* one queue: a studio clip when there is one, otherwise the browser voice, sentence by sentence (long texts get cut off) */
-  const q=[];lines.forEach(l=>{const c=VOICE_CLIPS[l.t.trim().toLowerCase().split(/\s+/).join(' ')];if(c)q.push({c,t:l.t,v:l.v});else(l.t.match(/[^.!?]+[.!?]+['"]?\s*|[^.!?]+$/g)||[l.t]).forEach(t=>q.push({v:l.v,t:t.trim()}));});
-  P.n=q.length;P.k=0;const cast=new Set(lines.map(l=>l.v)).size>1,tone=activeLesson.exam.X.adult?{W:1,G:1.05,M:.9,B:.94}:{W:1,G:1.08,M:.9,B:1.04};   // one voice: each speaker in a conversation gets a slightly different tone
+  const sp=activeLesson.exam.X.adult?{W:[1,0],G:[1,.94],M:[0,0],B:[0,.93]}:{W:[1,0],G:[1,1.09],M:[0,0],B:[1,.95]};   // [woman's voice?, tone]
+  const q=[];lines.forEach(l=>{const s=sp[l.v]||sp.M,t=vText(l.t,s[0]);if(lgHasClip(t))q.push({c:1,t,tone:s[1]});else(l.t.match(/[^.!?]+[.!?]+['"]?\s*|[^.!?]+$/g)||[l.t]).forEach(t=>q.push({v:l.v,t:t.trim()}));});
+  P.n=q.length;P.k=0;
   const began=()=>{if(P.began)return;P.began=1;clearTimeout(P.watch);if(exLeft(id)!==null){EXS.pl[id]=(EXS.pl[id]||0)+1;exSave();}exPaintPlay();};
   const fail=()=>{if(EX_PLAY!==P)return;exStop();if(P.began)return;const b=$('exNo-'+id.replace('.','_'));if(b)b.innerHTML=`<p>${T2('This device can\'t play the recording. Read it instead.','To urządzenie nie odtwarza nagrania. Przeczytaj je.')}</p>${exScript(lines)}`;};
   const next=()=>{if(EX_PLAY!==P)return;const x=q.shift();if(!x){exStop();return;}if(P.began){P.k=P.n-q.length-1;exPaintPlay();}
-    if(x.c){P.au=lgClip(x.t,{tone:cast?tone[x.v]:0,onstart:began,onend:()=>setTimeout(next,250),onfail:fail});return;}
+    if(x.c){P.au=lgClip(x.t,{tone:x.tone,onstart:began,onend:()=>setTimeout(next,250),onfail:fail});return;}
     try{const u=P.u=new SpeechSynthesisUtterance(x.t);u.lang='en-GB';const X=activeLesson.exam.X;u.rate=X.rate||({e8:.86,mr:.98})[X.id]||.92;u.pitch=(X.adult?EX_PITCH2:EX_PITCH)[x.v]||1;const v=exVoice(x.v);if(v)u.voice=v;
       u.onstart=began;u.onend=next;u.onerror=fail;speechSynthesis.speak(u);}catch(e){fail();}};
   P.watch=setTimeout(fail,6000);exPaintPlay();next();
