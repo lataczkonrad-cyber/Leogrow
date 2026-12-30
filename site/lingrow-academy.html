@@ -3934,6 +3934,81 @@ body.adult .dr-plan>div{box-shadow:none;}
 .tc-msg b{font-size:15.5px;}.tc-msg>div>small{display:block;font-size:13px;font-weight:600;line-height:1.4;color:#4a4a63;}
 .tc-msg .btn{flex:none;}
 @media (max-width:480px){.tc-msg{flex-wrap:wrap;}.tc-msg .btn{width:100%;}}
+/* ---------- the Business teacher panel (bizteach.js) ---------- */
+.bt-link{background:linear-gradient(180deg,#fff,#f4f7fc);}
+.bt .bzx-card{margin-top:14px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bt-hero h1{margin:14px 0 6px;}.bt-hero .bzp-hero-in>p{margin-bottom:0;}
+.bt-none{margin:0 0 12px;font-size:14.5px;color:var(--bzx-muted);}
+.bt-stu{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(0,2fr) minmax(200px,auto);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid #e8ecf3;}
+.bt .bzx-ct+.bt-stu{border-top:0;padding-top:2px;}
+.bt-who button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:inherit;color:var(--bzx-ink);text-align:left;cursor:pointer;}
+.bt-who b{font-family:var(--bzx-h);font-weight:800;font-size:16.5px;overflow-wrap:anywhere;}
+.bt-who small{display:block;font-size:12.5px;color:var(--bzx-muted);}
+.bt-nums{display:flex;gap:14px;font-size:12.5px;color:var(--bzx-muted);white-space:nowrap;}
+.bt-nums b{display:block;font-size:17px;color:var(--bzx-ink);font-variant-numeric:tabular-nums;}
+.bt-info p{margin:0 0 3px;font-size:13.5px;line-height:1.5;color:#4b5872;overflow-wrap:anywhere;}
+.bt-info i{display:inline-block;margin:1px 2px 1px 0;padding:1px 8px;border-radius:8px;background:#fbf0d2;font-style:normal;color:#5d470c;}
+.bt-next small{display:block;margin-bottom:6px;font-size:12.5px;line-height:1.35;color:var(--bzx-muted);max-width:240px;}
+.bt-next div{display:flex;gap:8px;}
+.bt-add{margin-top:14px;padding-top:16px;border-top:1px solid #e8ecf3;}
+.bt-add label{display:block;margin-bottom:7px;font-weight:700;font-size:14px;}
+.bt-add div{display:flex;gap:10px;max-width:520px;}
+.bt-add input{flex:1;min-width:0;padding:10px 14px;border:1.5px solid #cfd7e4;border-radius:12px;background:#fff;color:var(--bzx-ink);font:inherit;font-size:16px;}
+.bt-add input:focus{outline:0;border-color:var(--bzx-gold);box-shadow:0 0 0 3px rgba(224,195,111,.35);}
+.bt-add small{display:block;margin-top:7px;font-size:12.5px;color:var(--bzx-muted);}
+.bt-unit{border-top:1px solid #e8ecf3;}
+.bt-unit summary{display:flex;align-items:center;gap:14px;padding:11px 4px;cursor:pointer;list-style:none;}
+.bt-unit summary::-webkit-details-marker{display:none;}
+.bt-unit summary>span:nth-child(2){flex:1;min-width:0;}
+.bt-unit summary small{display:block;font-size:12px;font-weight:600;color:#8a6d1c;}
+.bt-unit summary b{font-family:var(--bzx-h);font-weight:800;font-size:16px;line-height:1.25;}
+.bt-unit summary>.bzi{color:#8391aa;transform:rotate(90deg);transition:transform .25s var(--bz-ease);}
+.bt-unit[open] summary>.bzi{transform:rotate(-90deg);}
+.bt-les{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:6px;padding:10px 14px;border:0;border-radius:12px;background:#f1f4f9;color:var(--bzx-ink);font:inherit;text-align:left;cursor:pointer;}
+.bt-les:last-child{margin-bottom:14px;}
+.bt-les i{flex:0 0 34px;font-style:normal;font-weight:700;font-size:13.5px;color:#8a6d1c;}
+.bt-les>span{flex:1;min-width:0;}.bt-les b{display:block;font-size:14.5px;line-height:1.35;}.bt-les small{font-size:12.5px;color:var(--bzx-muted);}
+@media(hover:hover){.bt-les:hover{background:#e6ebf4;}}
+.bt-start{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;}
+.bt-start label{font-weight:600;font-size:14px;color:#d5deee;}
+.bt-start select{flex:0 1 300px;min-width:0;min-height:44px;padding:9px 12px;border:0;border-radius:11px;background:#fff;color:var(--bzx-ink);font:inherit;font-size:16px;}
+.bt-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.bt #btNote{margin-bottom:10px;font-size:16px;}
+.bt-do{margin:0 0 12px;padding:11px 15px;border-radius:12px;background:#fbf5e6;font-size:14px;line-height:1.55;color:#4d3c0d;}
+.bt-ex{margin-top:14px;}
+.bt-ex h4{margin:0 0 6px;font-family:var(--bzx-h);font-weight:800;font-size:14.5px;color:var(--bzx-ink);}
+.bt-ex p,.bt-ex li,.bt-ex td{font-size:14px;line-height:1.55;}
+.bt-ex p{margin:0 0 6px;}.bt-ex ul{margin:0;padding-left:20px;}
+.bt-ex .bt-rnd{color:var(--bzx-muted);}
+.bt-dlg{padding:12px 15px;border-radius:12px;background:#f5f7fc;font-size:14px;line-height:1.55;}
+.bt-ex>table{width:100%;border-collapse:collapse;}
+.bt-ex>table td{padding:6px 10px 6px 0;border-bottom:1px solid #e8ecf3;vertical-align:top;overflow-wrap:anywhere;}
+.bt-ex>table td:first-child{font-weight:600;}.bt-ex>table td:nth-child(2){color:#2f6147;}.bt-ex>table td:last-child{color:var(--bzx-muted);}
+/* the answers: in a plan and under an exercise in a lesson */
+.bt-key{padding:12px 16px;border-radius:12px;background:var(--bzx-okbg);color:var(--bzx-ink);font-size:14px;line-height:1.5;}
+.bzx-card>.bt-key{margin-bottom:14px;}
+.bt-key small{display:block;margin-bottom:8px;font-size:12.5px;color:#4d6b5b;}
+.bt-key ol{margin:0;padding-left:22px;}.bt-key li{margin-bottom:6px;}.bt-key li:last-child{margin-bottom:0;}
+.bt-key li span,.bt-key li b{display:block;}.bt-key li span{color:#4b5872;}.bt-key li b{color:var(--bzx-ok);}
+.bt-kb{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:34px;margin-left:auto;padding:5px 12px;border:0;border-radius:10px;background:#e9edf5;color:var(--bzx-navy);font:600 12.5px var(--bz-sans,inherit);cursor:pointer;}
+.bzx-tag+.bt-kb{margin-left:12px;}
+.bt-kb.on{background:var(--bzx-ok);color:#fff;}
+@media(max-width:1100px){.bt-stu{grid-template-columns:minmax(0,1fr) auto;}.bt-info,.bt-next{grid-column:1/-1;}.bt-next small{max-width:none;}}
+@media(max-width:560px){
+  .bt-start label{flex-basis:100%;}.bt-start select,.bt-start .bzx-btn{flex:1 1 100%;}
+  .bt-next .bzx-btn{flex:1;}
+  .bzx-tag+.bt-kb{margin-left:40px;}
+  .bt-ex>table td:last-child{display:none;}
+}
+#btPaper{display:none;}
+@media print{
+  body.bt-print{background:#fff!important;}
+  body.bt-print>*:not(#btPaper){display:none!important;}
+  body.bt-print #btPaper{display:block;color:#111;}
+  #btPaper h1{font-size:20px;}
+  #btPaper .bzx-card{box-shadow:none;padding:0;margin:0 0 16px;border-radius:0;background:none;}
+  #btPaper .bt-ex{break-inside:avoid-page;}
+}
 /* ---------- Grammar section ---------- */
 .gc-page button{font-family:inherit;}
 .gc-page .panel{min-height:0;}
@@ -31282,7 +31357,7 @@ function bzHomeHtml(){
     ${bzNextCard(bzUpNext())}</div></div></section>
   <section class="bzp-flow"><div class="bzp-flow-h"><b>${bzT('Every lesson, about 60 minutes','Każda lekcja, około 60 minut')}</b><small>${bzT(`plus ${cases} case studies and ${BZ_UNITS.length} unit tests`,`oraz ${cases} studiów przypadku i ${BZ_UNITS.length} testów`)}</small></div>
    <div class="bzp-steps">${BZ_FLOW.map(k=>`<div><span>${bzI(k,19)}</span><b>${bzT(BZ_SEC[k][1],BZ_SEC[k][2])}</b></div>`).join('')}</div></section>
-  ${bzvCardHtml()}
+  ${btCardHtml()}${bzvCardHtml()}
   <div class="bzp-lvs" role="tablist">${['B1','B2','C1'].map(k=>{const st=bzStats(BZ_UNITS.filter(u=>u.level===k).flatMap(u=>u.lessons));
     return `<button class="bzp-lvt ${k===lv?'on':''}" role="tab" aria-selected="${k===lv}" data-lv="${k}" onclick="bzLevel('${k}')"><span class="bzp-lvr">${bzRing(st.p,21,3)}<b>${k}</b></span><span class="bzp-lvx"><b>${bzT(BZ_LV[k][0],BZ_LV[k][1])}</b><small>${st.d?`${st.d} / ${st.n} ${bzT('done','ukończone')}`:bzT('10 units','10 działów')}${pl&&(pl===k||(pl==='C1+'&&k==='C1'))?` · <i>${bzT('your level','Twój poziom')}</i>`:''}</small></span></button>`;}).join('')}</div>
   <div id="bzLvPanel">${bzLvHtml(lv)}</div>`;
@@ -31308,7 +31383,7 @@ function bzUnitHtml(u){
    <section class="bzp-hero unit"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><span class="bzp-uic big">${BZ_UICON[u.id]||'📘'}</span><b>${u.level} · ${bzT('Unit','Dział')} ${u.n}</b></div>${bzPremLine()}</div>
     <div class="bzp-split u"><div class="bzp-say"><h1>${u.title}</h1><p>${bzT(u.sub,u.subPl||u.sub)}</p><div class="bzp-facts">${bzFact('test',u.lessons.length,bzT('parts','części'))}${bzFact('clock',bzHM(m),bzT('in total','razem'))}</div></div>
      <div class="bzx-sring xl">${bzRing(s.p,44,5)}<b>${s.p}<i>%</i></b></div></div></div></section>
-   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div>${bzvUnitLink(u)}</section>`:''}
+   ${ph.length?`<section class="bzx-card bzp-goals"><div class="bzx-ct"><span class="bzx-ki">${bzI('dlg',16)}</span><b>${bzT('Phrases you will use after this unit','Zwroty, których będziesz używać po tym dziale')}</b></div><div class="bzx-miss">${ph.map((p,k)=>`<div><button class="bzx-say in" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(BZ_UPH[${k}].en)">${BZ_ICON.ear}</button><span><b>${bzE(p.en)}</b><small>${bzE(p.pl)}</small></span></div>`).join('')}</div>${bzvUnitLink(u)}</section>`:''}${btUnitLink(u)}
    <div class="bzp-lessons">`;
   u.lessons.forEach(l=>{const d=lessonDone(l.id),r=C.lessons[l.id],lock=!prem&&!bzFreeLesson(l),run=runs[l.id],secs=[l.warm].concat(l.zones),sec=run&&secs[run.cur];
     h+=`<button class="bzp-lesson ${d?'done':''} k-${l.kind} ${lock?'locked':''} ${act===l?'act':''}" onclick="bzOpen('${l.id}')">
@@ -31328,11 +31403,11 @@ let BZ_UPH=[],BZ_PAGE='';
       if(typeof PT!=='undefined')PT=null;
       document.body.classList.remove('adult','mh-on');document.body.classList.add('biz','biz-page');
       const u=VIEW.level&&BZ_UNITS.find(x=>x.id===VIEW.level);
-      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():VIEW.level==='vocab'?bzvHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
+      $('courseView').innerHTML=courseShell((typeof testerBar==='function'?testerBar():'')+`<div class="bz-page">${VIEW.level==='placement'?bzPlaceHtml():VIEW.level==='vocab'?bzvHtml():btIs()&&btOn()?btHtml():u?bzUnitHtml(u):bzHomeHtml()}</div>`);
       try{emojify($('courseView'));}catch(e){}
       try{if(LANG==='pl')applyLang($('courseView'));}catch(e){}
       // a page comes in piece by piece when it is opened, and stays still when it is only refreshed
-      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzv-link,.bzp-lvt,.bzv-bar,.bzv-sum,.bzv-g,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
+      const pg='p:'+(VIEW.level||''),cv=$('courseView');if(pg!==BZ_PAGE){BZ_PAGE=pg;bzReveal(cv.querySelector('.bz-page'),'.bzp-hero,.bzp-flow,.bzv-link,.bt>.bzx-card,.bt-sec,.bzp-lvt,.bzv-bar,.bzv-sum,.bzv-g,.bzp-lvd,.bzp-unit,.bzp-goals,.bzp-lesson,.bzpl-card,.bzp-unav');bzRingIn(cv.querySelector('.bz-page'),1000);}
       return;
     }
     if(!activeLesson)document.body.classList.remove('biz');
@@ -32208,13 +32283,13 @@ async function tcLoad(force){
   if(!activeLesson&&(had!==JSON.stringify(TC_ME)||TC.err)&&!tcTyping())renderCourse();
 }
 /* don't redraw the page under somebody who is typing */
-function tcTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.tc')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));}
+function tcTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.tc,.bt')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));}
 async function tcLoadClass(id,force){
   const v=TC.view[id];if(v&&(v.busy||(!force&&Date.now()-v.at<60000)))return;
   TC.view[id]=Object.assign(v||{},{busy:true});
   const r=await tcCall('class_view',{p_class:id}),x=TC.view[id];x.busy=false;x.at=Date.now();
   if(r.ok){x.st=tcMerge(r.students,r.names);x.err='';}else x.err=tcWhy(r);
-  if(activeLesson)tcBar();else if(VIEW.track==='class'&&TC.cid===id&&!tcTyping())renderCourse();
+  if(activeLesson)tcBar();else if(((VIEW.track==='class'&&TC.cid===id)||btIs())&&!tcTyping())renderCourse();
 }
 /* accounts + names typed by the teacher = one list */
 function tcMerge(students,names){const st=(students||[]).map(tcStu);
@@ -32663,6 +32738,153 @@ async function tcDemoCall(fn,a){const D=tcDemoData(),c=D.classes.find(x=>x.id===
   if(fn==='class_join'){D.joined.push({id:k.id,name:k.name,teacher:k.teacher,me:a.p_name,homework:k.homework,lists:(k.lists||[]).filter(l=>!l.student)});return {ok:true,name:k.name};}
   if(fn==='class_leave'){D.joined=D.joined.filter(j=>j.id!==a.p_class);return {ok:true};}
   return {ok:false,why:'net'};}
+
+/* ---------- Leogrow Business · the teacher panel (2026-12-30) ----------
+   Only for an account in public.teachers (my_school().teacher, checked by the server); nobody else gets a button or the page.
+   Page = VIEW {track:'business', level:'teacher'} or 'teacher/<lesson id>' (one lesson plan); drawn by renderCourse in biz.js.
+     - students: Business lessons done, scores, phrases to repeat, the next lesson (data and "lesson together" = teacher.js)
+     - a plan for every lesson: timing, what to do, questions to ask, all the answers, print, homework
+     - my own note for a lesson: C.bt {lesson id: [minutes since 2026, text]}, the newest wins between devices
+     - inside a lesson: a small "Answers" button on every exercise
+   Nothing is written here twice: plans are read from the lessons, so new lessons get one on their own. */
+const BT={lv:null,open:null,stu:'',all:false,key:new Set()};
+const btDemo=()=>tcDemo()&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // for tests; never on the website or in a file given to a student
+const btOn=()=>!!(TC_ME&&TC_ME.teacher&&(!tcDemo()||btDemo()));
+const btIs=()=>VIEW.track==='business'&&/^teacher(\/|$)/.test(VIEW.level||'');
+
+/* ---- my notes ---- */
+const btNote=id=>((C.bt||{})[id]||[0,''])[1];
+function btNoteSave(id){const v=$('btNote').value.trim().slice(0,2000);C.bt=C.bt||{};if(!v&&!C.bt[id])return;
+  C.bt[id]=[Math.max(Math.floor((Date.now()-Date.UTC(2026,0,1))/60000),(C.bt[id]||[0])[0]+1),v];saveProgress();_comboToastText(bzT('Note saved','Notatka zapisana'));}
+(function(){
+  const _lp=loadProgress;loadProgress=function(){_lp.apply(this,arguments);try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(d&&d.C&&d.C.bt)C.bt=d.C.bt;}catch(e){}};
+  const _mp=mergeProgress;mergeProgress=function(a,b){const o=_mp.apply(this,arguments),m={};
+    [a,b].forEach(s=>Object.entries((s.C&&s.C.bt)||{}).forEach(([k,x])=>{if(!m[k]||x[0]>m[k][0])m[k]=x;}));
+    if(Object.keys(m).length)o.C.bt=m;return o;};
+})();
+
+/* ---- students: everybody from my classes, with only their Business results ---- */
+function btStudents(){const out=[];let wait=false,err='';
+  (TC_ME.classes||[]).forEach(c=>{if(!c.students)return;tcLoadClass(c.id);const v=TC.view[c.id]||{};if(v.st)v.st.forEach(s=>out.push({c,s,v:c.id+'|'+s.id}));else if(v.err)err=v.err;else wait=true;});
+  return {list:out,wait,err};}
+function btInfo(s){
+  const log=s.log.filter(e=>bzLesson(e.l)),did=BZ_LESSONS.filter(l=>s.done[l.id]!==undefined),ps=log.filter(e=>e.p!=null).slice(0,10),last=log[0]||null;
+  const lv=['B1','B2','C1'].includes(s.level)?s.level:'B1',at=last?BZ_LESSONS.indexOf(bzLesson(last.l)):did.length?BZ_LESSONS.indexOf(did[did.length-1]):BZ_LESSONS.findIndex(l=>l.unit.level===lv)-1;
+  const next=BZ_LESSONS.slice(at+1).find(l=>!did.includes(l))||BZ_LESSONS.find(l=>!did.includes(l))||null,m={};
+  log.slice(0,8).forEach(e=>e.w.forEach(([en,pl])=>{(m[en]=m[en]||{en,pl,n:0}).n++;}));
+  return {n:did.length,avg:ps.length?Math.round(ps.reduce((a,e)=>a+e.p,0)/ps.length):null,last,next,weak:Object.values(m).sort((a,b)=>b.n-a.n)};}
+/* start a lesson with a student; afterwards the student's page opens, like after every lesson together */
+function btTeach(id,v){v=v||BT.stu;if(!v){bzOpen(id);return;}
+  const [c,s]=v.split('|');BT.stu=v;TC.cid=c;TC.tab='students';TC.form=null;VIEW={track:'class',level:c+'/'+s};tcTeach(id,s);}
+function btHomework(id){const cs=TC_ME.classes||[],c=BT.stu?BT.stu.split('|')[0]:cs.length?cs[0].id:null,l=bzLesson(id);
+  if(!c){_comboToastText(bzT('Add a student first','Najpierw dodaj ucznia'));btGo();return;}
+  TC.cid=c;TC.hw={track:'business',level:l.unit.level,sel:[id],note:'',due:_dayShift(localDay(),7)};TC.form='hw';TC.tab='homework';TC.msg='';nav('class',c);}
+/* new names go to the class called Business; it is made the first time */
+async function btAdd(b){const i=$('btNew'),ns=i.value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);if(!ns.length){i.focus();return;}if(b.disabled)return;b.disabled=true;
+  try{let c=(TC_ME.classes||[]).find(x=>x.name.trim().toLowerCase()==='business'),id=c&&c.id;
+    if(!id){const r=await tcAct('class_save',{p_class:null,p_name:'Business',p_teacher:((TC_ME.classes||[])[0]||{}).teacher||frMyName()});if(!r)return;id=r.id;}
+    const r=await tcAct('names_add',{p_class:id,p_names:ns},bzT('Added: ','Dodano: ')+ns.join(', '));
+    if(r)i.value='';i.blur();await tcLoad(true);await tcLoadClass(id,true);if(btIs())renderCourse();
+  }finally{b.disabled=false;}}
+
+/* ---- the answers of one exercise ---- */
+const btOl=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function btAns(e){
+  if(e.k==='mc')return btOl(e.items.map(q=>`<span>${q[0]}</span><b>${q[1+q[q.length-1]]}</b>`));
+  if(/^(recall|dict|listen)$/.test(e.k))return btOl(e.items.map(p=>`<b>${bzE(p.en)}</b><span>${bzE(p.pl)}</span>`));
+  if(e.k==='gaps')return btOl(bzGapsOf(e.d).ans.map(a=>`<b>${bzE(a)}</b>`));
+  if(e.k==='order')return btOl(e.d.items.map(a=>`<b>${a}</b>`));
+  if(e.k==='fix')return btOl(e.items.map(x=>`<span>“${bzE(x[0])}”</span><b>${bzE(x[1])}</b>`));
+  return '';}
+const btKeyIn=e=>`<small>${bzT('Only you can see this button. On a shared screen your student sees the answers too.','Ten przycisk widzisz tylko Ty. Na udostępnionym ekranie uczeń też zobaczy odpowiedzi.')}</small>${btAns(e)}`;
+function btKey(i,j,b){const k=i+':'+j,on=!BT.key.has(k),x=document.getElementById(`btk${i}-${j}`);if(!x)return;on?BT.key.add(k):BT.key.delete(k);
+  x.innerHTML=on?btKeyIn(bzZ(i).ex[j]):'';x.hidden=!on;b.setAttribute('aria-expanded',on);b.classList.toggle('on',on);if(on)bzRise(x,0,-8);}
+(function(){
+  const _bc=bzCard;bzCard=function(i,j){const h=_bc.apply(this,arguments);if(!btOn())return h;const e=bzZ(i).ex[j];if(!btAns(e))return h;
+    const on=BT.key.has(i+':'+j),at=h.indexOf('</div>');   // the first </div> closes the card title
+    return h.slice(0,at)+`<button class="bt-kb ${on?'on':''}" aria-expanded="${on}" onclick="btKey(${i},${j},this)">${bzI('test',15)}<span>${bzT('Answers','Odpowiedzi')}</span></button></div><div class="bt-key" id="btk${i}-${j}" ${on?'':'hidden'}>${on?btKeyIn(e):''}</div>`+h.slice(at+6);};
+  const _ol=openLesson;openLesson=function(){BT.key.clear();return _ol.apply(this,arguments);};   // the next student never starts with open answers
+})();
+
+/* ---- pages ---- */
+function btGo(unit){const u=unit&&BZ_UNITS.find(x=>x.id===unit);if(u){BT.lv=u.level;BT.open=u.id;}nav('business','teacher');
+  if(u)setTimeout(()=>{const g=document.getElementById('btu-'+u.id);if(g)window.scrollTo({top:scrollY+g.getBoundingClientRect().top-90,behavior:bzStill()?'auto':'smooth'});},350);}
+const btCardHtml=()=>btOn()?`<button class="bzv-link bt-link" onclick="btGo()"><span class="bzp-uic">${bzI('user',24)}</span><span class="bzv-lt"><b>${bzT('Teacher panel','Panel nauczyciela')}</b><small>${bzT('Your students, lesson plans and all the answers. Only you can see this.','Twoi uczniowie, plany lekcji i wszystkie odpowiedzi. Widzisz to tylko Ty.')}</small></span><i>${BZ_ICON.arrow}</i></button>`:'';
+const btUnitLink=u=>btOn()?`<button class="bzv-link bt-link" onclick="btGo('${u.id}')"><span class="bzp-uic">${bzI('user',22)}</span><span class="bzv-lt"><b>${bzT('Teach this unit','Poprowadź ten dział')}</b><small>${bzT('Lesson plans and answers. Only you can see this.','Plany lekcji i odpowiedzi. Widzisz to tylko Ty.')}</small></span><i>${BZ_ICON.arrow}</i></button>`:'';
+const btLName=l=>l.kind==='test'?bzT('Unit test','Test działu'):l.title;
+const btHead=(ic,t,tag)=>`<div class="bzx-ct"><span class="bzx-ki">${bzI(ic,16)}</span><b>${t}</b>${tag?`<em class="bzx-tag">${tag}</em>`:''}</div>`;
+function btHtml(){const l=bzLesson((VIEW.level||'').split('/')[1]);return `<div class="bt">${l?btPlanHtml(l):btMainHtml()}</div>`;}
+function btMainHtml(){
+  return `<button class="bz-backlink" onclick="nav('business')">${BZ_ICON.back}<span>Business English</span></button>
+   <section class="bzp-hero bt-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand">${bzLeoHead()}<b>Leogrow<i>Business</i></b></div><span class="bzp-pill on">${BZ_ICON.lock}${bzT('Only you can see this','Widzisz to tylko Ty')}</span></div>
+    <h1>${bzT('Teacher panel','Panel nauczyciela')}</h1><p>${bzT('See where each student is, then open a plan with timing, questions and answers.','Sprawdź, na czym skończył każdy uczeń, i otwórz plan z czasem, pytaniami i odpowiedziami.')}</p></div></section>
+   ${btStudentsHtml()}${btPlansHtml()}`;}
+function btStudentsHtml(){
+  const {list,wait,err}=btStudents(),X=list.map(o=>Object.assign(o,{x:btInfo(o.s)})),biz=X.filter(o=>o.x.n||o.x.last||o.c.name.trim().toLowerCase()==='business'),rest=X.length-biz.length,show=BT.all||!biz.length?X:biz;
+  const row=({c,s,v,x})=>`<div class="bt-stu"><div class="bt-who"><button onclick="tcGo('${c.id}','students','${s.id}')"><b>${tcRaw(s.name)}</b>${bzI('arrow',14)}</button><small>${tcRaw(c.name)}</small></div>
+     <div class="bt-nums"><span><b>${x.n}</b> ${bzT('done','ukończone')}</span><span><b>${x.avg==null?'–':x.avg+'%'}</b> ${bzT('average','średnia')}</span></div>
+     <div class="bt-info">${x.last?`<p>${bzT('Last','Ostatnio')}: <b>${tcRaw(btLName(bzLesson(x.last.l)))}</b> · ${tcDate(x.last.d)}${x.last.p!=null?` · ${x.last.p}%`:''}</p>`:`<p>${bzT('No Business lessons yet','Jeszcze bez lekcji Business')}</p>`}
+      ${x.weak.length?`<p>${bzT('Repeat','Do powtórki')}: ${x.weak.slice(0,3).map(w=>`<i class="tc-raw" title="${bzE(w.pl)}">${bzE(w.en)}</i>`).join(' ')}</p>`:''}${s.nm&&s.nm.note?`<p>${bzT('Note','Notatka')}: ${tcRaw(s.nm.note.slice(0,120))}</p>`:''}</div>
+     ${x.next?`<div class="bt-next"><small>${bzT('Next','Dalej')}: ${x.next.unit.level} · ${x.next.num} ${tcRaw(btLName(x.next))}</small><div><button class="bzx-btn out sm" onclick="BT.stu='${v}';nav('business','teacher/${x.next.id}')">${bzT('Plan','Plan')}</button><button class="bzx-btn gold sm" onclick="btTeach('${x.next.id}','${v}')"><span>${bzT('Teach','Poprowadź')}</span>${BZ_ICON.arrow}</button></div></div>`:''}</div>`;
+  return `<section class="bzx-card">${btHead('user',bzT('Students','Uczniowie'))}
+    ${show.map(row).join('')}${wait?`<p class="bt-none">${bzT('Loading your students…','Wczytuję uczniów…')}</p>`:''}${err?`<p class="bt-none">${_te(err)}</p>`:''}
+    ${!X.length&&!wait&&!err?`<p class="bt-none">${bzT('No students yet. Type a name below. Your student doesn\'t need an account.','Nie ma jeszcze uczniów. Wpisz imię poniżej. Uczeń nie potrzebuje konta.')}</p>`:''}
+    ${biz.length&&rest?`<button class="bzx-link" onclick="BT.all=!BT.all;renderCourse()">${BT.all?bzT('Show only Business students','Pokaż tylko uczniów Business'):bzT(`Show my other students (${rest})`,`Pokaż pozostałych uczniów (${rest})`)}</button>`:''}
+    <div class="bt-add"><label for="btNew">${bzT('Add a Business student','Dodaj ucznia Business')}</label><div><input id="btNew" maxlength="300" autocomplete="off" placeholder="${bzT('e.g. Anna, Marek','np. Anna, Marek')}" onkeydown="if(event.key==='Enter')btAdd(this.nextElementSibling)"><button class="bzx-btn navy" onclick="btAdd(this)">${bzT('Add','Dodaj')}</button></div>
+     <small>${bzT('They go to a class called Business, which you also find in My classes.','Trafią do klasy o nazwie Business. Znajdziesz ją też w Moich klasach.')}</small></div></section>`;}
+function btPlansHtml(){
+  const lv=BT.lv||(BT.lv=bzLvNow());
+  return `<section class="bzx-card">${btHead('list',bzT('Lesson plans and answers','Plany lekcji i odpowiedzi'))}
+    <div class="bzx-seg" role="group">${['B1','B2','C1'].map(k=>`<button class="${k===lv?'on':''}" aria-pressed="${k===lv}" onclick="BT.lv='${k}';BT.open=null;renderCourse()">${k}</button>`).join('')}</div>
+    ${BZ_UNITS.filter(u=>u.level===lv).map(u=>`<details class="bt-unit" id="btu-${u.id}" ${BT.open===u.id?'open':''} ontoggle="if(this.open)BT.open='${u.id}';else if(BT.open==='${u.id}')BT.open=null"><summary><span class="bzp-uic">${BZ_UICON[u.id]||'📘'}</span><span><small>${bzT('Unit','Dział')} ${u.n}</small><b>${u.title}</b></span>${bzI('arrow',16)}</summary>
+      ${u.lessons.map(l=>`<button class="bt-les" onclick="nav('business','teacher/${l.id}')"><i>${l.kind==='test'?bzI('test',16):l.kind==='case'?bzI('folder',16):l.num}</i><span><b>${btLName(l)}</b><small>${bzHM(bzMinutes(l))}${btNote(l.id)?' · '+bzT('has your note','jest Twoja notatka'):''}</small></span>${bzI('arrow',14)}</button>`).join('')}</details>`).join('')}</section>`;}
+
+/* what the teacher does in each part */
+const BT_DO={
+  warm:['Ask the questions out loud before anything is written. Don\'t correct yet, just note what is missing.','Zadaj pytania ustnie, zanim uczeń coś napisze. Jeszcze nie poprawiaj, tylko zanotuj, czego brakuje.'],
+  dlg:['Listen once with the text hidden, then read it in roles and swap. Ask for proof from the text with each answer.','Najpierw posłuchajcie bez tekstu, potem przeczytajcie z podziałem na role i zamieńcie się. Przy każdej odpowiedzi poproś o dowód z tekstu.'],
+  read:['Give 3 minutes to skim for the main point, then read for detail. Ask for proof from the text with each answer.','Daj 3 minuty na szybkie znalezienie głównej myśli, potem czytajcie dokładnie. Przy każdej odpowiedzi poproś o dowód z tekstu.'],
+  voc:['Say each phrase, the student repeats it and makes it true for their own job. Then hide the English column.','Powiedz zwrot, uczeń powtarza i odnosi go do swojej pracy. Potem ukryjcie angielską kolumnę.'],
+  lang:['Ask the student to explain the rule first. After each wrong answer ask why the other option sounds better.','Najpierw poproś ucznia o wyjaśnienie zasady. Po każdym błędzie zapytaj, dlaczego druga opcja brzmi lepiej.'],
+  lis:['Play each phrase twice at most. If it was hard, say it slowly and then at normal speed.','Odtwórz każdy zwrot najwyżej dwa razy. Jeśli był trudny, powiedz go wolno, a potem w normalnym tempie.'],
+  wri:['Plan it together for 2 minutes, then let the student write. Short on time? Set the writing as homework.','Zaplanujcie tekst razem przez 2 minuty, potem uczeń pisze. Brakuje czasu? Zadaj pisanie do domu.'],
+  spk:['Take the other role yourself. Don\'t interrupt; write down 3 good phrases and 3 things to fix, then play it again.','Zagraj drugą rolę. Nie przerywaj; zapisz 3 dobre zwroty i 3 rzeczy do poprawy, a potem powtórzcie scenkę.'],
+  fla:['A good last 3 minutes, or homework before the next lesson.','Dobre na ostatnie 3 minuty albo do domu przed następną lekcją.'],
+  sit:['No help during the test. Go through the mistakes together afterwards.','Bez pomocy w trakcie testu. Błędy omówcie razem po nim.'],
+  txt:['No help during the test. Go through the mistakes together afterwards.','Bez pomocy w trakcie testu. Błędy omówcie razem po nim.']};
+function btEx(e,test){   // what the plan shows for one exercise
+  const h=(b)=>b?`<div class="bt-ex"><h4>${e.t}</h4>${b}</div>`:'',ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(e.k==='think')return h(ul(e.qs));
+  if(e.k==='brief')return h(`<p>${[e.role,e.brief||e.intro].filter(Boolean).join('<br>')}</p>`);
+  if(e.k==='context')return h(`<p>${e.d}</p>`);
+  if(e.k==='dialogue')return h(`<div class="bt-dlg">${e.d.map(r=>`<p><b>${bzE((e.p[r[0]]||['?'])[0])}:</b> ${bzE(r[1])}</p>`).join('')}</div>`);
+  if(e.k==='doc')return h(`<div class="bt-dlg">${bzE(e.d.text).replace(/\n/g,'<br>')}</div>`);
+  if(e.k==='table')return h(`<table>${e.P.map(p=>`<tr><td>${bzE(p.en)}</td><td>${bzE(p.pl)}</td><td>${bzE(bzTagName(p.tag))}</td></tr>`).join('')}</table>`);
+  if(e.k==='note')return h(`<div class="bzx-ibox note">${e.d.html}</div>`);
+  if(e.k==='speak'){const r=e.r,t=e.task;return h(`<p>${r?r.s:t.intro}</p>${ul(r?r.b:t.steps.map(s=>`<b>${s[0]}:</b> ${s[1]}`))}`);}
+  if(e.k==='write'){const w=e.w,x=e.x||{};return h(`<p>${w?w.intro:x.s}</p>${w&&w.steps?ul(w.steps.map(s=>`<b>${s[0]}</b>: ${s[1]}`)):''}`);}
+  /* these are drawn anew in every lesson, so a fixed list here would not match */
+  if(/^(recall|dict|listen)$/.test(e.k)||(e.k==='mc'&&(test||/^“/.test(e.items[0][0]))))return h(`<p class="bt-rnd">${test?bzT('Questions change every time. Use the Answers button inside the test.','Pytania zmieniają się za każdym razem. Użyj przycisku Odpowiedzi w teście.'):bzT('Questions change every time and come from the phrase bank. Use the Answers button inside the lesson.','Pytania zmieniają się za każdym razem i pochodzą z banku zwrotów. Użyj przycisku Odpowiedzi w lekcji.')}</p>`);
+  const a=btAns(e);return h(a&&`<div class="bt-key">${a}</div>`);}
+function btPlanHtml(l){
+  bzBuild(l,1);   // in the language of the page
+  const secs=[l.warm].concat(l.zones),i=BZ_LESSONS.indexOf(l),pv=BZ_LESSONS[i-1],nx=BZ_LESSONS[i+1],{list}=btStudents();let t=0;
+  if(BT.stu&&list.length&&!list.some(o=>o.v===BT.stu))BT.stu='';
+  return `<button class="bz-backlink" onclick="btGo('${l.unit.id}')">${BZ_ICON.back}<span>${bzT('Teacher panel','Panel nauczyciela')}</span></button>
+   <section class="bzp-hero bt-hero"><div class="bzp-hero-in"><div class="bzp-top"><div class="bzp-brand"><b>${l.unit.level} · ${bzT('Unit','Dział')} ${l.unit.n} · ${l.unit.title}</b></div><span class="bzp-pill on">${BZ_ICON.lock}${bzT('Only you can see this','Widzisz to tylko Ty')}</span></div>
+    <h1>${btLName(l)}</h1><div class="bzp-facts">${bzFact('clock',bzHM(bzMinutes(l)),bzT('in total','razem'))}${l.phr?bzFact('voc',l.phr.length,bzT('phrases','zwrotów')):''}</div>
+    <div class="bt-start"><label for="btWho">${bzT('Lesson for','Lekcja dla')}</label><select id="btWho" onchange="BT.stu=this.value"><option value="">${bzT('Just me (no student)','Tylko ja (bez ucznia)')}</option>${list.map(o=>`<option value="${o.v}" ${BT.stu===o.v?'selected':''}>${_te(o.s.name)} · ${_te(o.c.name)}</option>`).join('')}</select>
+     <button class="bzx-btn gold" onclick="btTeach('${l.id}')"><span>${bzT('Start the lesson','Zacznij lekcję')}</span>${BZ_ICON.arrow}</button></div>
+    <div class="bt-more"><button class="bzx-btn outw sm" onclick="btHomework('${l.id}')">${bzI('flag',15)}<span>${bzT('Set as homework','Zadaj do domu')}</span></button><button class="bzx-btn outw sm" onclick="btPrint()">${bzI('read',15)}<span>${bzT('Print','Drukuj')}</span></button></div></div></section>
+   <section class="bzx-card">${btHead('wri',bzT('My note for this lesson','Moja notatka do tej lekcji'))}<textarea id="btNote" class="bzx-ta" rows="3" maxlength="2000" aria-label="${bzT('My note for this lesson','Moja notatka do tej lekcji')}" placeholder="${bzT('What worked, what to change next time…','Co zadziałało, co zmienić następnym razem…')}">${bzE(btNote(l.id))}</textarea><button class="bzx-btn navy sm" onclick="btNoteSave('${l.id}')">${bzT('Save the note','Zapisz notatkę')}</button></section>
+   <div id="btPlan">${secs.map(z=>{const a=t,m=z.min||0;t+=m;const d=BT_DO[z.sec];
+     return `<section class="bzx-card bt-sec">${btHead(z.sec,bzT(z.name,z.namePl),m?`${a}–${t} min`:'bonus')}${d?`<p class="bt-do">${bzT(d[0],d[1])}</p>`:''}${z.ex.map(e=>btEx(e,l.test)).join('')}</section>`;}).join('')}</div>
+   <div class="bzp-unav">${pv?`<button class="bzx-btn outw" onclick="nav('business','teacher/${pv.id}')">${BZ_ICON.back}<span>${btLName(pv)}</span></button>`:'<span></span>'}${nx?`<button class="bzx-btn outw" onclick="nav('business','teacher/${nx.id}')"><span>${btLName(nx)}</span>${BZ_ICON.arrow}</button>`:''}</div>`;}
+/* only the plan goes on paper */
+function btPrint(){const l=bzLesson((VIEW.level||'').split('/')[1]),p=$('btPlan');if(!l||!p)return;const o=$('btPaper');if(o)o.remove();
+  const d=document.createElement('div');d.id='btPaper';d.className='bt';d.innerHTML=`<h1>${l.unit.level} · ${l.unit.title}: ${btLName(l)}</h1>${btNote(l.id)?`<p>${bzE(btNote(l.id)).replace(/\n/g,'<br>')}</p>`:''}${p.innerHTML}`;
+  document.body.appendChild(d);document.body.classList.add('bt-print');
+  const off=()=>{document.body.classList.remove('bt-print');d.remove();window.removeEventListener('afterprint',off);};window.addEventListener('afterprint',off);window.print();}
 
 /* ---------- background music that keeps playing (loaded last, overrides the older helpers) ----------
    - Music notes go through their own volume knob (_musicBus), so they can be turned down
