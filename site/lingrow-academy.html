@@ -17658,7 +17658,9 @@ function loadGis(){if(window.google&&google.accounts&&google.accounts.id)return 
 async function sha256hex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 /* Google's pop-up window is unreliable on iPhone/iPad (Safari blocks the hand-back) and inside the installed
    home-screen app; there the normal full-page Google redirect is used instead. */
+const GIS_HOSTS=['leogrow.netlify.app'];   // addresses listed under "Authorized JavaScript origins" in the Google client; elsewhere Google's window fails with origin_mismatch
 function gisWorksHere(){
+  if(!GIS_HOSTS.includes(location.hostname)) return false;
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
   const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   return !ios&&!standalone;
