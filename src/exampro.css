@@ -142,3 +142,78 @@ body.in-exam:has(.ex-mock,.ex-rules) #trail{display:none;}
   .xp-fin .nav-row{flex-direction:column-reverse;align-items:stretch;}
   .xp-in .nav-row>span:empty{display:none;}.xp-in .nav-row .btn{flex:1;}
 }
+
+/* ===== Colour and depth (2026-12-30, user: "a bit more deepness and more colours") =====
+   --c = main colour, --d = its dark end, --t = its light tint. xl-… = level of an exam, xk-… = skill of a lesson. */
+.xp,.panel[class*=xk-],[class*=xk-],[class*=xl-]{--c:#2f5bd3;--d:#1b2f86;--t:#e6ecfd;}
+.xl-A0.xl-A0{--c:#c2650a;--d:#8a3d08;--t:#fdeedd;}
+.xl-A1.xl-A1{--c:#2b8a3e;--d:#155a2c;--t:#e2f4e5;}
+.xl-A2.xl-A2{--c:#0b8577;--d:#06504f;--t:#dcf3ef;}
+.xl-B1.xl-B1{--c:#2467c9;--d:#173a8c;--t:#e2ecfc;}
+.xl-B2.xl-B2{--c:#4a4fd0;--d:#2a2a86;--t:#e8e8fd;}
+.xl-C1.xl-C1{--c:#7a3fc4;--d:#46207f;--t:#f0e6fc;}
+.xl-C2.xl-C2{--c:#ad2f79;--d:#6b1850;--t:#fbe4f1;}
+.xk-L.xk-L{--c:#2467c9;--d:#173a8c;--t:#e2ecfc;}
+.xk-R.xk-R{--c:#0b8577;--d:#06504f;--t:#dcf3ef;}
+.xk-G.xk-G{--c:#7a3fc4;--d:#46207f;--t:#f0e6fc;}
+.xk-F.xk-F{--c:#ad2f79;--d:#6b1850;--t:#fbe4f1;}
+.xk-S.xk-S{--c:#c23b4c;--d:#7d1c34;--t:#fde6e8;}
+.xk-W.xk-W{--c:#c2650a;--d:#8a3d08;--t:#fdeedd;}
+.xk-V.xk-V{--c:#2b8a3e;--d:#155a2c;--t:#e2f4e5;}
+.xk-T.xk-T{--c:#3a4596;--d:#141c5c;--t:#e6e8f8;}
+/* the coloured top of a sheet */
+.xp-hero{position:relative;isolation:isolate;overflow:hidden;margin:-26px -30px 0;padding:24px 30px 26px;color:#fff;border-radius:24px 24px 0 0;background:radial-gradient(120% 160% at 100% 0,rgba(255,255,255,.2),rgba(255,255,255,0) 46%),linear-gradient(135deg,var(--c),var(--d));box-shadow:0 8px 20px -6px var(--d);}
+.xp-hero::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-120px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.07);}
+.xp-in .xp-hero{margin:0;border-radius:20px;}
+.xp-hero .xp-t,.xp-hero h2{color:#fff;}
+.xp-hero .xp-s,.xp-hero .xp-h p,.xp-hero .xp-back{color:rgba(255,255,255,.92);}
+.xp-hero .xp-back:hover{color:#fff;}
+.xp-hero .xp-lv{color:var(--d);background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+.xp .xp-hero .xp-go{box-shadow:0 3px 0 #b5831c,0 10px 20px rgba(0,0,0,.28);}
+/* rows are cards that stand on the sheet */
+.xp-list{display:grid;gap:10px;margin-top:12px;}
+.xp-row{min-height:74px;padding:12px 16px 12px 14px;background:#fff;border:0;border-radius:18px;box-shadow:0 1px 2px rgba(20,24,70,.1),0 6px 16px rgba(20,24,70,.09);transition:transform .18s,box-shadow .18s;}
+@media(hover:hover){.xp-row:hover{background:#fff;transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,24,70,.1),0 12px 24px rgba(20,24,70,.15);}.xp-row:hover .xp-ch{color:var(--c);}}
+.xp-row:active{background:#fff;transform:none;box-shadow:0 1px 3px rgba(20,24,70,.16);}
+.xp-row .xp-lv,.xp-i{color:#fff;background:linear-gradient(145deg,var(--c),var(--d));box-shadow:0 4px 10px -2px var(--c);}
+.xp-no{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:16px;color:var(--d);background:var(--t);}
+.xp-e b{color:var(--c);}
+.xp-g{margin:26px 4px 0;color:var(--navy);}
+.xp-tabs{gap:4px;margin:22px 0 8px;padding:5px;border:0;border-radius:16px;background:#e9e6da;box-shadow:inset 0 1px 3px rgba(20,24,70,.14);}
+.xp-tabs button{border-radius:12px;min-height:44px;transition:background-color .18s,color .18s;}
+.xp-tabs button[aria-selected=true]{color:var(--d);background:#fff;box-shadow:0 2px 6px rgba(20,24,70,.16);}
+.xp-tabs button[aria-selected=true]::after{display:none;}
+.xp-dl>div{padding:16px 0 16px 16px;border-top:0;border-left:4px solid var(--c);margin-bottom:14px;padding:4px 0 4px 16px;}
+.xp-dl dt small{color:var(--c);font-weight:700;}
+.ex-tr i{background:linear-gradient(var(--c),var(--d));}
+/* lessons and tests take the colour of the skill */
+.xp-k{display:inline-block;padding:4px 11px;border-radius:9px;color:var(--d);background:var(--t);font-size:14px;font-weight:700;}
+.xp-top .xp-back{color:var(--c);}
+.ex-play{background:linear-gradient(145deg,var(--c),var(--d));box-shadow:0 5px 12px -2px var(--c);}
+.ex-player{padding:12px 16px 12px 12px;border-radius:18px;background:var(--t);}
+.ex-player small{color:var(--d);font-weight:700;}
+.ex-pl{background:rgba(20,24,70,.14);}.ex-pl em,.ex-fp em,.ex-tb em,.ex-chip::after{background:var(--c);}
+.ex-ring .r{stroke:var(--c);}
+.ex-opt,.ex-l,.ex-chip,.ex-pick2{box-shadow:0 2px 5px rgba(20,24,70,.07);}
+.ex-opt i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:var(--d);background:var(--t);font-size:14.5px;}
+.ex-opt:not(:disabled):hover,.ex-l:not(:disabled):hover{border-color:var(--c);}
+.ex-opt.on,.ex-l.on{background:var(--c);border-color:var(--c);box-shadow:0 5px 12px -3px var(--c);}
+.ex-opt.on i{color:var(--d);background:#fff;}
+.ex-opt.good i{color:#fff;background:#24804a;}.ex-opt.miss i{color:#fff;background:#c2452f;}
+.ex-opt.good,.ex-l.good{background:#e7f6ec;border-color:#2e9e5b;}.ex-opt.miss,.ex-l.miss{background:#fdeeea;border-color:#e06a5a;}
+.ex-sel,.ex-in{background:var(--t);border-bottom-color:var(--c);}.ex-sel i,.ex-gap i,.ex-list i,.ex-pick2 i{color:var(--c);}
+.ex-sel.good,.ex-in.good{background:#e7f6ec;border-color:#2e9e5b;}.ex-sel.miss,.ex-in.miss{background:#fdeeea;border-color:#e06a5a;}
+.ex .reading-box{border-color:transparent;box-shadow:0 1px 2px rgba(20,24,70,.1),0 6px 16px rgba(20,24,70,.08);}
+.ex-foot{border-color:transparent;box-shadow:0 2px 4px rgba(5,10,48,.1),0 10px 28px rgba(5,10,48,.2);}
+.ca-tip summary{color:var(--c);}
+.ex-crit>div>b{color:var(--c);}
+.ex-grp small{color:var(--c);}
+.ex-mock .ex-map .ex-chip.on.ex-chip{background:var(--c);border-color:var(--c);}
+.ex-rows em{background:linear-gradient(90deg,var(--c),var(--d));}
+.xp-res>div .xp-e b{font-size:17px;}
+@media(max-width:560px){
+  .xp-hero{margin:-18px -16px 0;padding:16px 16px 22px;}
+  .xp-in .xp-hero{padding:14px 16px 18px;border-radius:18px;}
+  .xp-row{padding:11px 12px;}
+  .xp-tabs{gap:2px;padding:4px;}.xp-tabs button{padding:8px 3px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;}
+}

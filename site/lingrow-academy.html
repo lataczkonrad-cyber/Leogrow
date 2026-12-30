@@ -5320,6 +5320,81 @@ body.in-exam:has(.ex-mock,.ex-rules) #trail{display:none;}
   .xp-in .nav-row>span:empty{display:none;}.xp-in .nav-row .btn{flex:1;}
 }
 
+/* ===== Colour and depth (2026-12-30, user: "a bit more deepness and more colours") =====
+   --c = main colour, --d = its dark end, --t = its light tint. xl-… = level of an exam, xk-… = skill of a lesson. */
+.xp,.panel[class*=xk-],[class*=xk-],[class*=xl-]{--c:#2f5bd3;--d:#1b2f86;--t:#e6ecfd;}
+.xl-A0.xl-A0{--c:#c2650a;--d:#8a3d08;--t:#fdeedd;}
+.xl-A1.xl-A1{--c:#2b8a3e;--d:#155a2c;--t:#e2f4e5;}
+.xl-A2.xl-A2{--c:#0b8577;--d:#06504f;--t:#dcf3ef;}
+.xl-B1.xl-B1{--c:#2467c9;--d:#173a8c;--t:#e2ecfc;}
+.xl-B2.xl-B2{--c:#4a4fd0;--d:#2a2a86;--t:#e8e8fd;}
+.xl-C1.xl-C1{--c:#7a3fc4;--d:#46207f;--t:#f0e6fc;}
+.xl-C2.xl-C2{--c:#ad2f79;--d:#6b1850;--t:#fbe4f1;}
+.xk-L.xk-L{--c:#2467c9;--d:#173a8c;--t:#e2ecfc;}
+.xk-R.xk-R{--c:#0b8577;--d:#06504f;--t:#dcf3ef;}
+.xk-G.xk-G{--c:#7a3fc4;--d:#46207f;--t:#f0e6fc;}
+.xk-F.xk-F{--c:#ad2f79;--d:#6b1850;--t:#fbe4f1;}
+.xk-S.xk-S{--c:#c23b4c;--d:#7d1c34;--t:#fde6e8;}
+.xk-W.xk-W{--c:#c2650a;--d:#8a3d08;--t:#fdeedd;}
+.xk-V.xk-V{--c:#2b8a3e;--d:#155a2c;--t:#e2f4e5;}
+.xk-T.xk-T{--c:#3a4596;--d:#141c5c;--t:#e6e8f8;}
+/* the coloured top of a sheet */
+.xp-hero{position:relative;isolation:isolate;overflow:hidden;margin:-26px -30px 0;padding:24px 30px 26px;color:#fff;border-radius:24px 24px 0 0;background:radial-gradient(120% 160% at 100% 0,rgba(255,255,255,.2),rgba(255,255,255,0) 46%),linear-gradient(135deg,var(--c),var(--d));box-shadow:0 8px 20px -6px var(--d);}
+.xp-hero::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-120px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.07);}
+.xp-in .xp-hero{margin:0;border-radius:20px;}
+.xp-hero .xp-t,.xp-hero h2{color:#fff;}
+.xp-hero .xp-s,.xp-hero .xp-h p,.xp-hero .xp-back{color:rgba(255,255,255,.92);}
+.xp-hero .xp-back:hover{color:#fff;}
+.xp-hero .xp-lv{color:var(--d);background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+.xp .xp-hero .xp-go{box-shadow:0 3px 0 #b5831c,0 10px 20px rgba(0,0,0,.28);}
+/* rows are cards that stand on the sheet */
+.xp-list{display:grid;gap:10px;margin-top:12px;}
+.xp-row{min-height:74px;padding:12px 16px 12px 14px;background:#fff;border:0;border-radius:18px;box-shadow:0 1px 2px rgba(20,24,70,.1),0 6px 16px rgba(20,24,70,.09);transition:transform .18s,box-shadow .18s;}
+@media(hover:hover){.xp-row:hover{background:#fff;transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,24,70,.1),0 12px 24px rgba(20,24,70,.15);}.xp-row:hover .xp-ch{color:var(--c);}}
+.xp-row:active{background:#fff;transform:none;box-shadow:0 1px 3px rgba(20,24,70,.16);}
+.xp-row .xp-lv,.xp-i{color:#fff;background:linear-gradient(145deg,var(--c),var(--d));box-shadow:0 4px 10px -2px var(--c);}
+.xp-no{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:16px;color:var(--d);background:var(--t);}
+.xp-e b{color:var(--c);}
+.xp-g{margin:26px 4px 0;color:var(--navy);}
+.xp-tabs{gap:4px;margin:22px 0 8px;padding:5px;border:0;border-radius:16px;background:#e9e6da;box-shadow:inset 0 1px 3px rgba(20,24,70,.14);}
+.xp-tabs button{border-radius:12px;min-height:44px;transition:background-color .18s,color .18s;}
+.xp-tabs button[aria-selected=true]{color:var(--d);background:#fff;box-shadow:0 2px 6px rgba(20,24,70,.16);}
+.xp-tabs button[aria-selected=true]::after{display:none;}
+.xp-dl>div{padding:16px 0 16px 16px;border-top:0;border-left:4px solid var(--c);margin-bottom:14px;padding:4px 0 4px 16px;}
+.xp-dl dt small{color:var(--c);font-weight:700;}
+.ex-tr i{background:linear-gradient(var(--c),var(--d));}
+/* lessons and tests take the colour of the skill */
+.xp-k{display:inline-block;padding:4px 11px;border-radius:9px;color:var(--d);background:var(--t);font-size:14px;font-weight:700;}
+.xp-top .xp-back{color:var(--c);}
+.ex-play{background:linear-gradient(145deg,var(--c),var(--d));box-shadow:0 5px 12px -2px var(--c);}
+.ex-player{padding:12px 16px 12px 12px;border-radius:18px;background:var(--t);}
+.ex-player small{color:var(--d);font-weight:700;}
+.ex-pl{background:rgba(20,24,70,.14);}.ex-pl em,.ex-fp em,.ex-tb em,.ex-chip::after{background:var(--c);}
+.ex-ring .r{stroke:var(--c);}
+.ex-opt,.ex-l,.ex-chip,.ex-pick2{box-shadow:0 2px 5px rgba(20,24,70,.07);}
+.ex-opt i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:var(--d);background:var(--t);font-size:14.5px;}
+.ex-opt:not(:disabled):hover,.ex-l:not(:disabled):hover{border-color:var(--c);}
+.ex-opt.on,.ex-l.on{background:var(--c);border-color:var(--c);box-shadow:0 5px 12px -3px var(--c);}
+.ex-opt.on i{color:var(--d);background:#fff;}
+.ex-opt.good i{color:#fff;background:#24804a;}.ex-opt.miss i{color:#fff;background:#c2452f;}
+.ex-opt.good,.ex-l.good{background:#e7f6ec;border-color:#2e9e5b;}.ex-opt.miss,.ex-l.miss{background:#fdeeea;border-color:#e06a5a;}
+.ex-sel,.ex-in{background:var(--t);border-bottom-color:var(--c);}.ex-sel i,.ex-gap i,.ex-list i,.ex-pick2 i{color:var(--c);}
+.ex-sel.good,.ex-in.good{background:#e7f6ec;border-color:#2e9e5b;}.ex-sel.miss,.ex-in.miss{background:#fdeeea;border-color:#e06a5a;}
+.ex .reading-box{border-color:transparent;box-shadow:0 1px 2px rgba(20,24,70,.1),0 6px 16px rgba(20,24,70,.08);}
+.ex-foot{border-color:transparent;box-shadow:0 2px 4px rgba(5,10,48,.1),0 10px 28px rgba(5,10,48,.2);}
+.ca-tip summary{color:var(--c);}
+.ex-crit>div>b{color:var(--c);}
+.ex-grp small{color:var(--c);}
+.ex-mock .ex-map .ex-chip.on.ex-chip{background:var(--c);border-color:var(--c);}
+.ex-rows em{background:linear-gradient(90deg,var(--c),var(--d));}
+.xp-res>div .xp-e b{font-size:17px;}
+@media(max-width:560px){
+  .xp-hero{margin:-18px -16px 0;padding:16px 16px 22px;}
+  .xp-in .xp-hero{padding:14px 16px 18px;border-radius:18px;}
+  .xp-row{padding:11px 12px;}
+  .xp-tabs{gap:2px;padding:4px;}.xp-tabs button{padding:8px 3px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;}
+}
+
 .install-card{display:flex;align-items:center;gap:14px;margin:0 0 16px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:20px;padding:12px 16px;color:var(--navy);box-shadow:0 5px 0 #b5891f;}
 .install-card>span{font-size:32px;}.install-card div{flex:1;}
 .install-card b{font-family:'Baloo 2',sans-serif;font-size:18px;}.install-card p{margin:2px 0 0;font-size:13.5px;}
@@ -35058,7 +35133,7 @@ function exInfo(){const X=activeLesson.exam.X;
 const exClock=()=>{const s=Math.max(0,Math.ceil(EXS.left)),h=Math.floor(s/3600);return (h?h+':':'')+String(Math.floor(s%3600/60)).padStart(h?2:1,'0')+':'+String(s%60).padStart(2,'0');};
 function exMock(i){const E=activeLesson.exam,X=E.X,all=exTasks(),max=all.reduce((a,t)=>a+t.pts,0);
   if(EXS.ph==='intro')return `<div class="ex"><h2 class="title">${gcL(X.name)}: ${X.cam?exTitle(activeLesson):T2('mock test','próbny egzamin')+' '+E.paper[1]}</h2><p class="sub">${all.length} ${X.cam?T2('parts','części'):T2('tasks','zadań')} · ${max} ${T2('points','punktów')} · ${X.min} ${T2('minutes','minut')}</p>
-    <div class="ex-crit">${X.parts.map(([p,n,e])=>`<div><b>${all.filter(t=>t.part===p).reduce((a,t)=>a+t.pts,0)}</b><span><strong>${gcL(n)}</strong>${X.cam?T2('Parts','Części'):T2('Tasks','Zadania')}: ${all.filter(t=>t.part===p).map(t=>t.n).join(', ')}</span></div>`).join('')}</div>
+    <div class="ex-crit">${X.parts.map(([p,n,e])=>`<div class="xk-${p}"><b>${all.filter(t=>t.part===p).reduce((a,t)=>a+t.pts,0)}</b><span><strong>${gcL(n)}</strong>${X.cam?T2('Parts','Części'):T2('Tasks','Zadania')}: ${all.filter(t=>t.part===p).map(t=>t.n).join(', ')}</span></div>`).join('')}</div>
     <ul class="ex-rules"><li>${T2('You see the answers only at the end.','Odpowiedzi widać dopiero na końcu.')}</li><li>${T2('You can play every recording twice, like on the exam.','Każde nagranie można odtworzyć dwa razy, tak jak na egzaminie.')}</li><li>${T2('Your answers are saved on this device. When you close the test, the clock stops and you can come back later.','Odpowiedzi zapisują się na tym urządzeniu. Po zamknięciu testu zegar staje i można wrócić później.')}</li></ul>
     <div class="nav-row"><button class="btn secondary" onclick="showCourse()">${T2('Back','Wstecz')}</button><button class="btn btn-gold" onclick="exStart()">${T2('Start the test','Zacznij test')}</button></div></div>`;
   const done=EXS.ph==='done';
@@ -35070,13 +35145,13 @@ function exChip(T,k){const on=k===exAt();let c='',p=0,note='';
   if(EXS.ph==='done'){const r=exPartPts([T]);c=!r[2]?'':r[0]===r[1]?'full':r[0]?'some':'none';note=r[2]?`${r[0]} / ${r[1]}`:'?';}
   else{const n=T.wr?1:T.items.length;p=1-exEmptyN([T])/n;c=p===1?'full':'';note=T2(`${n-Math.round(p*n)} left`,`zostało ${n-Math.round(p*n)}`);}
   return {c:`ex-chip ${on?'on':''} ${c}`,p,label:`${T2('Task','Zadanie')} ${T.n}, ${note}`,on};}
-const exMap=X=>`<div class="ex-map" id="exMap" role="group" aria-label="${T2('Tasks','Zadania')}">${X.parts.map(([p,n,e],k)=>`<div class="ex-grp"><small>${gcL(n)}</small><div>${exTasks().map((T,i)=>{if(T.part!==p)return '';const c=exChip(T,i);return `<button class="${c.c}" id="exC${i}" aria-current="${c.on}" aria-label="${c.label}" onclick="exGo(${i})" style="--p:${c.p}">${T.n}</button>`;}).join('')}</div></div>`).join('')}</div>`;
+const exMap=X=>`<div class="ex-map" id="exMap" role="group" aria-label="${T2('Tasks','Zadania')}">${X.parts.map(([p,n,e],k)=>`<div class="ex-grp xk-${p}"><small>${gcL(n)}</small><div>${exTasks().map((T,i)=>{if(T.part!==p)return '';const c=exChip(T,i);return `<button class="${c.c}" id="exC${i}" aria-current="${c.on}" aria-label="${c.label}" onclick="exGo(${i})" style="--p:${c.p}">${T.n}</button>`;}).join('')}</div></div>`).join('')}</div>`;
 function exPaintChip(i){const T=exTasks()[i],b=$('exC'+i);if(!b)return;const c=exChip(T,i);b.className=c.c;b.style.setProperty('--p',c.p);b.setAttribute('aria-current',c.on);b.setAttribute('aria-label',c.label);}
 const exPaintChips=()=>exTasks().forEach((T,i)=>exPaintChip(i));
 function exPaintCount(){if(EXS.ph==='run')exPaintChip(exAt());}
 function exSeeChip(smooth){const m=$('exMap');if(!m)return;const c=$('exC'+exAt());if(!c)return;const a=m.getBoundingClientRect(),b=c.getBoundingClientRect(),z=a.width/m.offsetWidth||1;m.scrollTo({left:m.scrollLeft+(b.left-a.left-(a.width-b.width)/2)/z,behavior:smooth&&!exStill()?'smooth':'instant'});}
 function exStageHtml(){const all=exTasks(),i=exAt(),T=all[i],done=EXS.ph==='done',lab=k=>`${all[k].cam?T2('Part','Część'):T2('Task','Zadanie')} ${all[k].n}`;
-  return `<section class="ex-task">${exHead(T,1)}${exBody(T,done)}${done&&!T.wr?exScoreLine(T):''}</section>
+  return `<section class="ex-task xk-${T.part}">${exHead(T,1)}${exBody(T,done)}${done&&!T.wr?exScoreLine(T):''}</section>
    <div class="nav-row">${i?`<button class="btn secondary" onclick="exGo(${i-1})">← ${lab(i-1)}</button>`:'<div></div>'}${i<all.length-1?`<button class="btn btn-gold" onclick="exGo(${i+1})">${lab(i+1)} →</button>`:done?`<button class="btn btn-gold" onclick="go(current+1)">${T2('Finish','Zakończ')} →</button>`:`<button class="btn btn-gold" onclick="exAsk()">${T2('Finish the test','Zakończ test')}</button>`}</div>`;}
 function exStage(){const b=$('exStage');if(!b)return;b.innerHTML=exStageHtml();exEmo(b);}
 /* only the task changes; the clock and the map stay where they are */
@@ -35107,7 +35182,7 @@ function exResHtml(){const E=activeLesson.exam,X=E.X,R=(()=>{const all=exTasks()
   const pass=X.pass&&R.full?(R.got>=X.pass?`${T2(`This would be a pass: you need ${X.pass} points (30%).`,`Taki wynik zdaje maturę: potrzeba ${X.pass} punktów (30%).`)}`:`${T2(`You need ${X.pass} points (30%) to pass. You are ${X.pass-R.got} short.`,`Do zdania potrzeba ${X.pass} punktów (30%). Brakuje jeszcze: ${X.pass-R.got}.`)}`):'';
   return `<div class="ex-res" id="exRes"><h2 class="title">${T2('Your result','Twój wynik')}</h2>${EXS.time?`<p class="sub">${T2('Time is up.','Czas minął.')}</p>`:''}<div class="ex-big"${R.max?'':' hidden'}>${exRing(p,`<u data-n="${p}">${p}</u>%`,X.pass&&R.full?30:0)}<span>${R.got} / ${R.max} ${T2('points','pkt')}${R.full?'':`<small>${T2('without the writing task','bez wypowiedzi pisemnej')}</small>`}</span></div>
    ${pass?`<p class="ex-pass">${pass}</p>`:''}${X.cam?caBand(X,rows):''}${R.full?'':`<p class="ex-tip">${T2(X.cam?'Compare your text with the example and mark it to see your result.':'Mark your text in the Writing part to see the full result.',X.cam?'Porównaj swój tekst z przykładem i oceń go, aby zobaczyć wynik.':'Oceń swój tekst w części Wypowiedź pisemna, aby zobaczyć pełny wynik.')} <button class="seg" onclick="exPart(${X.parts.length-1})">${T2('Mark it now','Oceń teraz')}</button></p>`}
-   <div class="ex-rows">${rows.map((r,k)=>`<button onclick="exPart(${k})"><span>${gcL(r.n)}</span><i><em style="width:${r.ok?r.p:0}%"></em></i><b>${r.ok?r.g:'?'} / ${r.m}</b></button>`).join('')}</div>
+   <div class="ex-rows">${rows.map((r,k)=>`<button class="xk-${r.k}" onclick="exPart(${k})"><span>${gcL(r.n)}</span><i><em style="width:${r.ok?r.p:0}%"></em></i><b>${r.ok?r.g:'?'} / ${r.m}</b></button>`).join('')}</div>
    <div class="ex-btns">${weak&&weak.p<90&&!X.cam?`<button class="btn btn-gold" onclick="exLeave('ex-${X.id}-${weak.k}')">${T2('Practise','Poćwicz')}: ${gcL(weak.n)} →</button>`:''}<button class="btn secondary" onclick="exRestart()">${T2('Take the test again','Rozwiąż test jeszcze raz')}</button></div></div>`;}
 /* a new attempt is a new entry in the learning log */
 function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
@@ -35170,12 +35245,14 @@ function exTrend(X){const h=histList().filter(e=>e.p!=null&&EX_BY[e.l]&&EX_BY[e.
    one light sheet, plain rows with a line between them, one gold button. Cambridge (cam.js) uses the same pieces. */
 const xpLock=l=>typeof needsPremium==='function'&&needsPremium(l);
 const xpRow=(ic,name,note,end,click,cls)=>`<button class="xp-row ${cls||''}" onclick="${click}">${ic}<span class="xp-n"><b>${name}</b>${note?`<small>${note}</small>`:''}</span>${end?`<span class="xp-e">${end}</span>`:''}${xpIc('go','xp-ch')}</button>`;
+/* every level and every skill has its own colour (exampro.css) */
+const xpLv=s=>'xl-'+(s==='Pre A1'?'A0':s);
 const xpKind=E=>E.mock?'T':String(E.id)[0];
 /* a lesson: what it is, and on the right the best result or "Premium" */
 function xpLesson(l,note){const E=l.exam,r=C.lessons[l.id],bp=exBest(l.id);
   if(E.mock){let s=null;try{s=JSON.parse(localStorage.getItem('exm::'+l.id)||'null');}catch(e){}if(s&&s.ph==='run')note=`${T2('In progress, time left','Rozpoczęty, zostało')}: ${Math.ceil(s.left/60)} min`;}
   const end=xpLock(l)?`<i class="xp-pm">${xpIc('lock')}Premium</i>`:bp>=0?`<b>${bp}%</b>`:r&&r.done?xpIc('ok','xp-ok'):'';
-  return xpRow(`<span class="xp-i">${xpIc(xpKind(E))}</span>`,exTitle(l),note,end,`openLesson('${l.id}')`);}
+  return xpRow(`<span class="xp-i">${xpIc(xpKind(E))}</span>`,exTitle(l),note,end,`openLesson('${l.id}')`,'xk-'+xpKind(E));}
 const xpNote=l=>{const E=l.exam,n=E.tasks.length,q=E.tasks.reduce((a,t)=>a+t.items.length,0);
   return E.mock?`${E.tasks.reduce((a,t)=>a+t.pts,0)} ${T2('points','pkt')} · ${E.X.min} min`:E.id==='W'?T2(`${n} texts with examples`,`Teksty: ${n}, z przykładami`):`${T2('Tasks','Zadania')}: ${n} · ${T2('questions','pytania')}: ${q}`;};
 /* the three parts of an exam page; the page opens on practice */
@@ -35186,21 +35263,21 @@ function xpTabKey(e){if(!/^Arrow(Left|Right)$/.test(e.key))return;const a=[...do
 const xpBody=X=>(X.cam?caBody:exBodyPage)(X,XP_TAB[X.id]||'p');
 /* sheet for one exam: back, name, one line of facts, one gold button, three tabs */
 function xpSheet(X,up,name,facts,next,tabs){const cur=XP_TAB[X.id]||'p',[l,t]=next;
-  return `<div class="panel xp"><button class="xp-back" onclick="nav('${up[0]}')">${xpIc('back')}${up[1]}</button>
+  return `<div class="panel xp ${xpLv(X.show||X.lv)}"><div class="xp-hero"><button class="xp-back" onclick="nav('${up[0]}')">${xpIc('back')}${up[1]}</button>
    <header class="xp-h"><i class="xp-lv">${X.show||X.lv}</i><div><h2 class="tc-raw">${name}</h2><p>${facts}</p></div></header>
-   <button class="btn btn-gold xp-go" onclick="openLesson('${l.id}')">${t}: ${exTitle(l)}</button>
+   <button class="btn btn-gold xp-go" onclick="openLesson('${l.id}')">${t}: ${exTitle(l)}</button></div>
    <div class="xp-tabs" role="tablist" onkeydown="xpTabKey(event)">${tabs.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}" aria-controls="xpBody" onclick="xpTab('${X.id}','${k}')">${n}</button>`).join('')}</div>
    <div id="xpBody" role="tabpanel">${xpBody(X)}</div></div>`;}
 const xpDone=(d,n)=>d?`<small>${d} / ${n}</small>`:'';
-function exHome(){return `<div class="panel xp"><h2 class="xp-t">${T2('Exams','Egzaminy')}</h2><p class="xp-s">${T2('Choose your exam. Practise it part by part, then take a full test.','Wybierz swój egzamin. Ćwicz go część po części, a potem rozwiąż cały test.')}</p>
-  <h3 class="xp-g">${T2('Polish school exams','Egzaminy szkolne')}</h3><div class="xp-list">${Object.values(EXAMS).map(X=>xpRow(`<i class="xp-lv">${X.lv}</i>`,gcL(X.name),exWhen(X),xpDone(X.lessons.filter(l=>lessonDone(l.id)).length,X.lessons.length),`nav('exam/${X.id}')`)).join('')}</div>
-  <h3 class="xp-g">${T2('International exams','Egzaminy międzynarodowe')}</h3><div class="xp-list">${xpRow('<i class="xp-lv sm">A1–C2</i>','Cambridge English',T2('Eight exams, from Starters to Proficiency','Osiem egzaminów, od Starters do Proficiency'),'',"nav('cambridge')")}</div></div>`;}
+function exHome(){return `<div class="panel xp xl-B1"><div class="xp-hero"><h2 class="xp-t">${T2('Exams','Egzaminy')}</h2><p class="xp-s">${T2('Choose your exam. Practise it part by part, then take a full test.','Wybierz swój egzamin. Ćwicz go część po części, a potem rozwiąż cały test.')}</p></div>
+  <h3 class="xp-g">${T2('Polish school exams','Egzaminy szkolne')}</h3><div class="xp-list">${Object.values(EXAMS).map(X=>xpRow(`<i class="xp-lv">${X.lv}</i>`,gcL(X.name),exWhen(X),xpDone(X.lessons.filter(l=>lessonDone(l.id)).length,X.lessons.length),`nav('exam/${X.id}')`,xpLv(X.lv))).join('')}</div>
+  <h3 class="xp-g">${T2('International exams','Egzaminy międzynarodowe')}</h3><div class="xp-list">${xpRow('<i class="xp-lv sm">A1–C2</i>','Cambridge English',T2('Eight exams, from Starters to Proficiency','Osiem egzaminów, od Starters do Proficiency'),'',"nav('cambridge')",'xl-C1')}</div></div>`;}
 function exPage(X){return xpSheet(X,['exam',T2('Exams','Egzaminy')],gcL(X.name),exWhen(X)||gcL(X.sub),exNext(X),[['p',T2('Practice','Ćwiczenia')],['t',T2('Mock tests','Próbne testy')],['i',T2('About','O egzaminie')]]);}
 function exBodyPage(X,k){const P=X.tasks.reduce((a,r)=>a+r[2],0);
   if(k==='p')return `<div class="xp-list">${X.lessons.filter(l=>!l.exam.mock).map(l=>xpLesson(l,xpNote(l))).join('')}</div>`;
   if(k==='t')return `<p class="xp-s">${T2('A full exam with a clock. You see your result and the reasons at the end.','Cały egzamin na czas. Wynik i wyjaśnienia zobaczysz na końcu.')}</p><div class="xp-list">${X.lessons.filter(l=>l.exam.mock).map(l=>xpLesson(l,xpNote(l))).join('')}</div>${exTrend(X)}`;
   return `<p class="xp-s">${X.tasks.length} ${T2('tasks','zadań')} · ${P} ${T2('points','punktów')} · ${X.min} ${T2('minutes','minut')}${exWhen(X)?` · ${T2('starts at 9:00','początek o 9:00')}`:''}</p>
-   <dl class="xp-dl">${X.parts.map(([p,n])=>{const r=X.tasks.map((t,i)=>[t,i+1]).filter(([t])=>t[1]===p);return `<div><dt>${gcL(n)}<small>${r.reduce((a,[t])=>a+t[2],0)} ${T2('points','pkt')}</small></dt><dd>${r.map(([t,i])=>`<span>${i}. ${LANG==='pl'?PL_UI[t[3]]||t[3]:t[3]}</span>`).join('')}</dd></div>`;}).join('')}</dl>
+   <dl class="xp-dl">${X.parts.map(([p,n])=>{const r=X.tasks.map((t,i)=>[t,i+1]).filter(([t])=>t[1]===p);return `<div class="xk-${p}"><dt>${gcL(n)}<small>${r.reduce((a,[t])=>a+t[2],0)} ${T2('points','pkt')}</small></dt><dd>${r.map(([t,i])=>`<span>${i}. ${LANG==='pl'?PL_UI[t[3]]||t[3]:t[3]}</span>`).join('')}</dd></div>`;}).join('')}</dl>
    <p class="gc-src">${T2('All tasks were written for Leogrow in the format of the exam. They are not official CKE papers. The number of tasks and points can change a little from year to year, so check the official information at cke.gov.pl before the exam.','Wszystkie zadania powstały dla Leogrow w formacie egzaminu. To nie są oficjalne arkusze CKE. Liczba zadań i punktów może się trochę zmieniać co roku, więc przed egzaminem sprawdź oficjalne informacje na cke.gov.pl.')}${X.id==='mp'?' '+T2('The matura also has a spoken part, which is not here yet.','Matura ma też część ustną, której tu jeszcze nie ma.'):''}${X.id==='mr'?' '+T2('There is no minimum score at the extended level. Universities look at your result in percent.','Na poziomie rozszerzonym nie ma progu zdania. Dla uczelni liczy się wynik w procentach.'):''}</p>`;}
 (function(){
   const _rc=renderCourse;renderCourse=function(){const m=VIEW&&/^exam(?:\/(.+))?$/.exec(VIEW.track||'');
@@ -35903,9 +35980,9 @@ const caMine=()=>{const p=PROF();if(!p)return '';return p.track==='kids'?({A0:'s
 const caPrac=X=>X.lessons.filter(l=>!l.exam.mock),caTimed=X=>X.lessons.filter(l=>l.exam.mock);
 const caNote=()=>T2('All texts, tasks and pictures were made for Leogrow in the format of the exams. Leogrow is not connected with Cambridge University Press & Assessment, and these are not official papers. Before your exam, check the current rules and sample papers at cambridgeenglish.org.','Wszystkie teksty, zadania i obrazki powstały dla Leogrow w formacie egzaminów. Leogrow nie jest powiązane z Cambridge University Press & Assessment, a to nie są oficjalne arkusze. Przed egzaminem sprawdź aktualne zasady i przykładowe arkusze na cambridgeenglish.org.');
 /* the pages use the same sheet, rows and tabs as the Polish exams (xp… in exam.js) */
-function caHome(){const all=Object.values(CAMS),row=X=>{const P=caPrac(X),me=caMine()===X.id;return xpRow(`<i class="xp-lv ${X.show.length>3?'sm':''}">${X.show}</i>`,`<span class="tc-raw">${X.name.split('¦')[0].replace(X.show+' ','')}${X.kid?'':` (${X.old})`}</span>`,(me?`<i class="xp-me">${T2('Your level','Twój poziom')}</i> · `:'')+gcL(X.sub),xpDone(P.filter(l=>lessonDone(l.id)).length,P.length),`nav('cambridge/${X.id}')`);};
+function caHome(){const all=Object.values(CAMS),row=X=>{const P=caPrac(X),me=caMine()===X.id;return xpRow(`<i class="xp-lv ${X.show.length>3?'sm':''}">${X.show}</i>`,`<span class="tc-raw">${X.name.split('¦')[0].replace(X.show+' ','')}${X.kid?'':` (${X.old})`}</span>`,(me?`<i class="xp-me">${T2('Your level','Twój poziom')}</i> · `:'')+gcL(X.sub),xpDone(P.filter(l=>lessonDone(l.id)).length,P.length),`nav('cambridge/${X.id}')`,xpLv(X.show));};
   const sec=(t,L)=>`<h3 class="xp-g">${t}</h3><div class="xp-list">${L.map(row).join('')}</div>`,A=sec(T2('For children','Dla dzieci'),all.filter(x=>x.kid)),B=sec(T2('For teens and adults','Dla nastolatków i dorosłych'),all.filter(x=>!x.kid));
-  return `<div class="panel xp"><button class="xp-back" onclick="nav(${gcAdult()?"'exam'":''})">${xpIc('back')}${gcAdult()?T2('Exams','Egzaminy'):T2('Home','Start')}</button><h2 class="xp-t">Cambridge English</h2><p class="xp-s">${T2('Choose your exam. Every answer comes with a reason.','Wybierz swój egzamin. Każda odpowiedź ma wyjaśnienie.')}</p>
+  return `<div class="panel xp xl-C1"><div class="xp-hero"><button class="xp-back" onclick="nav(${gcAdult()?"'exam'":''})">${xpIc('back')}${gcAdult()?T2('Exams','Egzaminy'):T2('Home','Start')}</button><h2 class="xp-t">Cambridge English</h2><p class="xp-s">${T2('Choose your exam. Every answer comes with a reason.','Wybierz swój egzamin. Każda odpowiedź ma wyjaśnienie.')}</p></div>
   ${caKids()?A+B:B+A}<p class="gc-src">${caNote()}</p></div>`;}
 function caLesNote(l){const E=l.exam,n=E.tasks.reduce((a,t)=>a+t.items.length,0);
   return E.mock?`${E.X.min} min`:E.id==='W'?T2(`${E.tasks.length} texts with examples`,`Teksty: ${E.tasks.length}, z przykładami`):E.id==='S'?T2(`${l.zones.length} parts with sample answers`,`Części: ${l.zones.length}, z przykładowymi odpowiedziami`):E.id==='V'?T2(`${n} words and a quiz`,`Słówka: ${n}, i quiz`):`${T2('Parts','Części')}: ${new Set(E.tasks.map(t=>String(t.n)[0])).size} · ${T2('questions','pytania')}: ${n}`;}
@@ -35915,7 +35992,7 @@ function caBody(X,k){
   if(k==='p')return `<div class="xp-list">${caPrac(X).map(l=>xpLesson(l,caLesNote(l))).join('')}</div>`;
   if(k==='t')return `<p class="xp-s">${T2('The same questions as in practice, with a clock. For an honest result, take these first.','Te same pytania co w ćwiczeniach, ale na czas. Aby uczciwie sprawdzić swój wynik, zacznij od tych testów.')}</p><div class="xp-list">${caTimed(X).map(l=>xpLesson(l,caLesNote(l))).join('')}</div>`;
   const tot=X.min.R+X.min.L+(X.min.W||0),rows=[[X.use?CA_NAME.RU:X.rw?CA_NAME.RW:CA_NAME.R,X.rw?[...X.tR,...caWriteEx(X)]:X.tR,X.min.R],[CA_NAME.L,X.tL,X.min.L]];if(X.tW&&!X.rw)rows.push([CA_NAME.W,caWriteEx(X),X.min.W]);
-  const row=(n,m,L)=>`<div><dt>${gcL(n)}<small>${m} min</small></dt><dd>${L.map(x=>`<span>${x}</span>`).join('')}</dd></div>`;
+  const row=(n,m,L)=>`<div class="xk-${['R','L','W','S'].find(k=>CA_NAME[k]===n)||'R'}"><dt>${gcL(n)}<small>${m} min</small></dt><dd>${L.map(x=>`<span>${x}</span>`).join('')}</dd></div>`;
   return `<p class="xp-s">${T2(`The real exam takes about ${tot} minutes, plus ${X.sp} minutes of speaking.`,`Prawdziwy egzamin trwa około ${tot} minut i ${X.sp} minut rozmowy.`)}</p>
    <dl class="xp-dl">${rows.map(([n,Ts,m])=>row(n,m,Ts.map(T=>`${T.n}. ${LANG==='pl'?PL_UI[T.label]||T.label:T.label}`))).join('')}${row(CA_NAME.S,X.sp,X.src.S.map((d,i)=>`${i+1}. ${gcL(d.l).replace(/^(Part|Część) \d: /,'').replace(/^./,c=>c.toUpperCase())}`))}</dl>
    <p class="gc-src">${caNote()}</p>`;}
@@ -38326,10 +38403,13 @@ const LeoLive=(function(){
    Points, coins, chests and the learning log work as before; they are only shown quietly.
    The pages themselves are in exam.js (xp…) and cam.js; the look is in exampro.css.
    ===================================================================== */
+/* the skill of the open lesson gives it its colour */
+const xpPaint=()=>{const p=$('panel');if(p){[...p.classList].forEach(c=>/^xk-/.test(c)&&p.classList.remove(c));if(xpOn())p.classList.add('xk-'+xpKind(activeLesson.exam));}};
 const xpOn=()=>!!(activeLesson&&activeLesson.exam);
 (function(){
   const _bc=burstConfetti;burstConfetti=function(){if(!xpOn())return _bc.apply(this,arguments);};
   const _fl=flyLemurToScore;flyLemurToScore=function(){if(!xpOn())return _fl.apply(this,arguments);};
+  const _sp=setPanel;setPanel=function(){const r=_sp.apply(this,arguments);xpPaint();return r;};
   const _rw=rLessonWelcome;rLessonWelcome=function(){return xpOn()?xpStart():_rw.apply(this,arguments);};
   const _fin=rLessonFinish;rLessonFinish=function(){const h=_fin.apply(this,arguments);return xpOn()?xpFinish(h):h;};
 })();
@@ -38339,14 +38419,14 @@ function xpGot(z,i){const T=z.task&&exT(z.task);if(T&&EXS.done[T.id]){if(!T.wr)r
   return zoneStars[i]!=null?xpIc('ok','xp-ok'):'';}
 /* start page: what is inside, every task can be opened from here */
 function xpStart(){const l=activeLesson,X=l.exam.X;
-  return `<div class="ex xp-in"><button class="xp-back" onclick="showCourse()">${xpIc('back')}${gcL(X.name)}</button><h2 class="xp-t">${exTitle(l)}</h2><p class="xp-s">${l.intro}</p>
+  return `<div class="ex xp-in"><div class="xp-hero"><button class="xp-back" onclick="showCourse()">${xpIc('back')}${gcL(X.name)}</button><h2 class="xp-t">${exTitle(l)}</h2><p class="xp-s">${l.intro}</p></div>
    <div class="xp-list">${zones.map((z,i)=>z.type==='welcome'||z.type==='finish'?'':xpRow(`<i class="xp-no">${i}</i>`,xpLab(z),(T=>T&&T.items.length?`${T2('Questions','Pytania')}: ${T.items.length}`:'')(z.task&&exT(z.task)),xpGot(z,i),`go(${i})`)).join('')}</div>
    <div class="nav-row"><span></span><button class="btn btn-gold" onclick="go(1)">${T2('Start','Zacznij')}</button></div></div>`;}
 /* finish page: the result of every task and one next step. h = the usual page, which has already saved everything */
 function xpFinish(h){const l=activeLesson,E=l.exam,d=document.createElement('template');d.innerHTML=h;const q=s=>d.content.querySelector(s);
   const ls=E.X.lessons,n=ls[ls.findIndex(x=>x.id===l.id)+1],coin=q('.rw-earn b'),hw=q('.tc-fin'),chest=q('.ch-earn:not(.quiet)');
   const rows=E.mock?(R=>R.max?[[T2('Result','Wynik'),`<b>${R.got} / ${R.max}</b>`]]:[])(xpRes()):zones.map((z,i)=>[z,i]).filter(([z])=>GRADED.has(z.type)).map(([z,i])=>[xpLab(z),xpGot(z,i)||`<small>${T2('not checked','nie sprawdzono')}</small>`]);
-  return `<div class="ex xp-in xp-fin"><h2 class="xp-t">${T2('Finished','Ukończono')}: ${exTitle(l)}</h2><p class="xp-s">${gcL(E.X.name)}${coin?` · ${coin.textContent.trim()}`:''}</p>
+  return `<div class="ex xp-in xp-fin"><div class="xp-hero"><h2 class="xp-t">${T2('Finished','Ukończono')}: ${exTitle(l)}</h2><p class="xp-s">${gcL(E.X.name)}${coin?` · ${coin.textContent.trim()}`:''}</p></div>
    ${rows.length?`<div class="xp-res">${rows.map(([a,b])=>`<div><span>${a}</span><span class="xp-e">${b}</span></div>`).join('')}</div>`:''}${hw?hw.outerHTML:''}${chest?chest.outerHTML:''}
    <div class="nav-row"><button class="btn secondary" onclick="showCourse()">${T2('Back to the exam','Wróć do egzaminu')}</button>${n?`<button class="btn btn-gold" onclick="exLeave('${n.id}')">${T2('Next','Dalej')}: ${exTitle(n)}</button>`:''}</div></div>`;}
 const xpRes=()=>{const all=exTasks(),A=exPartPts(all),a=exPartPts(all.filter(t=>!t.wr));return A[2]?{got:A[0],max:A[1]}:{got:a[0],max:a[1]};};
