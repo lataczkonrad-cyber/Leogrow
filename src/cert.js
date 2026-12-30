@@ -36,7 +36,7 @@ async function cmDraw(){const cv=$('cmCv');if(!cv)return;const p=PROF()||{track:
   if(s.words)main.push([s.words,T2(s.words===1?'word':'words','słówek')]);else if(s.min)main.push([s.min,T2('minutes','minut')]);main.push([p.level,T2('level','poziom')]);
   const gap=26,cw=(W-120-gap*(main.length-1))/main.length;main.forEach(([v,t],i)=>{const a=60+i*(cw+gap);x.fillStyle='#fdfaf0';box(a,920,cw,216,38);x.fill();x.fillStyle='#050a30';x.font=B(100);x.fillText(String(v),a+cw/2,1036);x.fillStyle='#565b7d';fit(t,z=>M(z,700),30,cw-30);x.fillText(t,a+cw/2,1092);});
   const more=[s.lessons&&T2(`${s.lessons} lesson${s.lessons>1?'s':''}`,`lekcje: ${s.lessons}`),s.words&&s.min&&T2(`${s.min} min of practice`,`${s.min} min ćwiczeń`)].filter(Boolean).join('  ·  ');
-  x.fillStyle='#cdd3f3';x.font=M(32);if(more)x.fillText(more,W/2,1206);x.fillStyle='#ffd873';x.font=M(28,700);x.fillText('leogrow.netlify.app',W/2,1282);}
+  x.fillStyle='#cdd3f3';x.font=M(32);if(more)x.fillText(more,W/2,1206);x.fillStyle='#ffd873';x.font=M(28,700);x.fillText('leogrow.pl',W/2,1282);}
 const cmFile=()=>new Promise(r=>$('cmCv').toBlob(b=>r(new File([b],`leogrow-${CM}.png`,{type:'image/png'})),'image/png'));
 async function cmSave(f){f=f instanceof File?f:await cmFile();const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);_comboToastText(T2('Picture saved','Obrazek zapisany'));}
 async function cmShare(){const f=await cmFile();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e&&e.name!=='AbortError')cmSave(f);}}else cmSave(f);}

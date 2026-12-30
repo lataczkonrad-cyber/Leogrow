@@ -81,7 +81,7 @@ export function encrypt(payload, p256dh, auth, _test) {
 }
 
 // Sends one notification. Returns the push service's HTTP status (201 = sent, 404/410 = subscription is gone).
-export async function sendPush(sub, data, keys, { ttl = 6 * 3600, subject = 'https://leogrow.netlify.app' } = {}) {
+export async function sendPush(sub, data, keys, { ttl = 6 * 3600, subject = 'https://leogrow.pl' } = {}) {
   const r = await fetch(sub.endpoint, {
     method: 'POST',
     headers: {

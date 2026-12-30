@@ -87,7 +87,7 @@ async function frShare(){const m=frMe();if(!m)return;const url=frLink(),txt=T2(`
 function frCopy(t,ok){const done=()=>_comboToastText(ok||T2('📋 Copied','📋 Skopiowano'));
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{prompt('',t);});else{prompt('',t);}}
 
-/* invite links: leogrow.netlify.app/?friend=CODE */
+/* invite links: leogrow.pl/?friend=CODE */
 (function(){try{const q=new URLSearchParams(location.search),c=frClean(q.get('friend'));
   if(c){localStorage.setItem('lg_friend_pending',c);q.delete('friend');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
     VIEW={track:'friends',level:null};}}catch(e){}})();

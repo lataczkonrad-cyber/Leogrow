@@ -12,7 +12,7 @@ That's all. No new keys are needed: the server makes its own push keys the first
 (It uses the `SUPABASE_SERVICE_ROLE_KEY` that is already in Netlify for Premium.)
 
 ## 2. Try it
-- **Android phone or computer (Chrome, Edge, Firefox):** open leogrow.netlify.app → **🎯 Goal & reminder** → **🔔 Turn on reminders** → **Allow**.
+- **Android phone or computer (Chrome, Edge, Firefox):** open leogrow.pl → **🎯 Goal & reminder** → **🔔 Turn on reminders** → **Allow**.
   A "🔔 Reminders are on" message pops up within a few seconds. That means it works.
 - **iPhone / iPad (iOS 16.4 or newer):** first open the site in Safari, tap **Share ⬆️ → Add to Home Screen**,
   open Leogrow from the Home Screen icon, then turn reminders on as above. (Apple only allows reminders for apps on the Home Screen.)

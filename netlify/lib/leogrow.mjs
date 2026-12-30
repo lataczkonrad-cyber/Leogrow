@@ -23,7 +23,7 @@ export const json = (body, status = 200) =>
 export function siteUrl(req) {
   const o = req.headers.get('origin');
   if (o && /^https:\/\/[a-z0-9.-]+$/i.test(o)) return o;
-  return process.env.URL || 'https://leogrow.netlify.app';
+  return process.env.URL || 'https://leogrow.pl';
 }
 
 function needEnv(name) {

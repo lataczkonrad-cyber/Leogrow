@@ -444,7 +444,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
     ${qbPlayersHtml(list)}<p class="sub">${T2('The race starts in a moment…','Wyścig zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
   const s=QB.set||QB_SET;
   let h=`<div class="panel qb-lobby">${zoneTag(QB.host?T2('YOUR GAME','TWOJA GRA'):T2('WAITING ROOM','POCZEKALNIA'))}`;
-  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz z PIN-em:')}</p>
+  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.pl → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.pl → Wyścig Leo → Dołącz z PIN-em:')}</p>
     <div class="qb-bigpin" onclick="qbCopy('${QB.pin}')">${qbFmtPin(QB.pin)}</div>
     <div class="fr-btns"><button class="btn btn-gold" onclick="qbShare()">📨 ${T2('Send invite link','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="qbCopy('${QB.pin}')">📋 ${T2('Copy PIN','Kopiuj PIN')}</button></div>`;
   else h+=`<h2 class="title">${T2("You're in!","Jesteś w grze!")} 🎉</h2><p class="sub">${T2('Waiting for the host to start the game…','Czekamy, aż gospodarz zacznie grę…')}</p><div class="qb-pinsm">PIN ${qbFmtPin(QB.pin)}</div>`;
@@ -558,7 +558,7 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
   if(navigator.share){try{await navigator.share({title:'Leogrow',text:txt,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   qbCopy(txt+' '+url);}
 
-/* invite links: leogrow.netlify.app/?battle=123456 */
+/* invite links: leogrow.pl/?battle=123456 */
 (function(){try{const q=new URLSearchParams(location.search),p=String(q.get('battle')||'').replace(/\D/g,'');
   if(p.length===6){QB.joinPin=p;q.delete('battle');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);VIEW={track:'battle',level:null};}}catch(e){}})();
 

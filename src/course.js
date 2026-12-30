@@ -2414,7 +2414,7 @@ const ALL_LESSONS=[];
 COURSE.units.forEach((u,ui)=>u.lessons.forEach((l,li)=>{l.unit=u;l.num=`${ui+1}.${li+1}`;ALL_LESSONS.push(l);}));
 
 /* ---------- course progress (persistence) ---------- */
-/* separate tester version: leogrow.netlify.app/tester (or ?tester) keeps its own progress and never syncs to the cloud */
+/* separate tester version: leogrow.pl/tester (or ?tester) keeps its own progress and never syncs to the cloud */
 const TESTER_SITE=/^https?:$/.test(location.protocol)&&(/\/tester\/?$/.test(location.pathname)||/[?&]tester\b/.test(location.search));
 const SAVE_KEY=TESTER_SITE?'leogrowTesterProgress_v1':'lingrowCourse_dailyRoutines_v1';
 /* ---------- whose progress is on this device ----------
@@ -2786,7 +2786,7 @@ function oauthButtons(){
     ${OAUTH.apple?`<button class="oauth-btn oauth-apple" onclick="oauthSignIn('apple',this)">${A_ICON}<span>${T2('Continue with Apple','Kontynuuj z Apple')}</span></button>`:''}
     <div class="oauth-or"><span>${T2('or with email','lub e-mailem')}</span></div></div>`;
 }
-/* Google's own sign-in window (shows "leogrow.netlify.app", not the Supabase address).
+/* Google's own sign-in window (shows "leogrow.pl", not the Supabase address).
    Needs googleClientId in lingrow-config.js; falls back to the normal redirect button if Google's script can't load. */
 let _gisLoad=null,_gisNonce=null;
 function loadGis(){if(window.google&&google.accounts&&google.accounts.id)return Promise.resolve();
