@@ -3,7 +3,8 @@
    src/voice/lines.json, so tools/voice_gen.py can make them.  Run after building the site:
      cd src && python3 assemble.py && cd .. && node tools/voice_lines.js
    Covers the course (word cards, "Listen and choose", "Say it") and Business English (dialogue lines,
-   phrase tables, model emails, dictation / listening items, flashcards). Needs Playwright. */
+   phrase tables, model emails, dictation / listening items, flashcards). Needs Playwright.
+   Lines that look different from how they sound (gaps "…", "24/7", "(2.4m)") get their spoken version in src/voice/say.json. */
 const path = require('path'), fs = require('fs');
 const {chromium} = require('playwright');
 const ROOT = path.join(__dirname, '..');
