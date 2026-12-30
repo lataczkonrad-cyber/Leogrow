@@ -94,12 +94,6 @@ body.in-exam:has(.ex-mock,.ex-rules) #trail{display:none;}
 .ex-tip{background:#f0eee5;font-weight:500;}
 /* recording: one button and one line */
 .ex-rec{margin-bottom:14px;}
-.ex-player{background:none;color:var(--navy);padding:0;border-radius:0;gap:14px;}
-.ex-play{width:48px;height:48px;background:var(--navy);color:#fff;}
-.ex-play .xp-ic{width:24px;height:24px;stroke:none;}
-.ex-player small{margin:0 0 7px;font-size:14.5px;color:#565b7d;}
-.ex-pl{display:block;height:4px;border-radius:4px;background:#dedacb;overflow:hidden;}
-.ex-pl em{display:block;height:100%;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s;}
 .ex-script{background:#f0eee5;font-weight:500;}
 .ex-script.talk p::before{content:"–";}
 /* the bar at the bottom */
@@ -173,10 +167,6 @@ body.in-exam:has(.ex-mock,.ex-rules) #trail{display:none;}
 /* lessons and tests */
 .xp-k{display:inline-block;padding:4px 11px;border-radius:9px;color:var(--d);background:var(--t);font-size:14px;font-weight:700;}
 .xp-top .xp-back{color:var(--c);}
-.ex-play{color:var(--d);background:linear-gradient(145deg,#ffd873,var(--g));box-shadow:0 4px 12px rgba(0,0,0,.35);}
-.ex-player{padding:12px 16px 12px 12px;border-radius:18px;background:linear-gradient(145deg,var(--c),var(--d));box-shadow:0 6px 16px -4px rgba(7,12,58,.5);}
-.ex-player small{color:#fff;font-weight:700;}
-.ex-pl{background:rgba(255,255,255,.22);}.ex-pl em,.ex-fp em,.ex-tb em,.ex-chip::after{background:var(--g);}
 .ex-ring .r{stroke:var(--g);}
 .ex-opt,.ex-l,.ex-chip,.ex-pick2{box-shadow:0 2px 5px rgba(20,24,70,.07);}
 .ex-opt i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:var(--d);background:var(--t);font-size:14.5px;}

@@ -3,7 +3,6 @@
    State is per step index, so it is cleared whenever a lesson opens.
    ===================================================================== */
 (function(){
-let DL_RUN=0;                     // bumps when another sound starts, so 'play the whole dialogue' stops
 const SX={};                      // state per step
 const st=(i,init)=>SX[i]||(SX[i]=init());
 function rp(){const y=window.scrollY;setPanel(renderZone(current));try{emojify($('panel'));}catch(e){}window.scrollTo(0,y);}
@@ -19,6 +18,7 @@ window.lgClip=(t,o)=>{const f=clipOf(t);if(!f)return null;o=o||{};
   try{speechSynthesis.cancel();}catch(e){}
   try{if(_vAud)_vAud.pause();}catch(e){}
   const a=new Audio('voice/'+f);a.preservesPitch=a.webkitPreservesPitch=a.mozPreservesPitch=!o.tone;a.defaultPlaybackRate=a.playbackRate=o.tone||o.rate||1;
+  if(o.at)a.addEventListener('loadedmetadata',()=>{try{a.currentTime=o.at;}catch(e){}},{once:true});   // start in the middle (seconds of the clip)
   _vAud=a;window._voiceBusy=true;let over=false;
   const free=()=>{if(_vAud===a)window._voiceBusy=false;},bad=()=>{if(over)return;over=true;free();if(o.onfail)o.onfail();};
   a.onplaying=()=>{if(o.onstart)o.onstart();};a.onpause=free;a.onerror=bad;
@@ -34,7 +34,6 @@ window.vCast=names=>{const L=names.map(n=>V_ANY.test(String(n).toLowerCase())?nu
   return L.map(w=>{if(w===null)w=L.some(x=>x===true)?false:true;const c=k[+w]++;return {w,tone:c?DL_TONE[c%5]:0};});};
 window.vText=(t,w)=>w&&clipOf('w:'+String(t).trim())?'w:'+String(t).trim():t;
 function say(text,opt){opt=opt||{};try{
-  DL_RUN++;
   if(!opt.queue&&(opt.slow||opt.pitch)&&lgClip(text,opt.slow?{rate:.7}:{tone:opt.tone}))return;
   if(opt.plain)text=opt.plain;
   if(!opt.queue)speechSynthesis.cancel();
@@ -52,18 +51,15 @@ function dlRender(i){const z=zones[i],s=st(i,()=>({show:!z.hide,playing:-1}));co
   const rows=z.lines.map(([who,t],k)=>{const side=names.indexOf(who)%2?'r':'l';
     return `<div class="shd-row ${side}${s.playing===k?' on':''}"><div class="shd-av">${z.cast[who]||'🙂'}</div><div class="shd-bub"><b>${who}</b><span>${s.show?t:'<i class="shd-hid">• • • • • • • •</i>'}</span></div><button class="shd-say" onclick="SH_dlSay(${i},${k})" aria-label="Listen">🔊</button></div>`;}).join('');
   return `${zoneTag(z.hide?'LISTENING':'DIALOGUE')}<h2 class="title">${z.title}</h2><p class="sub">${z.sub||''}</p>
-  <div class="shd-tools"><button class="btn btn-gold" onclick="SH_dlAll(${i})">▶ Play the whole dialogue</button>${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
+  <div class="shd-tools">${dlPlayer(i)}${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
   <div class="shd">${rows}</div>${navRow(true)}`;}
 window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];const v=vCast(names)[names.indexOf(who)];say(vText(t,v.w),{voice:names.indexOf(who),tone:v.tone,plain:t,pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
 window.SH_dlShow=i=>{const s=st(i,()=>({}));s.show=!s.show;rp();};
-window.SH_dlAll=i=>{const z=zones[i],names=Object.keys(z.cast),s=st(i,()=>({}));try{speechSynthesis.cancel();}catch(e){}
-  const mark=k=>{s.playing=k;document.querySelectorAll('.shd-row').forEach((r,j)=>r.classList.toggle('on',j===k));const r=document.querySelectorAll('.shd-row')[k];if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest',behavior:'smooth'});};
-  const my=++DL_RUN,V=vCast(names);let k=0;
-  const next=()=>{if(my!==DL_RUN||!document.querySelector('.shd-row')||zones[i]!==z)return;if(k>=z.lines.length){mark(-1);return;}
-    const [who,t]=z.lines[k],n=names.indexOf(who),j=k++;
-    const go=()=>setTimeout(next,250),tts=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.9;u.pitch=[1,1.15,0.9,1.25,0.8][n%5];const vs=voiceEn();if(vs.length)u.voice=vs[n%Math.min(vs.length,3)];u.onend=go;window._dlU=u;speechSynthesis.speak(u);}catch(e){}};
-    mark(j);if(!lgClip(vText(t,V[n].w),{tone:V[n].tone,onend:go,onfail:tts}))tts();};
-  next();};
+/* the whole dialogue in the player for long recordings; the line being said is lit up */
+function dlPlayer(i){const z=zones[i],names=Object.keys(z.cast),V=vCast(names),s=st(i,()=>({}));
+  return lpHtml((activeLesson&&activeLesson.id||'')+':dl'+i,z.lines.map(([who,t])=>{const n=names.indexOf(who),v=V[n]||{};
+    return {t:vText(t,v.w),tone:v.tone,say:{t,rate:.9,pitch:[1,1.15,0.9,1.25,0.8][n%5],v:()=>{const vs=voiceEn();return vs.length?vs[n%Math.min(vs.length,3)]:null;}}};}),
+   {name:()=>T2('The whole dialogue','Cały dialog'),seg:k=>{s.playing=k;const R=document.querySelectorAll('.shd-row');R.forEach((r,j)=>r.classList.toggle('on',j===k));if(k>=0&&R[k])R[k].scrollIntoView({block:'nearest',behavior:'smooth'});}});}
 
 /* ---- dictation ---- */
 function dcRender(i){const z=zones[i],s=st(i,()=>({v:{},r:{}}));const done=z.items.filter((_,k)=>s.r[k]==='ok'||s.r[k]==='shown').length;

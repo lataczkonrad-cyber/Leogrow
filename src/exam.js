@@ -113,7 +113,7 @@ function exRight(it,v){if(v==null||v==='')return false;if(it.k!=='x')return v===
   return it.pl?f.some(x=>exPlain(x)===exPlain(v)):gcSame(v,f);}
 
 /* ---------- the state of the open lesson: practice lives in memory, a mock test is saved on the device ---------- */
-let EXS={}, EX_TICK=null, EX_LAST=0, EX_PLAY=null;
+let EXS={}, EX_TICK=null, EX_LAST=0;
 const exKey=()=>'exm:'+((typeof TL!=='undefined'&&TL.stu)||'')+':'+activeLesson.id;
 const exIsMock=()=>!!(activeLesson&&activeLesson.exam&&activeLesson.exam.mock);
 function exFresh(){return {ph:'intro',a:{},ov:{},pl:{},done:{},self:{},part:0,left:0};}
@@ -170,29 +170,17 @@ function exVoice(v){let vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
   const w=all.filter(x=>fem.test(x.name)),m=all.filter(x=>man.test(x.name)&&!fem.test(x.name));
   return v==='W'?(w[0]||all[0]):v==='G'?(w[1]||w[0]||all[1]||all[0]):v==='M'?(m[0]||all[0]):(m[1]||m[0]||all[0]);}
 const EX_PITCH={W:1,G:1.3,M:.8,B:1.12},EX_PITCH2={W:1,G:1.1,M:.85,B:.97};   // 2 = G and B are a second woman and man
-function exStop(){const p=EX_PLAY;EX_PLAY=null;if(!p)return;clearTimeout(p.watch);try{speechSynthesis.cancel();}catch(e){}if(p.au)try{p.au.pause();}catch(e){}exPaintPlay();}
-function exPaintPlay(){document.querySelectorAll('.ex-player').forEach(b=>{const id=b.dataset.r,on=!!EX_PLAY&&EX_PLAY.id===id,left=exLeft(id),n=on&&EX_PLAY.n?(EX_PLAY.k+(EX_PLAY.began?.5:0))/EX_PLAY.n:0,bt=b.querySelector('.ex-play');
-  b.classList.toggle('on',on);bt.disabled=!on&&left===0;bt.setAttribute('aria-label',exPlayLabel(id,on));b.querySelector('.ex-pl em').style.transform=`scaleX(${n})`;b.querySelector('small').innerHTML=exPlayNote(id,on);});}
+const exStop=()=>lpStop();
 const exLeft=id=>exIsMock()&&EXS.ph==='run'?Math.max(0,2-(EXS.pl[id]||0)):null;
-function exPlayLabel(id,on){const l=exLeft(id);return on?T2('Stop','Zatrzymaj'):T2('Play','Odtwórz')+(l===null?'':` · ${T2('plays left','zostało odtworzeń')}: ${l}`);}
-function exPlayNote(id,on){const l=exLeft(id);if(on)return T2('Listen…','Słuchaj…');const k=id.split('.')[1],nm=T2('Recording','Nagranie')+(k==='all'?'':' '+exT(id.split('.')[0]).items.slice(0,+k+1).filter(x=>x.rec).length);return l===null?nm:l?`${nm} · ${T2('plays left','zostało odtworzeń')}: ${l}`:T2('No plays left','Brak odtworzeń');}
-const exPlayBtn=id=>`<div class="ex-player" data-r="${id}"><button class="ex-play" aria-label="${exPlayLabel(id,false)}" ${exLeft(id)===0?'disabled':''} onclick="exPlay('${id}')">${xpIc('P','pl')}${xpIc('Q','st')}</button><div><small>${exPlayNote(id,false)}</small><span class="ex-pl" aria-hidden="true"><em></em></span></div></div><div class="ex-nosound" id="exNo-${id.replace('.','_')}"></div>`;
+function exPlayNote(id){const l=exLeft(id),k=id.split('.')[1],nm=T2('Recording','Nagranie')+(k==='all'?'':' '+exT(id.split('.')[0]).items.slice(0,+k+1).filter(x=>x.rec).length);return l===null?nm:l?`${nm} · ${T2('plays left','zostało odtworzeń')}: ${l}`:lpRun(exPlayKey(id))?`${nm} · ${T2('last play','ostatnie odtworzenie')}`:T2('No plays left','Brak odtworzeń');}
+const exPlayKey=id=>activeLesson.id+':'+id;
+/* the recording in the player for long recordings (player.js). In a test it can be skipped forward, not back: only two plays, as in the exam. */
+function exPlayBtn(id){const X=activeLesson.exam.X,lines=exRec(id),mock=exLeft(id)!==null,no='exNo-'+id.replace('.','_');
+  const sp=X.adult?{W:[1,0],G:[1,.94],M:[0,0],B:[0,.93]}:{W:[1,0],G:[1,1.09],M:[0,0],B:[1,.95]};   // [woman's voice?, tone]
+  return lpHtml(exPlayKey(id),lines.map(l=>{const s=sp[l.v]||sp.M;return {t:vText(l.t,s[0]),tone:s[1],say:{t:l.t,rate:X.rate||({e8:.86,mr:.98})[X.id]||.92,pitch:(X.adult?EX_PITCH2:EX_PITCH)[l.v]||1,v:()=>exVoice(l.v)}};}),
+   {name:()=>exPlayNote(id),lock:mock?()=>true:null,can:()=>exLeft(id)!==0,began:()=>{if(exLeft(id)!==null){EXS.pl[id]=(EXS.pl[id]||0)+1;exSave();}},
+    fail:()=>{const b=$(no);if(b)b.innerHTML=`<p>${T2('This device can\'t play the recording. Read it instead.','To urządzenie nie odtwarza nagrania. Przeczytaj je.')}</p>${exScript(lines)}`;}})+`<div class="ex-nosound" id="${no}"></div>`;}
 function exRec(id){const [t,i]=id.split('.'),T=exT(t);return i==='all'?T.rec:T.items[+i].rec;}
-function exPlay(id){
-  if(EX_PLAY&&EX_PLAY.id===id){exStop();return;}exStop();
-  if(exLeft(id)===0)return;const lines=exRec(id),P=EX_PLAY={id};
-  /* one queue: a studio clip when there is one, otherwise the browser voice, sentence by sentence (long texts get cut off) */
-  const sp=activeLesson.exam.X.adult?{W:[1,0],G:[1,.94],M:[0,0],B:[0,.93]}:{W:[1,0],G:[1,1.09],M:[0,0],B:[1,.95]};   // [woman's voice?, tone]
-  const q=[];lines.forEach(l=>{const s=sp[l.v]||sp.M,t=vText(l.t,s[0]);if(lgHasClip(t))q.push({c:1,t,tone:s[1]});else(l.t.match(/[^.!?]+[.!?]+['"]?\s*|[^.!?]+$/g)||[l.t]).forEach(t=>q.push({v:l.v,t:t.trim()}));});
-  P.n=q.length;P.k=0;
-  const began=()=>{if(P.began)return;P.began=1;clearTimeout(P.watch);if(exLeft(id)!==null){EXS.pl[id]=(EXS.pl[id]||0)+1;exSave();}exPaintPlay();};
-  const fail=()=>{if(EX_PLAY!==P)return;exStop();if(P.began)return;const b=$('exNo-'+id.replace('.','_'));if(b)b.innerHTML=`<p>${T2('This device can\'t play the recording. Read it instead.','To urządzenie nie odtwarza nagrania. Przeczytaj je.')}</p>${exScript(lines)}`;};
-  const next=()=>{if(EX_PLAY!==P)return;const x=q.shift();if(!x){exStop();return;}if(P.began){P.k=P.n-q.length-1;exPaintPlay();}
-    if(x.c){P.au=lgClip(x.t,{tone:x.tone,onstart:began,onend:()=>setTimeout(next,250),onfail:fail});return;}
-    try{const u=P.u=new SpeechSynthesisUtterance(x.t);u.lang='en-GB';const X=activeLesson.exam.X;u.rate=X.rate||({e8:.86,mr:.98})[X.id]||.92;u.pitch=(X.adult?EX_PITCH2:EX_PITCH)[x.v]||1;const v=exVoice(x.v);if(v)u.voice=v;
-      u.onstart=began;u.onend=next;u.onerror=fail;speechSynthesis.speak(u);}catch(e){fail();}};
-  P.watch=setTimeout(fail,6000);exPaintPlay();next();
-}
 const exScript=lines=>`<div class="ex-script tc-raw ${lines.length>1?'talk':''}">${lines.map(l=>`<p>${l.t}</p>`).join('')}</div>`;
 
 /* ---------- drawing one task ---------- */
@@ -384,7 +372,7 @@ function exGo(i){exStop();exSheetOff();const was=exAt(),all=exTasks();i=Math.max
   if(st){const top=st.getBoundingClientRect().top+scrollY-(b&&b.classList.contains('run')?b.offsetHeight*(b.getBoundingClientRect().height/b.offsetHeight||1):b?b.getBoundingClientRect().height+10:0)-(EXS.ph==='run'?10:0);if(scrollY>top||EXS.ph==='done')exTo(top,EXS.ph==='done');}
   exSlide(st,i===was?0:i>was?28:-28,0);}
 const exPart=k=>exGo(exTasks().findIndex(t=>t.part===activeLesson.exam.X.parts[k][0]));
-function exStart(){EXS=Object.assign(exFresh(),{ph:'run',left:activeLesson.exam.X.min*60});exSave();exDraw();exTo($('panel').getBoundingClientRect().top+scrollY-8,1);exSeeChip();exSlide(document.querySelector('#panel .ex'),0,18);exTickOn();}
+function exStart(){lpForget();EXS=Object.assign(exFresh(),{ph:'run',left:activeLesson.exam.X.min*60});exSave();exDraw();exTo($('panel').getBoundingClientRect().top+scrollY-8,1);exSeeChip();exSlide(document.querySelector('#panel .ex'),0,18);exTickOn();}
 /* only time with the test open counts; a sleeping phone or a hidden tab doesn't use it up */
 function exTickOn(){clearInterval(EX_TICK);EX_LAST=Date.now();EX_TICK=setInterval(()=>{const now=Date.now(),d=Math.min(3,(now-EX_LAST)/1000);EX_LAST=now;
   if(!exIsMock()||EXS.ph!=='run'){clearInterval(EX_TICK);return;}if(!zones[current]||zones[current].type!=='exmock')return;
@@ -393,7 +381,7 @@ function exTickOn(){clearInterval(EX_TICK);EX_LAST=Date.now();EX_TICK=setInterva
 function exAsk(){const n=exEmptyN(exTasks());if(!n){exEnd();return;}
   const e=exTasks().map((T,i)=>[T,i]).filter(([T])=>exEmptyN([T]));
   exSheet(T2('Finish the test?','Zakończyć test?'),`<p class="ex-shp">${T2(`Answers still empty: ${n}. Tap a task to go back to it.`,`Puste odpowiedzi: ${n}. Dotknij zadania, aby do niego wrócić.`)}</p><div class="ex-em">${e.map(([T,i])=>`<button class="ex-chip" onclick="exGo(${i})" aria-label="${T2('Task','Zadanie')} ${T.n}" style="--p:0">${T.n}</button>`).join('')}</div><div class="ex-btns"><button class="btn secondary" onclick="exSheetOff()">${T2('Keep going','Pracuję dalej')}</button><button class="btn btn-gold" onclick="exEnd()">${T2('Finish','Zakończ')}</button></div>`);}
-function exEnd(time){exStop();exSheetOff();clearInterval(EX_TICK);EXS.ph='done';EXS.part=0;EXS.t=0;EXS.time=time?1:0;exSave();const R=exResult();if(R.got>0)addScore(R.got*4);exResult();exDraw();exTop();const b=$('exRes');exSlide(b,0,18);exReveal(b);if(R.max&&R.got/R.max>=.8)setTimeout(()=>{try{burstConfetti();sfxBigWin();}catch(e){}},700);}
+function exEnd(time){lpForget();exStop();exSheetOff();clearInterval(EX_TICK);EXS.ph='done';EXS.part=0;EXS.t=0;EXS.time=time?1:0;exSave();const R=exResult();if(R.got>0)addScore(R.got*4);exResult();exDraw();exTop();const b=$('exRes');exSlide(b,0,18);exReveal(b);if(R.max&&R.got/R.max>=.8)setTimeout(()=>{try{burstConfetti();sfxBigWin();}catch(e){}},700);}
 /* [points, out of, everything marked?] */
 function exPartPts(Ts){let g=0,m=0,ok=true;Ts.forEach(T=>{m+=T.pts;if(T.wr){const S=exSelf(T);g+=S.sum;if(!S.done)ok=false;}else g+=exGot(T);});return [g,m,ok];}
 /* the result so far, written to the learning log and the lesson's coins; until the text is marked it counts without it */
@@ -409,7 +397,7 @@ function exResHtml(){const E=activeLesson.exam,X=E.X,R=(()=>{const all=exTasks()
    <div class="ex-rows">${rows.map((r,k)=>`<button onclick="exPart(${k})"><span>${gcL(r.n)}</span><i><em style="width:${r.ok?r.p:0}%"></em></i><b>${r.ok?r.g:'?'} / ${r.m}</b></button>`).join('')}</div>
    <div class="ex-btns">${weak&&weak.p<90&&!X.cam?`<button class="btn btn-gold" onclick="exLeave('ex-${X.id}-${weak.k}')">${T2('Practise','Poćwicz')}: ${gcL(weak.n)} →</button>`:''}<button class="btn secondary" onclick="exRestart()">${T2('Take the test again','Rozwiąż test jeszcze raz')}</button></div></div>`;}
 /* a new attempt is a new entry in the learning log */
-function exRestart(){EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
+function exRestart(){lpForget();EXS=exFresh();exSave();if(_HL){_HL.key=null;_HL.ok=_HL.bad=0;_HL.s0=todayRec().s||0;}exDraw();exTop();exSlide(document.querySelector('#panel .ex'),0,14);}
 function exLeave(id){if(typeof TL==='undefined'||!TL.stu)showCourse();openLesson(id);}   // with a student chosen, openLesson keeps the student (teacher.js)
 
 /* ---------- lessons ---------- */
@@ -432,7 +420,7 @@ GRADED.add('ext');GRADED.add('exmock');
   const _zt=zoneTasks;zoneTasks=function(z){if(z.type==='exinfo')return 10;if(z.type==='exmock')return Math.round((activeLesson&&activeLesson.exam?activeLesson.exam.X.min:115)*60/11);
     if(z.type==='ext'){const l=Object.values(EX_BY).find(l=>l.zones.some(x=>x.task===z.task&&x.label===z.label)),T=l&&l.exam.tasks.find(t=>t.id===z.task);return !T?5:T.wr?(({e8:82,mp:120,mr:220})[T.wr.id]||Math.round(T.wr.words[1]*.9)):T.items.length*2+(T.text||T.cards?6:0)+(T.items.some(x=>x.rec)?T.items.length*2:T.rec?6:0);}return _zt(z);};
   const _lu=lessonUnlocked;lessonUnlocked=function(id){return EX_BY[id]?true:_lu(id);};
-  const _ol=openLesson;openLesson=function(id){const l=typeof id==='object'?id:EX_BY[id];exStop();clearInterval(EX_TICK);
+  const _ol=openLesson;openLesson=function(id){const l=typeof id==='object'?id:EX_BY[id];lpForget();clearInterval(EX_TICK);
     if(!l||!l.exam)return _ol.apply(this,arguments);
     exNames();EXS=exFresh();const r=_ol.call(this,l);exSheetOff(true);
     if(activeLesson===l){bonusShown=true;exLoad();$('timerPill').textContent=(l.exam.X.cam?'Cambridge':T2('Exam prep','Egzaminy'))+' · '+(l.exam.X.show||l.lv.level);document.body.classList.add('in-exam');
