@@ -15,7 +15,7 @@ function ctPage(id){const c=CT_BY[id];if(!c)return ctListPage();if(CT.id!==id)ct
    <div class="ct-log" id="ctLog" role="log" aria-live="polite">${ctLog()}</div><div class="ct-foot" id="ctFoot">${ctFoot()}</div></div>`;}
 const ctBub=([w,t,n])=>w==='note'?`<div class="px-tip">💡 <span class="tc-raw">${pxL(t)}</span></div>`:`<div class="px-msg ${w} ${n||''}">${w==='them'?`<button class="ct-say" aria-label="${T2('Listen','Posłuchaj')}" onclick="ctSay(this)">🔊</button>`:''}<div class="px-txt tc-raw" lang="en">${pxEsc(t)}</div></div>`;
 const ctLog=()=>CT.log.map(ctBub).join('')+(CT.st==='wait'?`<div class="px-msg them"><div class="px-txt ct-dots" aria-label="${T2('is typing','pisze')}"><i></i><i></i><i></i></div></div>`:'');
-function ctSay(b){try{speak(b.parentElement.querySelector('.px-txt').textContent);}catch(e){}}
+function ctSay(b){try{speak(b.parentElement.querySelector('.px-txt').textContent.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,''));}catch(e){}}
 function ctFoot(){const c=CT_BY[CT.id],n=c.s.length;
   if(CT.st==='wait')return `<p class="ct-task ct-idle">${pxEsc(c.who)} ${T2('is typing…','pisze…')}</p>`;
   if(CT.st==='end'){const L=PX_LEVELS(),left=CHATS.filter(x=>L.includes(x.lv)&&!PXS().ch[x.id]&&x.id!==c.id),nx=left.find(x=>x.lv===c.lv)||left[0];

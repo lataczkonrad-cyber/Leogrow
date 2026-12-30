@@ -24,12 +24,13 @@ function stPick(j){const i=ST.a.length;if(i>2)return;ST.a.push(j);if(j===0)sfxCo
   if(ST.a.length===3){const ok=ST.a.filter(x=>x===0).length,d=PXS().st,o=d[ST.id];d[ST.id]={n:Math.max(ok,(o&&o.n)||0),t:Date.now()};ST.c=pxDone('st-'+ST.id,10);if(ok===3)burstConfetti();}
   stPaint();setTimeout(()=>stTo(ST.a.length===3?document.querySelector('.px-end'):document.querySelector(`.st-q[data-q="${i+1}"]`)),60);}
 /* reading aloud, sentence by sentence (long texts stop by themselves in Chrome) */
-function stStop(){const p=ST_PLAY;ST_PLAY=null;if(p){clearTimeout(p.w);try{speechSynthesis.cancel();}catch(e){}}document.querySelectorAll('.px-read p.on').forEach(x=>x.classList.remove('on'));stBtn();}
+function stStop(){const p=ST_PLAY;ST_PLAY=null;if(p){clearTimeout(p.w);if(p.au)try{p.au.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}document.querySelectorAll('.px-read p.on').forEach(x=>x.classList.remove('on'));stBtn();}
 function stBtn(){const b=$('stPlay');if(!b)return;b.innerHTML=ST_PLAY?'⏹ '+T2('Stop','Stop'):'🔊 '+T2('Listen','Posłuchaj');try{emojify(b);}catch(e){}}
-function stListen(){if(ST_PLAY){stStop();return;}const s=ST_BY[ST.id],q=[];s.p.forEach((p,i)=>(p.match(/[^.!?]+[.!?]+[”’"]*\s*|[^.!?]+$/g)||[p]).forEach(t=>q.push([i,t.trim()])));
+function stListen(){if(ST_PLAY){stStop();return;}const s=ST_BY[ST.id],q=[];s.p.forEach((p,i)=>lgHasClip(p)?q.push([i,p,1]):(p.match(/[^.!?]+[.!?]+[”’"]*\s*|[^.!?]+$/g)||[p]).forEach(t=>q.push([i,t.trim()])));
   const P=ST_PLAY={k:0},v=exVoice('W'),rate={A0:.8,A1:.85,A2:.9}[s.lv]||.97;stBtn();
-  const next=()=>{if(ST_PLAY!==P)return;clearTimeout(P.w);if(P.k>=q.length){stStop();return;}const [i,t]=q[P.k++];
+  const next=()=>{if(ST_PLAY!==P)return;clearTimeout(P.w);if(P.k>=q.length){stStop();return;}const [i,t,c]=q[P.k++];
     document.querySelectorAll('.px-read p').forEach((x,n)=>x.classList.toggle('on',n===i));
+    if(c){P.au=lgClip(t,{onend:()=>setTimeout(next,350),onfail:next});return;}
     const u=P.u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,''));u.lang='en-GB';if(v)u.voice=v;u.rate=rate;let gone=false;const go=()=>{if(!gone){gone=true;next();}};u.onend=go;u.onerror=go;P.w=setTimeout(go,4000+t.length*130);speechSynthesis.speak(u);};
   try{speechSynthesis.cancel();}catch(e){}next();}
 pxPart({id:'stories',learn:true,e:'📖',t:['Stories','Opowiadania'],n:()=>{const L=PX_LEVELS(),ls=STORIES.filter(s=>L.includes(s.lv)),d=PXS().st;return T2(`Read: ${ls.filter(s=>d[s.id]).length} of ${ls.length}`,`Przeczytane: ${ls.filter(s=>d[s.id]).length} z ${ls.length}`);},page:id=>id?stPage(id):stListPage(),after:stBtn,off:()=>{stStop();if(!/^stories\//.test(VIEW.track||''))ST={id:null,a:[],q:false,o:[]};}});

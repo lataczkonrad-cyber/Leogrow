@@ -130,7 +130,7 @@ def ok(t, path):
     sp, gap = measure(path)
     if is_long(t):
         r = sp / expected(prep(t))
-        return 0.55 <= r <= 1.7 and gap <= 0.9
+        return 0.55 <= r <= 1.7 and gap <= (1.3 if len(t) > 150 else 0.9)   # whole paragraphs breathe more
     if GROUP.get(t) == 'intro':   # natural reading: allow comma pauses, only reject odd gaps or a far-off pace
         r = sp / expected(prep(t))
         return 0.55 <= r <= 1.7 and gap <= 0.5
@@ -290,6 +290,8 @@ def make(job):
     for take in range(5 if is_short(t) else 2 if is_long(t) else 3):   # long lines cost a lot: at most one retake
         raw = os.path.join(tmp, f'{n}_{take}.mp3')
         try:
+            if CREDITS and sum(COST) + len(text) > CREDITS:
+                raise RuntimeError(f'credit limit of {CREDITS} reached')
             with api:
                 audio = tts(text, 1000 + take * 7919 + n, speed, extra, multilingual=take >= 3)
         except RuntimeError as e:
@@ -316,6 +318,7 @@ def make(job):
 
 
 JOBS = next((int(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--jobs=')), 1)   # requests at once (the plan allows 3)
+CREDITS = next((int(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--max-credits=')), None)   # no new requests after this many
 api = threading.Semaphore(JOBS)
 with ThreadPoolExecutor(JOBS * 2) as pool:    # extra threads trim and level clips while others wait for the API
     list(pool.map(make, enumerate(todo, 1)))
