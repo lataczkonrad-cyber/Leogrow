@@ -1,5 +1,5 @@
 /* Leogrow — offline support. Bump VERSION when the app file changes. */
-const VERSION = 'leogrow-v175';
+const VERSION = 'leogrow-v176';
 const CORE = ['./lingrow-academy.html', './lingrow-config.js', './lingrow.webmanifest', './lingrow-icon-192.png', './lingrow-icon-512.png', './lingrow-icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -7,6 +7,14 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'leogrow-state').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// a player that jumps to the middle of a recording asks for a part of the file: cut it out of the saved copy
+async function part(req, hit) {
+  const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || hit.status !== 200) return hit;
+  const b = await hit.blob(), from = +m[1], to = Math.min(m[2] ? +m[2] : b.size - 1, b.size - 1);
+  if (from > to) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.size } });
+  return new Response(b.slice(from, to + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg', 'Content-Length': to - from + 1, 'Content-Range': `bytes ${from}-${to}/${b.size}`, 'Accept-Ranges': 'bytes' } });
+}
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -26,8 +34,8 @@ self.addEventListener('fetch', e => {
   }
   // everything else (icons, fonts): saved copy first, refresh in the background
   e.respondWith(caches.match(req).then(hit => {
-    const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; }).catch(() => hit);
-    return hit || net;
+    const net = fetch(req).then(r => { if (r && (r.status === 200 || r.type === 'opaque')) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; }).catch(() => hit);
+    return hit ? part(req, hit) : net;
   }));
 });
 

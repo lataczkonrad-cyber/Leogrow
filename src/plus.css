@@ -37,7 +37,6 @@
 .st-head .title{text-align:left;margin:4px 0 0;}
 .st-pic{font-size:46px;line-height:1;width:76px;height:76px;flex:none;border-radius:22px;background:var(--cl-sand);display:grid;place-items:center;}
 .st-pic img{width:48px;height:48px;}
-.st-play{flex:none;}
 .st-q{max-width:68ch;margin:22px auto 0;animation:pxIn .35s ease-out;scroll-margin:90px;}
 .st-q h3{font-size:18px;color:var(--navy);margin:0 0 10px;line-height:1.35;}
 .st-q h3 small{color:#8a5f0c;font-size:13px;margin-right:4px;}
@@ -120,7 +119,6 @@
   .px-read p{padding:2px 4px;}
   .st-head{flex-wrap:wrap;gap:12px;}
   .st-pic{width:58px;height:58px;font-size:34px;border-radius:18px;}
-  .st-play{width:100%;}
   .ct-log{height:clamp(190px,34vh,360px);padding:13px;}
   .ct-foot{padding:12px 13px 14px;}
   .mw-list{padding:4px 13px;}

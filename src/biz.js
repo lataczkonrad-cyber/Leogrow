@@ -311,7 +311,7 @@ function bzMarkPhrases(text,P){
 function bzDialogue(i,j,e){
   const s=bzState(i+':'+j,()=>({role:null})),who=[...new Set(e.d.map(r=>r[0]))].filter(r=>e.p[r]);
   const ini=n=>String(n).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  return `<div class="bzx-dbar"><button class="bzx-btn navy sm bzx-pall" onclick="bzPlayAll(${i},${j})">${BZ_ICON.play}<span>${s.role==null?bzT('Listen to the dialogue','Posłuchaj dialogu'):bzT('Start the conversation','Zacznij rozmowę')}</span></button>
+  return `<div class="bzx-dbar">${s.role==null?bzPlayer(i,j,e):`<button class="bzx-btn navy sm bzx-pall" onclick="bzPlayAll(${i},${j})">${BZ_ICON.play}<span>${bzT('Start the conversation','Zacznij rozmowę')}</span></button>`}
     <div class="bzx-roles"><span>${bzT('Play a part:','Zagraj rolę:')}</span>${who.map(r=>`<button class="${s.role===r?'on':''}" aria-pressed="${s.role===r}" onclick="bzRole(${i},${j},${r})">${bzE(e.p[r][0])}</button>`).join('')}</div></div>
    <p class="bzx-rolehint" ${s.role==null?'hidden':''}>${bzT('Your lines are hidden. Say them out loud when it is your turn, then tap a line to check it.','Twoje kwestie są ukryte. Powiedz je na głos, gdy przyjdzie Twoja kolej, a potem dotknij, aby sprawdzić.')}</p>
    <div class="bzx-dlg">${e.d.map((r,k)=>{const sp=e.p[r[0]]||['?',''],side=r[0]?'b':'a';
@@ -325,7 +325,12 @@ function bzAfter(my,text,cb){   // runs cb when the line is over (or after a sen
   const t0=Date.now(),max=2500+String(text).split(/\s+/).length*750;let on=false;
   const tm=setInterval(()=>{const t=Date.now()-t0,busy=bzTalking();if(busy)on=true;if(my!==bzChain||(on&&!busy)||(!on&&t>1500)||t>max){clearInterval(tm);cb(my!==bzChain);}},90);
 }
-/* the whole dialogue, line by line: the line being said is lit up; in a role, the player waits while the learner speaks */
+/* the whole dialogue in the player for long recordings (player.js); the line being said is lit up */
+function bzPlayer(i,j,e){const K=Object.keys(e.p),V=vCast(K.map(k=>e.p[k][0]));
+  return lpHtml(`${activeLesson.id}:bz${i}-${j}`,e.d.map(r=>{const v=V[K.indexOf(String(r[0]))]||{},t=bzSay(r[1]);return {t:vText(t,v.w),tone:v.tone,say:{t}};}),{name:()=>bzT('The whole dialogue','Cały dialog'),seg:k=>{
+    const c=document.getElementById(`bzc${i}-${j}`),rows=c?[...c.querySelectorAll('.bzx-row')]:[];rows.forEach((x,n)=>x.classList.toggle('now',n===k));if(rows[k])bzSee(rows[k]);}});}
+function bzSee(row){const b=row.getBoundingClientRect(),top=(parseInt(document.body.style.getPropertyValue('--bz-tbh'),10)||0)+120;if(b.top<top||b.bottom>innerHeight-30)scrollTo({top:scrollY+b.top-innerHeight*.4,behavior:bzStill()?'auto':'smooth'});}
+/* playing a part, line by line: the player waits while the learner speaks */
 let BZ_PLAY=null;
 function bzPlayAll(i,j){
   const card=document.getElementById(`bzc${i}-${j}`),btn=card&&card.querySelector('.bzx-pall');if(!btn)return;
@@ -337,8 +342,7 @@ function bzPlayAll(i,j){
     if(my!==bzChain||k>=e.d.length||!card.isConnected)return end();
     const r=e.d[k],row=rows[k],mine=s.role===r[0];k++;
     rows.forEach(x=>x.classList.toggle('now',x===row));row.classList.toggle('turn',mine);
-    const b=row.getBoundingClientRect(),top=(parseInt(document.body.style.getPropertyValue('--bz-tbh'),10)||0)+120;
-    if(b.top<top||b.bottom>innerHeight-30)scrollTo({top:scrollY+b.top-innerHeight*.4,behavior:bzStill()?'auto':'smooth'});
+    bzSee(row);
     const line=bzSay(r[1]);
     if(mine){const ms=1300+line.split(/\s+/).length*430,bar=row.querySelector('.bzx-bub');bar.style.setProperty('--turn',ms+'ms');setTimeout(()=>{if(my===bzChain){row.classList.add('open');row.classList.remove('turn');}next();},ms);}
     else{if(!bzLine(e,r))speak(line);bzAfter(my,line,()=>setTimeout(next,my===bzChain?320:0));}
@@ -350,7 +354,7 @@ function bzModel(i,j,e){
   const txt=bzE(d.text).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,t,p)=>{let k=tags.indexOf(t);if(k<0){tags.push(t);k=tags.length-1;}return `<mark class="bz-hl c${k%6}"><small>${t}</small>${p}</mark>`;});
   return `<div class="bz-legend">${tags.map((t,k)=>`<span class="bz-key c${k%6}">${t}</span>`).join('')}</div>
    <blockquote class="bz-model">${txt.split(/\n\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}</blockquote>
-   <button class="bzx-btn out sm" onclick="bzSpeak(bzZ(${i}).ex[${j}].d.text)">${BZ_ICON.ear}<span>${bzT('Listen to the model','Posłuchaj wzoru')}</span></button>${d.tip?`<div class="bzx-ibox tip">${d.tip}</div>`:''}`;
+   ${lpHtml(`${activeLesson.id}:bm${i}-${j}`,[{t:bzSay(d.text)}],{cls:'bzx-model-lp',name:()=>bzT('Listen to the model','Posłuchaj wzoru')})}${d.tip?`<div class="bzx-ibox tip">${d.tip}</div>`:''}`;
 }
 /* ---- a case study document: email, chat, transcript or memo ---- */
 function bzDoc(i,j,e){
