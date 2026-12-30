@@ -6,6 +6,7 @@ Usage (from the repo root):
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --redo   # remake every line
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --fix    # remake phrases + clips that fail the check
     ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --max-chars=20000   # stop at a credit budget
+    ELEVEN_KEY=... ELEVEN_VOICE=... python3 tools/voice_gen.py --jobs=3   # three requests at once (much faster)
     python3 tools/voice_gen.py --polish                                  # only re-trim/level existing clips (no API)
 
 Reads src/voice/lines.json (add new lesson lines first with: node tools/voice_lines.js), writes src/voice/<id>.mp3 and src/voice/index.json.
@@ -21,7 +22,8 @@ For smooth, natural clips every line is:
     a short lead-in and tail so phones don't swallow the first or last sound.
 Needs ffmpeg and numpy.
 """
-import hashlib, json, re, unicodedata, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import hashlib, json, re, unicodedata, os, subprocess, sys, tempfile, threading, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,8 +64,13 @@ def clip_id(t):
     return ('leo-' if LEO else '') + hashlib.sha1(norm(t).encode()).hexdigest()[:12] + TAG
 
 
+_say = os.path.join(VDIR, 'say.json')   # how to read lines that look different from how they sound: {line: spoken text}
+SAY = json.load(open(_say)) if os.path.exists(_say) else {}
+
+
 def prep(t):
     """Make the line read like a finished sentence."""
+    t = SAY.get(norm(t), t)
     t = t.replace('\u2026', '...').replace(' \u2014 ', ', ').replace('\u2014', ', ')
     # emoji and pictographs are shown on screen but not read aloud
     t = ''.join(ch for ch in t if not (unicodedata.category(ch) in ('So', 'Sk', 'Cf', 'Mn', 'Me') and ord(ch) > 0x2000))
@@ -128,6 +135,8 @@ def ok(t, path):
         r = sp / expected(prep(t))
         return 0.55 <= r <= 1.7 and gap <= 0.5
     r = sp / expected(prep(t))
+    if '...' in prep(t):         # a gap to fill in ("I deal with ... on a daily basis"): the pause is wanted
+        return 0.55 <= r <= 1.9 and gap <= 1.0
     return 0.65 <= r <= 1.45 and gap <= 0.2
 
 
@@ -135,7 +144,7 @@ def score(t, speech, gap):
     """0 = perfect. Penalise speech far off its expected length and long pauses inside."""
     r = speech / expected(t)
     s = abs(np.log(max(r, 0.01)))
-    lim = 0.9 if len(t) > 90 else 0.2
+    lim = 0.9 if len(t) > 90 or '...' in t else 0.2
     if gap > lim:
         s += (gap - lim) * 4
     return s
@@ -143,6 +152,9 @@ def score(t, speech, gap):
 
 def is_short(t):
     return not LEO and len(t.split()) <= 3
+
+
+COST = []   # credits each request used, as ElevenLabs reports them
 
 
 def tts(text, seed, speed, extra=None, multilingual=False):
@@ -158,7 +170,9 @@ def tts(text, seed, speed, extra=None, multilingual=False):
         'xi-api-key': KEY, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg'})
     for attempt in range(4):
         try:
-            return urllib.request.urlopen(req, timeout=60).read()
+            with urllib.request.urlopen(req, timeout=60) as r:
+                COST.append(int(r.headers.get('character-cost') or 0))
+                return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors='replace')[:300]
             if e.code in (429, 500, 502, 503) and attempt < 3:
@@ -210,7 +224,8 @@ index = {k: v for k, v in index.items() if os.path.exists(os.path.join(VDIR, v))
 
 
 def save():
-    json.dump(index, open(idx_path, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+    with open(idx_path, 'w') as f:
+        json.dump(dict(index), f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
 def store(t, src):
@@ -256,8 +271,16 @@ if MAX:
 print(f'{len(todo)} clips to make ({sum(len(t) for t in todo)} characters), {len(lines) - len(todo)} kept.')
 
 tmp = tempfile.mkdtemp()
-retakes = 0
-for n, t in enumerate(todo, 1):
+retakes = done = 0
+stop = None                      # first API error: no new clips are started after it
+lock = threading.Lock()
+
+
+def make(job):
+    global retakes, done, stop
+    n, t = job
+    if stop:
+        return
     text = prep(t)
     speed = PHRASE_SPEED if is_phrase(t) else SETTINGS['speed']
     extra = dict(GROUP_SETTINGS.get(GROUP.get(t), {}))
@@ -267,20 +290,36 @@ for n, t in enumerate(todo, 1):
     for take in range(5 if is_short(t) else 2 if is_long(t) else 3):   # long lines cost a lot: at most one retake
         raw = os.path.join(tmp, f'{n}_{take}.mp3')
         try:
-            open(raw, 'wb').write(tts(text, 1000 + take * 7919 + n, speed, extra, multilingual=take >= 3))
+            with api:
+                audio = tts(text, 1000 + take * 7919 + n, speed, extra, multilingual=take >= 3)
         except RuntimeError as e:
-            save()
-            sys.exit(f'Stopped at "{t}": {e}')
+            stop = stop or f'Stopped at "{t}": {e}'
+            break                # keep the take we already have, if any
+        with open(raw, 'wb') as f:
+            f.write(audio)
         sp, gap = measure(raw)
         s = score(text, sp, gap)
         if best is None or s < best[0]:
             best = (s, raw, sp, gap)
         if ok(t, raw):
             break
-        retakes += 1
+        with lock:
+            retakes += 1
+    if not best:
+        return
     store(t, best[1])
-    if n % 20 == 0:
-        save()
-    print(f'{n}/{len(todo)}  {best[2]:.2f}s pause {best[3]:.2f}s  score {best[0]:.2f}  {text}')
+    with lock:
+        done += 1
+        if done % 20 == 0:
+            save()
+        print(f'{done}/{len(todo)}  {best[2]:.2f}s pause {best[3]:.2f}s  score {best[0]:.2f}  {text}', flush=True)
+
+
+JOBS = next((int(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--jobs=')), 1)   # requests at once (the plan allows 3)
+api = threading.Semaphore(JOBS)
+with ThreadPoolExecutor(JOBS * 2) as pool:    # extra threads trim and level clips while others wait for the API
+    list(pool.map(make, enumerate(todo, 1)))
 save()
-print(f'Done. {retakes} extra takes.')
+print(f'Done: {done} of {len(todo)} clips, {retakes} extra takes, {sum(COST)} credits used.')
+if stop:
+    sys.exit(stop)
