@@ -17,10 +17,12 @@ const bzOn=()=>!!(activeLesson&&activeLesson.biz);
 const bzT=(en,pl)=>(typeof LANG!=='undefined'&&LANG==='pl')?pl:en;
 const bzSay=t=>String(t).replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g,'$1').replace(/\[[^\]]*\]/g,' ').replace(/\s*\(…\)|…|\.\.\./g,' ').replace(/\s*\/\s*/g,' or ').replace(/\s+/g,' ').trim();
 let bzChain=0;                         // bumps when a new sound starts, so 'play the whole dialogue' stops
-function bzSpeak(t){   // the button that was pressed shows moving bars until the sound is over
+/* one line of a dialogue in the voice of its speaker; false = no clip */
+function bzLine(e,r){const K=Object.keys(e.p),v=vCast(K.map(k=>e.p[k][0]))[K.indexOf(String(r[0]))]||{};return !!lgClip(vText(bzSay(r[1]),v.w),{tone:v.tone});}
+function bzSpeak(t,e,r){   // the button that was pressed shows moving bars until the sound is over
   bzChain++;try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
   const ev=window.event,b=ev&&ev.type==='click'&&ev.target&&ev.target.closest?ev.target.closest('button'):null;if(ev&&b)ev.stopPropagation();
-  if(typeof speak==='function')speak(bzSay(t));
+  if(!(e&&bzLine(e,r))&&typeof speak==='function')speak(bzSay(t));
   document.querySelectorAll('.bz-live').forEach(x=>x.classList.remove('bz-live'));
   if(b){b.classList.add('bz-live');bzAfter(bzChain,t,()=>b.classList.remove('bz-live'));}}
 const bzE=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -313,7 +315,7 @@ function bzDialogue(i,j,e){
     <div class="bzx-roles"><span>${bzT('Play a part:','Zagraj rolę:')}</span>${who.map(r=>`<button class="${s.role===r?'on':''}" aria-pressed="${s.role===r}" onclick="bzRole(${i},${j},${r})">${bzE(e.p[r][0])}</button>`).join('')}</div></div>
    <p class="bzx-rolehint" ${s.role==null?'hidden':''}>${bzT('Your lines are hidden. Say them out loud when it is your turn, then tap a line to check it.','Twoje kwestie są ukryte. Powiedz je na głos, gdy przyjdzie Twoja kolej, a potem dotknij, aby sprawdzić.')}</p>
    <div class="bzx-dlg">${e.d.map((r,k)=>{const sp=e.p[r[0]]||['?',''],side=r[0]?'b':'a';
-    return `<div class="bzx-row ${side} ${s.role===r[0]?'mine':''}" data-r="${r[0]}" onclick="if(this.classList.contains('mine'))this.classList.add('open')"><span class="bzx-av av-${side}">${ini(sp[0])}</span><div class="bzx-bw"><span class="bzx-who">${sp[0]}${sp[1]?` <i>(${sp[1]})</i>`:''}</span><div class="bzx-bub"><span class="bzx-txt">${bzMarkPhrases(r[1],e.P)}</span><button class="bzx-say" title="${bzT('Listen','Posłuchaj')}" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzZ(${i}).ex[${j}].d[${k}][1])">${BZ_ICON.ear}</button></div></div></div>`;}).join('')}</div>`;
+    return `<div class="bzx-row ${side} ${s.role===r[0]?'mine':''}" data-r="${r[0]}" onclick="if(this.classList.contains('mine'))this.classList.add('open')"><span class="bzx-av av-${side}">${ini(sp[0])}</span><div class="bzx-bw"><span class="bzx-who">${sp[0]}${sp[1]?` <i>(${sp[1]})</i>`:''}</span><div class="bzx-bub"><span class="bzx-txt">${bzMarkPhrases(r[1],e.P)}</span><button class="bzx-say" title="${bzT('Listen','Posłuchaj')}" aria-label="${bzT('Listen','Posłuchaj')}" onclick="bzSpeak(bzZ(${i}).ex[${j}].d[${k}][1],bzZ(${i}).ex[${j}],bzZ(${i}).ex[${j}].d[${k}])">${BZ_ICON.ear}</button></div></div></div>`;}).join('')}</div>`;
 }
 function bzRole(i,j,r){const s=bzState(i+':'+j,()=>({}));bzHush();s.role=s.role===r?null:r;const c=bzRe(i,j);if(c)c.querySelectorAll('.bzx-row.mine .bzx-bub').forEach((b,k)=>bzAnim(b,[{opacity:.3,transform:'scale(.98)'},{opacity:1,transform:'none'}],320,{delay:k*30}));}
 /* sound: is anything being said right now, wait for the end of a line, stop everything */
@@ -339,7 +341,7 @@ function bzPlayAll(i,j){
     if(b.top<top||b.bottom>innerHeight-30)scrollTo({top:scrollY+b.top-innerHeight*.4,behavior:bzStill()?'auto':'smooth'});
     const line=bzSay(r[1]);
     if(mine){const ms=1300+line.split(/\s+/).length*430,bar=row.querySelector('.bzx-bub');bar.style.setProperty('--turn',ms+'ms');setTimeout(()=>{if(my===bzChain){row.classList.add('open');row.classList.remove('turn');}next();},ms);}
-    else{speak(line);bzAfter(my,line,()=>setTimeout(next,my===bzChain?320:0));}
+    else{if(!bzLine(e,r))speak(line);bzAfter(my,line,()=>setTimeout(next,my===bzChain?320:0));}
   };
   next();
 }

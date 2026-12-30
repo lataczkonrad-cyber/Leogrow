@@ -39,6 +39,7 @@ TAG = '-v8'        # bump when clips are remade, so browsers/CDN fetch the new f
 REDO = '--redo' in sys.argv
 FIX = '--fix' in sys.argv
 POLISH = '--polish' in sys.argv
+WOMAN = '--woman' in sys.argv   # lines_w.json: the lines women say, ELEVEN_VOICE = her voice; kept in index.json under "w:" + line
 LEO = False   # Leo's own voice lines were removed (only the lesson voice is used)
 SHORT = '--short' in sys.argv   # remake only the 1-3 word lesson lines
 ONLY = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)  # --leo --only=win remakes one group
@@ -60,8 +61,12 @@ def norm(t):
     return ' '.join(t.strip().lower().split())
 
 
+def key(t):
+    return ('w:' if WOMAN else '') + norm(t)
+
+
 def clip_id(t):
-    return ('leo-' if LEO else '') + hashlib.sha1(norm(t).encode()).hexdigest()[:12] + TAG
+    return ('w-' if WOMAN else '') + hashlib.sha1(norm(t).encode()).hexdigest()[:12] + TAG
 
 
 _say = os.path.join(VDIR, 'say.json')   # how to read lines that look different from how they sound: {line: spoken text}
@@ -217,7 +222,7 @@ if LEO:
     GROUP = {t: g for g, ts in _groups.items() for t in ts}
     idx_path = os.path.join(VDIR, 'leo_index.json')
 else:
-    lines = json.load(open(os.path.join(VDIR, 'lines.json')))
+    lines = json.load(open(os.path.join(VDIR, 'lines_w.json' if WOMAN else 'lines.json')))
     idx_path = os.path.join(VDIR, 'index.json')
 index = json.load(open(idx_path)) if os.path.exists(idx_path) else {}
 index = {k: v for k, v in index.items() if os.path.exists(os.path.join(VDIR, v))}
@@ -235,15 +240,15 @@ def store(t, src):
     tmpdst = dst + '.tmp.mp3'
     polish(src, tmpdst)
     os.replace(tmpdst, dst)
-    old = index.get(norm(t))
+    old = index.get(key(t))
     if old and old != cid + '.mp3' and os.path.exists(os.path.join(VDIR, old)):
         os.remove(os.path.join(VDIR, old))
-    index[norm(t)] = cid + '.mp3'
+    index[key(t)] = cid + '.mp3'
 
 
 if POLISH:
     for t in lines:
-        f = index.get(norm(t))
+        f = index.get(key(t))
         if f and not f.endswith(TAG + '.mp3'):
             store(t, os.path.join(VDIR, f))
     save()
@@ -256,10 +261,10 @@ elif ONLY:
 elif REDO:
     todo = list(lines)
 else:
-    todo = [t for t in lines if norm(t) not in index]
+    todo = [t for t in lines if key(t) not in index]
     if FIX:
-        todo += [t for t in lines if norm(t) in index and t not in todo and
-                 (is_phrase(t) or not ok(t, os.path.join(VDIR, index[norm(t)])))]
+        todo += [t for t in lines if key(t) in index and t not in todo and
+                 (is_phrase(t) or not ok(t, os.path.join(VDIR, index[key(t)])))]
 MAX = next((int(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--max-chars=')), None)  # stop at a credit budget
 if MAX:
     keep, used = [], 0

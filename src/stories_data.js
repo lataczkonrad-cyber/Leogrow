@@ -1,8 +1,8 @@
 /* ---------- Short stories (2-minute reads), four at every level ----------
-   {id, lv, e: picture, t: title, p: [paragraphs], q: [[question, right answer, wrong, wrong, why "English¦Polski"], …three]}
+   {id, w: 1 = read by the woman's voice, lv, e: picture, t: title, p: [paragraphs], q: [[question, right answer, wrong, wrong, why "English¦Polski"], …three]}
    Every word used here needs a Polish meaning: tools/dict_check.js lists the ones the dictionary does not know. */
 const STORIES=[
-{id:'a0-1',lv:'A0',e:'🐱',t:'Where is Milo?',p:[
+{id:'a0-1',w:1,lv:'A0',e:'🐱',t:'Where is Milo?',p:[
 "This is Anna. Anna has a cat. The cat is black and white. His name is Milo.",
 "Today Milo is not in the kitchen. He is not in the garden. Anna is sad. “Milo! Where are you?”",
 "Anna looks under the bed. No cat. She looks behind the door. No cat.",
@@ -26,7 +26,7 @@ q:[["Who is with Tom?","his grandma","his mum","his friend","“Tom is in the pa
 q:[["How old is Ben?","seven","six","ten","“He is seven today.”¦„Dziś ma siedem lat”."],
 ["What is in the very small box?","a key","a ball","a car","“In the very small box there is a key.”¦„W bardzo małym pudełku jest klucz”."],
 ["What is in the garden?","a new bike","a blue box","a dog","“In the garden there is a new green bike.”¦„W ogrodzie jest nowy zielony rower”."]]},
-{id:'a0-4',lv:'A0',e:'🌧️',t:'Rain, Rain!',p:[
+{id:'a0-4',w:1,lv:'A0',e:'🌧️',t:'Rain, Rain!',p:[
 "It is Monday. Lena goes to school. It is cold and it rains. Lena has a yellow umbrella.",
 "She sees a boy. He has no umbrella. His hair is wet and his shoes are wet. “Hi! I'm Lena. Come here!” she says.",
 "“Thank you! I'm Sam. I am new here.” Now they are two under one umbrella. They walk and talk.",
@@ -35,7 +35,7 @@ q:[["What does Lena have?","a yellow umbrella","a new bike","wet shoes","“Lena
 ["Why does Sam need help?","He has no umbrella.","He has no shoes.","He has no friends at home.","It rains and he has no umbrella.¦Pada deszcz, a on nie ma parasolki."],
 ["Who is Sam?","a new boy at school","a teacher","Lena's brother","Sam says: “I am new here.”¦Sam mówi: „Jestem tu nowy”."]]},
 
-{id:'a1-1',lv:'A1',e:'🥐',t:'The Wrong Bag',p:[
+{id:'a1-1',w:1,lv:'A1',e:'🥐',t:'The Wrong Bag',p:[
 "Marta works in a bakery in a small town. Every morning she gets up at four o'clock. She makes bread, rolls and cakes.",
 "On Friday an old man comes in. “Two rolls and an apple cake, please,” he says. Marta puts them in a paper bag. The man pays and goes out.",
 "Ten minutes later Marta wants to eat her breakfast. She opens her bag. Two rolls and an apple cake! “Oh no,” she says. “The man has my cheese sandwich!”",
@@ -59,7 +59,7 @@ q:[["Where does Igor want to get off?","at the museum","at a farm","at his frien
 q:[["Where are the parents?","at the cinema","in the kitchen","at work","“Their parents are at the cinema.”¦„Ich rodzice są w kinie”."],
 ["Who doesn't eat meat?","Olek","Adam","Dad","“Olek doesn't eat meat.”¦„Olek nie je mięsa”."],
 ["How do they solve the problem?","The pizza has three parts.","They make three pizzas.","They buy a pizza.","“They make one big pizza with three parts.”¦„Robią jedną dużą pizzę z trzema częściami”."]]},
-{id:'a1-4',lv:'A1',e:'📱',t:'The Phone in the Snow',p:[
+{id:'a1-4',w:1,lv:'A1',e:'📱',t:'The Phone in the Snow',p:[
 "It is January. There is a lot of snow in the park. Nina walks her dog, Bruno, every day after school.",
 "Suddenly Bruno stops. He looks at the snow and digs. “What is it, Bruno?” There is a phone in the snow, and it is ringing!",
 "Nina answers. “Hello?” “Hello! That's my phone!” says a woman. “I lost it this morning. Where are you?” “I'm in the park, near the big tree.”",
@@ -95,7 +95,7 @@ q:[["Why was Zosia playing on the stairs?","Her brother was asleep.","She liked 
 q:[["What was the weather like at nine?","It was clear.","It was foggy.","It was snowing.","“The sky was blue.”¦„Niebo było niebieskie”."],
 ["What did Ola decide to do?","stop and wait","walk faster","go back down","“If we can't see, we should stop.”¦„Jeśli nic nie widzimy, powinniśmy się zatrzymać”."],
 ["Why did she blow the whistle?","so someone could find them","to play with the dog","because Kuba was asleep","The man heard it and found them.¦Mężczyzna to usłyszał i ich znalazł."]]},
-{id:'a2-4',lv:'A2',e:'🎂',t:'Grandma Learns to Text',p:[
+{id:'a2-4',w:1,lv:'A2',e:'🎂',t:'Grandma Learns to Text',p:[
 "My grandma is seventy-eight. For her birthday we gave her a smartphone. “What do I need it for?” she asked. “I have a phone on the wall.”",
 "I showed her how to write messages. The first week was funny. She wrote to my dad, “Buy milk and love,” because the phone changed her words. She sent a photo of her finger to the doctor.",
 "But Grandma doesn't give up. She practised every evening. After a month she was faster than my mum. She joined a group for people who grow roses, and now she has friends in four countries.",
@@ -104,7 +104,7 @@ q:[["What did Grandma think of the phone at first?","She didn't need it.","It wa
 ["Why did she write “Buy milk and love”?","The phone changed her words.","She wanted flowers.","She was joking.","“Because the phone changed her words.”¦„Bo telefon zmienił jej słowa”."],
 ["Why didn't she answer yesterday?","She was busy helping someone.","She lost her phone.","She was angry.","She was teaching Mr Kowalski how to take a selfie.¦Uczyła pana Kowalskiego robić selfie."]]},
 
-{id:'b1-1',lv:'B1',e:'☕',t:'The Café That Closed at Noon',p:[
+{id:'b1-1',w:1,lv:'B1',e:'☕',t:'The Café That Closed at Noon',p:[
 "When Julia inherited her uncle's café, she had big plans. She painted the walls, bought a modern coffee machine and put up a sign: Open every day, 7 to 7.",
 "For three months hardly anyone came. The big coffee shop across the street was cheaper and faster. Julia was working twelve hours a day and losing money.",
 "One evening she found her uncle's old notebook. On the first page he had written: “We close at noon. In the afternoon I visit the customers who can't come to me.”",
@@ -131,7 +131,7 @@ q:[["How did Marek know the bike was his?","He recognised a scratch.","The boy t
 q:[["Which prediction did class 6B make?","Lessons would take two hours a day.","People would live on the Moon.","Everyone would have a phone.","“School will be only two hours long.”¦„Szkoła będzie trwała tylko dwie godziny”."],
 ["What did the class ask the finders to do?","invite them to a party","burn the letter","send them money","“Please have a party and invite us.”¦„Zróbcie, proszę, imprezę i nas zaproście”."],
 ["Who was one of the old students?","the headteacher","the builder","the class teacher","“One, to everyone's surprise, was their own headteacher.”¦„Jedną z tych osób, ku zaskoczeniu wszystkich, był dyrektor szkoły”."]]},
-{id:'b1-4',lv:'B1',e:'🏃',t:'Last Place',p:[
+{id:'b1-4',w:1,lv:'B1',e:'🏃',t:'Last Place',p:[
 "Iza had never been good at sport, so everybody was surprised when she signed up for the town's ten-kilometre run.",
 "She trained for four months. At first she couldn't run for more than two minutes. She was often tempted to quit, especially in the rain, but she had promised herself she would reach the finish line.",
 "On the day of the race most runners disappeared after the first kilometre. By the seventh, Iza was completely alone, except for an older man who was limping. “Go ahead,” he told her. “My knee has had enough.”",
@@ -168,7 +168,7 @@ q:[["How did people react to Pip at first?","They were not very impressed.","The
 q:[["What were the residents like at the beginning?","They kept their distance.","They were close friends.","They shared a garden.","“They avoided one another.”¦„Unikali się nawzajem”."],
 ["Why did nobody object to Amir's idea?","They thought it would soon fail.","They all loved tomatoes.","The manager forced them.","“Nobody believed it would last.”¦„Nikt nie wierzył, że to przetrwa”."],
 ["What do the recipes on the board show?","The neighbours now get on well.","The lift is broken.","Someone opened a restaurant.","Angry notes turned into friendly ones.¦Złośliwe karteczki zmieniły się w życzliwe."]]},
-{id:'b2-4',lv:'B2',e:'🎭',t:'The Understudy',p:[
+{id:'b2-4',w:1,lv:'B2',e:'🎭',t:'The Understudy',p:[
 "For two years Nadia had learned every line of the leading role without once being allowed to perform it. That is what an understudy does: she waits for a disaster and hopes, guiltily, that it will come.",
 "It came on a Tuesday, forty minutes before the curtain. The star had lost her voice. Nadia was pushed into a costume two sizes too big, held together with safety pins, and told not to turn her back on the audience.",
 "In the second act her mind went blank. The silence lasted three seconds, though it felt like an hour. Then, from the wings, someone whispered the line. It was the star herself, wrapped in a scarf, holding the script.",
@@ -187,7 +187,7 @@ q:[["What is an understudy?","an actor who can replace another","a person who ma
 q:[["Why did the restoration cause problems?","People's habits were built around the slow clock.","The clock stopped working altogether.","The mayor refused to pay for it.","They had “long since adjusted” to “our time”.¦Dawno się przyzwyczaili do „naszego czasu”."],
 ["What did Orlow come to understand?","The clock's flaw had emotional value.","The townspeople couldn't tell the time.","He had used the wrong parts.","They spoke of it like “a relative whose faults have become indispensable”.¦Mówili o nim jak o „krewnym, którego wady stały się niezbędne”."],
 ["What is the tone of “Accurate enough”?","gently humorous","bitter and offended","strictly technical","A perfectionist admits that perfect isn't always best.¦Perfekcjonista przyznaje z humorem, że idealne nie zawsze znaczy najlepsze."]]},
-{id:'c1-2',lv:'C1',e:'🌊',t:'What the Tide Brought Back',p:[
+{id:'c1-2',w:1,lv:'C1',e:'🌊',t:'What the Tide Brought Back',p:[
 "Every morning, before the tourists arrived, Edith walked the same stretch of beach and picked up what the tide had left. She was not, she insisted, a collector. Collectors have a purpose. She merely disliked seeing things abandoned.",
 "Over the years her shed had filled up with an improbable archive: single gloves, a prosthetic hand, eleven messages in bottles, nine of which were advertisements. Each item was labelled with a date and, occasionally, a dry remark.",
 "One winter a journalist wrote about the shed, half mockingly, and letters began to pour in. Most were from cranks. But one, from a woman in Bergen, contained a photograph of a child's wooden whale. “My son dropped it from the ferry in 1987,” she wrote. “He passed away last spring. I don't suppose you would have it.”",
@@ -196,7 +196,7 @@ q:[["Why did the restoration cause problems?","People's habits were built around
 q:[["How does Edith see herself?","as someone who looks after lost things","as a serious collector","as a local celebrity","She “merely disliked seeing things abandoned” and was “only minding” them.¦Po prostu „nie lubiła patrzeć na porzucone rzeczy” i tylko się nimi „opiekowała”."],
 ["How did the journalist treat the subject?","with a certain irony","with deep respect","with hostility","The article was written “half mockingly”.¦Artykuł był napisany „na wpół kpiąco”."],
 ["What does her journey reveal?","She understood how much the whale meant.","She had always wanted to travel.","She didn't trust the journalist.","She went in person although she never left the island in winter.¦Pojechała osobiście, choć zimą nigdy nie opuszczała wyspy."]]},
-{id:'c1-3',lv:'C1',e:'📚',t:'The Translator\'s Dilemma',p:[
+{id:'c1-3',w:1,lv:'C1',e:'📚',t:'The Translator\'s Dilemma',p:[
 "By the time Teresa reached the final chapter, she had been living inside the novel for eleven months. She knew the author's habits better than her own: the fondness for semicolons, the refusal to explain a joke.",
 "The last sentence should have been the easiest. It consisted of five plain words, the last of which had two meanings in the original. It could be read as “she stayed” or, just as naturally, as “she was left behind”. Polish, for all its richness, demanded that she choose.",
 "She wrote to the author, who was ninety and notoriously unhelpful. His reply arrived on a postcard. “My dear, I have been asked this for forty years. I always say that I have forgotten. The truth is that I never decided.”",
