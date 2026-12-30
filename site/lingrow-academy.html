@@ -17203,7 +17203,7 @@ const ALL_LESSONS=[];
 COURSE.units.forEach((u,ui)=>u.lessons.forEach((l,li)=>{l.unit=u;l.num=`${ui+1}.${li+1}`;ALL_LESSONS.push(l);}));
 
 /* ---------- course progress (persistence) ---------- */
-/* separate tester version: leogrow.netlify.app/tester (or ?tester) keeps its own progress and never syncs to the cloud */
+/* separate tester version: leogrow.pl/tester (or ?tester) keeps its own progress and never syncs to the cloud */
 const TESTER_SITE=/^https?:$/.test(location.protocol)&&(/\/tester\/?$/.test(location.pathname)||/[?&]tester\b/.test(location.search));
 const SAVE_KEY=TESTER_SITE?'leogrowTesterProgress_v1':'lingrowCourse_dailyRoutines_v1';
 /* ---------- whose progress is on this device ----------
@@ -17575,7 +17575,7 @@ function oauthButtons(){
     ${OAUTH.apple?`<button class="oauth-btn oauth-apple" onclick="oauthSignIn('apple',this)">${A_ICON}<span>${T2('Continue with Apple','Kontynuuj z Apple')}</span></button>`:''}
     <div class="oauth-or"><span>${T2('or with email','lub e-mailem')}</span></div></div>`;
 }
-/* Google's own sign-in window (shows "leogrow.netlify.app", not the Supabase address).
+/* Google's own sign-in window (shows "leogrow.pl", not the Supabase address).
    Needs googleClientId in lingrow-config.js; falls back to the normal redirect button if Google's script can't load. */
 let _gisLoad=null,_gisNonce=null;
 function loadGis(){if(window.google&&google.accounts&&google.accounts.id)return Promise.resolve();
@@ -20095,7 +20095,7 @@ async function frShare(){const m=frMe();if(!m)return;const url=frLink(),txt=T2(`
 function frCopy(t,ok){const done=()=>_comboToastText(ok||T2('📋 Copied','📋 Skopiowano'));
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{prompt('',t);});else{prompt('',t);}}
 
-/* invite links: leogrow.netlify.app/?friend=CODE */
+/* invite links: leogrow.pl/?friend=CODE */
 (function(){try{const q=new URLSearchParams(location.search),c=frClean(q.get('friend'));
   if(c){localStorage.setItem('lg_friend_pending',c);q.delete('friend');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
     VIEW={track:'friends',level:null};}}catch(e){}})();
@@ -21274,7 +21274,7 @@ function qbLobbyHtml(){const list=QB.host?qbPublicPlayers():(QB.lobby||[]),n=lis
     ${qbPlayersHtml(list)}<p class="sub">${T2('The race starts in a moment…','Wyścig zaraz się zacznie…')}</p><button class="btn secondary" onclick="qbLeave()">${T2('Leave','Wyjdź')}</button></div>`;
   const s=QB.set||QB_SET;
   let h=`<div class="panel qb-lobby">${zoneTag(QB.host?T2('YOUR GAME','TWOJA GRA'):T2('WAITING ROOM','POCZEKALNIA'))}`;
-  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.netlify.app → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.netlify.app → Wyścig Leo → Dołącz z PIN-em:')}</p>
+  if(QB.host)h+=`<p class="sub">${T2('Players join on leogrow.pl → Leo Race → Join with a PIN:','Gracze dołączają na leogrow.pl → Wyścig Leo → Dołącz z PIN-em:')}</p>
     <div class="qb-bigpin" onclick="qbCopy('${QB.pin}')">${qbFmtPin(QB.pin)}</div>
     <div class="fr-btns"><button class="btn btn-gold" onclick="qbShare()">📨 ${T2('Send invite link','Wyślij zaproszenie')}</button><button class="btn secondary" onclick="qbCopy('${QB.pin}')">📋 ${T2('Copy PIN','Kopiuj PIN')}</button></div>`;
   else h+=`<h2 class="title">${T2("You're in!","Jesteś w grze!")} 🎉</h2><p class="sub">${T2('Waiting for the host to start the game…','Czekamy, aż gospodarz zacznie grę…')}</p><div class="qb-pinsm">PIN ${qbFmtPin(QB.pin)}</div>`;
@@ -21388,7 +21388,7 @@ async function qbShare(){const url=siteUrl()+'?battle='+QB.pin,txt=T2(`Join my L
   if(navigator.share){try{await navigator.share({title:'Leogrow',text:txt,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   qbCopy(txt+' '+url);}
 
-/* invite links: leogrow.netlify.app/?battle=123456 */
+/* invite links: leogrow.pl/?battle=123456 */
 (function(){try{const q=new URLSearchParams(location.search),p=String(q.get('battle')||'').replace(/\D/g,'');
   if(p.length===6){QB.joinPin=p;q.delete('battle');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);VIEW={track:'battle',level:null};}}catch(e){}})();
 
@@ -36358,7 +36358,7 @@ function wrSheet(R){
     <section class="wr-practise"><h3>${T2('What to practise','Co warto poćwiczyć')}</h3>${R.k.length?wrChips(R.k,'hard'):''}${wrTips(R)}</section>
     ${R.nl.length?`<section><h3>${T2('Words learned','Poznane słowa')}</h3>${wrChips(R.nl)}${more>0?`<p class="wr-more">${T2(`and ${more} more`,`i jeszcze ${more}`)}</p>`:''}</section>`:''}
     ${lessons.length?`<section><h3>${T2('Lessons','Lekcje')}</h3><ul class="wr-lessons">${lessons.map(([l,s])=>`<li><span class="wr-en">${_fe(l.title)}</span><em aria-label="${s}/3">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></em></li>`).join('')}</ul></section>`:''}
-    <footer>Leogrow · ${location.host||'leogrow.netlify.app'}</footer></article>`;
+    <footer>Leogrow · ${location.host||'leogrow.pl'}</footer></article>`;
 }
 
 /* ---------- the page in the app ---------- */
@@ -37522,7 +37522,7 @@ async function cmDraw(){const cv=$('cmCv');if(!cv)return;const p=PROF()||{track:
   if(s.words)main.push([s.words,T2(s.words===1?'word':'words','słówek')]);else if(s.min)main.push([s.min,T2('minutes','minut')]);main.push([p.level,T2('level','poziom')]);
   const gap=26,cw=(W-120-gap*(main.length-1))/main.length;main.forEach(([v,t],i)=>{const a=60+i*(cw+gap);x.fillStyle='#fdfaf0';box(a,920,cw,216,38);x.fill();x.fillStyle='#050a30';x.font=B(100);x.fillText(String(v),a+cw/2,1036);x.fillStyle='#565b7d';fit(t,z=>M(z,700),30,cw-30);x.fillText(t,a+cw/2,1092);});
   const more=[s.lessons&&T2(`${s.lessons} lesson${s.lessons>1?'s':''}`,`lekcje: ${s.lessons}`),s.words&&s.min&&T2(`${s.min} min of practice`,`${s.min} min ćwiczeń`)].filter(Boolean).join('  ·  ');
-  x.fillStyle='#cdd3f3';x.font=M(32);if(more)x.fillText(more,W/2,1206);x.fillStyle='#ffd873';x.font=M(28,700);x.fillText('leogrow.netlify.app',W/2,1282);}
+  x.fillStyle='#cdd3f3';x.font=M(32);if(more)x.fillText(more,W/2,1206);x.fillStyle='#ffd873';x.font=M(28,700);x.fillText('leogrow.pl',W/2,1282);}
 const cmFile=()=>new Promise(r=>$('cmCv').toBlob(b=>r(new File([b],`leogrow-${CM}.png`,{type:'image/png'})),'image/png'));
 async function cmSave(f){f=f instanceof File?f:await cmFile();const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);_comboToastText(T2('Picture saved','Obrazek zapisany'));}
 async function cmShare(){const f=await cmFile();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e&&e.name!=='AbortError')cmSave(f);}}else cmSave(f);}

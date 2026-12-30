@@ -104,7 +104,7 @@ function wrSheet(R){
     <section class="wr-practise"><h3>${T2('What to practise','Co warto poćwiczyć')}</h3>${R.k.length?wrChips(R.k,'hard'):''}${wrTips(R)}</section>
     ${R.nl.length?`<section><h3>${T2('Words learned','Poznane słowa')}</h3>${wrChips(R.nl)}${more>0?`<p class="wr-more">${T2(`and ${more} more`,`i jeszcze ${more}`)}</p>`:''}</section>`:''}
     ${lessons.length?`<section><h3>${T2('Lessons','Lekcje')}</h3><ul class="wr-lessons">${lessons.map(([l,s])=>`<li><span class="wr-en">${_fe(l.title)}</span><em aria-label="${s}/3">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></em></li>`).join('')}</ul></section>`:''}
-    <footer>Leogrow · ${location.host||'leogrow.netlify.app'}</footer></article>`;
+    <footer>Leogrow · ${location.host||'leogrow.pl'}</footer></article>`;
 }
 
 /* ---------- the page in the app ---------- */
