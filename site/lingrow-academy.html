@@ -5166,33 +5166,25 @@ img.leo-still{object-fit:none!important;object-position:-9999px 0!important;filt
 
 body:not(.in-lesson) .lemur-corner{display:none;}
 /* ---------- the player for long recordings (player.js): dark blue and gold ---------- */
-.lp{flex:1 1 300px;max-width:560px;min-width:0;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;color:#fff;background:linear-gradient(145deg,#1b2a7a,#070c3a);box-shadow:0 6px 16px -4px rgba(7,12,58,.5);text-align:left;}
+.lp{flex:1 1 300px;max-width:560px;min-width:0;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;color:#fff;background:linear-gradient(145deg,#1b2a7a,#070c3a);box-shadow:0 6px 16px -4px rgba(7,12,58,.5);text-align:left;}
 .lp button{font:inherit;border:0;cursor:pointer;color:inherit;}
 .lp .lp-b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;color:#070c3a;background:linear-gradient(145deg,#ffd873,#ecb83a);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .18s,opacity .2s;}
 .lp-b svg{width:26px;height:26px;fill:currentColor;}
 .lp-b .pa,.lp.on .lp-b .pl{display:none;}.lp.on .lp-b .pa{display:inline;}
-.lp-b:not(:disabled):active,.lp-j:not(:disabled):active{transform:scale(.93);}
+.lp-b:not(:disabled):active{transform:scale(.93);}
 .lp button:disabled{opacity:.35;cursor:default;}
 .lp-m{flex:1;min-width:0;}
 .lp-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;font-weight:700;line-height:1.3;}
 .lp-t small{font-size:inherit;color:#fff;min-width:0;}
 .lp-t time{flex:none;font-variant-numeric:tabular-nums;color:#fff;}.lp-t time b{color:#ffd873;}
-.lp-r{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:2px 0 -6px;padding:0;background:none;border:0;cursor:pointer;touch-action:none;--p:0%;}
+.lp-w{height:44px;margin:-4px -8px -12px;padding:0 8px;display:flex;align-items:center;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.lp-r{pointer-events:none;-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;background:none;border:0;--p:0%;}
 .lp-r:disabled{opacity:.4;cursor:default;}
-.lp-r::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#ecb83a var(--p),rgba(255,255,255,.24) var(--p));}
-.lp-r::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#ecb83a var(--p),rgba(255,255,255,.24) var(--p));}
-.lp-r::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#ffd873;border:0;box-shadow:0 1px 5px rgba(0,0,0,.5);}
+.lp-r::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#ecb83a var(--p),rgba(255,255,255,.24) var(--p));}
+.lp-r::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#ecb83a var(--p),rgba(255,255,255,.24) var(--p));}
+.lp-r::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-5px;border-radius:50%;background:#ffd873;border:0;box-shadow:0 1px 5px rgba(0,0,0,.5);}
 .lp-r::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ffd873;border:0;box-shadow:0 1px 5px rgba(0,0,0,.5);}
 .lp :focus-visible{outline:2px solid #ffd873;outline-offset:3px;border-radius:12px;}.lp .lp-b:focus-visible{border-radius:50%;}
-.lp-js{flex:none;display:flex;gap:8px;}
-.lp .lp-j{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:0 11px;border-radius:13px;font-size:14px;font-weight:700;white-space:nowrap;color:#fff;background:rgba(255,255,255,.13);transition:transform .18s,background-color .18s;}
-@media(hover:hover){.lp .lp-j:not(:disabled):hover{background:rgba(255,255,255,.22);}}
-.lp-j svg{width:18px;height:18px;fill:none;stroke:#ffd873;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-@media(max-width:560px){
-  .lp{flex-wrap:wrap;gap:8px 12px;padding:12px 14px 12px 12px;}
-  .lp-m{flex:1 1 calc(100% - 70px);}
-  .lp-js{flex:1 1 100%;}.lp .lp-j{flex:1;}
-}
 .shd-tools .lp,.st-panel>.lp,.bzx-dbar .lp{flex-basis:340px;}
 .st-panel>.lp{max-width:68ch;margin:14px auto 16px;}
 .bzx-model-lp{margin-top:14px;}
@@ -31801,12 +31793,12 @@ const css=document.createElement('style');css.textContent=`
 
 
 /* ---------- LONG RECORDINGS: one player for exam recordings, dialogues, stories and model texts ----------
-   A recording is a list of lines (each its own clip), shown as one: total time, a bar to drag, 10 seconds back or forward (5 in short ones), pause.
+   A recording is a list of lines (each its own clip), shown as one: total time, pause, and a bar: tap or drag anywhere on it and the recording plays from there.
    lpHtml(key, lines, o) draws it. lines: [{t: text (a clip key), tone, say: {t, rate, pitch, v: ()=>voice} for the browser voice}].
    o: name() label · seg(k) line k is being said, -1 = none · fail() no sound at all · can() may it start · lock() no going back
       (exam tests, where the number of plays is limited) · began() a new play has started · cls. */
 let LP=null;                       // what is playing now
-const LP_DEF={}, LP_POS={}, LP_GAP=.25, LP_LONG=10;   // recordings on the page; where each was paused {t, run: this play is already counted}
+const LP_DEF={}, LP_POS={}, LP_GAP=.25;   // recordings on the page; where each was paused {t, run: this play is already counted}
 const lpFmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 let LP_LEN=null;                   // clip file → seconds (VOICE_LEN is written by assemble.py)
 function lpLen(t){const f=VOICE_CLIPS[String(t).trim().toLowerCase().split(/\s+/).join(' ')];if(!f)return 0;
@@ -31820,12 +31812,10 @@ function lpSegs(lines){const S=[];let at=0;const add=s=>{s.at=at;at+=s.d+LP_GAP;
 const lpDur=S=>S.length?S[S.length-1].at+S[S.length-1].d:0;
 const lpTime=lines=>lpFmt(lpDur(lpSegs(lines)));
 const lpSvg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-function lpHtml(key,lines,o){const S=lpSegs(lines),dur=lpDur(S),D=LP_DEF[key]={key,S,dur,o:o||{}},long=dur>=LP_LONG,step=dur<30?5:10;if(LP&&LP.D.key===key)LP.D=D;
-  const jump=(n,l)=>`<button type="button" class="lp-j" data-j="${n}" aria-label="${l}" onclick="lpJump(this,${n})">${n<0?lpSvg('<path d="M11 7 6 12l5 5M18 7l-5 5 5 5"/>'):''}<span>${step} s</span>${n>0?lpSvg('<path d="m6 7 5 5-5 5M13 7l5 5-5 5"/>'):''}</button>`;
+function lpHtml(key,lines,o){const S=lpSegs(lines),dur=lpDur(S),D=LP_DEF[key]={key,S,dur,o:o||{}};if(LP&&LP.D.key===key)LP.D=D;
   return `<div class="lp ${D.o.cls||''}" data-k="${key}"><button type="button" class="lp-b" onclick="lpToggle(this)">${lpSvg('<path class="pl" d="M7.5 5v14l11-7z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.600z"/>')}</button>
     <div class="lp-m"><div class="lp-t"><small>${D.o.name?D.o.name():''}</small><time><b>0:00</b> / ${lpFmt(dur)}</time></div>
-    <input type="range" class="lp-r" min="0" max="${dur.toFixed(1)}" step="0.1" value="0" aria-label="${T2('Move through the recording','Przewiń nagranie')}" oninput="lpDrag(this)" onchange="lpDrop(this)" onpointerup="lpFree(this)" onpointercancel="lpFree(this)"></div>
-    ${long?`<div class="lp-js">${D.o.lock?'':jump(-step,T2(`Back ${step} seconds`,`Cofnij o ${step} sekund`))}${jump(step,T2(`Forward ${step} seconds`,`Do przodu o ${step} sekund`))}</div>`:''}</div>`;}
+    <div class="lp-w" onpointerdown="lpDown(event,this)" onpointermove="lpMove(event,this)" onpointerup="lpUp(event,this)" onpointercancel="lpFree(this)"><input type="range" class="lp-r" min="0" max="${dur.toFixed(1)}" step="0.1" value="0" aria-label="${T2('Move through the recording','Przewiń nagranie')}" onkeydown="lpArrow(event,this)" oninput="lpDrag(this)" onchange="lpDrop(this)"></div></div></div>`;}
 const lpKey=e=>e.closest('.lp').dataset.k;
 function lpNow(){const P=LP,s=P.D.S[P.i],a=P.au;let e=P.off;if(a){if(P.t0&&a.readyState>0&&!a.seeking)e=a.currentTime/(s.tone||1);}else if(P.t0)e+=(Date.now()-P.t0)/1000;return s.at+Math.min(Math.max(0,e),s.d);}
 const lpAt=key=>LP&&LP.D.key===key?lpNow():(LP_POS[key]||{t:0}).t;
@@ -31833,7 +31823,7 @@ const lpRun=key=>!!(LP&&LP.D.key===key?LP.run:(LP_POS[key]||{}).run);   // is a 
 const lpCan=D=>lpRun(D.key)||!D.o.can||D.o.can();
 function lpPaint(only){document.querySelectorAll('.lp').forEach(b=>{const key=b.dataset.k,D=LP_DEF[key];if(!D||(only&&key!==only))return;
   const on=!!LP&&LP.D.key===key,r=b.querySelector('.lp-r'),drag=r.dataset.drag,t=drag?+r.value:lpAt(key),can=lpCan(D),pb=b.querySelector('.lp-b'),set=(e,k,v)=>{if(e[k]!==v)e[k]=v;};
-  b.classList.toggle('on',on);set(pb,'disabled',!on&&!can);set(r,'disabled',!can);b.querySelectorAll('.lp-j').forEach(x=>set(x,'disabled',!can));
+  b.classList.toggle('on',on);set(pb,'disabled',!on&&!can);set(r,'disabled',!can);
   const lb=on?T2('Pause','Pauza'):T2('Play','Odtwórz')+(D.o.name?': '+D.o.name():'');if(pb.getAttribute('aria-label')!==lb)pb.setAttribute('aria-label',lb);
   if(!drag)r.value=t;r.style.setProperty('--p',(D.dur?Math.min(100,t/D.dur*100):0).toFixed(1)+'%');
   const s=lpFmt(t),tb=b.querySelector('time b');if(tb.textContent!==s){tb.textContent=s;r.setAttribute('aria-valuetext',`${s} / ${lpFmt(D.dur)}`);}
@@ -31844,7 +31834,8 @@ function lpQuiet(P){clearTimeout(P.w);const a=P.au;P.au=null;if(a)try{a.pause();
 function lpStop(){const P=LP;if(!P)return;if(lpNow()>P.D.dur-.4)return lpEnd();LP_POS[P.D.key]={t:lpNow(),run:P.run};LP=null;clearInterval(P.tick);lpQuiet(P);lpSeg(P.D,-1);lpPaint(P.D.key);}
 function lpEnd(){const P=LP;if(!P)return;delete LP_POS[P.D.key];LP=null;clearInterval(P.tick);lpQuiet(P);lpSeg(P.D,-1);lpPaint(P.D.key);}
 function lpForget(){lpStop();for(const k in LP_POS)delete LP_POS[k];}
-function lpToggle(b){const key=lpKey(b),D=LP_DEF[key],was=LP&&LP.D.key===key;if(was){lpStop();return;}
+function lpToggle(b){const key=lpKey(b);if(LP&&LP.D.key===key)lpStop();else lpPlay(key);}
+function lpPlay(key){const D=LP_DEF[key];
   if(!lpCan(D))return;lpStop();const s=LP_POS[key]||{t:0,run:0},P=LP={D,run:s.run,n:0,off:0,i:0,t0:0};
   P.tick=setInterval(()=>{if(LP!==P)return clearInterval(P.tick);document.querySelector(`.lp[data-k="${key}"]`)?lpPaint(key):lpStop();},200);
   lpGo(s.t);if(LP===P)lpPaint(key);}
@@ -31863,10 +31854,16 @@ function lpGo(t){const P=LP,S=P.D.S,n=++P.n;lpQuiet(P);let i=S.length-1;while(i>
   a.addEventListener('pause',()=>setTimeout(()=>{if(live()&&P.au===a&&a.paused&&!a.ended)lpStop();},0));}
 function lpSeek(key,t){const D=LP_DEF[key],on=LP&&LP.D.key===key;if(!lpCan(D))return;if(D.o.lock&&D.o.lock()&&lpRun(key))t=Math.max(t,lpAt(key));
   t=Math.max(0,t);if(on)t>=D.dur-.4?lpEnd():lpGo(t);else LP_POS[key]={t:Math.min(t,Math.max(0,D.dur-1)),run:lpRun(key)};lpPaint(key);}
-function lpJump(b,n){const key=lpKey(b);lpSeek(key,lpAt(key)+n);}
 function lpDrag(r){const key=lpKey(r),D=LP_DEF[key];r.dataset.drag=1;if(D.o.lock&&D.o.lock()&&lpRun(key)&&+r.value<lpAt(key))r.value=lpAt(key);lpPaint(key);}
 function lpDrop(r){const v=+r.value;delete r.dataset.drag;lpSeek(lpKey(r),v);}
-function lpFree(r){setTimeout(()=>{if(r.dataset.drag){delete r.dataset.drag;lpPaint(lpKey(r));}},60);}
+/* finger or mouse on the bar (own code: on iPhones a tap on a range input does nothing, only its knob can be dragged) */
+const lpIn=w=>w.querySelector('.lp-r');
+function lpPoint(e,w){const r=lpIn(w),b=r.getBoundingClientRect(),k=18;r.value=Math.min(1,Math.max(0,(e.clientX-b.left-k/2)/(b.width-k)))*r.max;lpDrag(r);}
+function lpDown(e,w){if(e.button||lpIn(w).disabled)return;try{w.setPointerCapture(e.pointerId);}catch(x){}lpPoint(e,w);}
+function lpMove(e,w){if(lpIn(w).dataset.drag)lpPoint(e,w);}
+function lpUp(e,w){const r=lpIn(w),key=lpKey(r);if(!r.dataset.drag)return;const was=LP&&LP.D.key===key;lpDrop(r);if(!was)lpPlay(key);}
+function lpFree(w){const r=lpIn(w);delete r.dataset.drag;lpPaint(lpKey(r));}   // the finger scrolled the page instead
+function lpArrow(e,r){const n={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];if(n){e.preventDefault();lpSeek(lpKey(r),lpAt(lpKey(r))+n);}}
 /* a freshly drawn player shows where it was paused */
 const lpFresh=root=>{if((root||document).querySelector('.lp'))lpPaint();};
 new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.classList.contains('lp')||n.querySelector('.lp')))))lpFresh();}).observe(document.documentElement,{childList:true,subtree:true});
