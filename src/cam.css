@@ -1,23 +1,5 @@
 /* ---------- Cambridge exam prep (cam.js); uses the exam and grammar styles ---------- */
-.ca-sub{margin:-4px 0 12px;font-weight:600;font-size:15px;color:#cfd5f5;}
-.ca-foot{margin:22px 4px 0;color:#c3caf0;}
-.ca-top{display:flex;align-items:center;justify-content:space-between;}
-.ca-lv{font-style:normal;font-weight:800;font-size:15px;background:var(--navy);color:var(--gold-light,#ffd873);border-radius:11px;padding:5px 12px;}
-.ex-card.ca-card.me{border:2px solid var(--gold);}
-.ca-card .ex-pb{width:100%;}
-.ca-list{display:grid;gap:12px;}
-@media(min-width:1200px){.ca-list{grid-template-columns:1fr 1fr;align-items:start;}}
-.ca-item{min-width:0;}
-.ca-list .ca-item{background:var(--cream);border-radius:22px;box-shadow:var(--cl-soft);overflow:hidden;}
-.ca-list .gc-row{width:100%;box-shadow:none;border-radius:22px;}
-.ca-parts{display:flex;flex-wrap:wrap;gap:7px;padding:2px 14px 14px;}
-.ca-parts button{display:flex;align-items:center;gap:7px;min-height:40px;font:inherit;font-size:14px;font-weight:700;line-height:1.2;text-align:left;color:var(--navy);background:var(--cl-sand,#ebe8dd);border:0;border-radius:12px;padding:7px 12px;cursor:pointer;}
-.ca-parts button:hover{background:#e2decf;}
-.ca-parts b{color:#8a5a00;}
-.ca-parts button:focus-visible,.ca-banner:focus-visible,.ca-say:focus-visible,.ca-w:focus-visible,.ca-pl:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
-.ca-banner{display:flex;align-items:center;gap:16px;width:100%;margin-top:18px;font:inherit;text-align:left;color:var(--navy);background:var(--gold);border:0;border-radius:22px;padding:16px 20px;cursor:pointer;box-shadow:var(--cl-lip);}
-.ca-banner>span:first-child{font-size:36px;line-height:1;}.ca-banner>span:nth-child(2){flex:1;min-width:0;}
-.ca-banner b{display:block;font-family:'Baloo 2',sans-serif;font-size:22px;line-height:1.15;}.ca-banner small{font-size:14.5px;font-weight:600;}.ca-banner em{font-style:normal;font-size:24px;font-weight:800;}
+.ca-say:focus-visible,.ca-w:focus-visible,.ca-pl:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 /* pictures made of emoji: the size follows the width of the picture */
 .ca-scs{display:grid;gap:12px;margin:0 auto 18px;max-width:640px;}
 .ca-scs.n2,.ca-scs.n3{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));}
@@ -59,4 +41,3 @@
 @media(prefers-reduced-motion:reduce){.ca-pl span{transition:none;}}
 .ex-big[hidden]{display:none;}
 .ex .ex-q .gc-key{justify-content:flex-start;text-align:left;margin:4px 0;}
-.ca-page .gc-hero .sub{margin-bottom:0;}

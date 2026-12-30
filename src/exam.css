@@ -1,14 +1,5 @@
 /* ---------- Exam prep: egzamin ósmoklasisty + matura (uses the grammar section's rows and tables) ---------- */
-.ex-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px;}
-.ex-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--navy);background:var(--cream);border:2px solid var(--gold);border-radius:22px;padding:22px;cursor:pointer;box-shadow:0 5px 0 #b5891f;transition:transform .15s;}
-.ex-card:hover{transform:translateY(-3px);}
-.ex-card:focus-visible,.ex button:focus-visible,.ex-sel:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
-.ex-ce{font-size:40px;line-height:1.1;}
-.ex-card>b{font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.15;}
-.ex-card>span:not(.ex-ce){font-weight:600;color:#5a6086;font-size:15px;}
-.ex-card small{font-size:14px;font-weight:700;}
-.ex-card em{font-style:normal;font-weight:800;color:#8a5a00;margin-top:6px;}
-.ex-what{padding:18px;}
+.ex button:focus-visible,.ex-sel:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 /* a task */
 .ex{color:var(--navy);max-width:860px;margin:0 auto;}
 .ex .ex-ins{font-size:15.5px;line-height:1.5;}
@@ -133,13 +124,8 @@ body.in-exam .topbar{position:relative!important;top:0!important;}
 .ex-play:disabled{opacity:.35;cursor:default;}
 .ex-play svg{width:26px;height:26px;fill:currentColor;}
 .ex-play .st,.ex-player.on .pl{display:none;}.ex-player.on .st{display:inline;}
-.ex-wave{display:flex;align-items:center;gap:3px;height:26px;}
-.ex-wave i{flex:1 1 0;max-width:6px;border-radius:9px;background:#7480c4;transition:background-color .3s;}
-.ex-wave i.p{background:var(--gold);}
-.ex-player.talk .ex-wave i{animation:exWave .8s ease-in-out infinite alternate;}
 @keyframes exWave{from{transform:scaleY(.45);}to{transform:scaleY(1.15);}}
 .ex-player small{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:#cfd4f2;}
-.ex-dots{display:inline-flex;gap:4px;}.ex-dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold);}.ex-dots i.f{background:var(--gold);}
 /* fields that open the list of answers */
 .ex-pick2{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:left;color:#5a6086;background:#fff;border:2px dashed rgba(5,10,48,.35);border-radius:14px;padding:10px 14px;cursor:pointer;}
 .ex-pick2::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 auto;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
@@ -164,7 +150,7 @@ body.in-exam .topbar{position:relative!important;top:0!important;}
 .ex-pk span{flex:1;}.ex-pk small{flex:none;font-size:12.5px;font-weight:700;color:#5a6086;}
 .ex-pk.used{background:#f0f1f8;}.ex-pk.used>span{opacity:.6;}
 .ex-pk.on{background:var(--navy);border-color:var(--navy);color:#fff;}.ex-pk.on i{color:var(--gold);}
-.ex-pk:focus-visible,.ex-x:focus-visible,.ex-chip:focus-visible,.ex-next:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.ex-pk:focus-visible,.ex-x:focus-visible,.ex-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 .ex-shp{font-weight:600;line-height:1.5;margin:0 4px 14px;}.ex-em{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 18px;}
 /* practice: the bar at the bottom */
 .ex-foot{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0;padding:10px 12px;background:#fff;border:2px solid var(--gold);border-radius:20px;box-shadow:0 8px 24px rgba(5,10,48,.2);}
@@ -205,19 +191,6 @@ body.in-exam .topbar{position:relative!important;top:0!important;}
 .ex-rows>button:active{background:#eceefa;}
 .ex-rows em{transform-origin:0 50%;}
 /* pages */
-.ex-hero{margin-top:14px;padding:22px;border-radius:26px;border:2px solid var(--gold);color:#fff;background:linear-gradient(150deg,#1a2473,#0a1046 70%);}
-.ex-hh{display:flex;align-items:center;gap:14px;}.ex-hh>div:nth-child(2){flex:1;min-width:0;}
-.ex-hh small{font-weight:800;font-size:12.5px;color:var(--gold);}
-.ex-hero h2{margin:0;font-family:'Baloo 2',sans-serif;font-size:clamp(23px,5vw,32px);line-height:1.12;color:#fff;}
-.ex-hero>p{margin:12px 0 16px;font-weight:600;font-size:15px;color:#d5daf6;line-height:1.5;}
-.ex-cd{flex:none;text-align:center;background:rgba(255,255,255,.09);border-radius:16px;padding:8px 14px;}
-.ex-cd b{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1.05;color:var(--gold);}.ex-cd span{display:block;font-size:12px;font-weight:700;max-width:76px;line-height:1.25;}
-.ex-next{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;color:var(--navy);background:var(--gold);border:0;border-radius:18px;padding:12px 18px;cursor:pointer;box-shadow:0 4px 0 #a87c17;transition:transform .15s;}
-.ex-next:active{transform:translateY(3px);}
-.ex-next>span:first-child{font-size:28px;}.ex-next>span:nth-child(2){flex:1;min-width:0;}
-.ex-next small{display:block;font-size:13px;font-weight:700;}.ex-next b{font-size:18px;}.ex-next em{font-style:normal;font-size:22px;font-weight:800;}
-.ex-pb{display:block;height:7px;margin-top:7px;border-radius:9px;background:#e3e6f2;overflow:hidden;}.ex-pb em{display:block;height:100%;margin:0;border-radius:9px;background:var(--gold);}
-.ex-page .gc-n{flex:1;min-width:0;}.ex-pct{flex:none;font-size:15px;color:#8a5a00;}
 .ex-trend{margin-top:14px;padding:16px 18px;}.ex-trend h4{margin:0 0 12px;}
 .ex-tr{display:flex;gap:10px;align-items:flex-end;}.ex-tr div{flex:0 1 64px;text-align:center;}.ex-tr b{font-size:14px;}.ex-tr i{display:block;margin:4px auto;width:70%;border-radius:8px 8px 3px 3px;background:var(--gold);}.ex-tr small{font-size:12px;font-weight:700;color:#5a6086;}
 @media(min-width:1200px){
@@ -233,11 +206,9 @@ body.in-exam .topbar{position:relative!important;top:0!important;}
   .ex-rows>button{grid-template-columns:minmax(0,1fr) 56px;row-gap:5px;}.ex-rows i{grid-column:1/-1;grid-row:2;}
   .ex-rec>b+.ex-player,.ex-player{flex:1 1 200px;}
   .ex-foot{gap:8px;padding:8px 10px;}.ex-foot .btn{padding:10px 12px;font-size:14px;}
-  .ex-hero{padding:18px;}.ex-hero .ex-ce{font-size:32px;}
 }
-@media(prefers-reduced-motion:reduce){.ex-player.talk .ex-wave i{animation:none;}.ex *,.ex-sheet *{transition:none!important;}}
+@media(prefers-reduced-motion:reduce){.ex *,.ex-sheet *{transition:none!important;}}
 @media(max-width:700px){.ex-map{gap:18px;}}
-.ex-page .gc-hero{min-height:0;}
 .ex-foot.flat{position:static;background:none;border:0;box-shadow:none;}
 .ex-mock:has(.ex-res) .ex-list li.used,.ex:has(.ex-why) .ex-list li.used{opacity:1;}
 @media(max-width:560px){.ex-segs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;}.ex-segs .seg{padding:9px 4px;font-size:13px;}}
