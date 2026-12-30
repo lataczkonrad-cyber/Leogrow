@@ -4,13 +4,10 @@
    Points, coins, chests and the learning log work as before; they are only shown quietly.
    The pages themselves are in exam.js (xp…) and cam.js; the look is in exampro.css.
    ===================================================================== */
-/* the skill of the open lesson gives it its colour */
-const xpPaint=()=>{const p=$('panel');if(p){[...p.classList].forEach(c=>/^xk-/.test(c)&&p.classList.remove(c));if(xpOn())p.classList.add('xk-'+xpKind(activeLesson.exam));}};
 const xpOn=()=>!!(activeLesson&&activeLesson.exam);
 (function(){
   const _bc=burstConfetti;burstConfetti=function(){if(!xpOn())return _bc.apply(this,arguments);};
   const _fl=flyLemurToScore;flyLemurToScore=function(){if(!xpOn())return _fl.apply(this,arguments);};
-  const _sp=setPanel;setPanel=function(){const r=_sp.apply(this,arguments);xpPaint();return r;};
   const _rw=rLessonWelcome;rLessonWelcome=function(){return xpOn()?xpStart():_rw.apply(this,arguments);};
   const _fin=rLessonFinish;rLessonFinish=function(){const h=_fin.apply(this,arguments);return xpOn()?xpFinish(h):h;};
 })();
