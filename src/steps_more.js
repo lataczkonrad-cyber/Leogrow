@@ -3,13 +3,31 @@
    State is per step index, so it is cleared whenever a lesson opens.
    ===================================================================== */
 (function(){
+let DL_RUN=0;                     // bumps when another sound starts, so 'play the whole dialogue' stops
 const SX={};                      // state per step
 const st=(i,init)=>SX[i]||(SX[i]=init());
 function rp(){const y=window.scrollY;setPanel(renderZone(current));try{emojify($('panel'));}catch(e){}window.scrollTo(0,y);}
 window.SH_rp=rp;
 const _olx=openLesson;openLesson=function(){for(const k in SX)delete SX[k];try{clearInterval(UT_TICK);}catch(e){}return _olx.apply(this,arguments);};
 function voiceEn(){try{const v=speechSynthesis.getVoices();return v.filter(x=>/^en[-_]GB/i.test(x.lang)).concat(v.filter(x=>/^en/i.test(x.lang)));}catch(e){return [];}}
+/* a studio clip with its own speed. The voice is one person, so in a conversation each speaker gets a slightly higher or
+   lower tone (tone moves the pitch, rate only the speed). Its own player, so speak() never gets a changed one.
+   Returns the player, or null when the line has no clip. */
+const clipOf=t=>typeof VOICE_CLIPS!=='undefined'&&VOICE_CLIPS[String(t||'').trim().toLowerCase().split(/\s+/).join(' ')];
+window.lgHasClip=t=>!!clipOf(t);
+window.lgClip=(t,o)=>{const f=clipOf(t);if(!f)return null;o=o||{};
+  try{speechSynthesis.cancel();}catch(e){}
+  try{if(_vAud)_vAud.pause();}catch(e){}
+  const a=new Audio('voice/'+f);a.preservesPitch=a.webkitPreservesPitch=a.mozPreservesPitch=!o.tone;a.defaultPlaybackRate=a.playbackRate=o.tone||o.rate||1;
+  _vAud=a;window._voiceBusy=true;let over=false;
+  const free=()=>{if(_vAud===a)window._voiceBusy=false;},bad=()=>{if(over)return;over=true;free();if(o.onfail)o.onfail();};
+  a.onplaying=()=>{if(o.onstart)o.onstart();};a.onpause=free;a.onerror=bad;
+  a.onended=()=>{if(over)return;over=true;free();if(o.onend)o.onend();};
+  const p=a.play();if(p&&p.catch)p.catch(e=>{if(!e||e.name!=='AbortError')bad();});return a;};
+const DL_TONE=[1,0.91,1.07,0.95,1.04];
 function say(text,opt){opt=opt||{};try{
+  DL_RUN++;
+  if(!opt.queue&&(opt.slow||opt.pitch)&&lgClip(text,opt.slow?{rate:.7}:{tone:opt.tone}))return;
   if(!opt.queue)speechSynthesis.cancel();
   if(!opt.slow&&!opt.pitch&&!opt.queue&&typeof speak==='function'){speak(text);return;}
   const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=opt.slow?0.6:0.9;u.pitch=opt.pitch||1;
@@ -27,11 +45,16 @@ function dlRender(i){const z=zones[i],s=st(i,()=>({show:!z.hide,playing:-1}));co
   return `${zoneTag(z.hide?'LISTENING':'DIALOGUE')}<h2 class="title">${z.title}</h2><p class="sub">${z.sub||''}</p>
   <div class="shd-tools"><button class="btn btn-gold" onclick="SH_dlAll(${i})">▶ Play the whole dialogue</button>${z.hide?`<button class="btn secondary" onclick="SH_dlShow(${i})">${s.show?'🙈 Hide the text':'👀 Show the text'}</button>`:''}</div>
   <div class="shd">${rows}</div>${navRow(true)}`;}
-window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];say(t,{voice:names.indexOf(who),pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
+window.SH_dlSay=(i,k)=>{const z=zones[i],names=Object.keys(z.cast),[who,t]=z.lines[k];say(t,{voice:names.indexOf(who),tone:DL_TONE[names.indexOf(who)%5],pitch:[1,1.15,0.9,1.25,0.8][names.indexOf(who)%5]});};
 window.SH_dlShow=i=>{const s=st(i,()=>({}));s.show=!s.show;rp();};
 window.SH_dlAll=i=>{const z=zones[i],names=Object.keys(z.cast),s=st(i,()=>({}));try{speechSynthesis.cancel();}catch(e){}
   const mark=k=>{s.playing=k;document.querySelectorAll('.shd-row').forEach((r,j)=>r.classList.toggle('on',j===k));const r=document.querySelectorAll('.shd-row')[k];if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest',behavior:'smooth'});};
-  z.lines.forEach(([who,t],k)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.9;const n=names.indexOf(who);u.pitch=[1,1.15,0.9,1.25,0.8][n%5];const vs=voiceEn();if(vs.length)u.voice=vs[n%Math.min(vs.length,3)];u.onstart=()=>mark(k);if(k===z.lines.length-1)u.onend=()=>mark(-1);try{speechSynthesis.speak(u);}catch(e){}});};
+  const my=++DL_RUN;let k=0;
+  const next=()=>{if(my!==DL_RUN||!document.querySelector('.shd-row')||zones[i]!==z)return;if(k>=z.lines.length){mark(-1);return;}
+    const [who,t]=z.lines[k],n=names.indexOf(who),j=k++;
+    const go=()=>setTimeout(next,250),tts=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.9;u.pitch=[1,1.15,0.9,1.25,0.8][n%5];const vs=voiceEn();if(vs.length)u.voice=vs[n%Math.min(vs.length,3)];u.onend=go;window._dlU=u;speechSynthesis.speak(u);}catch(e){}};
+    mark(j);if(!lgClip(t,{tone:DL_TONE[n%5],onend:go,onfail:tts}))tts();};
+  next();};
 
 /* ---- dictation ---- */
 function dcRender(i){const z=zones[i],s=st(i,()=>({v:{},r:{}}));const done=z.items.filter((_,k)=>s.r[k]==='ok'||s.r[k]==='shown').length;
