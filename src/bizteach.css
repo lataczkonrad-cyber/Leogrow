@@ -1,0 +1,75 @@
+/* ---------- the Business teacher panel (bizteach.js) ---------- */
+.bt-link{background:linear-gradient(180deg,#fff,#f4f7fc);}
+.bt .bzx-card{margin-top:14px;border:0;border-radius:20px;box-shadow:var(--bz-sh2);}
+.bt-hero h1{margin:14px 0 6px;}.bt-hero .bzp-hero-in>p{margin-bottom:0;}
+.bt-none{margin:0 0 12px;font-size:14.5px;color:var(--bzx-muted);}
+.bt-stu{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(0,2fr) minmax(200px,auto);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid #e8ecf3;}
+.bt .bzx-ct+.bt-stu{border-top:0;padding-top:2px;}
+.bt-who button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:inherit;color:var(--bzx-ink);text-align:left;cursor:pointer;}
+.bt-who b{font-family:var(--bzx-h);font-weight:800;font-size:16.5px;overflow-wrap:anywhere;}
+.bt-who small{display:block;font-size:12.5px;color:var(--bzx-muted);}
+.bt-nums{display:flex;gap:14px;font-size:12.5px;color:var(--bzx-muted);white-space:nowrap;}
+.bt-nums b{display:block;font-size:17px;color:var(--bzx-ink);font-variant-numeric:tabular-nums;}
+.bt-info p{margin:0 0 3px;font-size:13.5px;line-height:1.5;color:#4b5872;overflow-wrap:anywhere;}
+.bt-info i{display:inline-block;margin:1px 2px 1px 0;padding:1px 8px;border-radius:8px;background:#fbf0d2;font-style:normal;color:#5d470c;}
+.bt-next small{display:block;margin-bottom:6px;font-size:12.5px;line-height:1.35;color:var(--bzx-muted);max-width:240px;}
+.bt-next div{display:flex;gap:8px;}
+.bt-add{margin-top:14px;padding-top:16px;border-top:1px solid #e8ecf3;}
+.bt-add label{display:block;margin-bottom:7px;font-weight:700;font-size:14px;}
+.bt-add div{display:flex;gap:10px;max-width:520px;}
+.bt-add input{flex:1;min-width:0;padding:10px 14px;border:1.5px solid #cfd7e4;border-radius:12px;background:#fff;color:var(--bzx-ink);font:inherit;font-size:16px;}
+.bt-add input:focus{outline:0;border-color:var(--bzx-gold);box-shadow:0 0 0 3px rgba(224,195,111,.35);}
+.bt-add small{display:block;margin-top:7px;font-size:12.5px;color:var(--bzx-muted);}
+.bt-unit{border-top:1px solid #e8ecf3;}
+.bt-unit summary{display:flex;align-items:center;gap:14px;padding:11px 4px;cursor:pointer;list-style:none;}
+.bt-unit summary::-webkit-details-marker{display:none;}
+.bt-unit summary>span:nth-child(2){flex:1;min-width:0;}
+.bt-unit summary small{display:block;font-size:12px;font-weight:600;color:#8a6d1c;}
+.bt-unit summary b{font-family:var(--bzx-h);font-weight:800;font-size:16px;line-height:1.25;}
+.bt-unit summary>.bzi{color:#8391aa;transform:rotate(90deg);transition:transform .25s var(--bz-ease);}
+.bt-unit[open] summary>.bzi{transform:rotate(-90deg);}
+.bt-les{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:6px;padding:10px 14px;border:0;border-radius:12px;background:#f1f4f9;color:var(--bzx-ink);font:inherit;text-align:left;cursor:pointer;}
+.bt-les:last-child{margin-bottom:14px;}
+.bt-les i{flex:0 0 34px;font-style:normal;font-weight:700;font-size:13.5px;color:#8a6d1c;}
+.bt-les>span{flex:1;min-width:0;}.bt-les b{display:block;font-size:14.5px;line-height:1.35;}.bt-les small{font-size:12.5px;color:var(--bzx-muted);}
+@media(hover:hover){.bt-les:hover{background:#e6ebf4;}}
+.bt-start{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;}
+.bt-start label{font-weight:600;font-size:14px;color:#d5deee;}
+.bt-start select{flex:0 1 300px;min-width:0;min-height:44px;padding:9px 12px;border:0;border-radius:11px;background:#fff;color:var(--bzx-ink);font:inherit;font-size:16px;}
+.bt-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.bt #btNote{margin-bottom:10px;font-size:16px;}
+.bt-do{margin:0 0 12px;padding:11px 15px;border-radius:12px;background:#fbf5e6;font-size:14px;line-height:1.55;color:#4d3c0d;}
+.bt-ex{margin-top:14px;}
+.bt-ex h4{margin:0 0 6px;font-family:var(--bzx-h);font-weight:800;font-size:14.5px;color:var(--bzx-ink);}
+.bt-ex p,.bt-ex li,.bt-ex td{font-size:14px;line-height:1.55;}
+.bt-ex p{margin:0 0 6px;}.bt-ex ul{margin:0;padding-left:20px;}
+.bt-ex .bt-rnd{color:var(--bzx-muted);}
+.bt-dlg{padding:12px 15px;border-radius:12px;background:#f5f7fc;font-size:14px;line-height:1.55;}
+.bt-ex>table{width:100%;border-collapse:collapse;}
+.bt-ex>table td{padding:6px 10px 6px 0;border-bottom:1px solid #e8ecf3;vertical-align:top;overflow-wrap:anywhere;}
+.bt-ex>table td:first-child{font-weight:600;}.bt-ex>table td:nth-child(2){color:#2f6147;}.bt-ex>table td:last-child{color:var(--bzx-muted);}
+/* the answers: in a plan and under an exercise in a lesson */
+.bt-key{padding:12px 16px;border-radius:12px;background:var(--bzx-okbg);color:var(--bzx-ink);font-size:14px;line-height:1.5;}
+.bzx-card>.bt-key{margin-bottom:14px;}
+.bt-key small{display:block;margin-bottom:8px;font-size:12.5px;color:#4d6b5b;}
+.bt-key ol{margin:0;padding-left:22px;}.bt-key li{margin-bottom:6px;}.bt-key li:last-child{margin-bottom:0;}
+.bt-key li span,.bt-key li b{display:block;}.bt-key li span{color:#4b5872;}.bt-key li b{color:var(--bzx-ok);}
+.bt-kb{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:34px;margin-left:auto;padding:5px 12px;border:0;border-radius:10px;background:#e9edf5;color:var(--bzx-navy);font:600 12.5px var(--bz-sans,inherit);cursor:pointer;}
+.bzx-tag+.bt-kb{margin-left:12px;}
+.bt-kb.on{background:var(--bzx-ok);color:#fff;}
+@media(max-width:1100px){.bt-stu{grid-template-columns:minmax(0,1fr) auto;}.bt-info,.bt-next{grid-column:1/-1;}.bt-next small{max-width:none;}}
+@media(max-width:560px){
+  .bt-start label{flex-basis:100%;}.bt-start select,.bt-start .bzx-btn{flex:1 1 100%;}
+  .bt-next .bzx-btn{flex:1;}
+  .bzx-tag+.bt-kb{margin-left:40px;}
+  .bt-ex>table td:last-child{display:none;}
+}
+#btPaper{display:none;}
+@media print{
+  body.bt-print{background:#fff!important;}
+  body.bt-print>*:not(#btPaper){display:none!important;}
+  body.bt-print #btPaper{display:block;color:#111;}
+  #btPaper h1{font-size:20px;}
+  #btPaper .bzx-card{box-shadow:none;padding:0;margin:0 0 16px;border-radius:0;background:none;}
+  #btPaper .bt-ex{break-inside:avoid-page;}
+}

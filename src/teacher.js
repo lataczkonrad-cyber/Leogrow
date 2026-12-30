@@ -71,13 +71,13 @@ async function tcLoad(force){
   if(!activeLesson&&(had!==JSON.stringify(TC_ME)||TC.err)&&!tcTyping())renderCourse();
 }
 /* don't redraw the page under somebody who is typing */
-function tcTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.tc')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));}
+function tcTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.tc,.bt')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));}
 async function tcLoadClass(id,force){
   const v=TC.view[id];if(v&&(v.busy||(!force&&Date.now()-v.at<60000)))return;
   TC.view[id]=Object.assign(v||{},{busy:true});
   const r=await tcCall('class_view',{p_class:id}),x=TC.view[id];x.busy=false;x.at=Date.now();
   if(r.ok){x.st=tcMerge(r.students,r.names);x.err='';}else x.err=tcWhy(r);
-  if(activeLesson)tcBar();else if(VIEW.track==='class'&&TC.cid===id&&!tcTyping())renderCourse();
+  if(activeLesson)tcBar();else if(((VIEW.track==='class'&&TC.cid===id)||btIs())&&!tcTyping())renderCourse();
 }
 /* accounts + names typed by the teacher = one list */
 function tcMerge(students,names){const st=(students||[]).map(tcStu);
