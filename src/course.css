@@ -271,6 +271,7 @@ body.adult .track-leo{animation:none;}
 .set-row{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:rgba(5,10,48,.05);}
 .set-row>b{color:var(--navy);font-size:15px;}
 .set-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.set-hint{margin:0;font-size:13px;line-height:1.4;color:#5a6185;}
 .set-note{font-size:13px;color:#5a6185;margin-right:4px;word-break:break-all;}
 .seg{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:2px solid rgba(5,10,48,.18);background:#fff;color:var(--navy);border-radius:12px;padding:7px 13px;}
 .seg.on{background:var(--gold);border-color:var(--gold);box-shadow:0 3px 0 #b5891f;}

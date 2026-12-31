@@ -204,13 +204,19 @@ _VOICE_JS=("const VOICE_CLIPS="+__import__('json').dumps(VOICE_CLIPS,ensure_asci
  "function _vGet(f){let a=_vCache[f];if(!a){a=new Audio('voice/'+f);a.preload='auto';"
  "a.addEventListener('ended',()=>{if(_vAud===a)window._voiceBusy=false;});"
  "a.addEventListener('pause',()=>{if(_vAud===a)window._voiceBusy=false;});_vCache[f]=a;}return a;}\n"
- "function speak(t){const f=VOICE_CLIPS[String(t||'').trim().toLowerCase().split(/\\s+/).join(' ')];"
+ # which voice: a line in a dialogue or recording starts with "w:" (woman) or "m:" (man) and keeps that voice;
+ # every other line follows the choice in Settings (lgVoice: 'w' or 'm', nothing chosen = the man, Alyx)
+ "function voicePick(){try{return localStorage.getItem('lgVoice')||'';}catch(e){return '';}}\n"
+ "function voiceFile(t){const k=String(t||'').trim().toLowerCase().split(/\\s+/).join(' ');"
+ "if(k.startsWith('m:'))return VOICE_CLIPS[k.slice(2).trim()];if(k.startsWith('w:'))return VOICE_CLIPS[k]||VOICE_CLIPS[k.slice(2).trim()];"
+ "return (voicePick()==='w'&&VOICE_CLIPS['w:'+k])||VOICE_CLIPS[k];}\n"
+ "function speak(t){const f=voiceFile(t);"
  "if(f){try{if('speechSynthesis' in window)speechSynthesis.cancel();const a=_vGet(f);"
  # tapping again while the same clip is still playing lets it finish instead of cutting it
  "if(_vAud===a&&!a.paused&&!a.ended)return true;"
  "if(_vAud&&_vAud!==a){_vAud.pause();}_vAud=a;a.currentTime=0;window._voiceBusy=true;"
  "const p=a.play();if(p&&p.catch)p.catch(()=>{window._voiceBusy=false;_ttsSpeak(t);});return true;}catch(e){}}return _ttsSpeak(t);}\n"
- "function _ttsSpeak(t){try{if(!('speechSynthesis' in window))return false;")
+ "function _ttsSpeak(t){t=String(t||'').replace(/^[wm]:/,'');try{if(!('speechSynthesis' in window))return false;")
 engine=engine.replace(_old_speak,_VOICE_JS,1)
 # background music keeps playing and only gets quieter while the voice speaks: see music.js
 # Leo has no voice of his own: only the lesson voice speaks (owner's voice removed on request)

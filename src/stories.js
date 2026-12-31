@@ -25,7 +25,7 @@ function stPick(j){const i=ST.a.length;if(i>2)return;ST.a.push(j);if(j===0)sfxCo
   if(ST.a.length===3){const ok=ST.a.filter(x=>x===0).length,d=PXS().st,o=d[ST.id];d[ST.id]={n:Math.max(ok,(o&&o.n)||0),t:Date.now()};ST.c=pxDone('st-'+ST.id,10);if(ok===3)burstConfetti();}
   stPaint();setTimeout(()=>stTo(ST.a.length===3?document.querySelector('.px-end'):document.querySelector(`.st-q[data-q="${i+1}"]`)),60);}
 /* reading aloud, in the player for long recordings; the paragraph being read is lit up */
-const stLines=s=>s.p.map(p=>({t:vText(p,s.w),say:{t:p,rate:{A0:.8,A1:.85,A2:.9}[s.lv]||.97,v:()=>exVoice('W')}}));
+const stLines=s=>s.p.map(p=>({t:voicePick()?p:vText(p,s.w),say:{t:p,rate:{A0:.8,A1:.85,A2:.9}[s.lv]||.97,v:()=>exVoice('W')}}));
 const stLit=k=>document.querySelectorAll('.px-read p').forEach((x,n)=>x.classList.toggle('on',n===k));
 const stStop=()=>lpStop();
 pxPart({id:'stories',learn:true,e:'📖',t:['Stories','Opowiadania'],n:()=>{const L=PX_LEVELS(),ls=STORIES.filter(s=>L.includes(s.lv)),d=PXS().st;return T2(`Read: ${ls.filter(s=>d[s.id]).length} of ${ls.length}`,`Przeczytane: ${ls.filter(s=>d[s.id]).length} z ${ls.length}`);},page:id=>id?stPage(id):stListPage(),off:()=>{stStop();if(!/^stories\//.test(VIEW.track||''))ST={id:null,a:[],q:false,o:[]};}});

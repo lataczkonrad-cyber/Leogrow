@@ -12,7 +12,7 @@ function voiceEn(){try{const v=speechSynthesis.getVoices();return v.filter(x=>/^
 /* a studio clip with its own speed. The voice is one person, so in a conversation each speaker gets a slightly higher or
    lower tone (tone moves the pitch, rate only the speed). Its own player, so speak() never gets a changed one.
    Returns the player, or null when the line has no clip. */
-const clipOf=t=>typeof VOICE_CLIPS!=='undefined'&&VOICE_CLIPS[String(t||'').trim().toLowerCase().split(/\s+/).join(' ')];
+const clipOf=t=>typeof voiceFile==='function'&&voiceFile(t);
 window.lgHasClip=t=>!!clipOf(t);
 window.lgClip=(t,o)=>{const f=clipOf(t);if(!f)return null;o=o||{};
   try{speechSynthesis.cancel();}catch(e){}
@@ -32,7 +32,8 @@ window.vWoman=n=>{n=String(n||'').toLowerCase();return !/ and /.test(n)&&(n.star
 /* names in order → [{w: woman?, tone}]; two people with the same voice get different tones */
 window.vCast=names=>{const L=names.map(n=>V_ANY.test(String(n).toLowerCase())?null:vWoman(n)),k=[0,0];
   return L.map(w=>{if(w===null)w=L.some(x=>x===true)?false:true;const c=k[+w]++;return {w,tone:c?DL_TONE[c%5]:0};});};
-window.vText=(t,w)=>w&&clipOf('w:'+String(t).trim())?'w:'+String(t).trim():t;
+/* a line whose speaker is a set man or woman: it keeps that voice whatever is chosen in Settings */
+window.vText=(t,w)=>{const s=String(t).trim(),k=(w?'w:':'m:')+s;return clipOf(k)?k:t;};
 function say(text,opt){opt=opt||{};try{
   if(!opt.queue&&(opt.slow||opt.pitch)&&lgClip(text,opt.slow?{rate:.7}:{tone:opt.tone}))return;
   if(opt.plain)text=opt.plain;

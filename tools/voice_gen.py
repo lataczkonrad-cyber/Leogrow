@@ -168,6 +168,8 @@ def tts(text, seed, speed, extra=None, multilingual=False):
                 'voice_settings': dict(SETTINGS, speed=speed, **(extra or {}))}
     if is_short(text) and not multilingual:
         req_body.update(model_id=SHORT_MODEL, language_code='en')
+    elif MODEL.startswith(('eleven_turbo', 'eleven_flash')):   # half the credits of the multilingual model; can be locked to English
+        req_body['language_code'] = 'en'
     elif is_short(text):
         req_body['previous_text'] = 'An English word:'   # nudge the multilingual model towards English
     body = json.dumps(req_body).encode()
