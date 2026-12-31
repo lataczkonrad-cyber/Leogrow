@@ -40,7 +40,7 @@ function mhMoreTiles(){
   const t=[],kids=mhKids(),ch=mhChests(),n=(k,en,pl)=>k?T2(en,pl):'';
   if(gcAdult())t.push(['📐',T2('Grammar','Gramatyka'),T2('Rules and practice','Zasady i ćwiczenia'),"nav('grammar')"]);
   const w=Object.keys(C.review||{}).length;
-  t.push(['🔁',T2('Review','Powtórka'),w?T2(`Words saved: ${w}`,`Zapisane słowa: ${w}`):T2('5 minutes a day','5 minut dziennie'),'openDailyReview(drDoneToday())']);
+  t.push(['🔁',T2('Daily review','Powtórka dnia'),w?T2(`Words saved: ${w}`,`Zapisane słowa: ${w}`):T2('5 minutes a day','5 minut dziennie'),'openDailyReview(drDoneToday())']);
   t.push(['📊',T2('Progress','Postęp'),T2('Your results','Twoje wyniki'),"nav('me')"]);
   if(tcShown()){const o=tcMyOpen().length;t.push(['🎓',tcLabel(),o?T2(`Homework: ${o}`,`Prace domowe: ${o}`):TC_ME.teacher?T2('Students and homework','Uczniowie i zadania'):T2('Homework','Prace domowe'),'tcOpenPage()']);}
   if(_mhSafe(()=>frOn(),false)){const r=_mhSafe(()=>frMyRank(),'');t.push(['🏆',T2('League','Liga'),r?T2(`You are ${r}`,`Twoje miejsce: ${r}`):T2('Play with friends','Graj ze znajomymi'),"nav('friends')"]);}

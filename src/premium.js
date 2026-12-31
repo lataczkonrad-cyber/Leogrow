@@ -96,7 +96,6 @@ function openPremium(why){
     ['🎯',T2('Exam prep: egzamin ósmoklasisty and matura, with mock tests','Przygotowanie do egzaminu ósmoklasisty i matury z próbnymi testami')],
     ['♾️',T2('Unlimited lessons every day','Nielimitowane lekcje każdego dnia')],
     ['🏆',T2('Every unit test and final test','Wszystkie testy działów i testy końcowe')],
-    ['🔁',T2('Unlimited review of your missed words','Nielimitowane powtórki trudnych słówek')],
   ].map(([e,t])=>`<li><span>${e}</span>${t}</li>`).join('');
   let body;
   if(paidPremium()){

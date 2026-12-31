@@ -1,7 +1,7 @@
 
 /* ===== calm phone home (< 1024px, home screen only — see mobilehome.js) ===== */
   /* the big cards that used to stack on top: their pages are in the shortcut row now */
-  .course-main.mh>#premBanner,.course-main.mh>.rw-mob,.course-main.mh>.ch-mob,.course-main.mh>.daily-card,.course-main.mh>.review-card{display:none!important;}
+  .course-main.mh>#premBanner,.course-main.mh>.rw-mob,.course-main.mh>.ch-mob,.course-main.mh>.daily-card{display:none!important;}
 
   /* 1) hero: level, your Leo, next lesson */
   .course-main.mh .my-hero{margin-bottom:12px;padding:16px 16px 14px;}
