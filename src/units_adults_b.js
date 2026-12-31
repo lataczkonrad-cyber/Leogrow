@@ -169,7 +169,7 @@ mkUnit({id:"bd1",level:"B1",track:"adults",topic:"Money",title:"Money & Spending
    {q:"If I ___ a bargain, I'll buy it.",opts:["find","will find","found"],correct:0},{q:"If you save money, you ___ afford a holiday.",opts:["will","would","are"],correct:0},
    {q:"I won't buy it ___ it's cheaper.",opts:["unless","if","when"],correct:0},{q:"___ I get paid, I'll pay you back.",opts:["As soon as","Unless","If not"],correct:0},
    {q:"If he ___ the bill, they'll cut off his phone.",opts:["doesn't pay","won't pay","not pay"],correct:0},{q:"She'll complain if the delivery ___ late.",opts:["is","will be","was"],correct:0},
-   {q:"Unless you ___ the receipt, they won't give you a refund.",opts:["have","don't have","will have"],correct:0},{q:"What ___ you do if you lose your card?",opts:["will","do","are"],correct:0},
+   {q:"Unless you ___ the receipt, they won't give you a refund.",opts:["have","don't have","will have"],correct:0},{q:"What ___ you do if you lose your card?",opts:["will","did","are"],correct:0},
   ],
   fill:[
    {before:"If I",blank:"earn",after:"more, I'll save more.",bank:["earn","will earn","earned"],emoji:"💰"},
@@ -264,10 +264,10 @@ mkUnit({id:"bc2",level:"B2",track:"adults",topic:"Crime",title:"Crime & Justice"
   ],
   wordle:[["burglar","🦹🏠"],["victim","🤕"],["alibi","🕰️📍"],["vandal","🧱💥"]]},
  l2:{title:"In court",emoji:"🏛️",intro:"Arrest, charge, trial, verdict, sentence — follow a case through the justice system.",fillTag:"COLLOCATIONS",fill:[
-   {before:"The police",blank:"arrested",after:"him outside the bank.",bank:["arrested","sentenced","charged"],emoji:"🚔"},
+   {before:"The police",blank:"arrested",after:"him outside the bank.",bank:["arrested","sentenced","proved"],emoji:"🚔"},
    {before:"She was",blank:"charged",after:"with fraud.",bank:["charged","arrested","fined"],emoji:"📄👉"},
    {before:"The",blank:"trial",after:"lasted three weeks.",bank:["trial","jury","evidence"],emoji:"⚖️"},
-   {before:"The",blank:"jury",after:"decided he was not guilty.",bank:["jury","judge","suspect"],emoji:"👥⚖️"},
+   {before:"The",blank:"jury",after:"decided he was not guilty.",bank:["jury","sentence","suspect"],emoji:"👥⚖️"},
    {before:"He was found",blank:"guilty",after:"and sentenced to five years.",bank:["guilty","innocent","victim"],emoji:"🔴"},
    {before:"The judge",blank:"sentenced",after:"her to 200 hours of community service.",bank:["sentenced","charged","arrested"],emoji:"📜⚖️"},
    {before:"I got a €100",blank:"fine",after:"for parking in the wrong place.",bank:["fine","trial","sentence"],emoji:"💶📄"},
@@ -351,7 +351,7 @@ mkUnit({id:"bc2",level:"B2",track:"adults",topic:"Crime",title:"Crime & Justice"
    {s:"He mustn't have stolen it — he was with me.",wrong:1,ok:"He can't have stolen it — he was with me."},
    {s:"She was charged of fraud.",wrong:3,ok:"She was charged with fraud."},
    {s:"They might have went home.",wrong:3,ok:"They might have gone home."},
-   {s:"The judge found him innocent of guilty.",wrong:5,ok:"The judge found him not guilty."}],
+   {s:"The judge found him no guilty.",wrong:4,ok:"The judge found him not guilty."}],
   typed:[
    {prompt:"On musiał zgubić portfel.",answers:["He must have lost his wallet","He must've lost his wallet"]},
    {prompt:"To nie może być prawda.",answers:["It can't be true","It cannot be true","That can't be true"]},
@@ -526,7 +526,7 @@ mkUnit({id:"cd1",level:"C1",track:"adults",topic:"Science & Ethics",title:"Scien
    {q:"It ___ that the virus came from bats.",opts:["is thought","thinks","is thinking"],correct:0},{q:"The scientist is said ___ the data.",opts:["to have falsified","to falsify yesterday","falsified"],correct:0},
    {q:"The treatment is believed ___ safe.",opts:["to be","being","be"],correct:0},{q:"There ___ to be over 8 million species on Earth.",opts:["are estimated","estimate","is estimating"],correct:0},
    {q:"Most cautious claim:",opts:["The results appear to suggest a link.","The results prove a link.","There is definitely a link."],correct:0},{q:"The drug ___ to cause headaches in some patients.",opts:["tends","is tended","tending"],correct:0},
-   {q:"He is reported ___ the lab last year.",opts:["to have left","to leave","leaving"],correct:0},{q:"___ , the study was too small to be reliable.",opts:["Arguably","Surely obviously","Definitely"],correct:0},
+   {q:"He is reported ___ the lab last year.",opts:["to have left","to leave","leaving"],correct:0},{q:"More cautious: ___, the study was too small to be reliable.",opts:["Arguably","Undoubtedly","Obviously"],correct:0},
   ],
   fill:[
    {before:"It is widely",blank:"believed",after:"that the experiment was flawed.",bank:["believed","believing","belief"],emoji:"🧪"},

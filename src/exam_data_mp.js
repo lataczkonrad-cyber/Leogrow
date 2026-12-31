@@ -165,7 +165,7 @@ t9:[
  "He <u>hardly said</u> anything at dinner.|said almost nothing|spoke loudly|said something rude|'Hardly' = almost not. It isn't 'hard'.¦'Hardly' = prawie wcale. To nie to samo co 'hard'.",
 ],
 t10:{title:"Sleep on it",box:["sleep","deep","science","dream"],
- text:"Can you learn while you are [sleeping/asleep]? For a long time the answer was no. However, a group of [scientists] has recently shown that our brain repeats at night what we studied during the day. The [deeper] we sleep, the better we remember new words. So before an important exam, close your books and go to bed!",
+ text:"Can you learn while you are [sleeping/asleep]? For a long time the answer was no. However, a group of [scientists] has recently shown that our brain repeats at night what we studied during the day. The [deeper/more deeply] we sleep, the better we remember new words. So before an important exam, close your books and go to bed!",
  w:["After 'you are' you need the -ing form.¦Po 'you are' potrzebna jest forma z -ing.","'A group of' + people in the plural: science, scientists.¦'A group of' + ludzie w liczbie mnogiej: science, scientists.","The + comparative, the + comparative: the deeper, the better.¦The + stopień wyższy, the + stopień wyższy: the deeper, the better."]},
 t11:[
  "It's possible that she is on holiday.|MAY|She ___ on holiday.|may be|It's possible = may be (two words).¦It's possible = may be (dwa osobne słowa).",

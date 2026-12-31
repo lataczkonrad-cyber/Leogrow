@@ -209,7 +209,7 @@ const COURSE={
    {type:"spell",label:"Spell it",words:[{word:"friends",emoji:"👫"},{word:"cook",emoji:"🍳"},{word:"dinner",emoji:"🍝"},{word:"dishes",emoji:"🍽️"},{word:"bath",emoji:"🛁"},{word:"pyjamas",emoji:"👘"},{word:"music",emoji:"🎧"},{word:"book",emoji:"📖"},{word:"bed",emoji:"🌙"}]},
    {type:"balloon",label:"Balloon Pop",cards:U2A.concat(U2B),rounds:10},
    {type:"listen",label:"Listen",items:[
-    {word:"I meet my friends.",options:["I meet my friends.","I meat my friends.","I meet my French."],correct:0},
+    {word:"I meet my friends.",options:["I meet my friends.","I miss my friends.","I meet my French."],correct:0},
     {word:"We have dinner at seven.",options:["We have dinner at seven.","We have dinner at eleven.","We have lunch at seven."],correct:0},
     {word:"I go to bed at ten.",options:["I go to bed at ten.","I go to bed at two.","I go to bat at ten."],correct:0},
     {word:"I wash the dishes.",options:["I wash the dishes.","I watch the dishes.","I wish the dishes."],correct:0},
@@ -411,7 +411,7 @@ const COURSE={
     {prompt:"Nie oglądam telewizji.",answers:["I don't watch TV","I do not watch TV","I don't watch television"]},
     {prompt:"Jak często grasz w piłkę?",answers:["How often do you play football"]},
     {prompt:"Czy on wyprowadza psa?",answers:["Does he walk the dog"]},
-    {prompt:"Tak, ona tak. (krótka odpowiedź)",answers:["Yes, she does","Yes she does"]},
+    {prompt:"Tak. (o niej, krótka odpowiedź)",answers:["Yes, she does","Yes she does"]},
    ]}]},
   ]},
   {id:"u3l4",title:"Leo's week",emoji:"🏆",intro:"Final challenge: read about Leo's week, then quiz, wheel, Wordle and write about YOUR routine.",bonus:ALLV,zones:[
@@ -632,7 +632,7 @@ COURSE.units.push({id:"a0",level:"A0",topic:"Hello!",title:"Hello!",emoji:"👋"
    {word:"Hello!",options:["Hello!","Yellow!","Hollow!"],correct:0},
    {word:"Thank you.",options:["Thank you.","Thank who?","Thanks two."],correct:0},
    {word:"Good morning!",options:["Good morning!","Good evening!","Good night!"],correct:0},
-   {word:"Goodbye!",options:["Goodbye!","Good boy!","Good buy!"],correct:0},
+   {word:"Goodbye!",options:["Goodbye!","Good boy!","Good day!"],correct:0},
    {word:"Please.",options:["Please.","Peas.","Place."],correct:0},
    {word:"Good night!",options:["Good night!","Good light!","Good morning!"],correct:0},
   ]},
@@ -751,7 +751,7 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
    {q:"I fix pipes and taps.",opts:["plumber","engineer","pilot"],correct:0},
    {q:"I write articles for a newspaper.",opts:["journalist","lawyer","accountant"],correct:0},
    {q:"I help people in court.",opts:["lawyer","firefighter","journalist"],correct:0},
-   {q:"I write code and build apps.",opts:["software developer","accountant","engineer"],correct:0},
+   {q:"I write code and build apps.",opts:["software developer","accountant","plumber"],correct:0},
    {q:"I cut and style hair.",opts:["hairdresser","chef","nurse"],correct:0},
    {q:"I look after a company's money.",opts:["accountant","pilot","plumber"],correct:0},
    {q:"I fly planes.",opts:["pilot","engineer","vet"],correct:0},
@@ -777,7 +777,7 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
    {before:"He often works",blank:"overtime",after:"to finish projects.",bank:["overtime","part-time","deadline"],emoji:"🌃"},
    {before:"The",blank:"deadline",after:"for the report is Monday.",bank:["deadline","salary","overtime"],emoji:"⏰"},
    {before:"After two years she got",blank:"promoted",after:".",bank:["promoted","applied","quit"],emoji:"📈"},
-   {before:"My",blank:"colleagues",after:"are really friendly.",bank:["colleagues","bosses","salaries"],emoji:"👥"},
+   {before:"My",blank:"colleagues",after:"are really friendly.",bank:["colleagues","deadlines","salaries"],emoji:"👥"},
    {before:"He decided to",blank:"quit",after:"his job and travel.",bank:["quit","apply","hire"],emoji:"🚪"},
   ]},
   {type:"match",label:"Match",pairs:B1W.slice(0,10)},
@@ -796,7 +796,7 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
    {q:"work → have ___",opts:["worked","work","working"],correct:0},{q:"be → have ___",opts:["been","was","being"],correct:0},
    {q:"write → have ___",opts:["written","wrote","writed"],correct:0},{q:"do → have ___",opts:["done","did","doed"],correct:0},
    {q:"see → have ___",opts:["seen","saw","seed"],correct:0},{q:"go → have ___",opts:["gone / been","went","goed"],correct:0},
-   {q:"get → have ___",opts:["got","getted","gotten only"],correct:0},{q:"meet → have ___",opts:["met","meeted","meet"],correct:0},
+   {q:"get → have ___",opts:["got","getted","gets"],correct:0},{q:"meet → have ___",opts:["met","meeted","meet"],correct:0},
   ]},
   {type:"fill",label:"Fill it",tag:"PERFECT OR PAST?",items:[
    {before:"I",blank:"have never worked",after:"in an office.",bank:["have never worked","never worked yesterday","am never working"],emoji:"🏢"},
@@ -805,7 +805,7 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
    {before:"He has worked here",blank:"for",after:"five years.",bank:["for","since","ago"],emoji:"⏳"},
    {before:"They have lived in Kraków",blank:"since",after:"2019.",bank:["since","for","ago"],emoji:"🏙️"},
    {before:"I got the job two weeks",blank:"ago",after:".",bank:["ago","since","for"],emoji:"🎉"},
-   {before:"Has she finished the report",blank:"yet",after:"?",bank:["yet","already","ago"],emoji:"📊"},
+   {before:"Has she finished the report",blank:"yet",after:"?",bank:["yet","since","ago"],emoji:"📊"},
    {before:"I've",blank:"just",after:"sent my CV!",bank:["just","yet","ago"],emoji:"📄"},
   ]},
   {type:"build",label:"Build it",items:[
@@ -818,7 +818,7 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
   {type:"errors",label:"Find the error",items:[
    {s:"I have worked there last year.",wrong:1,ok:"I worked there last year."},
    {s:"She has been a nurse since five years.",wrong:5,ok:"She has been a nurse for five years."},
-   {s:"Did you ever work in a shop?",wrong:0,ok:"Have you ever worked in a shop?"},
+   {s:"Did you ever worked in a shop?",wrong:0,ok:"Have you ever worked in a shop?"},
    {s:"He has wrote three reports.",wrong:2,ok:"He has written three reports."},
    {s:"I have seen him two days ago.",wrong:1,ok:"I saw him two days ago."},
   ]},
@@ -928,7 +928,7 @@ COURSE.units.push({id:"b2",level:"B2",topic:"Technology & Media",title:"Technolo
   ]},
   {type:"match",label:"Match",pairs:B2M.slice(0,10)},
   {type:"fill",label:"Fill it",tag:"MEDIA COLLOCATIONS",items:[
-   {before:"Always check the",blank:"source",after:"before you share a story.",bank:["source","headline","follower"],emoji:"🔍"},
+   {before:"Always check the",blank:"source",after:"before you share a story.",bank:["source","subscriber","follower"],emoji:"🔍"},
    {before:"Her dance video",blank:"went",after:"viral overnight.",bank:["went","got","made"],emoji:"🚀"},
    {before:"That article is completely",blank:"biased",after:"— it ignores the other side.",bank:["biased","reliable","viral"],emoji:"⚖️"},
    {before:"The",blank:"headline",after:"was shocking, but the article was boring.",bank:["headline","source","stream"],emoji:"📰"},
@@ -948,7 +948,7 @@ COURSE.units.push({id:"b2",level:"B2",topic:"Technology & Media",title:"Technolo
   {type:"cards",label:"Words",title:"Life online",cards:B2T},
   {type:"find",label:"Find it",cards:B2T,rounds:10,title:"Which phrase is it? 🔎"},
   {type:"fill",label:"Fill it",tag:"TECH PHRASES",items:[
-   {before:"I think I'm",blank:"addicted",after:"to my phone.",bank:["addicted","attached","added"],emoji:"📲"},
+   {before:"I think I'm",blank:"addicted",after:"to my phone.",bank:["addicted","addressed","added"],emoji:"📲"},
    {before:"Remember to",blank:"back",after:"up your files.",bank:["back","log","keep"],emoji:"💾"},
    {before:"It's hard to",blank:"keep",after:"up with new technology.",bank:["keep","back","log"],emoji:"🏃"},
    {before:"You need a password to",blank:"log",after:"in.",bank:["log","back","keep"],emoji:"🔑"},
@@ -1134,7 +1134,7 @@ COURSE.units.push({id:"c1",level:"C1",topic:"Work–Life Balance",title:"Work–
   {type:"find",label:"Find it",cards:C1V,rounds:10,title:"Which word is it? 🔎"},
   {type:"fill",label:"Fill it",tag:"WORD CHOICE",items:[
    {before:"A four-day week could boost",blank:"productivity",after:".",bank:["productivity","product","producing"],emoji:"📈"},
-   {before:"My",blank:"workload",after:"has doubled since January.",bank:["workload","workforce","workshop"],emoji:"📚"},
+   {before:"My",blank:"workload",after:"has doubled since January.",bank:["workload","workplace","workshop"],emoji:"📚"},
    {before:"Setting clear",blank:"boundaries",after:"helps you protect your free time.",bank:["boundaries","borders","bounds"],emoji:"🚧"},
    {before:"I tend to",blank:"procrastinate",after:"when a task feels too big.",bank:["procrastinate","prioritise","participate"],emoji:"🦥"},
    {before:"Learn to",blank:"prioritise",after:"— not everything is urgent.",bank:["prioritise","procrastinate","prioritised"],emoji:"🥇"},
@@ -1256,7 +1256,7 @@ COURSE.units.push({id:"c1",level:"C1",topic:"Work–Life Balance",title:"Work–
   {type:"typed",label:"Translation",tag:"C1 TEST · TRANSLATION",title:"Translate ✍️",blocks:[{id:"ut6",label:"🇵🇱 → 🇬🇧 Polish to English",items:[
    {prompt:"Nigdy nie czułem się tak przytłoczony.",answers:["Never have I felt so overwhelmed","I have never felt so overwhelmed","I've never felt so overwhelmed"]},
    {prompt:"Szkoda, że nie mam więcej czasu. (I wish…)",answers:["I wish I had more time"]},
-   {prompt:"Chodźmy skończyć na dziś.",answers:["Let's call it a day","Let us call it a day"]},
+   {prompt:"Skończmy na dziś.",answers:["Let's call it a day","Let us call it a day"]},
    {prompt:"Ona zawsze daje z siebie więcej.",answers:["She always goes the extra mile"]},
   ]}]},
  ]},
@@ -1464,12 +1464,12 @@ mkUnit({id:"aa1",level:"A1",track:"adults",topic:"Food & Drink",title:"Food & Dr
   ],
   wordle:[["bread","🍞"],["cheese","🧀"],["pasta","🍝"],["salad","🥗"]]},
  l2:{title:"At the café",emoji:"☕",intro:"Order like a local: menus, drinks, the bill and a polite 'I'd like…'.",fillTag:"ORDERING",fill:[
-   {before:"Can I see the",blank:"menu",after:", please?",bank:["menu","bill","tip"],emoji:"📋"},
-   {before:"I'd like a",blank:"table for two",after:", please.",bank:["table for two","menu","bill"],emoji:"🍽️"},
+   {before:"Can I see the",blank:"menu",after:", please?",bank:["menu","tip","dessert"],emoji:"📋"},
+   {before:"I'd like a",blank:"table for two",after:", please.",bank:["table for two","tip","rice"],emoji:"🍽️"},
    {before:"",blank:"I'd like",after:"a black coffee, please.",bank:["I'd like","I like","I have"],emoji:"☕"},
    {before:"Could we have",blank:"the bill",after:", please?",bank:["the bill","the waiter","the tip"],emoji:"🧾"},
    {before:"",blank:"How much",after:"is the soup?",bank:["How much","How many","How old"],emoji:"💶"},
-   {before:"This cake is",blank:"delicious",after:"!",bank:["delicious","expensive","menu"],emoji:"😋"},
+   {before:"This cake is",blank:"delicious",after:"!",bank:["delicious","dessert","menu"],emoji:"😋"},
    {before:"We left a 10%",blank:"tip",after:"for the waiter.",bank:["tip","bill","menu"],emoji:"🪙"},
    {before:"A glass of",blank:"water",after:", please.",bank:["water","bread","soup"],emoji:"💧"},
   ],
@@ -1547,7 +1547,7 @@ mkUnit({id:"aa1",level:"A1",track:"adults",topic:"Food & Drink",title:"Food & Dr
  test:{grammar:[
    {q:"There ___ some cheese.",opts:["is","are","be"],correct:0},{q:"Are there ___ apples?",opts:["any","some","a"],correct:0},
    {q:"___ like the fish, please.",opts:["I'd","I","I'm"],correct:0},{q:"We haven't got ___ milk.",opts:["any","some","a"],correct:0},
-   {q:"Would you like ___ tea?",opts:["some","any","a"],correct:0},{q:"bread is…",opts:["uncountable","countable","plural"],correct:0},
+   {q:"Would you like ___ tea?",opts:["some","an","many"],correct:0},{q:"bread is…",opts:["uncountable","countable","plural"],correct:0},
    {q:"I'd like ___ egg.",opts:["an","a","some"],correct:0},{q:"There ___ any eggs.",opts:["aren't","isn't","not"],correct:0}],
   errors:[
    {s:"There are some milk.",wrong:1,ok:"There is some milk."},
@@ -1591,9 +1591,9 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
   wordle:[["train","🚆"],["ticket","🎫"],["ferry","⛴️"],["delay","⏳"]]},
  l2:{title:"Hotel & airport",emoji:"🏨",intro:"Book a room, check in, find your gate — the phrases every traveller needs.",fillTag:"TRAVEL PHRASES",fill:[
    {before:"I'd like to",blank:"book a room",after:"for three nights.",bank:["book a room","check out","sightseeing"],emoji:"🛏️"},
-   {before:"You can",blank:"check in",after:"after 2 p.m.",bank:["check in","check out","book"],emoji:"🛎️"},
+   {before:"You can",blank:"check in",after:"after 2 p.m.",bank:["check in","reception","luggage"],emoji:"🛎️"},
    {before:"Please leave your",blank:"key",after:"at reception.",bank:["key","gate","flight"],emoji:"🔑"},
-   {before:"We'd like a",blank:"double room",after:"with a sea view.",bank:["double room","single room","boarding pass"],emoji:"2️⃣"},
+   {before:"We'd like a",blank:"double room",after:"with a sea view.",bank:["double room","delay","boarding pass"],emoji:"2️⃣"},
    {before:"Your flight leaves from",blank:"gate",after:"12.",bank:["gate","platform","reception"],emoji:"🚪"},
    {before:"Show your",blank:"boarding pass",after:"before you get on the plane.",bank:["boarding pass","souvenir","boarding gate"],emoji:"🎟️"},
    {before:"We bought a small",blank:"souvenir",after:"for my mum.",bank:["souvenir","flight","delay"],emoji:"🎁"},
@@ -1619,13 +1619,13 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
   ],
   fill:[
    {before:"Last summer we",blank:"went",after:"to Croatia.",bank:["went","go","gone"],emoji:"🏖️"},
-   {before:"We",blank:"stayed",after:"in a small hotel by the sea.",bank:["stayed","stay","staying"],emoji:"🏨"},
-   {before:"",blank:"Did",after:"you fly or drive?",bank:["Did","Do","Were"],emoji:"✈️"},
-   {before:"We",blank:"didn't",after:"take the ferry.",bank:["didn't","don't","weren't"],emoji:"⛴️"},
-   {before:"I",blank:"bought",after:"a souvenir for my sister.",bank:["bought","buyed","buy"],emoji:"🎁"},
+   {before:"We",blank:"stayed",after:"in a small hotel by the sea.",bank:["stayed","stays","staying"],emoji:"🏨"},
+   {before:"",blank:"Did",after:"you fly or drive?",bank:["Did","Does","Were"],emoji:"✈️"},
+   {before:"We",blank:"didn't",after:"take the ferry.",bank:["didn't","doesn't","weren't"],emoji:"⛴️"},
+   {before:"I",blank:"bought",after:"a souvenir for my sister.",bank:["bought","buyed","buys"],emoji:"🎁"},
    {before:"The flight",blank:"was",after:"two hours late.",bank:["was","were","did"],emoji:"⏳"},
    {before:"Did you enjoy it? — Yes, I",blank:"did",after:".",bank:["did","was","enjoyed"],emoji:"✅"},
-   {before:"We",blank:"saw",after:"the old castle on Sunday.",bank:["saw","seen","see"],emoji:"🏰"},
+   {before:"We",blank:"saw",after:"the old castle on Sunday.",bank:["saw","seen","sees"],emoji:"🏰"},
   ],
   build:[
    {s:"We went to Italy last year.",pl:"Pojechaliśmy do Włoch w zeszłym roku."},
@@ -1642,8 +1642,8 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
    {s:"We was in London last week.",wrong:1,ok:"We were in London last week."},
   ],
   whack:[
-   {q:"We ___ a taxi to the hotel.",opts:["took","taked","take"],correct:0},{q:"___ you see the museum?",opts:["Did","Do","Were"],correct:0},
-   {q:"I ___ go sightseeing.",opts:["didn't","don't","wasn't"],correct:0},{q:"She ___ to Madrid yesterday.",opts:["flew","flied","flies"],correct:0},
+   {q:"We ___ a taxi to the hotel.",opts:["took","taked","taken"],correct:0},{q:"___ you see the museum yesterday?",opts:["Did","Do","Were"],correct:0},
+   {q:"I ___ go sightseeing yesterday.",opts:["didn't","don't","wasn't"],correct:0},{q:"She ___ to Madrid yesterday.",opts:["flew","flied","flies"],correct:0},
    {q:"The hotel ___ very nice.",opts:["was","were","did"],correct:0},
   ],
   wordle:[["went","🚶"],["flew","✈️"],["bought","🛍️"],["stayed","🏨"]]},
@@ -1673,9 +1673,9 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
   writing:{label:"My trip",title:"Your last trip ✍️",sub:"Write a short blog post about a trip (min. 50 words). Use at least five verbs in the Past Simple.",starters:["Last … I went to…","We travelled by…","We stayed in…","On the first day we…","I didn't…","The best thing was…"],min:50},
   wordle:[["river","🏞️"],["windy","🌬️"],["amber","🟠"],["museum","🏛️"]]},
  test:{grammar:[
-   {q:"We ___ to Spain in May.",opts:["went","go","gone"],correct:0},{q:"___ you enjoy the trip?",opts:["Did","Were","Do"],correct:0},
+   {q:"We ___ to Spain in May.",opts:["went","goes","gone"],correct:0},{q:"___ you enjoy the trip?",opts:["Did","Were","Does"],correct:0},
    {q:"I didn't ___ a taxi.",opts:["take","took","taken"],correct:0},{q:"The hotel ___ cheap.",opts:["wasn't","didn't","weren't"],correct:0},
-   {q:"They ___ in a tent.",opts:["stayed","staid","stay"],correct:0},{q:"fly →",opts:["flew","flied","flown"],correct:0},
+   {q:"They ___ in a tent.",opts:["stayed","staid","stays"],correct:0},{q:"fly →",opts:["flew","flied","flown"],correct:0},
    {q:"We ___ at the airport at 6.",opts:["were","was","did"],correct:0},{q:"buy →",opts:["bought","buyed","brought"],correct:0}],
   errors:[
    {s:"Did she bought a ticket?",wrong:2,ok:"Did she buy a ticket?"},
@@ -1718,7 +1718,7 @@ mkUnit({id:"bb1",level:"B1",track:"adults",topic:"Health & Fitness",title:"Healt
   wordle:[["cough","😮‍💨"],["throat","😷"],["injury","🩹"],["flu","🤒"]]},
  l2:{title:"Staying in shape",emoji:"🥗",intro:"Habits, diets and phrasal verbs for a healthier life.",fillTag:"HEALTHY HABITS",fill:[
    {before:"I",blank:"work out",after:"at the gym three times a week.",bank:["work out","give up","put on"],emoji:"🏋️"},
-   {before:"He wants to",blank:"lose weight",after:"before summer.",bank:["lose weight","put on weight","lose height"],emoji:"⚖️"},
+   {before:"He wants to",blank:"lose weight",after:"before summer.",bank:["lose weight","give up weight","lose height"],emoji:"⚖️"},
    {before:"You should",blank:"cut down on",after:"sugar.",bank:["cut down on","give up on","run out of"],emoji:"✂️"},
    {before:"My dad finally",blank:"gave up",after:"smoking.",bank:["gave up","cut down","worked out"],emoji:"🚭"},
    {before:"Always",blank:"stretch",after:"before you run.",bank:["stretch","recover","lose"],emoji:"🧘"},
@@ -1742,7 +1742,7 @@ mkUnit({id:"bb1",level:"B1",track:"adults",topic:"Health & Fitness",title:"Healt
    {q:"You ___ smoke in hospitals. It's forbidden.",opts:["mustn't","don't have to","should"],correct:0},
    {q:"It's Sunday. I ___ get up early.",opts:["don't have to","mustn't","must"],correct:0},
    {q:"Doctors ___ study for many years.",opts:["have to","don't have to","shouldn't"],correct:0},
-   {q:"You ___ eat so much junk food.",opts:["shouldn't","don't have to","must"],correct:0},
+   {q:"You ___ eat so much junk food.",opts:["shouldn't","shouldn't to","must"],correct:0},
    {q:"Does she ___ wear a uniform?",opts:["have to","must","should to"],correct:0},
    {q:"I ___ remember to take my tablets!",opts:["must","mustn't","don't have to"],correct:0},
    {q:"Yesterday I ___ go to the dentist.",opts:["had to","must","have to"],correct:0},
@@ -1752,10 +1752,10 @@ mkUnit({id:"bb1",level:"B1",track:"adults",topic:"Health & Fitness",title:"Healt
    {before:"You",blank:"mustn't",after:"take more than four tablets a day.",bank:["mustn't","don't have to","should"],emoji:"💊"},
    {before:"The test is free — you",blank:"don't have to",after:"pay.",bank:["don't have to","mustn't","shouldn't to"],emoji:"🆓"},
    {before:"She",blank:"has to",after:"work nights at the hospital.",bank:["has to","have to","must to"],emoji:"🌙"},
-   {before:"I",blank:"had to",after:"stay in bed for a week.",bank:["had to","must","have to"],emoji:"🛏️"},
-   {before:"You",blank:"shouldn't",after:"work so much — you look stressed.",bank:["shouldn't","don't have to","mustn't to"],emoji:"😣"},
+   {before:"I",blank:"had to",after:"stay in bed for a week last month.",bank:["had to","must","have to"],emoji:"🛏️"},
+   {before:"You",blank:"shouldn't",after:"work so much — you look stressed.",bank:["shouldn't","don't have","mustn't to"],emoji:"😣"},
    {before:"Do you",blank:"have to",after:"make an appointment?",bank:["have to","must","should to"],emoji:"📅"},
-   {before:"I",blank:"must",after:"start going to the gym again!",bank:["must","mustn't","don't have to"],emoji:"🏋️"},
+   {before:"I'm so unfit. I",blank:"must",after:"start going to the gym again!",bank:["must","mustn't","don't have to"],emoji:"🏋️"},
   ],
   build:[
    {s:"You should see a doctor.",pl:"Powinieneś iść do lekarza."},
@@ -1885,7 +1885,7 @@ mkUnit({id:"bb2",level:"B2",track:"adults",topic:"Environment",title:"Our Planet
    {before:"I wish I",blank:"lived",after:"closer to the countryside.",bank:["lived","live","had live"],emoji:"🌳"},
    {before:"If I",blank:"were",after:"the president, I'd ban fossil fuels.",bank:["were","am","would be"],emoji:"🏛️"},
    {before:"If we",blank:"had known",after:"about the drought, we'd have saved water.",bank:["had known","knew","would know"],emoji:"🏜️"},
-   {before:"I wish they",blank:"hadn't built",after:"the motorway through the forest.",bank:["hadn't built","didn't build","wouldn't build"],emoji:"🛣️"},
+   {before:"I wish they",blank:"hadn't built",after:"the motorway through the forest ten years ago.",bank:["hadn't built","didn't build","wouldn't build"],emoji:"🛣️"},
    {before:"The species",blank:"would have",after:"survived if people had protected it.",bank:["would have","would","will have"],emoji:"🐼"},
    {before:"If you",blank:"switched off",after:"your devices at night, you'd save energy.",bank:["switched off","switch off","had switch off"],emoji:"🔌"},
   ],
@@ -1898,7 +1898,7 @@ mkUnit({id:"bb2",level:"B2",track:"adults",topic:"Environment",title:"Our Planet
   ],
   errors:[
    {s:"If I would have known, I would have helped.",wrong:2,ok:"If I had known, I would have helped."},
-   {s:"If I was you, I'd sell the car.",wrong:2,ok:"If I were you, I'd sell the car."},
+   {s:"If I am you, I'd sell the car.",wrong:2,ok:"If I were you, I'd sell the car."},
    {s:"I wish I have more time.",wrong:3,ok:"I wish I had more time."},
    {s:"If they had planted trees, the flood wouldn't happen.",wrong:8,ok:"If they had planted trees, the flood wouldn't have happened."},
    {s:"If people recycle more, there would be less waste.",wrong:2,ok:"If people recycled more, there would be less waste."},
@@ -1944,7 +1944,7 @@ mkUnit({id:"bb2",level:"B2",track:"adults",topic:"Environment",title:"Our Planet
   errors:[
    {s:"If I would be rich, I'd buy a farm.",wrong:2,ok:"If I were rich, I'd buy a farm."},
    {s:"I wish I didn't eat so much yesterday.",wrong:3,ok:"I wish I hadn't eaten so much yesterday."},
-   {s:"If we had recycled, we would save more.",wrong:6,ok:"If we had recycled, we would have saved more."},
+   {s:"If we had recycled, we would have save more.",wrong:7,ok:"If we had recycled, we would have saved more."},
    {s:"If you will take the bus, you'd save money.",wrong:2,ok:"If you took the bus, you'd save money."}],
   typed:[
    {prompt:"Gdybyśmy wiedzieli, pomoglibyśmy.",answers:["If we had known we would have helped","If we'd known we would have helped","If we had known we'd have helped","If we'd known we'd have helped"]},
@@ -2017,7 +2017,7 @@ mkUnit({id:"cc1",level:"C1",track:"adults",topic:"Cities & Society",title:"Citie
    {before:"",blank:"Designed",after:"by a local architect, the library won several awards.",bank:["Designed","Designing","Having design"],emoji:"🏛️"},
    {before:"",blank:"Having lost",after:"their homes, many families moved to the suburbs.",bank:["Having lost","Losing them","Lost"],emoji:"🏚️"},
    {before:"",blank:"Commuting",after:"two hours a day, he rarely sees his children.",bank:["Commuting","Commuted","To commute"],emoji:"🚆"},
-   {before:"",blank:"All",after:"residents are asking for is a fair rent.",bank:["All","What","It"],emoji:"💸"},
+   {before:"",blank:"All",after:"residents are asking for is a fair rent.",bank:["All","That","It"],emoji:"💸"},
    {before:"The reason why the scheme failed is",blank:"that",after:"nobody consulted locals.",bank:["that","because of","what"],emoji:"❌"},
    {before:"",blank:"Surrounded",after:"by motorways, the estate feels cut off.",bank:["Surrounded","Surrounding","Having surround"],emoji:"🛣️"},
   ],
@@ -2267,12 +2267,12 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
   fill:[
    {before:"Last summer I",blank:"was",after:"in Spain.",bank:["was","were","am"],emoji:"🇪🇸"},
    {before:"My parents",blank:"were",after:"very relaxed.",bank:["were","was","is"],emoji:"😌"},
-   {before:"We",blank:"played",after:"volleyball every day.",bank:["played","play","plaid"],emoji:"🏐"},
-   {before:"I",blank:"swam",after:"in the sea.",bank:["swam","swimmed","swim"],emoji:"🏊"},
-   {before:"We",blank:"went",after:"to the mountains in August.",bank:["went","goed","go"],emoji:"⛰️"},
+   {before:"Last week we",blank:"played",after:"volleyball every day.",bank:["played","play","plaid"],emoji:"🏐"},
+   {before:"Yesterday I",blank:"swam",after:"in the sea.",bank:["swam","swimmed","swim"],emoji:"🏊"},
+   {before:"Last year we",blank:"went",after:"to the mountains in August.",bank:["went","goed","go"],emoji:"⛰️"},
    {before:"My brother",blank:"ate",after:"three ice creams!",bank:["ate","eated","eat"],emoji:"🍦"},
-   {before:"The weather",blank:"wasn't",after:"bad.",bank:["wasn't","weren't","isn't"],emoji:"☀️"},
-   {before:"We",blank:"visited",after:"an old castle.",bank:["visited","visit","visitted"],emoji:"🏯"},
+   {before:"The weather",blank:"wasn't",after:"bad.",bank:["wasn't","weren't","didn't"],emoji:"☀️"},
+   {before:"Yesterday we",blank:"visited",after:"an old castle.",bank:["visited","visit","visitted"],emoji:"🏯"},
   ],
   build:[
    {s:"I was at the beach.",pl:"Byłem na plaży."},{s:"We went to the mountains.",pl:"Pojechaliśmy w góry."},
@@ -2287,8 +2287,8 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
    {s:"We play football yesterday.",wrong:1,ok:"We played football yesterday."},
   ],
   whack:[
-   {q:"She ___ tired.",opts:["was","were"],correct:0},{q:"We ___ a castle.",opts:["visited","visit"],correct:0},
-   {q:"They ___ to Italy.",opts:["went","goed"],correct:0},{q:"You ___ funny!",opts:["were","was"],correct:0},
+   {q:"She ___ tired.",opts:["was","were"],correct:0},{q:"We ___ a castle yesterday.",opts:["visited","visit"],correct:0},
+   {q:"They ___ to Italy.",opts:["went","goed","goes"],correct:0},{q:"You ___ funny!",opts:["were","was"],correct:0},
    {q:"I ___ a big fish!",opts:["saw","seed"],correct:0},
   ],
   wordle:[["went","🚶"],["swam","🏊"],["were","✅"],["played","🏐"]]},
@@ -2320,7 +2320,7 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
  test:{grammar:[
    {q:"We ___ at the lake.",opts:["were","was"],correct:0},{q:"It ___ sunny.",opts:["was","were"],correct:0},
    {q:"go →",opts:["went","goed","gone"],correct:0},{q:"swim →",opts:["swam","swimmed","swum"],correct:0},
-   {q:"I ___ volleyball.",opts:["played","play","plaied"],correct:0},{q:"They ___ at home.",opts:["weren't","wasn't","isn't"],correct:0},
+   {q:"I ___ volleyball yesterday.",opts:["played","play","plaied"],correct:0},{q:"They ___ at home.",opts:["weren't","wasn't","isn't"],correct:0},
    {q:"🏕️ =",opts:["go camping","go fishing","go hiking"],correct:0},{q:"🧴 =",opts:["sun cream","suitcase","sunglasses"],correct:0}],
   errors:[
    {s:"I were at the seaside.",wrong:1,ok:"I was at the seaside."},
@@ -2352,7 +2352,7 @@ COURSE.units.sort((a,b)=>LEVELS.findIndex(l=>l.id===a.level)-LEVELS.findIndex(l=
  const LV_IDX={A0:0,A1:1,A2:2,B1:3,B2:4,C1:5};
  const uniq=a=>{const s=new Set();return a.filter(x=>{const k=x.en||x.s||x.word||JSON.stringify(x);if(s.has(k))return false;s.add(k);return true;});};
  const pick=(arr,n,step)=>{const out=[];if(!arr.length)return out;step=step||1;for(let i=0;out.length<Math.min(n,arr.length);i++){const x=arr[(i*step)%arr.length];if(!out.includes(x))out.push(x);if(i>arr.length*4)break;}return out;};
- const distract=(arr,i,key)=>{const a=arr[(i+1)%arr.length][key],b=arr[(i+3)%arr.length][key],c=arr[(i+5)%arr.length][key];return [...new Set([a,b,c])].filter(x=>x!==arr[i][key]).slice(0,2);};
+ const distract=(arr,i,key)=>{const out=[];[1,3,5,2,4,6,7,8].forEach(d=>{const w=arr[(i+d)%arr.length];if(out.length<2&&w!==arr[i]&&w[key]!==arr[i][key]&&!sameMean(w.pl,arr[i].pl)&&!out.some(x=>x[key]===w[key]))out.push(w);});return out.map(w=>w[key]);}; // never a word with the same meaning
  const plToEnQuiz=(words,tag,n)=>({type:"quiz",label:"Word quiz",tag,done:"Word quiz done! 🎯",qs:pick(words,n).map(w=>{const i=words.indexOf(w);return {q:`'${w.pl}' =`,opts:[w.en,...distract(words,i,'en')],correct:0};})});
  const enToPlQuiz=(words,tag,n)=>({type:"quiz",label:"What does it mean?",tag,done:"Done! 🎯",qs:pick(words,n,3).map(w=>{const i=words.indexOf(w);return {q:`${w.emoji} '${w.en}' means…`,opts:[w.pl,...distract(words,i,'pl')],correct:0};})});
  const typedWords=(words,id,n)=>({type:"typed",label:"Write the words",tag:"TYPE IT",title:"Write it in English ✍️",blocks:[{id,label:"🇵🇱 → 🇬🇧 Write the English word or phrase",items:pick(words,n,2).map(w=>({prompt:`${w.emoji||''} ${w.pl}`,answers:[w.en]}))}]});
@@ -2696,7 +2696,7 @@ function missWord(w){
 (function(){
   const _cb=cbPick; cbPick=function(k,el){if(!CB.ans&&CB.opts[k]!==CB.order[CB.i]) missWord(CB.order[CB.i]); return _cb(k,el);};
   const _bp=bpPick; bpPick=function(idx,el){if(!BP.answered&&BP.opts[idx]!==BP.correctCard) missWord(BP.correctCard); return _bp(idx,el);};
-  const _mg=mgR; mgR=function(i){if(MG.sel!==null&&MG.sel!==i&&!MG.done.has(i)) missWord(MG.pairs[MG.sel]); return _mg(i);};
+  const _mg=mgR; mgR=function(i){if(MG.sel!==null&&MG.sel!==i&&!MG.done.has(i)&&!sameMean(MG.pairs[MG.sel].pl,MG.pairs[i].pl)) missWord(MG.pairs[MG.sel]); return _mg(i);};
   const _qp=quizPick; quizPick=function(id,k,el){const st=QS[id];
     if(st&&st.cur[k]&&!st.cur[k].ok){const q=st.qs[st.i].q;let m=q.match(/^'(.+)' =$/);
       if(m) missWord(WORD_IDX.pl[m[1].toLowerCase()]); else if((m=q.match(/'(.+)' means…$/))) missWord(WORD_IDX.en[m[1].toLowerCase()]);}

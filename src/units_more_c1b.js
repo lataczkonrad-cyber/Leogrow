@@ -178,7 +178,7 @@ mkUnit({id:"ck1",level:"C1",track:"adults",topic:"Art",title:"Art & Creativity",
   ],
   errors:[
    {s:"Whatever talented you are, you need to practise.",wrong:0,ok:"However talented you are, you need to practise."},
-   {s:"However it will cost, we'll buy it.",wrong:2,ok:"However much it costs, we'll buy it."},
+   {s:"However many it costs, we'll buy it.",wrong:1,ok:"However much it costs, we'll buy it."},
    {s:"Tired so she was, she kept painting.",wrong:1,ok:"Tired as she was, she kept painting."},
    {s:"No matter that you think, I like it.",wrong:2,ok:"No matter what you think, I like it."},
   ],
@@ -242,7 +242,7 @@ mkUnit({id:"cl1",level:"C1",track:"adults",topic:"Philosophy",title:"The Good Li
  l1:{title:"The pursuit of happiness",emoji:"🌻",intro:"Fulfilment, gratitude and solitude: say exactly what a good life means to you.",quizTag:"HAPPINESS",quizLabel:"Happiness",quiz:[
    {q:"The feeling that you are using your abilities and your life has meaning:",opts:["fulfilment","entertainment","solitude"],correct:0},{q:"Being alone because you want to be:",opts:["solitude","loneliness","isolation"],correct:0},
    {q:"Lasting only a little while:",opts:["short-lived","long-standing","short-sighted"],correct:0},{q:"To love something and look after it carefully:",opts:["cherish","pursue","possess"],correct:0},
-   {q:"To be thankful for the good things you have:",opts:["count your blessings","live in the moment","pursue a dream"],correct:0},{q:"She left her job to ___ a career in music.",opts:["pursue","cherish","chase after"],correct:0},
+   {q:"To be thankful for the good things you have:",opts:["count your blessings","live in the moment","pursue a dream"],correct:0},{q:"She left her job to ___ a career in music.",opts:["pursue","cherish","possess"],correct:0},
    {q:"Volunteering gives him a sense of ___.",opts:["purpose","reason","meaningful"],correct:0},{q:"A quiet, lasting feeling of satisfaction:",opts:["contentment","excitement","gratitude"],correct:0},
   ],
   odd:[
@@ -273,9 +273,9 @@ mkUnit({id:"cl1",level:"C1",track:"adults",topic:"Philosophy",title:"The Good Li
   wordle:[["regret","😔"],["moral","🧭"],["value","💎"],["choice","🔀"],["honest","😇"]]},
  grammar:{title:"Had I known then…",emoji:"🎩",label:"Formal conditionals",intro:"Had I known, should you need, were it not for: look back and look ahead without 'if'.",boxTitle:"C1 inverted conditionals",html:"",
   quizTag:"WITHOUT IF",quiz:[
-   {q:"___ I listened to my conscience, I'd have no regrets.",opts:["Had","If","Have"],correct:0},{q:"___ you wish to talk, my door is always open.",opts:["Should","Would","Had"],correct:0},
+   {q:"___ I listened to my conscience, I'd have no regrets.",opts:["Had","Were","Have"],correct:0},{q:"___ you wish to talk, my door is always open.",opts:["Should","Would","Had"],correct:0},
    {q:"___ it not for my friends, I would have given up.",opts:["Were","Was","Had"],correct:0},{q:"Had he ___ more careful, nobody would have been hurt.",opts:["been","be","was"],correct:0},
-   {q:"___ for her support, I'd never have finished my degree.",opts:["But","Except","Without"],correct:0},{q:"I'll tell you, ___ you keep it to yourself.",opts:["provided","unless","otherwise"],correct:0},
+   {q:"___ for her support, I'd never have finished my degree.",opts:["But","Unless","Without"],correct:0},{q:"I'll tell you, ___ you keep it to yourself.",opts:["provided","unless","otherwise"],correct:0},
    {q:"Were we ___ on less money, would we be happier?",opts:["to live","living to","live"],correct:0},{q:"Apologise now. ___ you'll regret it.",opts:["Otherwise","Unless","Provided"],correct:0},
   ],
   fill:[

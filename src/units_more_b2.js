@@ -32,7 +32,7 @@ mkUnit({id:"be2",level:"B2",track:"adults",topic:"Careers",title:"Careers & the 
    {before:"After ten years in banking, she decided to",blank:"retrain",after:"as a nurse.",bank:["retrain","retire","promote"],emoji:"🔄"},
    {before:"Working 70 hours a week can lead to",blank:"burnout",after:".",bank:["burnout","automation","ambition"],emoji:"🔥😩"},
    {before:"A good",blank:"work-life balance",after:"means time for family too.",bank:["work-life balance","skill gap","deadline"],emoji:"⚖️"},
-   {before:"With",blank:"flexible hours",after:", I can start at 7 or at 10.",bank:["flexible hours","job security","remote work"],emoji:"🕰️"},
+   {before:"With",blank:"flexible hours",after:", I can start at 7 or at 10.",bank:["flexible hours","job security","burnout"],emoji:"🕰️"},
    {before:"",blank:"Lifelong learning",after:"is the key to staying employable.",bank:["Lifelong learning","Burnout","Automation"],emoji:"📚"},
   ],
   tf:{sub:"Read the article summary: 'By 2035, experts predict that up to 30% of today's tasks will be done by machines. However, new jobs will appear — in green energy, data and care. The biggest problem is the skill gap: millions of workers will need to retrain. Companies that offer flexible hours and remote work will find it easier to hire.'",tag:"AN ARTICLE",items:[
@@ -48,7 +48,7 @@ mkUnit({id:"be2",level:"B2",track:"adults",topic:"Careers",title:"Careers & the 
   html:`<p><b>Future Continuous</b> = will be + -ing → an action <b>in progress</b> at a future time.</p><p style="margin-top:8px;"><b>Future Perfect</b> = will have + past participle → an action <b>finished before</b> a future time.</p>${TBL(["Form","Example"],[["will be + -ing","This time next week I'<b>ll be lying</b> on a beach."],["will be + -ing (polite question)","<b>Will</b> you <b>be using</b> the car tonight?"],["will have + 3rd form","By June I'<b>ll have finished</b> my degree."],["won't have + 3rd form","By Friday she <b>won't have read</b> the report."]])}<p style="margin-top:12px;">Typical time phrases: <b>this time next year</b>, <b>at 8 p.m. tomorrow</b> (continuous) · <b>by 2030</b>, <b>by the time…</b>, <b>by then</b> (perfect).</p>`,
   quizTag:"TWO FUTURES",quiz:[
    {q:"This time tomorrow I ___ to Rome.",opts:["will be flying","will have flown","fly"],correct:0},{q:"By 2030 I ___ my own company.",opts:["will have started","will be starting","start"],correct:0},
-   {q:"Don't call at 8 — we ___ dinner.",opts:["'ll be having","'ll have had","have"],correct:0},{q:"By the time you arrive, I ___ the report.",opts:["'ll have finished","'ll be finishing","finish"],correct:0},
+   {q:"Don't call at 8 — we ___ dinner.",opts:["'ll be having","'ll have had","having"],correct:0},{q:"By the time you arrive, I ___ the report.",opts:["'ll have finished","'ll be finishing","finish"],correct:0},
    {q:"___ you be using the printer later?",opts:["Will","Have","Do"],correct:0},{q:"By next month she ___ here for ten years.",opts:["will have worked","will be work","works"],correct:0},
    {q:"In 2040 robots ___ most of the driving.",opts:["will be doing","will have do","are do"],correct:0},{q:"I won't ___ the book by Monday.",opts:["have read","be read","reading"],correct:0},
   ],
@@ -105,7 +105,7 @@ mkUnit({id:"be2",level:"B2",track:"adults",topic:"Careers",title:"Careers & the 
   writing:{label:"Your letter",title:"Dear future me ✍️",sub:"Write a letter to yourself in ten years (min. 120 words). Use the Future Continuous and the Future Perfect at least twice each.",starters:["When you read this, you'll be…","I hope you'll be working…","By then, I hope you'll have…","I'm worried that…","Please don't forget…"],min:120},
   wordle:[["letter","✉️"],["design","🎨"],["office","🏢"],["dream","💭"]]},
  test:{grammar:[
-   {q:"At midnight I ___ — don't call!",opts:["'ll be sleeping","'ll have slept","sleep"],correct:0},{q:"By the end of the year we ___ 1,000 customers.",opts:["will have reached","will be reaching","reach"],correct:0},
+   {q:"At midnight I ___ — don't call!",opts:["'ll be sleeping","'ll have slept","sleeping"],correct:0},{q:"By the end of the year we ___ 1,000 customers.",opts:["will have reached","will be reaching","reach"],correct:0},
    {q:"___ you be coming to the meeting?",opts:["Will","Have","Are"],correct:0},{q:"By the time he arrives, the film ___.",opts:["will have started","will be start","starts"],correct:0},
    {q:"A move to a higher position:",opts:["promotion","internship","deadline"],correct:0},{q:"To learn a new profession:",opts:["retrain","retire","resign"],correct:0},
    {q:"Extreme tiredness from too much work:",opts:["burnout","automation","ambition"],correct:0},{q:"Someone who works for many clients, not one company:",opts:["freelancer","colleague","intern"],correct:0}],
@@ -151,7 +151,7 @@ mkUnit({id:"bf2",level:"B2",track:"adults",topic:"Tourism",title:"Tourism & Its 
    {before:"Venice now charges a",blank:"tourist tax",after:"for day visitors.",bank:["tourist tax","carbon footprint","benefit"],emoji:"🧾"},
    {before:"We must",blank:"preserve",after:"these ancient forests.",bank:["preserve","damage","book"],emoji:"🛡️"},
    {before:"Thousands of hikers have caused",blank:"erosion",after:"on the mountain paths.",bank:["erosion","benefit","peak season"],emoji:"🏜️"},
-   {before:"Tourism can",blank:"benefit",after:"small villages.",bank:["benefit","damage","erode"],emoji:"👍"},
+   {before:"Tourism creates jobs and can",blank:"benefit",after:"small villages.",bank:["benefit","damage","erode"],emoji:"👍"},
    {before:"We stayed in an",blank:"eco-friendly",after:"lodge with solar panels.",bank:["eco-friendly","overcrowded","polluted"],emoji:"🌿"},
   ],
   tf:{sub:"Read the news item: 'Barcelona welcomes over 15 million visitors a year. Tourism brings billions to the local economy, but many residents complain about noise, crowds and rising rent prices. The city has limited new hotels and raised its tourist tax. Some locals want even stricter rules, especially for cruise ships.'",tag:"THE NEWS",items:[

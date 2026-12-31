@@ -287,7 +287,7 @@ mkUnit({id:"ab1",level:"A1",track:"adults",topic:"Home & Neighbourhood",title:"H
   quizTag:"THERE IS / ARE",quiz:[
    {q:"There ___ a supermarket near my flat.",opts:["is","are","has"],correct:0},{q:"There ___ two bus stops in my street.",opts:["are","is","have"],correct:0},
    {q:"___ there a lift in the building?",opts:["Is","Are","Has"],correct:0},{q:"There aren't ___ cafés here.",opts:["any","some","a"],correct:0},
-   {q:"The bank is ___ the café and the bakery.",opts:["between","opposite","next"],correct:0},{q:"The bakery is next ___ the bank.",opts:["to","of","at"],correct:0},
+   {q:"The bank is ___ the café and the bakery.",opts:["between","across","next"],correct:0},{q:"The bakery is next ___ the bank.",opts:["to","of","at"],correct:0},
    {q:"The park is on the other side of the street. It's ___ my flat.",opts:["opposite","behind","between"],correct:0},{q:"Is there a hospital ___ here?",opts:["near","next","between"],correct:0},
   ],
   fill:[
@@ -313,7 +313,7 @@ mkUnit({id:"ab1",level:"A1",track:"adults",topic:"Home & Neighbourhood",title:"H
   ],
   whack:[
    {q:"There ___ a bank.",opts:["is","are"],correct:0},{q:"There ___ two lifts.",opts:["are","is"],correct:0},
-   {q:"next ___ the park",opts:["to","of"],correct:0},{q:"___ the bank and the café",opts:["between","opposite"],correct:0},
+   {q:"next ___ the park",opts:["to","of"],correct:0},{q:"___ the bank and the café",opts:["between","next"],correct:0},
    {q:"I live ___ the 2nd floor.",opts:["on","in"],correct:0},
   ],
   wordle:[["near","📍"],["street","🛣️"],["town","🏘️"],["behind","🔙"]]},
@@ -344,12 +344,12 @@ mkUnit({id:"ab1",level:"A1",track:"adults",topic:"Home & Neighbourhood",title:"H
   wordle:[["sixth","6️⃣"],["bread","🍞"],["visit","👋"],["worth","💎"]]},
  test:{grammar:[
    {q:"There ___ three cafés in my street.",opts:["are","is","be"],correct:0},{q:"___ there a bank near here?",opts:["Is","Are","Has"],correct:0},
-   {q:"There aren't ___ parks here.",opts:["any","some","a"],correct:0},{q:"The bakery is ___ to the bank.",opts:["next","near","opposite"],correct:0},
+   {q:"There aren't ___ parks here.",opts:["any","some","a"],correct:0},{q:"The bakery is ___ to the bank.",opts:["next","between","behind"],correct:0},
    {q:"I live ___ the fifth floor.",opts:["on","in","at"],correct:0},{q:"You buy medicine at the…",opts:["chemist's","bakery","library"],correct:0},
-   {q:"The café is ___ the bank and the cinema.",opts:["between","opposite","behind of"],correct:0},{q:"🛗 =",opts:["lift","stairs","balcony"],correct:0}],
+   {q:"The café is ___ the bank and the cinema.",opts:["between","next","behind of"],correct:0},{q:"🛗 =",opts:["lift","stairs","balcony"],correct:0}],
   errors:[
    {s:"There is many shops here.",wrong:1,ok:"There are many shops here."},
-   {s:"The bank is opposite to the park.",wrong:4,ok:"The bank is opposite the park."},
+   {s:"The bank is opposite of the park.",wrong:4,ok:"The bank is opposite the park."},
    {s:"Are there a lift?",wrong:0,ok:"Is there a lift?"},
    {s:"I borrow books from the bakery.",wrong:5,ok:"I borrow books from the library."}],
   typed:[
@@ -388,7 +388,7 @@ mkUnit({id:"ac1",level:"A1",track:"adults",topic:"Shopping",title:"Shopping & Cl
    {before:"Do you have this in a bigger",blank:"size",after:"?",bank:["size","price","sale"],emoji:"📏"},
    {before:"€300 for a T-shirt? That's very",blank:"expensive",after:"!",bank:["expensive","cheap","size"],emoji:"💎"},
    {before:"Only €5! That's really",blank:"cheap",after:".",bank:["cheap","expensive","receipt"],emoji:"🪙"},
-   {before:"Can I pay by",blank:"card",after:"?",bank:["card","cash","size"],emoji:"💳"},
+   {before:"Can I pay by",blank:"card",after:"?",bank:["card","receipt","size"],emoji:"💳"},
    {before:"Keep the",blank:"receipt",after:"if you want to return it.",bank:["receipt","queue","sale"],emoji:"🧾"},
    {before:"Everything is 50% off — it's the",blank:"sale",after:"!",bank:["sale","price","card"],emoji:"🔖"},
   ],
@@ -427,12 +427,12 @@ mkUnit({id:"ac1",level:"A1",track:"adults",topic:"Shopping",title:"Shopping & Cl
    {s:"How much is these shoes?",wrong:2,ok:"How much are these shoes?"},
    {s:"This jeans are nice.",wrong:0,ok:"These jeans are nice."},
    {s:"I like that boots over there.",wrong:2,ok:"I like those boots over there."},
-   {s:"Can I pay with card?",wrong:3,ok:"Can I pay by card?"},
+   {s:"Can I pay in card?",wrong:3,ok:"Can I pay by card?"},
    {s:"These trousers is too big.",wrong:2,ok:"These trousers are too big."},
   ],
   whack:[
    {q:"___ shoes (here)",opts:["these","this"],correct:0},{q:"___ dress (there)",opts:["that","those"],correct:0},
-   {q:"How much ___ they?",opts:["are","is"],correct:0},{q:"pay ___ card",opts:["by","with"],correct:0},
+   {q:"How much ___ they?",opts:["are","is"],correct:0},{q:"pay ___ card",opts:["by","in"],correct:0},
    {q:"___ boots (there)",opts:["those","that"],correct:0},
   ],
   wordle:[["these","👇"],["those","👉"],["much","💶"],["pay","💳"]]},
@@ -464,13 +464,13 @@ mkUnit({id:"ac1",level:"A1",track:"adults",topic:"Shopping",title:"Shopping & Cl
  test:{grammar:[
    {q:"___ trainers here are comfortable.",opts:["These","This","That"],correct:0},{q:"How much ___ that scarf?",opts:["is","are","do"],correct:0},
    {q:"Look at ___ shoes over there!",opts:["those","these","that"],correct:0},{q:"These jeans ___ too long.",opts:["are","is","be"],correct:0},
-   {q:"Can I pay ___ card?",opts:["by","with","on"],correct:0},{q:"You try on clothes in the…",opts:["changing room","queue","receipt"],correct:0},
+   {q:"Can I pay ___ card?",opts:["by","in","at"],correct:0},{q:"You try on clothes in the…",opts:["changing room","queue","receipt"],correct:0},
    {q:"🧾 =",opts:["receipt","price","card"],correct:0},{q:"Not expensive =",opts:["cheap","sale","size"],correct:0}],
   errors:[
    {s:"How much is those boots?",wrong:2,ok:"How much are those boots?"},
    {s:"This trousers are nice.",wrong:0,ok:"These trousers are nice."},
    {s:"Can I try on this shoes?",wrong:4,ok:"Can I try on these shoes?"},
-   {s:"Can I pay with cash?",wrong:3,ok:"Can I pay in cash?"}],
+   {s:"Can I pay on cash?",wrong:3,ok:"Can I pay in cash?"}],
   typed:[
    {prompt:"Ile kosztuje ta kurtka?",answers:["How much is this jacket"]},
    {prompt:"Szukam swetra.",answers:["I'm looking for a jumper","I am looking for a jumper","I'm looking for a sweater","I am looking for a sweater"]},
@@ -503,13 +503,13 @@ mkUnit({id:"ab2",level:"A2",track:"adults",topic:"Free Time",title:"Free Time & 
   wordle:[["yoga","🧘"],["walk","🚶"],["series","📺"],["hiking","🥾"]]},
  l2:{title:"Are you free on Friday?",emoji:"🗓️",intro:"Invite, accept, say no politely, cancel and put off — the language of making plans.",fillTag:"INVITATIONS",fill:[
    {before:"",blank:"Would you like to",after:"come to my party on Saturday?",bank:["Would you like to","Do you like","Are you"],emoji:"🎉"},
-   {before:"Thanks! I'd",blank:"love",after:"to!",bank:["love","like","want"],emoji:"😍"},
+   {before:"Thanks! I'd",blank:"love",after:"to!",bank:["love","enjoy","want"],emoji:"😍"},
    {before:"I'm",blank:"afraid",after:"I can't. I'm working.",bank:["afraid","sorry for","free"],emoji:"😕"},
    {before:"Are you",blank:"free",after:"on Friday evening?",bank:["free","busy for","cheap"],emoji:"🗓️"},
    {before:"",blank:"Let's",after:"go to the cinema!",bank:["Let's","Let","We'd"],emoji:"🎬"},
    {before:"I'm ill, so I have to",blank:"cancel",after:"our dinner. Sorry!",bank:["cancel","invite","book"],emoji:"❌"},
    {before:"Can we",blank:"put off",after:"the meeting until next week?",bank:["put off","put on","book"],emoji:"⏳"},
-   {before:"I'll",blank:"book",after:"the tickets online.",bank:["book","cancel","invite"],emoji:"🎟️"},
+   {before:"I'll",blank:"book",after:"the tickets online.",bank:["book","meet","invite"],emoji:"🎟️"},
   ],
   tf:{sub:"Read the message: 'Hi Ola! Are you free on Saturday? There's a jazz concert in the park at 7. I can book tickets — they're only €10. Or what about dinner first? Let me know! Bartek'",tag:"A MESSAGE",items:[
    {text:"Bartek is inviting Ola to a concert.",answer:0},{text:"The concert is on Sunday.",answer:1},{text:"The concert starts at seven.",answer:0},
@@ -592,7 +592,7 @@ mkUnit({id:"ab2",level:"A2",track:"adults",topic:"Free Time",title:"Free Time & 
    {s:"Would you like come?",wrong:3,ok:"Would you like to come?"}],
   typed:[
    {prompt:"Spotykam się z Tomkiem o ósmej.",answers:["I'm meeting Tomek at eight","I am meeting Tomek at eight","I'm meeting Tomek at 8","I am meeting Tomek at 8"]},
-   {prompt:"Czy masz czas w sobotę?",answers:["Are you free on Saturday"]},
+   {prompt:"Czy masz czas w sobotę?",answers:["Are you free on Saturday","Are you free this Saturday","Do you have time on Saturday","Do you have time this Saturday","Have you got time on Saturday","Have you got time this Saturday","Are you available on Saturday"]},
    {prompt:"Chodźmy na spacer!",answers:["Let's go for a walk"]},
    {prompt:"Nie zamierzam dziś wychodzić.",answers:["I'm not going to go out today","I am not going to go out today","I'm not going to go out tonight","I am not going to go out tonight","I'm not going out today","I'm not going out tonight"]}]},
 });
@@ -663,7 +663,7 @@ mkUnit({id:"ac2",level:"A2",track:"adults",topic:"People",title:"People & Person
   ],
   errors:[
    {s:"He is more tall than me.",wrong:2,ok:"He is taller than me."},
-   {s:"She is the most friendly of all.",wrong:3,ok:"She is the friendliest of all."},
+   {s:"She is the friendlyest of all.",wrong:3,ok:"She is the friendliest of all."},
    {s:"My sister is cleverer that me.",wrong:4,ok:"My sister is cleverer than me."},
    {s:"He is the most good teacher.",wrong:4,ok:"He is the best teacher."},
    {s:"I'm as tall than my dad.",wrong:3,ok:"I'm as tall as my dad."},
