@@ -329,6 +329,7 @@ function chestsPageHtml(){
     <div class="ch-hero-row"><div class="ch-hero-art">${chestSvg(un.length?chestTier(un[0]):'wood',120,un.length?'ch-bob':'')}</div>
     <div><h2 class="title">${T2('Chests & challenges','Skrzynie i wyzwania')} 🎁</h2>
     <p class="sub">${un.length?T2(`You have <b>${un.length}</b> chest${un.length>1?'s':''} to open!`,`Masz <b>${un.length}</b> ${un.length===1?'skrzynię':'skrzynie'} do otwarcia!`):T2('Finish lessons and weekly challenges to earn chests full of coins, hints and outfits for Leo.','Kończ lekcje i wyzwania tygodnia, a zdobędziesz skrzynie pełne monet, podpowiedzi i strojów dla Leo.')}</p>
+    <p class="ch-rule">${T2('Chests are not for sale. You earn them only by learning.','Skrzyń nie można kupić. Zdobywasz je tylko za naukę.')}</p>
     <div class="ch-meter"><b>${T2('Next wooden chest','Następna drewniana skrzynia')}</b><div class="ch-dots big">${[...Array(CH_EVERY)].map((_,i)=>`<i class="${i<m?'on':''}"></i>`).join('')}</div><small>${m}/${CH_EVERY} ${T2('lessons','lekcji')}</small></div></div></div>
     ${TESTER?`<div class="rw-tester">🧪 ${CH_ORDER.map(k=>`<button class="btn secondary" onclick="testerChest('${k}')">+ ${k}</button>`).join('')}</div>`:''}
   </div>`;
@@ -347,15 +348,12 @@ function testerChest(k){_give('t:'+_uid(),k,'tester');saveProgress();renderCours
 
 (function(){
   const _rc=renderCourse;renderCourse=function(){
-    if(VIEW.track==='chests'){document.body.classList.toggle('adult',!!(PROF()&&PROF().track==='adults'));
-      $('courseView').innerHTML=courseShell(testerBar()+`<div class="crumbs"><a href="#" onclick="nav();return false;">🏠 Home</a><span>›</span><b>🎁 ${T2('Chests','Skrzynie')}</b></div>`+chestsPageHtml());
-      if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     try{chestCheck();}catch(e){}
     _rc();
     if(VIEW.track!=='shop'){const mb=document.querySelector('#courseView .rw-mob');if(mb)mb.insertAdjacentHTML('afterend',chestMobHtml());}};
-  const _sn=sideNav;sideNav=function(){const h=_sn(),n=chestsUnopened().length;
-    const it=`<a href="#" class="sn-item ${VIEW.track==='chests'?'on':''}" onclick="nav('chests');return false;"><span>🎁</span><b>${T2('Chests','Skrzynie')}</b><small class="${n?'ch-badge':''}">${n?n:challengeState().filter(s=>s.done).length+'/3'}</small></a>`;
-    const i=h.indexOf(`<b>${T2('Shop','Sklep')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
+  /* chests to open: a small number on the Shop picture in the side menu */
+  const _sn=sideNav;sideNav=function(){const h=_sn(),n=chestsUnopened().length,s=`<span>🛍️</span><b>${T2('Shop','Sklep')}</b>`;
+    return n?h.replace(s,`<span class="ch-sn" title="${T2('Chests to open','Skrzynie do otwarcia')}: ${n}">🛍️<i>${n>99?'99+':n}</i></span><b>${T2('Shop','Sklep')}</b>`):h;};
   const _sp=sidePanels;sidePanels=function(){const h=_sp();const card=chestPanelHtml(),k=h.indexOf('goal-ring');
     if(k<0)return h+card;const e=h.indexOf('<div class="sp-card',k);return e<0?h+card:h.slice(0,e)+card+h.slice(e);};
 })();
@@ -365,7 +363,6 @@ function chestPanelHtml(){const n=chestsUnopened().length,st=challengeState(),d=
   return `<div class="sp-card ch-sp"><div class="sp-head"><b>🎁 ${T2('Chests & challenges','Skrzynie i wyzwania')}</b><span class="sp-coins">${d}/${st.length}</span></div>
     ${st.map(s=>`<div class="ch-mini ${s.done?'done':''}"><span>${s.done?'✅':s.c.icon}</span><div><small>${LANG==='pl'?s.c.pl(s.c.n):s.c.en(s.c.n)}</small><div class="ch-bar sm"><i style="width:${s.v/s.c.n*100}%"></i></div></div></div>`).join('')}
     <button class="btn ${n?'btn-gold':'secondary'} sp-btn" onclick="${n?`openChest('${chestsUnopened()[0]}')`:"nav('chests')"}">${n?`🎁 ${T2('Open','Otwórz')} (${n})`:T2('See all','Zobacz wszystko')+' →'}</button></div>`;}
-Object.assign(PL_UI,{"🎁 Chests":"🎁 Skrzynie"});
 
 /* ---------- ranks on every shop item (same colours as the chest prizes) ---------- */
 function rarityPill(q){return `<em class="rq-pill" style="--rq:${RAR[q].col}">${T2(RAR[q].en,RAR[q].pl)}</em>`;}

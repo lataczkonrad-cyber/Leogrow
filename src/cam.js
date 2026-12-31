@@ -205,7 +205,7 @@ const caNote=()=>T2('All texts, tasks and pictures were made for Leogrow in the 
 /* the pages use the same sheet, rows and tabs as the Polish exams (xp… in exam.js) */
 function caHome(){const all=Object.values(CAMS),row=X=>{const P=caPrac(X),me=caMine()===X.id;return xpRow(`<i class="xp-lv ${X.show.length>3?'sm':''}">${X.show}</i>`,`<span class="tc-raw">${X.name.split('¦')[0].replace(X.show+' ','')}${X.kid?'':` (${X.old})`}</span>`,(me?`<i class="xp-me">${T2('Your level','Twój poziom')}</i> · `:'')+gcL(X.sub),xpDone(P.filter(l=>lessonDone(l.id)).length,P.length),`nav('cambridge/${X.id}')`);};
   const sec=(t,L)=>`<h3 class="xp-g">${t}</h3><div class="xp-list">${L.map(row).join('')}</div>`,A=sec(T2('For children','Dla dzieci'),all.filter(x=>x.kid)),B=sec(T2('For teens and adults','Dla nastolatków i dorosłych'),all.filter(x=>!x.kid));
-  return `<div class="panel xp"><div class="xp-hero"><button class="xp-back" onclick="nav(${gcAdult()?"'exam'":''})">${xpIc('back')}${gcAdult()?T2('Exams','Egzaminy'):T2('Home','Start')}</button><h2 class="xp-t">Cambridge English</h2><p class="xp-s">${T2('Choose your exam. Every answer comes with a reason.','Wybierz swój egzamin. Każda odpowiedź ma wyjaśnienie.')}</p></div>
+  return `<div class="panel xp">${xpPick('cambridge')}
   ${caKids()?A+B:B+A}<p class="gc-src">${caNote()}</p></div>`;}
 function caLesNote(l){const E=l.exam,n=E.tasks.reduce((a,t)=>a+t.items.length,0);
   return E.mock?`${E.X.min} min`:E.id==='W'?T2(`${E.tasks.length} texts with examples`,`Teksty: ${E.tasks.length}, z przykładami`):E.id==='S'?T2(`${l.zones.length} parts with sample answers`,`Części: ${l.zones.length}, z przykładowymi odpowiedziami`):E.id==='V'?T2(`${n} words and a quiz`,`Słówka: ${n}, i quiz`):`${T2('Parts','Części')}: ${new Set(E.tasks.map(t=>String(t.n)[0])).size} · ${T2('questions','pytania')}: ${n}`;}
@@ -226,7 +226,5 @@ function caBody(X,k){
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('xp-page');document.body.classList.toggle('adult',!caKids());
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page ex-page ca-page">${X?caPage(X):caHome()}</div>`);
     try{emojify($('courseView'));}catch(e){}try{if(LANG==='pl')applyLang($('courseView'));}catch(e){}};
-  const _sn=sideNav;sideNav=function(){const h=_sn.apply(this,arguments),it=`<a href="#" class="sn-item ca-sn ${VIEW&&/^cambridge/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('cambridge');return false;"><span>📜</span><b>Cambridge</b></a>`;
-    const g=h.indexOf('ex-sn'),k=h.indexOf('</a>',g<0?0:g);return k<0?h:h.slice(0,k+4)+it+h.slice(k+4);};
-  const _mt=mhMoreTiles;mhMoreTiles=function(){const t=_mt.apply(this,arguments);t.unshift(['📜','Cambridge',T2('Exams from A0 to C2','Egzaminy od A0 do C2'),"nav('cambridge')"]);return t;};
+  const _mt=mhMoreTiles;mhMoreTiles=function(){const t=_mt.apply(this,arguments);if(!gcAdult())t.push(['🎯',T2('Exams','Egzaminy'),'Cambridge',"nav('cambridge')"]);return t;};
 })();
