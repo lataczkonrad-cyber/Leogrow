@@ -23,6 +23,8 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('lingrow-sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
   let _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swReloaded||activeLesson)return;_swReloaded=true;location.reload();});
+  // a Home Screen app on iPhone is often resumed, not reopened, so it never loaded the new version: check again whenever the app comes back to the screen
+  let _swChecked=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||Date.now()-_swChecked<60000)return;_swChecked=Date.now();navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});});
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installEvt=e;if(!activeLesson)renderCourse();});
 window.addEventListener('appinstalled',()=>{_installEvt=null;if(!activeLesson)renderCourse();_comboToastText('📲 Leogrow is on your home screen!');});
