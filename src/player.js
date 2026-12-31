@@ -7,7 +7,7 @@ let LP=null;                       // what is playing now
 const LP_DEF={}, LP_POS={}, LP_GAP=.25;   // recordings on the page; where each was paused {t, run: this play is already counted}
 const lpFmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 let LP_LEN=null;                   // clip file → seconds (VOICE_LEN is written by assemble.py)
-function lpLen(t){const f=VOICE_CLIPS[String(t).trim().toLowerCase().split(/\s+/).join(' ')];if(!f)return 0;
+function lpLen(t){const f=voiceFile(t);if(!f)return 0;
   if(!LP_LEN){LP_LEN={};[...new Set(Object.values(VOICE_CLIPS))].sort().forEach((x,i)=>LP_LEN[x]=VOICE_LEN[i]/10);}return LP_LEN[f]||0;}
 function lpSegs(lines){const S=[];let at=0;const add=s=>{s.at=at;at+=s.d+LP_GAP;S.push(s);};
   lines.forEach((l,k)=>{const n=lpLen(l.t),say=l.say||{},full=say.t||l.t;
@@ -18,7 +18,9 @@ function lpSegs(lines){const S=[];let at=0;const add=s=>{s.at=at;at+=s.d+LP_GAP;
 const lpDur=S=>S.length?S[S.length-1].at+S[S.length-1].d:0;
 const lpTime=lines=>lpFmt(lpDur(lpSegs(lines)));
 const lpSvg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-function lpHtml(key,lines,o){const S=lpSegs(lines),dur=lpDur(S),D=LP_DEF[key]={key,S,dur,o:o||{}};if(LP&&LP.D.key===key)LP.D=D;
+/* the voice was changed in Settings: the clips have other lengths */
+function lpRevoice(){lpStop();for(const k in LP_DEF){const D=LP_DEF[k],S=lpSegs(D.lines),d=lpDur(S);if(d===D.dur)continue;D.S=S;D.dur=d;delete LP_POS[k];}lpPaint();}
+function lpHtml(key,lines,o){const S=lpSegs(lines),dur=lpDur(S),D=LP_DEF[key]={key,lines,S,dur,o:o||{}};if(LP&&LP.D.key===key)LP.D=D;
   return `<div class="lp ${D.o.cls||''}" data-k="${key}"><button type="button" class="lp-b" onclick="lpToggle(this)">${lpSvg('<path class="pl" d="M7.5 5v14l11-7z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.600z"/>')}</button>
     <div class="lp-m"><div class="lp-t"><small>${D.o.name?D.o.name():''}</small><time><b>0:00</b> / ${lpFmt(dur)}</time></div>
     <div class="lp-w" onpointerdown="lpDown(event,this)" onpointermove="lpMove(event,this)" onpointerup="lpUp(event,this)" onpointercancel="lpFree(this)"><input type="range" class="lp-r" min="0" max="${dur.toFixed(1)}" step="0.1" value="0" aria-label="${T2('Move through the recording','Przewiń nagranie')}" onkeydown="lpArrow(event,this)" oninput="lpDrag(this)" onchange="lpDrop(this)"></div></div></div>`;}

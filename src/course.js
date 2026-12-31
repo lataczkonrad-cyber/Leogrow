@@ -3565,6 +3565,7 @@ function testerJumpHtml(){
    `<p style="margin-top:12px;"><button class="btn secondary lesson-btn" onclick="C.profile=null;saveProgress(true);nav()">See the new-learner home</button></p></div>`;
 }
 /* ---------- Settings ---------- */
+function setVoice(v){try{localStorage.setItem('lgVoice',v);}catch(e){}try{lpRevoice();if(!activeLesson)renderCourse();}catch(e){}openSettings();speak('Nice to meet you.');}   // says a line at once, so the choice can be heard
 function openSettings(){
   const p=PROF(), tr=p?p.track:null, t=TRACKS.find(x=>x.id===tr);
   const seg=(on,click,label)=>`<button class="seg ${on?'on':''}" onclick="${click}">${label}</button>`;
@@ -3577,6 +3578,7 @@ function openSettings(){
     <div class="set-row"><b>🎒 Course</b><div class="set-ctl">${TRACKS.map(x=>seg(tr===x.id,`setProfile('${x.id}');VIEW={track:null,level:null};renderCourse();openSettings()`,x.emoji+' '+x.name)).join('')}</div></div>
     ${t?`<div class="set-row"><b>📈 Level</b><div class="set-ctl">${t.levels.filter(lv=>levelUnitsLessons(t.id,lv).length).map(lv=>seg(p.level===lv,`setProfile('${t.id}','${lv}');VIEW={track:null,level:null};renderCourse();openSettings()`,lv)).join('')}</div></div>`:''}
     <div class="set-row"><b>🔊 Sound effects</b><div class="set-ctl">${seg(soundOn,"if(!soundOn)toggleSound();openSettings()",'On')}${seg(!soundOn,"if(soundOn)toggleSound();openSettings()",'Off')}</div></div>
+    <div class="set-row"><b>🗣️ Voice</b><div class="set-ctl">${seg(voicePick()!=='w',"setVoice('m')",'👨 Man')}${seg(voicePick()==='w',"setVoice('w')",'👩 Woman')}</div><p class="set-hint">${T2('Reads words, sentences and stories. People in dialogues and recordings keep their own voices.','Czyta słowa, zdania i historie. Osoby w dialogach i nagraniach mają zawsze swoje głosy.')}</p></div>
     <div class="set-row"><b>🎵 Music</b><div class="set-ctl">${seg(musicOn,"if(!musicOn)toggleMusic();openSettings()",'On')}${seg(!musicOn,"if(musicOn)toggleMusic();openSettings()",'Off')}</div></div>
     ${acc}
     <div class="set-row"><b>🧭 Placement test</b><div class="set-ctl">${seg(false,"closeAuth();startPlacement()",'Find my level again')}</div></div>
@@ -3593,7 +3595,7 @@ Object.assign(PL_UI,{
  "🔄 Change level":"🔄 Zmień poziom","📚 My levels":"📚 Moje poziomy","My levels":"Moje poziomy","MY LEVELS":"MOJE POZIOMY","Your level":"Twój poziom",
  "Your progress is saved on every level — switching never loses anything.":"Postęp jest zapisany na każdym poziomie — zmiana niczego nie kasuje.",
  "SETTINGS":"USTAWIENIA","⚙️ Settings":"⚙️ Ustawienia","Settings":"Ustawienia","🌍 Language":"🌍 Język","🎒 Course":"🎒 Kurs","📈 Level":"📈 Poziom",
- "🔊 Sound effects":"🔊 Efekty dźwiękowe","🎵 Music":"🎵 Muzyka","On":"Wł.","Off":"Wył.","👤 Account":"👤 Konto","Sync & log out":"Synchronizacja i wylogowanie",
+ "🔊 Sound effects":"🔊 Efekty dźwiękowe","🎵 Music":"🎵 Muzyka","🗣️ Voice":"🗣️ Głos lektora","👨 Man":"👨 Męski","👩 Woman":"👩 Kobiecy","On":"Wł.","Off":"Wył.","👤 Account":"👤 Konto","Sync & log out":"Synchronizacja i wylogowanie",
  "Log in":"Zaloguj się","Create account":"Załóż konto","🧭 Placement test":"🧭 Test poziomujący","Find my level again":"Sprawdź poziom jeszcze raz",
  "🧪 Tester mode":"🧪 Tryb testera","🗑️ Reset progress":"🗑️ Zresetuj postęp","Reset everything":"Zresetuj wszystko","Teens & Adults":"Młodzież i dorośli","Kids":"Dzieci",
  "🧒 Kids":"🧒 Dzieci","🧑‍💼 Teens & Adults":"🧑‍💼 Młodzież i dorośli","Welcome back.":"Witaj ponownie.","Ready for the next one?":"Gotowy na kolejną?","Let's keep going! 🚀":"Działamy dalej! 🚀",
