@@ -1,5 +1,5 @@
 /* Leogrow — offline support. Bump VERSION when the app file changes. */
-const VERSION = 'leogrow-v188';
+const VERSION = 'leogrow-v189';
 const CORE = ['./lingrow-academy.html', './lingrow-config.js', './lingrow.webmanifest', './lingrow-icon-192.png', './lingrow-icon-512.png', './lingrow-icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -21,6 +21,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // accounts, progress and Premium status must always be fresh: never serve them from the cache
   if (url.hostname.endsWith('.supabase.co') || url.hostname === 'accounts.google.com' || url.pathname.startsWith('/.netlify/')) return;
+  // the owner's accounts tracker is a separate program: never keep any of it on the device
+  if (url.origin === location.origin && /^\/tracker(\/|$)/.test(url.pathname)) return;
   // the app page: try the network first so updates arrive, fall back to the saved copy offline
   // other pages (terms, privacy, parents): network first, their own saved copy offline
   if (url.origin === location.origin && /\/((terms|privacy|parents)(\.html)?|rodzice)\/?$/.test(url.pathname)) {
