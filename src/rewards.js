@@ -349,8 +349,9 @@ function shopHtml(){
     _rc();const m=document.querySelector('#courseView .course-main');if(m)m.insertAdjacentHTML('afterbegin',mobWallet());renderWallet();};
   const _sn=sideNav;sideNav=function(){let h=_sn();
     const shop=`<a href="#" class="sn-item ${VIEW.track==='shop'?'on':''}" onclick="nav('shop');return false;"><span>🛍️</span><b>${T2('Shop','Sklep')}</b><small>🪙 ${coins()}</small></a>`;
-    h=h.replace('<div class="sn-title">Menu</div>',`<div class="sn-profile">${avatarHtml(40)}<div class="sn-money"><b>🪙 ${coins()}</b><small>⚡ ${energyFree()?'∞':energyNow()+'/'+EN_MAX}</small></div><div class="sn-who"><b>${typeof frMyName==='function'?frMyName():T2('Learner','Uczeń')}</b><small>${T2('My profile','Mój profil')}</small></div></div><div class="sn-title">Menu</div>`);
-    const i=h.indexOf('My progress</b>');if(i>=0){const e=h.indexOf('</a>',i)+4;h=h.slice(0,e)+shop+h.slice(e);}else h=h.replace('</aside>',shop+'</aside>');
+    h=h.replace('<div class="sn-title">Menu</div>',`<div class="sn-profile" role="button" tabindex="0" title="${T2('My progress','Mój postęp')}" onclick="nav('me')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nav('me');}">${avatarHtml(40)}<div class="sn-money"><b>🪙 ${coins()}</b><small>⚡ ${energyFree()?'∞':energyNow()+'/'+EN_MAX}</small></div><div class="sn-who"><b>${typeof frMyName==='function'?frMyName():T2('Learner','Uczeń')}</b><small>${T2('My profile','Mój profil')}</small></div></div><div class="sn-title">Menu</div>`);
+    /* the shop takes the place of My progress, which now sits with the Daily goal on the right (user, 2026-12-31) */
+    const i=h.indexOf('My progress</b>');if(i>=0){const e=h.indexOf('</a>',i)+4;h=h.slice(0,h.lastIndexOf('<a ',i))+shop+h.slice(e);}else h=h.replace('</aside>',shop+'</aside>');
     return h;};
   if(typeof myHomeHtml==='function'){const _mh=myHomeHtml;myHomeHtml=function(p){return _mh(p).replace('📊 My progress</button></div>',`📊 My progress</button><button class="btn secondary" onclick="nav('shop')">🛍️ ${T2('Shop','Sklep')} · 🪙 ${coins()}</button></div>`);};}
   if(typeof progressHtml==='function'){const _ph=progressHtml;progressHtml=function(){return _ph().replace(/(MY PROGRESS<\/span>)?(<h2 class="title">)/,(m,a,b)=>(a||'')+`<div class="rw-prog-ava">${avatarHtml(72)}</div>`+b);};}
@@ -444,6 +445,9 @@ SHOP_ITEMS.filter(i=>i.cat==='lesson').forEach(it=>{const ls=BONUS_LESSONS.filte
 (function(){const _lp=loadProgress;loadProgress=function(){_lp();applyTheme();shopEarn(30,'welcome');setTimeout(renderWallet,0);};})();
 
 /* ---------- PC: full-width page with a right column of panels ---------- */
+/* My progress, the second part of the Daily goal box */
+function progRowHtml(p){const s=statsOf(p?levelUnitsLessons(p.track,p.level):TRACKS.flatMap(t=>trackLessons(t.id))),pc=s.total?Math.round(s.done/s.total*100):0;
+  return `<button class="sp-prog" onclick="nav('me')"><span class="sp-pt"><b>📊 ${T2('My progress','Mój postęp')}</b><em>${p?p.level+' · ':''}${s.done}/${s.total} ${T2('lessons','lekcji')} ›</em></span><span class="sp-pbar"><i style="width:${pc}%"></i></span></button>`;}
 function sidePanels(){
   const n=streakOf(C.days),v=energyNow(),free=energyFree(),p=typeof PROF==='function'?PROF():null;
   const chip=(click,icon,val,tip,cls)=>`<a href="#" class="sp-stat ${cls||''}" title="${tip}" onclick="${click};return false;"><span>${icon}</span><b>${val}</b></a>`;
@@ -459,7 +463,7 @@ function sidePanels(){
   h+=`<div class="sp-card"><div class="sp-head"><b>🎯 ${T2('Daily goal','Dzienny cel')}</b><a href="#" onclick="openHabits();return false;">${T2('Change','Zmień')}</a></div>
     <div class="sp-row">${goalRing(58)}<div><b>${done?T2('Done for today!','Na dziś zrobione!'):T2(`${m} of ${g} min`,`${m} z ${g} min`)}</b>
     <small>${n?T2(`🔥 ${n}-day streak`,`🔥 seria: ${n} dni`):T2('Do one lesson to start a streak','Zrób lekcję, by zacząć serię')}</small></div></div>
-    <div class="dc-week sp-week">${weekDots()}</div></div>`;
+    <div class="dc-week sp-week">${weekDots()}</div>${progRowHtml(p)}</div>`;
   /* premium (when available) */
   if(typeof openPremium==='function'&&!(typeof isPremium==='function'&&isPremium()))
     h+=`<div class="sp-card sp-prem"><small class="sp-tag">LEOGROW PREMIUM</small><b class="sp-big">${T2('Learn without limits','Ucz się bez limitów')}</b>

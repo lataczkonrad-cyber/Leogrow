@@ -587,7 +587,7 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>🏁</span><b>${T2('Leo Race','Wyścig Leo')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
-    const i=h.indexOf(`<b>${T2('Friends','Znajomi')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
+    const i=h.indexOf(`<b>${T2('Shop','Sklep')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa","🏁 Leo Race":"🏁 Wyścig Leo"});

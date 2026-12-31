@@ -90,3 +90,6 @@ body.adult .fr-crown{animation-duration:4s;}
 .fr-sp .fr-mini.me{background:rgba(236,184,58,.22);}
 .fr-sp .fr-mini>span,.fr-sp .fr-mini b{color:#fff;}
 .fr-sp .fr-mini em{color:var(--gold-light);}
+
+.side-nav .sn-item.sn-alt{display:none;}
+@media (min-width:1024px) and (max-width:1099px) and (hover:hover) and (pointer:fine){.side-nav .sn-item.sn-alt{display:flex;}}

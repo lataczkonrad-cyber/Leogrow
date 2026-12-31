@@ -98,7 +98,8 @@ function mhDecorate(){
 
 /* tablet/PC: every box in the right column (Daily goal, Friends league, Quiz battle, Premium) shares one height
    (user asked 2026-11-30). fitSidePanels() calls lgEqualize after each tightening step, so equal boxes still fit the screen. */
-function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
+/* since 2026-12-31 the Daily goal box also holds My progress, so it has its own height */
+function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
   cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
   /* keep the boxes slim (user: "they're too big"): tighten until the tallest box is about 120px */
   const tall=()=>Math.max(...cs.map(c=>c.getBoundingClientRect().height));
