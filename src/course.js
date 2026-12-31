@@ -3587,7 +3587,7 @@ function openSettings(){
 }
 (function(){
   const ctl=document.querySelector('.topbar-controls');
-  if(ctl&&!document.getElementById('settingsBtn')){const b=document.createElement('button');b.id='settingsBtn';b.className='sound-toggle';b.title='Settings';b.textContent='⚙️';b.onclick=openSettings;ctl.appendChild(b);}
+  if(ctl&&!document.getElementById('settingsBtn')){const b=document.createElement('button');b.id='settingsBtn';b.className='sound-toggle';b.title='Settings';b.textContent='⚙️';b.onclick=()=>openSettings();ctl.appendChild(b);}
 })();
 Object.assign(PL_UI,{
  "🔄 Change level":"🔄 Zmień poziom","📚 My levels":"📚 Moje poziomy","My levels":"Moje poziomy","MY LEVELS":"MOJE POZIOMY","Your level":"Twój poziom",
