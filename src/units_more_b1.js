@@ -113,7 +113,7 @@ mkUnit({id:"be1",level:"B1",track:"adults",topic:"Travel Stories",title:"Travel 
    {s:"We was driving when it happened.",wrong:1,ok:"We were driving when it happened."},
    {s:"I was walk to the station.",wrong:2,ok:"I was walking to the station."},
    {s:"While I was eating, he was calling me.",wrong:6,ok:"While I was eating, he called me."},
-   {s:"We got lost and eventually we never arrived.",wrong:4,ok:"We got lost and eventually we arrived."}],
+   {s:"We got lost and eventually we never arrived.",wrong:6,ok:"We got lost and eventually we arrived."}],
   typed:[
    {prompt:"Padało, kiedy wylądowaliśmy.",answers:["It was raining when we landed"]},
    {prompt:"Zgubiłem paszport, kiedy robiłem zakupy.",answers:["I lost my passport while I was shopping","I lost my passport when I was shopping"]},

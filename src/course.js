@@ -113,7 +113,7 @@ const COURSE={
     {q:"🕣 8:30",opts:["half past eight","half past nine","eight o'clock"],correct:0},
    ]},
    {type:"fill",label:"Fill it",tag:"PRESENT SIMPLE",items:[
-    {before:"I",blank:"get up",after:"at seven o'clock.",bank:["get up","gets up","🛏️🧍"],emoji:"🛏️"},
+    {before:"I",blank:"get up",after:"at seven o'clock.",bank:["get up","gets up","getting up"],emoji:"🛏️"},
     {before:"We have breakfast",blank:"at",after:"eight.",bank:["at","in","on"],emoji:"🥣"},
     {before:"They",blank:"go",after:"to school by bus.",bank:["go","goes","going"],emoji:"🚌"},
     {before:"I have a shower",blank:"in",after:"the morning.",bank:["in","at","on"],emoji:"🚿"},
@@ -775,10 +775,10 @@ COURSE.units.push({id:"b1",level:"B1",topic:"Jobs & Work",title:"Jobs & Work",em
    {before:"Please send us your",blank:"CV",after:"by Friday.",bank:["CV","salary","boss"],emoji:"📄"},
    {before:"She works",blank:"part-time",after:"— only mornings.",bank:["part-time","overtime","full-time"],emoji:"⏱️"},
    {before:"He often works",blank:"overtime",after:"to finish projects.",bank:["overtime","part-time","deadline"],emoji:"🌃"},
-   {before:"The",blank:"deadline",after:"for the report is Monday.",bank:["deadline","salary","⏰📄"],emoji:"⏰"},
+   {before:"The",blank:"deadline",after:"for the report is Monday.",bank:["deadline","salary","overtime"],emoji:"⏰"},
    {before:"After two years she got",blank:"promoted",after:".",bank:["promoted","applied","quit"],emoji:"📈"},
    {before:"My",blank:"colleagues",after:"are really friendly.",bank:["colleagues","bosses","salaries"],emoji:"👥"},
-   {before:"He decided to",blank:"quit",after:"his job and travel.",bank:["quit","apply","🚪💼"],emoji:"🚪"},
+   {before:"He decided to",blank:"quit",after:"his job and travel.",bank:["quit","apply","hire"],emoji:"🚪"},
   ]},
   {type:"match",label:"Match",pairs:B1W.slice(0,10)},
   {type:"tf",label:"True or false?",title:"True or False?",sub:"Read the job advert: 'Café Luna is looking for a part-time waiter (20 hours a week). Experience is useful but not necessary. Salary: £11 an hour. Send your CV to jobs@cafeluna.com by 15 May.'",tag:"JOB ADVERT",items:[
@@ -954,7 +954,7 @@ COURSE.units.push({id:"b2",level:"B2",topic:"Technology & Media",title:"Technolo
    {before:"You need a password to",blank:"log",after:"in.",bank:["log","back","keep"],emoji:"🔑"},
    {before:"Teenagers spend too much",blank:"screen",after:"time on their phones.",bank:["screen","device","data"],emoji:"📱"},
    {before:"Apps should protect our data",blank:"privacy",after:".",bank:["privacy","private","prevent"],emoji:"🔒"},
-   {before:"Schools must take",blank:"cyberbullying",after:"seriously.",bank:["cyberbullying","algorithm","😢📱"],emoji:"😢"},
+   {before:"Schools must take",blank:"cyberbullying",after:"seriously.",bank:["cyberbullying","algorithm","followers"],emoji:"😢"},
   ]},
   {type:"match",label:"Match",pairs:B2T},
   {type:"listen",label:"Listen",items:[
@@ -1140,7 +1140,7 @@ COURSE.units.push({id:"c1",level:"C1",topic:"Work–Life Balance",title:"Work–
    {before:"Learn to",blank:"prioritise",after:"— not everything is urgent.",bank:["prioritise","procrastinate","prioritised"],emoji:"🥇"},
    {before:"This pace simply isn't",blank:"sustainable",after:".",bank:["sustainable","sustained","sustaining"],emoji:"♻️"},
    {before:"She felt completely",blank:"overwhelmed",after:"by emails.",bank:["overwhelmed","overworked out","overwhelming"],emoji:"😩"},
-   {before:"A long",blank:"commute",after:"eats into your free time.",bank:["commute","community","🚆🏢"],emoji:"🚆"},
+   {before:"A long",blank:"commute",after:"eats into your free time.",bank:["commute","community","commuter"],emoji:"🚆"},
   ]},
   {type:"match",label:"Match",pairs:C1V},
   {type:"quiz",label:"Word forms",tag:"WORD FORMATION",qs:[
@@ -1345,8 +1345,8 @@ mkUnit({id:"aa0",level:"A0",track:"adults",topic:"First Contact",title:"Nice to 
   ],
   wordle:[["hello","👋"],["sorry","😔"],["thanks","🙏"],["later","👀"]]},
  l2:{title:"Filling in a form",emoji:"📝",intro:"Name, surname, address, phone number… the details every form asks for.",fillTag:"A FORM",fill:[
-   {before:"My",blank:"surname",after:"is Kowalski.",bank:["surname","age","👨‍👩‍👧"],emoji:"🔤"},
-   {before:"My",blank:"phone number",after:"is 601 234 567.",bank:["phone number","email","📱🔢"],emoji:"📱"},
+   {before:"My",blank:"surname",after:"is Kowalski.",bank:["surname","age","nationality"],emoji:"🔤"},
+   {before:"My",blank:"phone number",after:"is 601 234 567.",bank:["phone number","email","address"],emoji:"📱"},
    {before:"I live in Gdańsk. It's a",blank:"city",after:"by the sea.",bank:["city","country","job"],emoji:"🏙️"},
    {before:"I'm a nurse. That's my",blank:"job",after:".",bank:["job","age","name"],emoji:"💼"},
    {before:"I'm 34. That's my",blank:"age",after:".",bank:["age","address","surname"],emoji:"🎂"},
@@ -1595,9 +1595,9 @@ mkUnit({id:"aa2",level:"A2",track:"adults",topic:"Travel",title:"Travel",emoji:"
    {before:"Please leave your",blank:"key",after:"at reception.",bank:["key","gate","flight"],emoji:"🔑"},
    {before:"We'd like a",blank:"double room",after:"with a sea view.",bank:["double room","single room","boarding pass"],emoji:"2️⃣"},
    {before:"Your flight leaves from",blank:"gate",after:"12.",bank:["gate","platform","reception"],emoji:"🚪"},
-   {before:"Show your",blank:"boarding pass",after:"before you get on the plane.",bank:["boarding pass","souvenir","🎟️✈️"],emoji:"🎟️"},
+   {before:"Show your",blank:"boarding pass",after:"before you get on the plane.",bank:["boarding pass","souvenir","boarding gate"],emoji:"🎟️"},
    {before:"We bought a small",blank:"souvenir",after:"for my mum.",bank:["souvenir","flight","delay"],emoji:"🎁"},
-   {before:"We went",blank:"sightseeing",after:"in the old town.",bank:["sightseeing","check in","📸🏛️"],emoji:"🗺️"},
+   {before:"We went",blank:"sightseeing",after:"in the old town.",bank:["sightseeing","check in","take off"],emoji:"🗺️"},
   ],
   tf:{sub:"Read the booking: 'Hotel Bryza, Sopot. Double room, 2 adults. Check-in: Fri 14 June from 15:00. Check-out: Sun 16 June by 11:00. Breakfast included. Free parking.'",tag:"A BOOKING",items:[
    {text:"It's a single room.",answer:1},{text:"They stay two nights.",answer:0},{text:"Check-in is from 3 p.m.",answer:0},
@@ -1718,11 +1718,11 @@ mkUnit({id:"bb1",level:"B1",track:"adults",topic:"Health & Fitness",title:"Healt
   wordle:[["cough","😮‍💨"],["throat","😷"],["injury","🩹"],["flu","🤒"]]},
  l2:{title:"Staying in shape",emoji:"🥗",intro:"Habits, diets and phrasal verbs for a healthier life.",fillTag:"HEALTHY HABITS",fill:[
    {before:"I",blank:"work out",after:"at the gym three times a week.",bank:["work out","give up","put on"],emoji:"🏋️"},
-   {before:"He wants to",blank:"lose weight",after:"before summer.",bank:["lose weight","put on weight","⚖️⬇️"],emoji:"⚖️"},
-   {before:"You should",blank:"cut down on",after:"sugar.",bank:["cut down on","give up on","📉"],emoji:"✂️"},
+   {before:"He wants to",blank:"lose weight",after:"before summer.",bank:["lose weight","put on weight","lose height"],emoji:"⚖️"},
+   {before:"You should",blank:"cut down on",after:"sugar.",bank:["cut down on","give up on","run out of"],emoji:"✂️"},
    {before:"My dad finally",blank:"gave up",after:"smoking.",bank:["gave up","cut down","worked out"],emoji:"🚭"},
    {before:"Always",blank:"stretch",after:"before you run.",bank:["stretch","recover","lose"],emoji:"🧘"},
-   {before:"Too much",blank:"junk food",after:"is bad for your heart.",bank:["junk food","balanced diet","🍔🍟"],emoji:"🍟"},
+   {before:"Too much",blank:"junk food",after:"is bad for your heart.",bank:["junk food","balanced diet","home cooking"],emoji:"🍟"},
    {before:"Adults need to",blank:"get enough sleep",after:"— seven to nine hours.",bank:["get enough sleep","stay up","go jogging"],emoji:"😴"},
    {before:"She cycles every day to",blank:"stay in shape",after:".",bank:["stay in shape","put on weight","be stressed"],emoji:"🚴"},
   ],
@@ -1852,8 +1852,8 @@ mkUnit({id:"bb2",level:"B2",track:"adults",topic:"Environment",title:"Our Planet
    {before:"We installed",blank:"solar panels",after:"on our roof last year.",bank:["solar panels","wind farm","fossil fuels"],emoji:"☀️"},
    {before:"Most supermarkets have stopped selling",blank:"single-use plastic",after:"bags.",bank:["single-use plastic","second-hand","renewable"],emoji:"🥤"},
    {before:"Please",blank:"switch off",after:"the lights when you leave.",bank:["switch off","switch over","switch up"],emoji:"🔌"},
-   {before:"I buy most of my clothes",blank:"second-hand",after:".",bank:["second-hand","single-use","👕♻️"],emoji:"👕"},
-   {before:"Taking",blank:"public transport",after:"reduces your carbon footprint.",bank:["public transport","fossil fuels","🚌🚋"],emoji:"🚋"},
+   {before:"I buy most of my clothes",blank:"second-hand",after:".",bank:["second-hand","single-use","disposable"],emoji:"👕"},
+   {before:"Taking",blank:"public transport",after:"reduces your carbon footprint.",bank:["public transport","fossil fuels","private cars"],emoji:"🚋"},
    {before:"The new",blank:"wind farm",after:"powers 50,000 homes.",bank:["wind farm","flood","drought"],emoji:"🌬️"},
    {before:"We",blank:"compost",after:"all our food scraps.",bank:["compost","pollute","emit"],emoji:"🪱"},
    {before:"Tourism needs to become more",blank:"sustainable",after:".",bank:["sustainable","endangered","disposable"],emoji:"🌱"},
@@ -1988,7 +1988,7 @@ mkUnit({id:"cc1",level:"C1",track:"adults",topic:"Cities & Society",title:"Citie
    {before:"Tourism is",blank:"a double-edged sword",after:": it brings money but pushes up prices.",bank:["a double-edged sword","a policy","an amenity"],emoji:"🗡️"},
    {before:"All",blank:"stakeholders",after:"— residents, businesses and the council — were consulted.",bank:["stakeholders","skylines","policies"],emoji:"🧑‍🤝‍🧑"},
    {before:"The housing crisis has reached an",blank:"unprecedented",after:"level.",bank:["unprecedented","affordable","overcrowded"],emoji:"📈"},
-   {before:"Mixed neighbourhoods can strengthen",blank:"social cohesion",after:".",bank:["social cohesion","urban sprawl","🤝🏘️"],emoji:"🤝"},
+   {before:"Mixed neighbourhoods can strengthen",blank:"social cohesion",after:".",bank:["social cohesion","urban sprawl","housing shortage"],emoji:"🤝"},
   ],
   tf:{sub:"Read the summary: 'A 2025 city report found that average rents rose 31% in five years, while wages rose 12%. One in four residents now spends over half their income on housing. The report recommends rent caps and 5,000 new council flats, but does not estimate the cost.'",tag:"REPORT SUMMARY",items:[
    {text:"Rents rose faster than wages.",answer:0},{text:"Wages rose by 31%.",answer:1},{text:"25% of residents spend more than half their income on housing.",answer:0},
@@ -2239,12 +2239,12 @@ mkUnit({id:"ka2",level:"A2",track:"kids",topic:"Holidays",title:"Summer Holidays
   ],
   wordle:[["beach","🏖️"],["tent","⛺"],["lake","🏞️"],["map","🗺️"],["forest","🌲"]]},
  l2:{title:"Holiday fun",emoji:"🏐",intro:"Swim, hike, camp, fish… twelve things to do on holiday!",fillTag:"HOLIDAY FUN",fill:[
-   {before:"We",blank:"build a sandcastle",after:"on the beach.",bank:["build a sandcastle","go fishing","🏖️🏰"],emoji:"🏰"},
+   {before:"We",blank:"build a sandcastle",after:"on the beach.",bank:["build a sandcastle","go fishing","go camping"],emoji:"🏰"},
    {before:"In the mountains we",blank:"go hiking",after:".",bank:["go hiking","swim","sunbathe"],emoji:"🥾"},
    {before:"Dad and I",blank:"go fishing",after:"on the lake.",bank:["go fishing","take photos","ride a bike"],emoji:"🎣"},
    {before:"Mum likes to",blank:"take photos",after:"of everything!",bank:["take photos","eat ice cream","go camping"],emoji:"📸"},
    {before:"It's hot! Let's",blank:"eat ice cream",after:".",bank:["eat ice cream","go hiking","visit a castle"],emoji:"🍦"},
-   {before:"On holiday I can",blank:"sleep late",after:"— no school!",bank:["sleep late","swim","😴☀️"],emoji:"😴"},
+   {before:"On holiday I can",blank:"sleep late",after:"— no school!",bank:["sleep late","swim","get up early"],emoji:"😴"},
    {before:"We",blank:"play volleyball",after:"with our new friends.",bank:["play volleyball","go fishing","sunbathe"],emoji:"🏐"},
    {before:"We",blank:"visit a castle",after:"with a king's room inside!",bank:["visit a castle","ride a bike","go camping"],emoji:"🏯"},
   ],
@@ -2947,8 +2947,8 @@ function openNewPassword(){
 }
 async function saveNewPassword(){const p=$('auNewPass').value,msg=$('auMsg');if(p.length<6){msg.textContent=T2('At least 6 characters.','Min. 6 znaków.');return;}
   const {error}=await SUPA.auth.updateUser({password:p});if(error){msg.textContent=authError(error);return;}closeAuth();_comboToastText(T2('🔑 Password changed','🔑 Hasło zmienione'));}
-async function resetPass(){const email=$('auEmail').value.trim(),msg=$('auMsg');if(!email){msg.textContent='Type your email first.';return;}
-  const {error}=await SUPA.auth.resetPasswordForEmail(email,{redirectTo:siteUrl()});msg.textContent=error?error.message:'📧 We sent you a link to set a new password.';}
+async function resetPass(){const email=$('auEmail').value.trim(),msg=$('auMsg');if(!email){msg.textContent=T2('Type your email first.','Najpierw wpisz swój e-mail.');return;}
+  const {error}=await SUPA.auth.resetPasswordForEmail(email,{redirectTo:siteUrl()});msg.textContent=error?(/not authorized|sending.*email/i.test(error.message)?T2('We can\'t e-mail this address right now. Write to konradlatacz.office@gmail.com and we will help you get back in.','Nie możemy teraz wysłać wiadomości na ten adres. Napisz na konradlatacz.office@gmail.com, a pomożemy Ci wrócić na konto.'):authError(error)):T2('📧 We sent you a link to set a new password.','📧 Wysłaliśmy link do ustawienia nowego hasła.');}
 function openAccount(){
   const all=ALL_LESSONS.length,done=ALL_LESSONS.filter(l=>lessonDone(l.id)).length;
   authModal(`<button class="auth-x" onclick="closeAuth()">✕</button>${zoneTag('YOUR ACCOUNT')}<h2 class="title">👤 ${userName()}</h2><p class="sub">${USER.email||''}${providerTag()}</p>
@@ -3179,7 +3179,7 @@ const PL_UI={
  "⭐ BONUS ROUND ⭐":"⭐ RUNDA BONUSOWA ⭐","Double points! What is this?":"Podwójne punkty! Co to jest?","Lesson complete!":"Lekcja ukończona!","You finished":"Ukończyłeś","is now unlocked! 🔓":"jest już odblokowana! 🔓","Next lesson →":"Następna lekcja →","🗺️ Back to course":"🗺️ Wróć do kursu",
  "Whack-a-Leo! 🔨":"Trafić Leo! 🔨","Fill the gap":"Uzupełnij lukę","Build the sentence":"Ułóż zdanie","↺ Start over":"↺ Od nowa","Find the mistake!":"Znajdź błąd!",
  "Translate the sentences 🌍":"Przetłumacz zdania 🌍","Type the translation or use \"Show answer\".":"Wpisz tłumaczenie albo użyj „Pokaż odpowiedź”.","Check":"Sprawdź","Show answer":"Pokaż odpowiedź",
- "Read the story.":"Przeczytaj historię.","True, False or Not given?":"Prawda, fałsz czy brak informacji?","True or False?":"Prawda czy fałsz?","True ✅":"Prawda ✅","False ❌":"Fałsz ❌","Not given ❔":"Brak informacji ❔",
+ "Read the story.":"Przeczytaj historię.","True, False or Not given?":"Prawda, fałsz czy brak informacji?","True or False?":"Prawda czy fałsz?","True ✅":"Prawda ✅","Doesn't say ❔":"Brak informacji ❔","False ❌":"Fałsz ❌","Not given ❔":"Brak informacji ❔",
  "Do the action, then click \"Done!\".":"Zrób ruch, potem kliknij „Gotowe!”.","Done! ✅":"Gotowe! ✅","Listen and choose":"Posłuchaj i wybierz","Listen and choose the same sentence.":"Posłuchaj i wybierz to samo zdanie.",
  "Which is correct?":"Co jest poprawne?","Write it in English ✍️":"Napisz po angielsku ✍️","Not sure where to start?":"Nie wiesz, od czego zacząć?",
  "Get the Leogrow app":"Pobierz aplikację Leogrow","Install":"Zainstaluj",
