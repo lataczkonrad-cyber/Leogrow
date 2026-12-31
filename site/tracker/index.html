@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leogrow Tracker</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050a30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tracker">
+<link rel="manifest" href="/tracker/tracker.webmanifest">
+<link rel="icon" type="image/png" href="/lingrow-icon-192.png">
+<link rel="apple-touch-icon" href="/lingrow-icon-180.png">
+<link rel="stylesheet" href="/tracker/tracker.css">
+</head>
+<body>
+<!-- The owner's accounts tracker. The page itself holds no data: everything comes from two database functions
+     (supabase-owner.sql) that answer only accounts listed in public.owners. -->
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><img src="/parents/badge.webp" alt="" width="36" height="36"><span><b>Leo</b>grow <i>Tracker</i></span></a>
+  <div id="acts"></div>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<noscript><p class="wrap">The tracker needs JavaScript.</p></noscript>
+<script src="/lingrow-config.js"></script>
+<script src="/tracker/supabase-2.121.0.js"></script>
+<script src="/tracker/tracker.js"></script>
+</body>
+</html>

@@ -33,3 +33,14 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# the owner's accounts tracker (site/tracker): not for search engines, not inside other pages, only its own scripts
+[[headers]]
+  for = "/tracker/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'self' https://dqksrcffgkngjbkkfhby.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
