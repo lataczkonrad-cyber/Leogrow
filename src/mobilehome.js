@@ -43,9 +43,8 @@ function mhMoreTiles(){
   t.push(['🔁',T2('Review','Powtórka'),w?T2(`Words saved: ${w}`,`Zapisane słowa: ${w}`):T2('5 minutes a day','5 minut dziennie'),'openDailyReview(drDoneToday())']);
   t.push(['📊',T2('Progress','Postęp'),T2('Your results','Twoje wyniki'),"nav('me')"]);
   if(tcShown()){const o=tcMyOpen().length;t.push(['🎓',tcLabel(),o?T2(`Homework: ${o}`,`Prace domowe: ${o}`):TC_ME.teacher?T2('Students and homework','Uczniowie i zadania'):T2('Homework','Prace domowe'),'tcOpenPage()']);}
-  if(!kids)t.push(['🎁',T2('Chests','Skrzynie'),ch?T2(`${ch} to open`,`Do otwarcia: ${ch}`):T2('Weekly challenges','Wyzwania tygodnia'),"nav('chests')"]);
   if(_mhSafe(()=>frOn(),false)){const r=_mhSafe(()=>frMyRank(),'');t.push(['🏆',T2('League','Liga'),r?T2(`You are ${r}`,`Twoje miejsce: ${r}`):T2('Play with friends','Graj ze znajomymi'),"nav('friends')"]);}
-  if(!kids)t.push(['🛍️',T2('Shop','Sklep'),T2('Spend your coins','Wydaj monety'),"nav('shop')"]);
+  if(!kids)t.push(['🛍️',T2('Shop','Sklep'),ch?T2(`Chests to open: ${ch}`,`Skrzynie do otwarcia: ${ch}`):T2('Coins and chests','Monety i skrzynie'),"nav('shop')"]);
   if(kids){t.push(['💼','Business',T2('English for work','Angielski do pracy'),"nav('business')"]);if(gcAdult())t.push(['🎯',T2('Exams','Egzaminy'),T2('Practice and mock tests','Ćwiczenia i próbne testy'),"nav('exam')"]);}
   if(document.querySelector('#courseView #premBanner'))t.push(['👑','Premium',T2('All lessons','Wszystkie lekcje'),'openPremium()']);
   return t;

@@ -479,9 +479,13 @@ function xpSheet(X,up,name,facts,next,tabs){const cur=XP_TAB[X.id]||'p',[l,t]=ne
    <div class="xp-tabs" role="tablist" onkeydown="xpTabKey(event)">${tabs.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}" aria-controls="xpBody" onclick="xpTab('${X.id}','${k}')">${n}</button>`).join('')}</div>
    <div id="xpBody" role="tabpanel">${xpBody(X)}</div></div>`;}
 const xpDone=(d,n)=>d?`<small>${d} / ${n}</small>`:'';
-function exHome(){return `<div class="panel xp"><div class="xp-hero"><h2 class="xp-t">${T2('Exams','Egzaminy')}</h2><p class="xp-s">${T2('Choose your exam. Practise it part by part, then take a full test.','Wybierz swój egzamin. Ćwicz go część po części, a potem rozwiąż cały test.')}</p></div>
-  <h3 class="xp-g">${T2('Polish school exams','Egzaminy szkolne')}</h3><div class="xp-list">${Object.values(EXAMS).map(X=>xpRow(`<i class="xp-lv">${X.lv}</i>`,gcL(X.name),exWhen(X),xpDone(X.lessons.filter(l=>lessonDone(l.id)).length,X.lessons.length),`nav('exam/${X.id}')`)).join('')}</div>
-  <h3 class="xp-g">${T2('International exams','Egzaminy międzynarodowe')}</h3><div class="xp-list">${xpRow('<i class="xp-lv sm">A1–C2</i>','Cambridge English',T2('Eight exams, from Starters to Proficiency','Osiem egzaminów, od Starters do Proficiency'),'',"nav('cambridge')")}</div></div>`;}
+/* one Exams section for the Polish exams and Cambridge (user, 2026-12-31): the switch at the top picks which list you see.
+   Kids have no Polish exams, so they see Cambridge without the switch. */
+function xpPick(cur){const all=gcAdult(),tab=(k,n)=>`<button aria-pressed="${k===cur}" onclick="xpSwitch('${k}')">${n}</button>`;
+  return `<div class="xp-hero">${all?'':`<button class="xp-back" onclick="nav()">${xpIc('back')}${T2('Home','Start')}</button>`}<h2 class="xp-t">${T2('Exams','Egzaminy')}</h2><p class="xp-s">${T2('Choose your exam. Practise it part by part, then take a full test.','Wybierz swój egzamin. Ćwicz go część po części, a potem rozwiąż cały test.')}</p></div>
+  ${all?`<div class="xp-tabs xp-sw" role="group" aria-label="${T2('Exams','Egzaminy')}">${tab('exam',T2('Polish exams','Polskie egzaminy'))}${tab('cambridge','<span class="tc-raw">Cambridge</span>')}</div>`:''}`;}
+function xpSwitch(k){if(VIEW.track===k)return;nav(k);const b=document.querySelector('.xp-sw [aria-pressed=true]');if(b)b.focus({preventScroll:true});}
+function exHome(){return `<div class="panel xp">${xpPick('exam')}<div class="xp-list">${Object.values(EXAMS).map(X=>xpRow(`<i class="xp-lv">${X.lv}</i>`,gcL(X.name),exWhen(X),xpDone(X.lessons.filter(l=>lessonDone(l.id)).length,X.lessons.length),`nav('exam/${X.id}')`)).join('')}</div></div>`;}
 function exPage(X){return xpSheet(X,['exam',T2('Exams','Egzaminy')],gcL(X.name),exWhen(X)||gcL(X.sub),exNext(X),[['p',T2('Practice','Ćwiczenia')],['t',T2('Mock tests','Próbne testy')],['i',T2('About','O egzaminie')]]);}
 function exBodyPage(X,k){const P=X.tasks.reduce((a,r)=>a+r[2],0);
   if(k==='p')return `<div class="xp-list">${X.lessons.filter(l=>!l.exam.mock).map(l=>xpLesson(l,xpNote(l))).join('')}</div>`;
@@ -496,7 +500,7 @@ function exBodyPage(X,k){const P=X.tasks.reduce((a,r)=>a+r[2],0);
     document.body.classList.remove('mh-on','biz','biz-page');document.body.classList.add('adult','xp-page');
     $('courseView').innerHTML=courseShell(testerBar()+`<div class="gc-page ex-page">${X?exPage(X):exHome()}</div>`);
     try{emojify($('courseView'));}catch(e){}try{if(LANG==='pl')applyLang($('courseView'));}catch(e){}};
-  const _sn=sideNav;sideNav=function(){let h=_sn.apply(this,arguments);if(!gcAdult())return h;
-    const it=`<a href="#" class="sn-item ex-sn ${VIEW&&/^exam/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('exam');return false;"><span>🎯</span><b>${T2('Exam prep','Egzaminy')}</b></a>`;
+  const _sn=sideNav;sideNav=function(){let h=_sn.apply(this,arguments);
+    const it=`<a href="#" class="sn-item ex-sn ${VIEW&&/^(exam|cambridge)/.test(VIEW.track||'')?'on':''}" onclick="PT=null;nav('${gcAdult()?'exam':'cambridge'}');return false;"><span>🎯</span><b>${T2('Exams','Egzaminy')}</b></a>`;
     const g=h.indexOf('gc-sn'),k=h.indexOf('</a>',g<0?0:g);return k>-1?h.slice(0,k+4)+it+h.slice(k+4):h;};
 })();

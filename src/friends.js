@@ -164,7 +164,7 @@ function frPanelHtml(){
     if(!VIEW.track&&frOn()){const mb=document.querySelector('#courseView .ch-mob')||document.querySelector('#courseView .rw-mob');if(mb)mb.insertAdjacentHTML('afterend',frMobHtml());}};
   const _sn=sideNav;sideNav=function(){const h=_sn(),r=frMyRank();
     const it=`<a href="#" class="sn-item ${VIEW.track==='friends'?'on':''}" onclick="nav('friends');return false;"><span>🏆</span><b>${T2('Friends','Znajomi')}</b>${r?`<small>${r}</small>`:''}</a>`;
-    const i=h.indexOf(`<b>${T2('Chests','Skrzynie')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
+    const i=h.indexOf(`<b>${T2('Shop','Sklep')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
   const _sp=sidePanels;sidePanels=function(){const h=_sp(),card=frPanelHtml();if(!card)return h;const k=h.indexOf('ch-sp');
     if(k<0)return h+card;const e=h.indexOf('<div class="sp-card',k);return e<0?h+card:h.slice(0,e)+card+h.slice(e);};
 })();

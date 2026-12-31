@@ -1,6 +1,6 @@
 /* =====================================================================
    Shop 2.0 (2026-12-20): many more items and a clearer shop.
-   - New items: power-ups (bundles, coin doubler, small energy), chests to buy,
+   - New items: power-ups (bundles, coin doubler, small energy),
      30 new drawn outfits for Leo, 10 themes, 12 frames, 26 badges,
      celebrations (what the confetti looks like) and profile titles.
    - New layout: a "For you" start page (today's deals, next goal, all sections,
@@ -17,11 +17,6 @@ const SHOP_MORE=[
  {id:'hint15',cat:'power',give:['hint',15],icon:'🔦',price:100,en:'Big hint pack ×15',pl:'Duży pakiet podpowiedzi ×15',d:'15 hints for a better price.',dp:'15 podpowiedzi w lepszej cenie.'},
  {id:'spin10',cat:'power',give:['spin',10],icon:'🎰',price:70,en:'10 extra wheel spins',pl:'10 dodatkowych obrotów koła',d:'Lots of extra Fortune Wheel spins.',dp:'Dużo dodatkowych obrotów Koła Fortuny.'},
  {id:'freeze3',cat:'power',give:['freeze',3],icon:'🛡️',price:130,en:'Streak freeze ×3',pl:'Zamrożenie serii ×3',d:'Three days of streak protection.',dp:'Trzy dni ochrony serii.'},
- // chests you can buy
- {id:'k_wood',cat:'chestbuy',now:true,tier:'wood',q:'c',icon:'🧰',price:60,en:'Wooden chest',pl:'Drewniana skrzynia',d:'Open it right away. Coins, hints or a common prize.',dp:'Otwórz od razu. Monety, podpowiedzi albo zwykła nagroda.'},
- {id:'k_silver',cat:'chestbuy',now:true,tier:'silver',q:'u',icon:'🧰',price:130,en:'Silver chest',pl:'Srebrna skrzynia',d:'Better odds of a rare prize.',dp:'Większa szansa na rzadką nagrodę.'},
- {id:'k_gold',cat:'chestbuy',now:true,tier:'gold',q:'r',icon:'🧰',price:280,en:'Golden chest',pl:'Złota skrzynia',d:'Always at least Uncommon. Often Epic!',dp:'Zawsze co najmniej Niezwykła. Często Epicka!'},
- {id:'k_crystal',cat:'chestbuy',now:true,tier:'crystal',q:'e',icon:'🧰',price:390,en:'Crystal chest',pl:'Kryształowa skrzynia',d:'The best chest you can buy. Big chance of Epic and Legendary.',dp:'Najlepsza skrzynia do kupienia. Duża szansa na Epicką i Legendarną.'},
  // Leo's wardrobe: hats
  {id:'o_chef',cat:'leo',slot:'head',icon:'👨‍🍳',price:90,en:"Chef's hat",pl:'Czapka kucharza'},
  {id:'o_beret',cat:'leo',slot:'head',icon:'🎨',price:70,en:'French beret',pl:'Francuski beret'},
@@ -143,7 +138,7 @@ SLOT_OF.fx='fx';SLOT_OF.title='title';
 const SHOP_SECTIONS=[
  {id:'home',icon:'⭐',en:'For you',pl:'Dla Ciebie'},
  {id:'power',icon:'⚡',en:'Power-ups',pl:'Wzmocnienia',d:'Things that help in lessons. You can buy them again and again.',dp:'Rzeczy, które pomagają w lekcjach. Możesz je kupować wiele razy.'},
- {id:'chestbuy',icon:'🎁',en:'Chests',pl:'Skrzynie',d:'Buy a chest and open it straight away. Each one has a surprise inside.',dp:'Kup skrzynię i otwórz ją od razu. W każdej jest niespodzianka.'},
+ {id:'chests',icon:'🎁',en:'Chests',pl:'Skrzynie'}, // earned only by learning, never sold (user, 2026-12-31): shows chestsPageHtml()
  {id:'leo',icon:'👒',en:"Leo's wardrobe",pl:'Szafa Leo',d:'Hats, glasses, necklaces, capes and wings. Tap a picture to try it on.',dp:'Czapki, okulary, naszyjniki, peleryny i skrzydła. Dotknij obrazka, żeby przymierzyć.'},
  {id:'theme',icon:'🎨',en:'App themes',pl:'Motywy aplikacji',d:'Change the colours of the whole app.',dp:'Zmień kolory całej aplikacji.'},
  {id:'frame',icon:'🖼️',en:'Profile frames',pl:'Ramki profilu',d:'A frame around your profile picture.',dp:'Ramka wokół Twojego zdjęcia profilowego.'},
@@ -170,7 +165,7 @@ function _dayHash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=M
 function shopDeals(){const day=localDay(),pools=[
    SHOP_ITEMS.filter(i=>i.cat==='leo'),
    SHOP_ITEMS.filter(i=>['theme','frame','badge','title','fx'].includes(i.cat)&&!i.free),
-   SHOP_ITEMS.filter(i=>i.cat==='chestbuy'||(i.cat==='power'&&i.price>=40))];
+   SHOP_ITEMS.filter(i=>i.cat==='power'&&i.price>=40)];
   /* skip things owned before today, so buying something today does not change today's deals */
   const start=new Date();start.setHours(0,0,0,0);const w=W(),old=new Set();
   for(const key in w.p){const t=parseInt(key.slice(0,-4),36);if(!(t>=start.getTime()))old.add(w.p[key][0]);}
@@ -185,7 +180,7 @@ function _withDeal(id,f){const it=SHOP_BY[id],dp=it&&dealPrice(id);if(!dp)return
   const p=it.price,q=it.q,hadQ=Object.prototype.hasOwnProperty.call(it,'q');it.q=itemRarity(it);it.price=dp;
   try{return f();}finally{it.price=p;if(hadQ)it.q=q;else delete it.q;}}
 
-/* ---------- buying: deals, chests, energy snack ---------- */
+/* ---------- buying: deals, energy snack ---------- */
 (function(){
   const _buy=buyItem;buyItem=function(id){const it=SHOP_BY[id];if(!it)return _buy.apply(this,arguments);
     if(id==='energy5'&&!energyFree()&&energyNow()>=EN_MAX){_comboToastText(T2('⚡ Your energy is already full','⚡ Energia jest już pełna'));return;}
@@ -194,7 +189,6 @@ function _withDeal(id,f){const it=SHOP_BY[id],dp=it&&dealPrice(id);if(!dp)return
     const r=_withDeal(id,()=>_buy.call(this,id));
     if(Object.keys(W().p).length>before){
       if(id==='energy5')energySet(energyNow()+5);
-      if(it.cat==='chestbuy'&&typeof _give==='function'){const cid='shop:'+_uid();_give(cid,it.tier,'shop');saveProgress();setTimeout(()=>openChest(cid),350);}
     }
     return r;};
   const _why=chestWhy;chestWhy=function(id){const g=CH().got[id]||{};if(g.w==='shop')return T2('Bought in the shop','Kupiona w sklepie');return _why.apply(this,arguments);};
@@ -227,7 +221,6 @@ function previewFx(id){_FX_PREVIEW=SHOP_BY[id];try{burstConfetti();setTimeout(()
     let h=_withDeal(it.id,()=>_card(it));
     const dp=dealPrice(it.id);
     if(dp)h=h.replace(`🪙 ${dp}</button>`,`🪙 <s>${it.price}</s> ${dp}</button>`).replace('class="rw-item ','class="rw-item s2-deal ');
-    if(it.cat==='chestbuy'&&typeof chestSvg==='function')h=h.replace(/<div class="rw-pic">[\s\S]*?<\/div>/,`<div class="rw-pic plain s2-chestpic">${chestSvg(it.tier,74)}</div>`);
     if(it.cat==='fx')h=h.replace(/<div class="rw-pic">[\s\S]*?<\/div>/,`<button class="rw-pic s2-fxpic" onclick="previewFx('${it.id}')" title="${T2('See it','Zobacz')}">${it.fx.slice(0,4).map((e,k)=>`<i style="--k:${k}">${e}</i>`).join('')}<span class="rw-try">${T2('See it','Zobacz')}</span></button>`);
     if(it.cat==='title')h=h.replace(/<div class="rw-pic">[\s\S]*?<\/div>/,`<div class="rw-pic plain s2-titlepic"><span class="s2-title">${it.icon} ${T2(it.en,it.pl)}</span></div>`);
     if(it.cat==='power'&&it.give&&it.give[0]==='double')h=h.replace(/<span class="rw-have">/,`<span class="rw-have">`);
@@ -238,7 +231,7 @@ function previewFx(id){_FX_PREVIEW=SHOP_BY[id];try{burstConfetti();setTimeout(()
 
 /* ---------- the new shop page ---------- */
 function _cut(h,from,to){const a=h.indexOf(from);if(a<0)return '';const b=to?h.indexOf(to,a):h.length;return h.slice(a,b<0?h.length:b);}
-function s2Tabs(){return `<div class="rw-tabs s2-tabs">${SHOP_SECTIONS.map(c=>{const n=c.id==='home'||c.id==='power'||c.id==='chestbuy'?null:catCount(c.id);
+function s2Tabs(){return `<div class="rw-tabs s2-tabs">${SHOP_SECTIONS.map(c=>{const n=c.id==='home'||c.id==='power'||c.id==='chests'?null:catCount(c.id);
   return `<button class="rw-tab ${SHOP_TAB===c.id?'on':''}" onclick="shopTab('${c.id}')"><span>${c.icon}</span>${T2(c.en,c.pl)}${n?`<small>${n.own}/${n.all}</small>`:''}</button>`;}).join('')}</div>`;}
 function s2Hero(prev){
   let hero=_cut(prev,'<div class="panel rw-shop-hero">','<div class="rw-tabs">');
@@ -258,6 +251,8 @@ function s2Home(){
     <div class="ch-bar"><i style="width:${Math.min(100,c/goal.price*100)}%"></i></div><small>🪙 ${c} / ${goal.price} · ${T2(`${goal.price-c} more — about ${Math.max(1,Math.ceil((goal.price-c)/25))} lessons`,`brakuje ${goal.price-c} — ok. ${Math.max(1,Math.ceil((goal.price-c)/25))} lekcji`)}</small></div><span class="s2-goal-go">›</span></div>`;
   /* every section as a tile */
   h+=`<div class="s2-block"><div class="s2-head"><h3>🛍️ ${T2('All sections','Wszystkie działy')}</h3></div><div class="s2-tiles">${SHOP_SECTIONS.filter(s=>s.id!=='home').map(s=>{
+    if(s.id==='chests'){const n=chestsUnopened().length;return `<button class="s2-tile" onclick="shopTab('chests')"><span class="s2-tile-ic">${s.icon}</span><b>${T2(s.en,s.pl)}</b>
+      <span class="s2-tile-pics">${CH_ORDER.slice(0,4).map(k=>chestSvg(k,26)).join('')}</span><small>${n?T2(`${n} to open`,`Do otwarcia: ${n}`):T2('Earned by learning','Za lekcje i zadania')}</small></button>`;}
     const items=SHOP_ITEMS.filter(i=>i.cat===s.id&&!i.free),n=COLLECT_CATS.includes(s.id)?catCount(s.id):null,from=Math.min(...items.map(i=>i.price));
     const pics=items.slice(0,4).map(i=>`<i>${i.icon}</i>`).join('');
     return `<button class="s2-tile" onclick="shopTab('${s.id}')"><span class="s2-tile-ic">${s.icon}</span><b>${T2(s.en,s.pl)}</b>
@@ -272,7 +267,7 @@ function s2Filters(cat){
   const chip=(k,v,label)=>`<button class="s2-chip ${SHOP_F[k]===v?'on':''}" onclick="shopSetF('${k}','${v}')">${label}</button>`;
   let h=`<div class="s2-filters">`;
   if(cat==='leo')h+=`<div class="s2-chips">${chip('slot','all',T2('All','Wszystko'))}${chip('slot','head','🎩 '+T2('Hats','Czapki'))}${chip('slot','face','👓 '+T2('Glasses','Okulary'))}${chip('slot','neck','🎀 '+T2('Neck','Szyja'))}${chip('slot','back','🦸 '+T2('Capes & wings','Peleryny i skrzydła'))}</div>`;
-  if(!['power','chestbuy'].includes(cat))h+=`<div class="s2-chips">${chip('show','all',T2('Everything','Wszystko'))}${chip('show','new',T2('Not mine yet','Jeszcze nie moje'))}${chip('show','mine',T2('Mine','Moje'))}${chip('show','afford',T2('I can buy','Stać mnie'))}</div>`;
+  if(cat!=='power')h+=`<div class="s2-chips">${chip('show','all',T2('Everything','Wszystko'))}${chip('show','new',T2('Not mine yet','Jeszcze nie moje'))}${chip('show','mine',T2('Mine','Moje'))}${chip('show','afford',T2('I can buy','Stać mnie'))}</div>`;
   h+=`<label class="s2-sort">${T2('Sort','Sortuj')}<select onchange="shopSetF('sort',this.value)">
     <option value="price" ${SHOP_F.sort==='price'?'selected':''}>${T2('Cheapest first','Od najtańszych')}</option>
     <option value="dear" ${SHOP_F.sort==='dear'?'selected':''}>${T2('Most expensive first','Od najdroższych')}</option>
@@ -284,7 +279,7 @@ function s2Cat(cat,prev){
   const sec=SHOP_SECTIONS.find(s=>s.id===cat)||{},n=COLLECT_CATS.includes(cat)?catCount(cat):null,c=coins();
   let items=SHOP_ITEMS.filter(i=>i.cat===cat);
   if(cat==='leo'&&SHOP_F.slot!=='all')items=items.filter(i=>i.slot===SHOP_F.slot);
-  if(!['power','chestbuy'].includes(cat)){
+  if(cat!=='power'){
     if(SHOP_F.show==='new')items=items.filter(i=>!itemOwned(i));
     if(SHOP_F.show==='mine')items=items.filter(i=>itemOwned(i)||i.free);
     if(SHOP_F.show==='afford')items=items.filter(i=>!itemOwned(i)&&(dealPrice(i.id)||i.price)<=c);}
@@ -300,19 +295,24 @@ function s2Cat(cat,prev){
 (function(){
   const _shop=shopHtml;shopHtml=function(){
     if(!SHOP_SECTIONS.some(s=>s.id===SHOP_TAB))SHOP_TAB='home';
+    if(SHOP_TAB==='chests')return s2Tabs()+`<div class="s2-body">${chestsPageHtml()}</div>`;
     const prev=_shop();
     return s2Hero(prev)+s2Tabs()+`<div class="s2-body">${SHOP_TAB==='home'?s2Home():s2Cat(SHOP_TAB,prev)}</div>`;};
   const _tab=shopTab;shopTab=function(c){SHOP_F.show='all';SHOP_F.slot='all';const r=_tab.apply(this,arguments);
     const t=document.querySelector('.s2-tabs');if(t){const on=t.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
       const y=t.getBoundingClientRect().top+window.scrollY-80;if(window.scrollY>y)window.scrollTo(0,y);}
     return r;};
+  /* the old Chests page is now a section here: links to it still work. The plain Shop link opens "For you". */
+  const _nav=nav;nav=function(t){if(t==='chests'){SHOP_TAB='chests';return _nav.call(this,'shop');}
+    if(t==='shop'&&SHOP_TAB==='chests')SHOP_TAB='home';return _nav.apply(this,arguments);};
+  const _rc=renderCourse;renderCourse=function(){if(VIEW.track==='chests'){VIEW.track='shop';SHOP_TAB='chests';}return _rc.apply(this,arguments);};
   /* the title shows under your name in the side menu */
   const _sn=sideNav;sideNav=function(){let h=_sn.apply(this,arguments);const t=myTitle();
     if(t)h=h.replace(/(<div class="sn-who"><b>[\s\S]*?<\/b>)<small>[^<]*<\/small>/,`$1<small class="s2-sn-title">${t.icon} ${T2(t.en,t.pl)}</small>`);return h;};
 })();
 /* the side-panel shop card talks about the new things */
 (function(){const _sp=sidePanels;sidePanels=function(){return _sp.apply(this,arguments).replace(T2('Spend your coins on outfits for Leo, themes, frames and hints.','Wydaj monety na stroje dla Leo, motywy, ramki i podpowiedzi.'),
-  T2(`Today's deals, chests, ${SHOP_ITEMS.filter(i=>i.cat==='leo').length} outfits for Leo and much more.`,`Dzisiejsze okazje, skrzynie, ${SHOP_ITEMS.filter(i=>i.cat==='leo').length} strojów dla Leo i dużo więcej.`));};})();
+  T2(`Today's deals, ${SHOP_ITEMS.filter(i=>i.cat==='leo').length} outfits for Leo and much more.`,`Dzisiejsze okazje, ${SHOP_ITEMS.filter(i=>i.cat==='leo').length} strojów dla Leo i dużo więcej.`));};})();
 
 /* ---------- drawings of the new outfits ---------- */
 function _heart(cx,cy,s,extra){return `<path d="M${cx},${cy+s*.9} C${cx-s*1.35},${cy+s*.05} ${cx-s*.95},${cy-s*.95} ${cx},${cy-s*.38} C${cx+s*.95},${cy-s*.95} ${cx+s*1.35},${cy+s*.05} ${cx},${cy+s*.9} Z" ${extra||''}/>`;}

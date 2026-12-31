@@ -159,7 +159,9 @@
 @media (min-width:1440px){.ch-mob{display:none;}}
 @media (min-width:1024px) and (max-width:1439px){.ch-mob{max-width:420px;}}
 /* side menu + right panel */
-.sn-item small.ch-badge{background:#ff6b8b;color:#fff;border-radius:999px;padding:0 8px;font-weight:800;}
+.sn-item>.ch-sn{position:relative;}
+.sn-item>.ch-sn i{position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gold);color:var(--navy);font:800 11px/18px 'Montserrat',sans-serif;text-align:center;box-shadow:0 0 0 2px #0a0f3f;}
+.ch-rule{margin:8px 0 0;font-size:15px;font-weight:700;color:#565b7d;}
 .ch-mini{display:flex;align-items:center;gap:10px;margin-top:8px;}
 .ch-mini>span{font-size:20px;flex:none;}
 .ch-mini>div{flex:1;min-width:0;}
