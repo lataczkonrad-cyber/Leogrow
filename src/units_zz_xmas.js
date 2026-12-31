@@ -428,7 +428,7 @@ const XA2_LESSON={id:"xmas-a2",title:"A Snowy Christmas Week",emoji:"❄️",num
    "Hi Kasia! Wow, presents on Christmas Eve! Here in the UK children open their presents in the morning on <b>Christmas Day</b>. Father Christmas comes down the <b>chimney</b> at night and puts presents in our stockings. We leave a <b>mince pie</b> for him and a carrot for his reindeer! 🥕",
    "Right now I'm sitting by the <b>fireplace</b> and my dad is wrapping presents in the kitchen (I can hear the paper!). Tomorrow we're going to have <b>turkey</b> and roast potatoes, and we're going to pull <b>crackers</b> and wear silly paper hats. Then on <b>Boxing Day</b> we're going to go ice skating. Merry Christmas! Emily 🎄",
   ]},
-  {type:"tf",label:"True, false or doesn't say?",title:"Read the emails again",tag:"READING",items:[
+  {type:"tf",label:"True, false or doesn't say?",labels:["True ✅","False ❌","Doesn't say ❔"],title:"Read the emails again",tag:"READING",items:[
    {text:"Kasia is writing on Christmas Eve.",answer:0},{text:"Kasia's mum is making dumplings.",answer:1},
    {text:"Antek is looking for the first star.",answer:0},{text:"In Poland Kasia opens her presents in the morning on 25 December.",answer:1},
    {text:"Kasia's family is going to go to church at midnight.",answer:0},{text:"Emily opens her presents on Christmas Day.",answer:0},
@@ -788,7 +788,7 @@ const XB1_LESSON={id:"xmas-b1",title:"Christmas Around the World",emoji:"🌍",n
    ["Ola","Me too. And we used to stay up for midnight mass, but these days I usually fall asleep on the sofa!"],
    ["Sam","Some traditions change. The food doesn't, though!"],
   ]},
-  {type:"tf",label:"True, false or doesn't say?",title:"Ola and Sam's memories",tag:"LISTENING",items:[
+  {type:"tf",label:"True, false or doesn't say?",labels:["True ✅","False ❌","Doesn't say ❔"],title:"Ola and Sam's memories",tag:"LISTENING",items:[
    {text:"Sam believed in Father Christmas until he was about nine.",answer:0},
    {text:"Sam used to leave a carrot for the reindeer.",answer:2},
    {text:"Ola's family used to leave milk for Father Christmas.",answer:1},
@@ -1101,7 +1101,7 @@ const XB2_LESSON={id:"xmas-b2",title:"Christmas: Magic or Madness?",emoji:"✨",
    "4. <b>I wish I had</b> more self-control. Four mince pies, a mountain of roast potatoes and half a Christmas pudding later, I'm seriously considering whether I'll ever move again.",
    "5. And finally: <b>I wish it were</b> still Christmas Eve. Because, despite everything, I loved every minute of it.",
   ]},
-  {type:"tf",label:"True, false or doesn't say?",title:"Boxing Day regrets",tag:"READING",items:[
+  {type:"tf",label:"True, false or doesn't say?",labels:["True ✅","False ❌","Doesn't say ❔"],title:"Boxing Day regrets",tag:"READING",items:[
    {text:"The writer did her shopping early this year.",answer:1},
    {text:"She queued for several hours.",answer:0},
    {text:"Her sister washed the jumper by hand.",answer:1},
@@ -1184,7 +1184,7 @@ const XB2_LESSON={id:"xmas-b2",title:"Christmas: Magic or Madness?",emoji:"✨",
    ["Zoe","Nice try. But next year I'm getting you a gift card. Then you can buy your own scarf."],
    ["Marek","Fair enough. Can I at least regift the gift card?"],
   ]},
-  {type:"tf",label:"True, false or doesn't say?",title:"The regifting row",tag:"LISTENING",items:[
+  {type:"tf",label:"True, false or doesn't say?",labels:["True ✅","False ❌","Doesn't say ❔"],title:"The regifting row",tag:"LISTENING",items:[
    {text:"Marek has worn the scarf a few times.",answer:1},
    {text:"Zoe took a long time to choose the scarf.",answer:0},
    {text:"Marek says regifting is good for the environment.",answer:0},
