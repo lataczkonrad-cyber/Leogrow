@@ -24,7 +24,7 @@ const LeoLive=(function(){
     vec2 whole(vec2 p){float h=clamp((uBody.w-p.y)/(uBody.w-uHead.y),0.,1.25);
       float chest=smoothstep(uBody.z,mix(uBody.z,uBody.y,.55),p.y)*(1.-smoothstep(uBody.y+.02,uBody.y-.06,p.y));
       p.x+=(p.x-uBody.x)*chest*uPose.x*.05;p.y-=uPose.x*.0075*smoothstep(0.,.75,h);
-      p.x+=uPose.y*pow(h,1.5)-uPose.y*.55*exp(-pow((h-.42)/.2,2.));p.y+=abs(uPose.y)*.12*h;
+      p.x+=uPose.y*pow(h,1.5)-uPose.y*.55*exp(-(h-.42)*(h-.42)/.04);p.y+=abs(uPose.y)*.12*h;
       p.x=mix(p.x,uBody.x+(p.x-uBody.x)*(1.+uPose.z*.45),1.);p.y=uBody.w+(p.y-uBody.w)*(1.-uPose.z);p.y-=uPose.w;return p;}
     void main(){vec2 p=aP;vP=aP;
       // the cap is stiff: every point of it makes the same move, so it never squashes and its badge never bends (uHat = a hat from the shop)
@@ -49,7 +49,7 @@ const LeoLive=(function(){
     float armSide(vec2 p){float x=uLine[0].y;for(int i=0;i<5;i++)x=mix(x,mix(uLine[i].y,uLine[i+1].y,clamp((p.y-uLine[i].x)/(uLine[i+1].x-uLine[i].x),0.,1.)),step(uLine[i].x,p.y));
       float d=p.x-x,low=smoothstep(uPart>0.?uLine[1].x+.02:9.,uLine[1].x+.05,p.y)*.016;return uPart>0.?1.-smoothstep(low-.001,low+.002,d):smoothstep(-.002,.001,d);}
     // the eyebrows are the dark fur above the eyes: up (uBrow.x) or inner ends up (uBrow.y). uWide = eyes wide open
-    vec2 brow(vec2 u,vec4 e,float side){vec2 q=(vP-e.xy)/e.zw;float g=exp(-pow(q.x/1.7,4.)-pow((q.y+1.75)/.95,2.))*(1.-vCap);
+    vec2 brow(vec2 u,vec4 e,float side){vec2 q=(vP-e.xy)/e.zw;vec2 k=vec2(q.x/1.7,(q.y+1.75)/.95);k*=k;float g=exp(-k.x*k.x-k.y)*(1.-vCap);
       u.y+=g*e.w*(uBrow.x*.5+uBrow.y*side*clamp(q.x,-1.3,1.3)*.42);u-=(vP-e.xy)*uWide*.17*(1.-smoothstep(.95,1.75,length(q)));return u;}
     uniform sampler2D uTex,uWear;uniform vec4 uEye[2];uniform vec4 uLook;uniform vec3 uKind;
     vec4 eye(vec4 c,vec4 e,float shut){vec2 q=(vP-e.xy-uLook.xy*e.zw*.5)/(e.zw*vec2(1.42,1.42));float r=length(q);
@@ -57,7 +57,7 @@ const LeoLive=(function(){
       float in1=(1.-smoothstep(.93,1.08,r))*(1.-smoothstep(.74,.9,r)*smoothstep(.25,.6,min(c.r,min(c.g,c.b))));
       float curve=.34*(1.-q.x*q.x),top=mix(-1.25,.14+curve,shut),low=mix(mix(1.3,.52+.3*(q.x*q.x-1.)*.4,uCheek),.18+curve,shut);
       float lid=max(1.-smoothstep(top-.07,top+.07,q.y),smoothstep(low-.05,low+.05,q.y))*in1*step(.002,shut+uCheek);
-      float lash=exp(-pow((q.y-top)/.085,2.))*in1*shut;
+      float ly=(q.y-top)/.085,lash=exp(-ly*ly)*in1*shut;
       vec3 skin=mix(vec3(.07,.06,.062),vec3(.36,.31,.29),smoothstep(-.95,.4,q.y)*(1.-smoothstep(.35,1.,abs(q.x))));skin*=mix(1.,.42,smoothstep(top,top+.2,q.y));
       c.rgb=mix(c.rgb,skin*c.a,lid*.97);c.rgb*=1.-.8*lash;return c;}
     void main(){vec2 u=vP;vec4 c=vec4(0.);
@@ -108,6 +108,8 @@ const LeoLive=(function(){
     return {v:buffer(new Float32Array(at)),full:{i:buffer(new Uint16Array(ix),gl.ELEMENT_ARRAY_BUFFER),n:ix.length},lean:{i:buffer(new Uint16Array(lean),gl.ELEMENT_ARRAY_BUFFER),n:lean.length}};}
   /* where a picture is not empty, on a coarse 64 x 64 map with a margin of one square */
   function mapOf(im){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,64,64);const d=x.getImageData(0,0,64,64).data;
+    // iPhones sometimes draw nothing here the first time: then every piece of the mesh is used, or his body would be left out
+    let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;if(n<60)return null;
     return (u,v)=>{const a=Math.floor(u*64),b=Math.floor(v*64);for(let j=b-1;j<=b+1;j++)for(let i=a-1;i<=a+1;i++)if(i>=0&&j>=0&&i<64&&j<64&&d[(j*64+i)*4+3]>0)return true;return false;};}
   function bodyMesh(m,n,seen){const H=m.head,E=m.ears,N=m.nose,A=m.arm;
     return grid(DOM.x0,DOM.y0,DOM.x1,DOM.y1,n,Math.round(n*(DOM.y1-DOM.y0)/(DOM.x1-DOM.x0)),(x,y,o)=>{
@@ -126,6 +128,7 @@ const LeoLive=(function(){
     const near=(x,y)=>{let w=0,s=0;for(let i=0;i<BONES-1;i++){const [a,b]=[J[i],J[i+1]],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);
         const d=Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t),k=Math.exp(-d*70);w+=k;s+=k*(i+t);}return w>1e-9?s/w:0;};
     return {J,mesh:grid(x0,y0,x1,y1,30,Math.round(30*(y1-y0)/(x1-x0)),(x,y,o)=>o.push(x,y,near(x,y)),seen)};}
+  const tries=new Map(); // how many times a Leo came out empty
   function loadRig(rig){let R=RIGS.get(rig);if(R)return R;R={rig,m:rig.m,ready:false,wear:new Map()};RIGS.set(rig,R);
     R.p=Promise.all([picture(rig.t),picture(rig.f)]).then(async([t,f])=>{ // one piece at a time, so getting Leo ready never holds up the page
       const seen=mapOf(f);for(const job of [()=>{R.tail=texture(t);},()=>{R.front=texture(f);},()=>{R.big=bodyMesh(rig.m,110,seen);},()=>{R.small=bodyMesh(rig.m,48,seen);R.tm=tailMesh(rig.m,mapOf(t));}]){
@@ -157,7 +160,7 @@ const LeoLive=(function(){
     constructor(m,key){this.m=m;this.t=rnd(0,20);const who=(/^[a-z]+/.exec(key)||[''])[0];this.C=CHAR[who]||CHAR.adult;this.seat=who==='baby';
       for(const k of ['yaw','pitch','roll','sway','earL','earR','arm','wrist','lift','crouch','mood','cape','wide','brow','worry','cheek'])this[k]={x:0,v:0};
       this.eye={x:0,y:0};this.gaze={x:0,y:0};this.twitch={l:9,r:9};this.look={x:0,y:0};this.follow=0;this.lean=0;this.blink=-1;this.next={blink:rnd(.6,3),look:rnd(.8,2.5),shift:rnd(2,5),ear:rnd(1,5),act:rnd(5,9),tail:rnd(3,8)};
-      this.ex={yaw:{x:0,v:0},pitch:{x:0,v:0},roll:{x:0,v:0}};this.act=null;this.jump=0;this.rise=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.drow=0;this.sleep=0;this.seen=0;this.h={yaw:0,pitch:0,roll:0,yawV:0,pitchV:0};}
+      this.ex={yaw:{x:0,v:0},pitch:{x:0,v:0},roll:{x:0,v:0}};this.act=null;this.jump=0;this.rise=0;this.flick=0;this.tail=Array.from({length:BONES},()=>({x:0,v:0}));this.wave=0;this.breath=0;this.shut=0;this.drow=0;this.sleep=0;this.seen=0;this.h={yaw:0,pitch:0,roll:0,yawV:0,pitchV:0};}
     play(n){if(!this.m.arm)n={wave:'nod',scratch:'rub'}[n]||n;if(this.act&&this.act.n===n&&this.act.t<.35)return;if(this.act&&this.now)this.left={...this.now,t:0};this.act={n,t:0,s:Math.random()<.5?-1:1};} // what is left of the move he was in fades out under the new one
     /* something happened: a tap, a right or a wrong answer, three in a row, the end of a lesson */
     feel(n){this.sleep=0;const N=this.next;if(this.act&&/cheer|party/.test(this.act.n)&&n!=='bad'&&n!=='party')return; // nothing cuts a celebration short
@@ -307,6 +310,14 @@ const LeoLive=(function(){
       const T=PT.u;gl.useProgram(PT.p);bind(R.tm.mesh,[2,1],R.tm.mesh.lean);bones(R,M);gl.uniform4fv(T.uView,V);gl.uniform4fv(T.uBone,BB);gl.uniform2fv(T.uRest,RR);gl.uniform3f(T.uKind,0,0,0);air(T);
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uWear,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.tail);gl.uniform1i(T.uTex,0);gl.drawElements(gl.TRIANGLES,R.tm.mesh.lean.n,gl.UNSIGNED_SHORT,0);}
     const up=!!m.arm;body(R.front,front,1,up?'rest':'');if(hat)body(R.front,hat,2,'hat');if(up)body(R.front,null,1,'arm');}
+  /* is he really there? Looks at one point of the face and one of the chest. Asked before he is shown and then once a second */
+  function there(it,x,y){const m=it.R.m,V=it.view,p=new Uint8Array(4),at=(a,b)=>{gl.readPixels(Math.round(x+(a-V[0])/V[2]*it.px),Math.round(y+(1-(b-V[1])/V[3])*it.py),1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);return p[3]>60;};
+    return !gl.isContextLost()&&at(m.head[0],m.head[1])&&(it.k.kind==='h'||at(m.body[0],(m.body[1]+m.body[2])/2));}
+  /* he came out empty: back to the still picture at once, then a fresh start (new pictures, new mind), at most three times */
+  function redo(it){const R=it.R,n=(tries.get(R.rig)||0)+1;tries.set(R.rig,n);items.filter(o=>o.R===R).forEach(o=>{drop(o);for(const [k,m] of minds)if(m===o.mind)minds.delete(k);});
+    if(n>3){R.bad=true;return;}
+    if(RIGS.get(R.rig)===R)RIGS.delete(R.rig);R.bad=true;if(gl&&!gl.isContextLost()){[R.tail,R.front].forEach(t=>t&&gl.deleteTexture(t));R.wear.forEach(w=>[w.front,w.back,w.hat].forEach(t=>t&&gl.deleteTexture(t)));}
+    setTimeout(scan,600*n);}
   function copy(it,x,y){const c=it.cx,w=it.px,h=it.py;c.clearRect(0,0,w,h);
     if(it.k.kind==='h'){ // a round navy badge; a hat may stick out at the top
       const [vx,vy,vs]=it.R.m.vh,V=it.view,s=w/V[2],cx=(vx-V[0]+vs/2)*s,cy=(vy-V[1]+vs/2)*s,r=vs/2*s;c.save();c.fillStyle='#000b3b';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();
@@ -316,7 +327,8 @@ const LeoLive=(function(){
   function render(list){const W=Math.max(1024,...list.map(it=>it.px));let x=0,y=0,row=0,w=0,h=0,batch=[];
     const flush=()=>{if(!batch.length)return;const up=n=>Math.ceil(n/128)*128; // the hidden canvas is only as big as needed: a smaller one is quicker to hand over
       if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,up(w));cv.height=Math.max(cv.height,up(h));}
-      batch.forEach(([it,a,b])=>paint(it,a,b));gl.flush();batch.forEach(([it,a,b])=>{copy(it,a,b);show(it);});batch=[];x=y=row=w=h=0;};
+      batch.forEach(([it,a,b])=>paint(it,a,b));gl.flush();
+      const gone=batch.filter(([it,a,b])=>it.probe!==false&&!there(it,a,b)).map(b=>b[0]);batch.forEach(([it,a,b])=>{it.probe=false;if(gone.includes(it))return;copy(it,a,b);show(it);});gone.forEach(it=>{if(it.el._leo===it)redo(it);});batch=[];x=y=row=w=h=0;};
     list.forEach(it=>{if(x+it.px>W){x=0;y+=row+2;row=0;}if(y+it.py>2048)flush();batch.push([it,x,y]);x+=it.px+2;row=Math.max(row,it.py);w=Math.max(w,x);h=Math.max(h,y+row);});flush();}
 
   /* ===== the clock: runs only while a Leo is on the screen, and slows down on weak phones ===== */
@@ -329,20 +341,23 @@ const LeoLive=(function(){
     // the time step is evened out, so an uneven frame does not show up as a jerk
     beat+=(Math.min(.05,Math.max(.001,(now-last)/1000))-beat)*.25;last=now;tick++;held+=beat;if(tick%every)return;const dt=Math.min(.1,held);held=0;
     const t0=performance.now(),re=now-check>1000;if(re)check=now;
-    const list=[];for(const it of items){if(!it.on||!ready(it))continue;if((re||!it.key)&&!place(it))continue;
+    const list=[];for(const it of items){if(!it.on||!ready(it))continue;if((re||!it.key)&&!place(it))continue;if(re)it.probe=true;
       it.mind.seen=t0;const n=Math.ceil(dt*120);for(let i=0;i<n;i++)it.mind.update(dt/n);list.push(it);
       if(it.shade){const M=it.mind;it.shade.style.transform=`translateX(${(M.sway.x*60-M.h.roll*8).toFixed(2)}%) scale(${(1-M.jump*5).toFixed(3)})`;it.shade.style.opacity=(1-M.jump*9).toFixed(3);}}
     if(list.length)try{render(list);}catch(e){console.warn('Leo stays still:',e.message);dead=true;items.slice().forEach(drop);gl=null;return;}
     cost=cost*.95+(performance.now()-t0)*.05;every=cost>16?3:cost>(every>1?6:10)?2:1;}
-  function wake(){if(!raf&&items.length&&!document.hidden){last=performance.now()-16;held=0;raf=requestAnimationFrame(frame);}}
+  /* a phone can throw away the next step of the clock when the app goes to the background: if nothing came for half a second, start it again */
+  function wake(){if(raf&&performance.now()-last>500){cancelAnimationFrame(raf);raf=0;}if(!raf&&items.length&&!document.hidden){last=performance.now()-16;held=0;raf=requestAnimationFrame(frame);}}
   function scan(root){(root||document).querySelectorAll(SEL).forEach(add);
     // a redraw of the page shows the moving Leo straight away, without a flash of the still picture
     if(gl){const l=items.filter(it=>!it.key&&it.mind.h&&ready(it)&&place(it));if(l.length)try{render(l);}catch(e){}}wake();}
   know();
   new MutationObserver(ms=>{let hit=false;for(const m of ms){for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL))){hit=true;break;}
       if(hit)break;}if(hit){items.slice().forEach(it=>{if(!it.el.isConnected)drop(it);});scan();}}).observe(document.body,{childList:true,subtree:true});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;check=0; // back in the app: look at every Leo again, and give the still ones a new chance
+    for(const [r,n] of tries)if(n>3){const R=RIGS.get(r);if(R&&R.bad){items.filter(o=>o.R===R).forEach(drop);RIGS.delete(r);}}tries.clear();scan();});
   window.addEventListener('resize',()=>{check=0;});
+  ['pageshow','focus','pointerdown'].forEach(n=>window.addEventListener(n,wake,{passive:true}));
   /* he looks at the mouse or the finger */
   const see=e=>{touched=performance.now();for(const it of items){if(!it.on||!it.cv)continue;const v=toward(it,e.clientX,e.clientY);it.mind.lookAt(v[0],v[1],e.type==='pointerdown'?2.6:1.6);}};
   let seen=0;window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.timeStamp-seen<60)return;seen=e.timeStamp;see(e);},{passive:true});
@@ -350,7 +365,7 @@ const LeoLive=(function(){
   ['keydown','scroll','wheel','touchmove'].forEach(n=>window.addEventListener(n,()=>{touched=performance.now();},{passive:true,capture:true}));
   setTimeout(scan,0);
   const each=(f,root)=>items.forEach(it=>{if(it.on&&it.cv&&(!root||root.contains(it.el)))f(it.mind);});
-  return {poke(root){each(m=>m.feel('tap'),root);},feel(n){each(m=>m.feel(n));},scan,items,Mind:LeoMind};
+  return {poke(root){each(m=>m.feel('tap'),root);},feel(n){each(m=>m.feel(n));},scan,items,tries,Mind:LeoMind};
 })();
 /* a tap on Leo: he waves, hops, laughs or tilts his head; right and wrong answers move him too */
 (function(){
