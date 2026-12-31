@@ -122,7 +122,7 @@ function showNoEnergy(lesson){
         ${v>0?`<button class="btn btn-gold" onclick="closeNoEnergy(true)">${T2('Continue →','Dalej →')}</button>`:''}
         <button class="btn ${v>0?'secondary':'btn-gold'}" ${c<30?'disabled':''} onclick="buyItem('energy');closeNoEnergy(true)">⚡ ${T2('Refill','Napełnij')} · 30 🪙</button>
         ${c<30?`<p class="rw-small">${T2('You have','Masz')} ${c} 🪙</p>`:''}
-        ${rv?`<button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse();openReview(PROF().track)">🔁 ${T2('Practise review words (no energy needed)','Powtórz trudne słowa (bez energii)')}</button>`:''}
+        ${rv?`<button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse();openDailyReview(drDoneToday())">🔁 ${T2('Daily review (no energy needed)','Powtórka dnia (bez energii)')}</button>`:''}
         <button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse()">🗺️ ${T2('Back to course','Wróć do kursu')}</button>
         ${TESTER?`<button class="btn secondary" onclick="energySet(${EN_MAX});closeNoEnergy(true)">🧪 ${T2('Tester: refill free','Tester: napełnij za darmo')}</button>`:''}
       </div></div>`;
@@ -473,11 +473,6 @@ function sidePanels(){
   h+=`<div class="sp-card"><div class="sp-head"><b>🛍️ ${T2('Shop','Sklep')}</b><span class="sp-coins">🪙 ${coins()}</span></div>
     <div class="sp-row">${avatarHtml(52)}<p>${T2('Spend your coins on outfits for Leo, themes, frames and hints.','Wydaj monety na stroje dla Leo, motywy, ramki i podpowiedzi.')}</p></div>
     <button class="btn secondary sp-btn" onclick="nav('shop')">${T2('Open the shop','Otwórz sklep')} →</button></div>`;
-  /* review */
-  const rt=p?p.track:(VIEW.track&&TRACKS.find(t=>t.id===VIEW.track)?VIEW.track:null),rv=rt?reviewWords(rt).length:0;
-  if(rv) h+=`<div class="sp-card"><div class="sp-head"><b>🔁 ${T2('Review','Powtórka')}</b><span class="sp-coins">${rv}</span></div>
-    <p>${reviewWords(rt).slice(0,4).map(w=>w.en).join(', ')}${rv>4?'…':''}</p>
-    <button class="btn secondary sp-btn" onclick="openReview('${rt}')">${T2('Practise them','Poćwicz je')} →</button></div>`;
   return h;
 }
 (function(){const _cs=courseShell;courseShell=function(h){
