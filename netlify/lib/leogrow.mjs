@@ -16,6 +16,8 @@ export const PLANS = {
   yearOnce: { amount: 19900, days: 365, name: 'Leogrow Premium (1 year)', namePl: 'Leogrow Premium (1 rok)' },
 };
 export const TRIAL_DAYS = 3;
+// false = online sales are off (Premium is sold by e-mail and turned on by hand). Set true together with PREMIUM.sales='stripe' in src/premium.js.
+export const SALES_OPEN = false;
 
 export const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
