@@ -68,7 +68,15 @@ const bzI=(n,z)=>`<svg class="bzi" viewBox="0 0 24 24" width="${z||18}" height="
 const BZ_ICON={play:bzI('play',18),ear:bzI('ear',16),mic:bzI('mic',18),stop:bzI('stop',16),check:bzI('check',14),lock:bzI('lock',15),arrow:bzI('arrow',16),back:bzI('back',15)};
 const BZ_KIC={think:'bulb',obj:'target',brief:'user',context:'sit',dialogue:'dlg',model:'read',doc:'read',mc:'checks',table:'voc',recall:'key',dict:'wri',listen:'lis',gaps:'txt',order:'list',fix:'wand',note:'lang',write:'mail',useful:'dlg',speak:'mic',self:'checks',flash:'fla'};
 /* ---------- text helpers: phrase cores, normalising and comparing typed answers ---------- */
-function bzPhr(L){return L.groups.flatMap(g=>g[1].map(p=>({tag:p[0],en:p[1],note:p[2]||'',pl:p[3]||'',grp:g[0]})));}
+/* short tag codes in the unit files get a readable name for the learner */
+const BZ_TAGEN={"ACK": "ACKNOWLEDGE", "PROG": "PROGRESS", "SCHED": "SCHEDULE", "MILE": "MILESTONE", "DEPT": "DEPARTMENT", "REC": "RECOMMENDATION", "CRIT": "CRITERION", "PCT": "PERCENTAGES", "S": "SITUATION", "T": "TASK (STAR)", "A": "ACTION (STAR)", "R": "RESULT", "OBJ": "OBJECTIVES", "MSG": "KEY MESSAGE", "CH": "CHANNELS", "BUD": "CAMPAIGN BUDGET", "EVAL": "EVALUATION", "TZ": "TIME ZONES", "MISS": "MISUNDERSTANDING", "TL": "TIMELINE", "CHAN": "SALES CHANNELS", "RESP": "RESPONSIBILITIES", "PRES": "PRESENTING", "QUEST": "TRICKY QUESTION", "FEED": "FEEDBACK", "REQ": "ASKING FOR FUNDS", "BREAK": "COST BREAKDOWN", "JUST": "JUSTIFICATION", "INV": "INVOICE", "REM": "PAYMENT REMINDER", "UPD": "STATUS UPDATE", "FYI": "FOR INFORMATION", "HAND": "HANDING OVER", "ETI": "ETIQUETTE", "VIS": "VISIBILITY", "DISC": "DISCUSSION", "PRIOR": "PRIORITIES", "MEAS": "MEASURES", "ANN": "ANNOUNCEMENT", "EMP": "EMPATHY WITH STAFF", "CTRL": "STAYING IN CONTROL", "ALT": "ALTERNATIVES", "INT": "INTERESTS", "TAC": "TACTICS", "MULTI": "SEVERAL PARTIES", "DOM": "DOMINANT SPEAKER", "CONF": "CONFLICT", "CONS": "CONSENSUS", "SUM": "SUMMING UP", "SOWHAT": "SO WHAT?", "ACT": "CALL TO ACT", "CTX": "BACKGROUND", "TENS": "TENSION", "RES": "RESOLUTION", "DEF": "DEFENDING DATA", "CHALL": "CHALLENGES", "GOV": "GOVERNANCE", "CHAL": "QUESTIONING A CLAIM", "DEAD": "NEW DEADLINE", "SUPER": "SUPERLATIVE", "AIR": "AIRPORT", "USP": "UNIQUE SELLING POINT", "Q&A": "QUESTIONS", "CASE": "BUSINESS CASE", "TECH": "TECHNICAL PROBLEM", "TURN": "TAKING TURNS"};
+if(typeof BZ_PL!=='undefined')Object.entries(BZ_TAGEN).forEach(([a,b])=>{if(BZ_PL[a]&&!BZ_PL[b])BZ_PL[b]=BZ_PL[a];});
+const bzTagOf=(t,k)=>t===k&&Object.prototype.hasOwnProperty.call(BZ_TAGEN,k)?BZ_TAGEN[k]:t;
+/* tags too close in meaning to be offered as wrong answers for each other in "What function?" */
+const BZ_NEAR=[["CLOSE", "THANK", "THANKS", "LEAVE", "SIGN-OFF"], ["CLOSE", "SUMMARY", "RECAP", "CONCLUDE", "CHECK", "CONFIRM", "NEXT", "SUM"], ["CHECK", "CLARIFY", "ASK", "QUESTION", "PROBE", "CONFIRM", "SPELL", "EXPLORE", "HOLD", "INT"], ["OPEN", "START", "WELCOME", "GREET", "GREETING", "INTRO", "RAPPORT", "PURPOSE", "AIM", "CONTEXT", "TOPIC", "APPROACH"], ["AGREE", "YES", "ACCEPT", "EMPATHY", "ACK", "CONCEDE", "PARTLY", "HONEST", "BUILD", "EMP"], ["DISAGREE", "DECLINE", "REJECT", "DOUBT", "LIMIT", "COUNTER", "CAUTION", "HONEST"], ["CAUSE", "EXPLAIN", "JUSTIFY", "EVIDENCE", "FACT", "PURPOSE", "REASON"], ["SUGGEST", "PROPOSE", "OFFER", "RECOMMEND", "REC", "CALL", "NEXT", "SOLVE", "RULE", "ACTION", "FIX"], ["GOAL", "AIM", "POSITION", "OBJ", "TARGET", "COMMIT"], ["TASK", "ROLE", "ROLES", "JOB", "TITLE", "RESP", "ACTION", "ASSIGN"], ["APOLOGISE", "OWN", "EMPATHY", "EXPLAIN", "SORRY"], ["MESSAGE", "LEAVE", "CALLER", "REASON"], ["CALM", "CHECK", "EMPATHY", "SOLVE", "HOLD"], ["STRUCTURE", "SEQUENCE", "AGENDA", "MOVE ON", "TIMING", "TIME", "TOPIC", "PLAN"], ["IMPACT", "EFFECT", "MEAN", "INTERPRET", "KEY", "KEY POINT", "FOCUS", "SHOW", "SLIDE", "DIRECT", "CLEAR", "FACT"], ["RISK", "STAKES", "PROBLEM", "DELAY", "GAP", "URGENCY", "PRESSURE", "ISSUE"], ["BENEFIT", "USP", "FEATURE", "PROMISE"], ["DATES", "BOOK", "CONFIRM", "ASK"], ["TRADE", "CONDITION", "CONCEDE", "PROPOSE"]];
+/* phrases that fit each other's place in the same text: any of them is accepted there, each once */
+const BZ_SWAP=[["Please let me know if you have any questions", "I look forward to hearing from you"], ["I'll keep you updated", "Thank you for your patience"], ["That brings me to the end of my presentation", "Thank you for your attention"], ["Right, let's get started", "Thanks for coming, everyone"], ["That's a good point", "I couldn't agree more"], ["rose sharply", "increased steadily"], ["roughly", "just over"], ["Our main priority is", "We're looking for"], ["I'm afraid that's not acceptable", "That would be difficult for us"], ["I'm sorry to hear that", "I can see why you're upset"], ["We have taken steps to make sure this does not happen again", "We value your business and hope to continue working with you", "Please do not hesitate to contact me directly"], ["That's a fair point", "I can see why you might think that"], ["However", "Furthermore"], ["There is some evidence to suggest that", "It would appear that", "It has been suggested that"], ["It has been suggested that", "It is recommended that"], ["How do you see it", "What support do you need from me"], ["I trust your judgement on this", "Let's touch base on Thursday to see how it's going"], ["just under", "Roughly", "almost", "in the region of"], ["This means that", "In other words"], ["whereas", "while"], ["That could work", "That's a good idea"], ["Yes, and we could also", "I suggest that we"], ["That's very kind of you", "Next time it's on me"], ["Maybe I didn't explain that clearly", "I can see why you thought that"], ["I'll confirm everything in writing after calls", "Please let me know if anything is unclear"], ["This wasn't an easy decision", "Some roles will be affected", "My door is always open"], ["I hear what you're saying", "I understand where you're coming from"], ["We got this wrong", "We have let you down"], ["I'm not in a position to agree to that today", "That's not something we can accept, I'm afraid", "We seem to have reached an impasse"], ["I can see there are strong feelings about this", "Let's focus on the issue, not the people"], ["What this tells us is that", "The implication is that"], ["But then something unexpected happened", "The numbers were telling a different story"], ["What exactly do you mean by 'eco-friendly'", "Is there independent evidence for that"], ["This could constitute a conflict of interest", "Just because it's legal doesn't mean it's right", "The short-term gain isn't worth the long-term risk"]];
+function bzPhr(L){return L.groups.flatMap(g=>g[1].map(p=>({key:p[4]||p[0],tag:bzTagOf(p[0],p[4]||p[0]),en:p[1],note:p[2]||'',pl:p[3]||'',grp:g[0]})));}
 let bzRng=Math.random;                 // seeded while a lesson is being built, so a saved lesson comes back with the same questions
 function bzSeeded(n){let a=n>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
 function bzShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(bzRng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -100,7 +108,7 @@ function bzPlNote(n){let h=n.html;(BZ_NOTE_PL[n.h]||[]).concat(BZ_NOTE_ALL).forE
 const bzPlTask=t=>t&&{...t,h:bzPl(t.h),intro:bzPl(t.intro),steps:t.steps&&t.steps.map(s=>[bzPl(s[0]),bzPl(s[1]).replace(/^Use: /,'Użyj: ')].concat(s.slice(2))),topics:bzPlAll(t.topics),check:bzPlAll(t.check)};
 function bzLocL(L){
   if(LANG!=='pl')return L;
-  return {...L,intro:bzPl(L.intro),groups:L.groups.map(g=>[bzPl(g[0]),g[1].map(p=>[bzPl(p[0]),p[1],bzPl(p[2]),p[3]])].concat(g.slice(2))),
+  return {...L,intro:bzPl(L.intro),groups:L.groups.map(g=>[bzPl(g[0]),g[1].map(p=>[bzPl(p[0]),p[1],bzPl(p[2]),p[3],p[0]])].concat(g.slice(2))),
     sample:L.sample&&{...L.sample,h:bzPl(L.sample.h),tip:bzPl(L.sample.tip),text:L.sample.text.replace(/\[\[([^|\]]+)\|/g,(m,t)=>'[['+bzPl(t)+'|')},
     note:L.note&&bzPlNote(L.note),mc:L.mc.map(q=>[bzPl(q[0])].concat(q.slice(1))),bank:L.bank&&{...L.bank,h:bzPl(L.bank.h)},
     order:L.order&&{...L.order,h:bzPl(L.order.h),sub:bzPl(L.order.sub)},task:bzPlTask(L.task)};
@@ -119,8 +127,9 @@ const BZ_SEC={warm:['🔥','Warm-up','Rozgrzewka'],dlg:['💬','Dialogue','Dialo
   lis:['🎧','Listening','Słuchanie'],wri:['✍️','Writing','Pisanie'],spk:['🎤','Speaking','Mówienie'],fla:['🃏','Flashcards','Fiszki'],sit:['🧭','Situations','Sytuacje'],txt:['📝','Texts','Teksty']};
 function bzSec(k,min,title,sub,ex){const s=BZ_SEC[k];return {type:'bzx',sec:k,ico:s[0],name:s[1],namePl:s[2],label:s[1],min,title,sub,ex};}
 function bzFuncItems(P,n){ // "What function?": quote → which job does it do
-  const tags=[...new Set(P.map(p=>p.tag))];if(tags.length<3)return [];
-  return bzPick(P.filter(p=>bzTypable(p)||p.en.length<70),n).map(p=>{const o=bzShuf(tags.filter(t=>t!==p.tag)).slice(0,3).concat(p.tag);const opts=bzShuf(o).map(bzTagName);return [`“${p.en}”`].concat(opts,[opts.indexOf(bzTagName(p.tag))]);});
+  const tags=new Map(P.map(p=>[p.tag,p.key]));if(tags.size<3)return [];
+  const far=p=>[...tags].filter(([t,k])=>t!==p.tag&&!BZ_NEAR.some(g=>g.includes(k)&&g.includes(p.key))).map(x=>x[0]);
+  return bzPick(P.filter(p=>(bzTypable(p)||p.en.length<70)&&far(p).length>=2),n).map(p=>{const o=bzShuf(far(p)).slice(0,3).concat(p.tag);const opts=bzShuf(o).map(bzTagName);return [`“${p.en}”`].concat(opts,[opts.indexOf(bzTagName(p.tag))]);});
 }
 function bzLessonZones(L,X,u){
   const P=bzPhr(L),T=P.filter(bzTypable),z=[];
@@ -442,20 +451,25 @@ function bzListenNext(i,j){const s=bzState(i+':'+j,()=>({})),e=bzZ(i).ex[j];s.k+
 
 /* ---- text with gaps: type the missing phrases (word bank shown) ---- */
 function bzGapsOf(d){const p=d.text.split(/\{([^}]+)\}/);return {parts:p,ans:p.filter((_,k)=>k%2)};}
+const bzGapFit=(a,v)=>bzSim(a,v)>=.9&&bzNorm(v).trim().length>=bzNorm(a).trim().length-2;
+function bzGapMarks(G,v){ // which gaps are right; swappable phrases count in each other's place, but only once each
+  const used=new Set(),r=G.ans.map((a,k)=>{const y=bzGapFit(a,v[k]||'');if(y)used.add(k);return y;}),low=s=>String(s).toLowerCase();
+  G.ans.forEach((a,k)=>{if(r[k])return;const m=G.ans.findIndex((b,q)=>q!==k&&!used.has(q)&&BZ_SWAP.some(g=>{const l=g.map(low);return l.includes(low(a))&&l.includes(low(b));})&&bzGapFit(b,v[k]||''));if(m>=0){r[k]=true;used.add(m);}});
+  return r;}
 function bzGaps(i,j,e){
   const d=e.d,G=bzGapsOf(d),s=bzState(i+':'+j,()=>({v:{},chk:false,show:false,bank:shuffle(G.ans.concat(d.extra||[]))}));
-  const st=g=>{const v=s.show?G.ans[g]:(s.v[g]||'');return s.chk||s.show?(bzSim(G.ans[g],v)>=.9&&bzNorm(v).trim().length>=bzNorm(G.ans[g]).trim().length-2?'ok':'no'):'';};
+  const mk=bzGapMarks(G,s.v),st=g=>s.show?'ok':s.chk?(mk[g]?'ok':'no'):'';
   let g=-1;
   const body=G.parts.map((t,k)=>{if(k%2===0)return bzE(t).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');g++;const w=Math.max(6,G.ans[g].length+2);
     return `<span class="bzx-gap ${st(g)}"><sup>${g+1}</sup><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${w}ch" value="${bzE(s.show?G.ans[g]:(s.v[g]||''))}" ${s.show?'disabled':''} oninput="bzState('${i}:${j}',()=>({v:{}})).v[${g}]=this.value"></span>`;}).join('');
-  const ok=G.ans.filter((a,k)=>bzSim(a,s.v[k]||'')>=.9).length;
+  const ok=mk.filter(Boolean).length;
   return `${e.k&&!bzZ(i).ex[j].noBank?`<div class="bzx-wbox"><div class="bzx-lbl">${bzT('Word bank','Bank słów')}</div><div class="bzx-chips">${s.bank.map(b=>`<span>${bzE(b)}</span>`).join('')}</div></div>`:''}
    <div class="bzx-text"><p>${body}</p></div>
    <div class="bzx-actions"><button class="bzx-btn navy" onclick="bzGapCheck(${i},${j})" ${s.show?'disabled':''}>${bzT('Check answers','Sprawdź')}</button><button class="bzx-btn out" onclick="bzGapShow(${i},${j})">${bzT('Show answers','Pokaż odpowiedzi')}</button><button class="bzx-btn out" onclick="delete BZS[activeLesson.id+':${i}:${j}'];bzRe(${i},${j})">${bzT('Reset','Od nowa')}</button></div>
    ${s.chk?bzScoreLine(ok,G.ans.length):''}`;
 }
 function bzGapRead(i,j){const s=bzState(i+':'+j,()=>({v:{}}));document.querySelectorAll(`#bzc${i}-${j} .bzx-gap input`).forEach((el,k)=>s.v[k]=el.value);return s;}
-function bzGapScore(i,j,s){const G=bzGapsOf(bzZ(i).ex[j].d);if(!s.scored){s.scored=1;bzRecord(i,j,G.ans.filter((a,k)=>bzSim(a,s.v[k]||'')>=.9).length,G.ans.length);}}
+function bzGapScore(i,j,s){const G=bzGapsOf(bzZ(i).ex[j].d);if(!s.scored){s.scored=1;bzRecord(i,j,bzGapMarks(G,s.v).filter(Boolean).length,G.ans.length);}}
 function bzGapCheck(i,j){const s=bzGapRead(i,j);s.chk=true;bzGapScore(i,j,s);bzScoreIn(bzRe(i,j));}
 function bzGapShow(i,j){const s=bzGapRead(i,j);bzGapScore(i,j,s);s.show=true;s.chk=false;bzRe(i,j);}
 

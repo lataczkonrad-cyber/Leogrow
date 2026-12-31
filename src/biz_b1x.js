@@ -375,7 +375,7 @@ BIZ_UNITS_SRC.push(
    ["You're investigating:","We're looking into it.","We're looking at inside it.","We're looking it up.",0],
    ["How serious?","It's quite urgent — we need a solution today.","It's a little bit urgent maybe tomorrow.","It's urgent slowly.",0],
    ["Promise of news:","I'll keep you updated.","I'll keep you up.","I'll update you keep.",0]],
-  bank:{h:"Complete the problem report",text:"Hi Daniel,\n\n{We have a problem with} the delivery to Hamburg. {Since} Tuesday the truck {hasn't been able to} cross the border {due to} a strike. {This is affecting} three customers, so {it's quite urgent}. {It seems that} the strike will end on Friday, but nobody is sure. {We're looking into it} and {I'll keep you updated}.\n\nBest,\nJoanna",extra:["because of","Who did this"]}},
+  bank:{h:"Complete the problem report",text:"Hi Daniel,\n\n{We have a problem with} the delivery to Hamburg. {Since} Tuesday the truck {hasn't been able to} cross the border {due to} a strike. {This is affecting} three customers, so {it's quite urgent}. {It seems that} the strike will end on Friday, but nobody is sure. {We're looking into it} and {I'll keep you updated}.\n\nBest,\nJoanna",extra:["because","Who did this"]}},
  {t:"Suggesting solutions",intro:"Brainstorm solutions in a meeting: suggest ideas, react to other people's ideas and point out problems politely.",
   groups:[["Making suggestions",[
    ["SUGGEST","Why don't we …?","Informal, friendly.","Może byśmy …?"],

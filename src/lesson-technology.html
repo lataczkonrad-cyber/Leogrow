@@ -1104,7 +1104,9 @@ function mgRender(){const l=MG.L.map(i=>`<div class="match-item ${MG.done.has(i)
  const r=MG.R.map(i=>`<div class="match-item ${MG.done.has(i)?'matched':''}" onclick="mgR(${i})">${MG.pairs[i].pl}</div>`).join('');
  return `${zoneTag(MG.tag)}<h2 class="title">${MG.title}</h2><p class="sub">${MG.sub}</p><div class="match-wrap"><div class="match-col">${l}</div><div class="match-col">${r}</div></div><p style="text-align:center;font-weight:700;margin-top:14px;">${MG.msg}</p>${navRow(true)}`;}
 function mgL(i){if(MG.done.has(i))return;MG.sel=i;MG.msg='';setPanel(mgRender());}
-function mgR(i){if(MG.done.has(i)||MG.sel===null)return;if(MG.sel===i){MG.done.add(i);MG.sel=null;addScore(4);MG.msg=MG.done.size===MG.pairs.length?"All matched! 🎉":"Great! ✅";}else{MG.sel=null;MG.msg="Try again! 🔄";}setPanel(mgRender());}
+function mgR(i){if(MG.done.has(i)||MG.sel===null)return;
+ if(MG.sel!==i&&sameMean(MG.pairs[MG.sel].pl,MG.pairs[i].pl)){const a=MG.sel,x=MG.R.indexOf(a),y=MG.R.indexOf(i);MG.pairs=MG.pairs.map(p=>({...p}));[MG.pairs[a].pl,MG.pairs[i].pl]=[MG.pairs[i].pl,MG.pairs[a].pl];MG.R[x]=i;MG.R[y]=a;i=a;} // both fit: accept it
+ if(MG.sel===i){MG.done.add(i);MG.sel=null;addScore(4);MG.msg=MG.done.size===MG.pairs.length?"All matched! 🎉":"Great! ✅";}else{MG.sel=null;MG.msg="Try again! 🔄";}setPanel(mgRender());}
 
 /* memory */
 let MM={};
@@ -1141,9 +1143,20 @@ function quizPick(id,k,el){const st=QS[id];document.querySelectorAll('.opt').for
 let TR={};
 function foldD(s){return s.replace(/[ąćęłńóśźż]/g,c=>({'ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z'}[c]));}
 function norm(s){return foldD(s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' '));}
+/* two Polish meanings that overlap ("cześć" / "cześć, dzień dobry"): a different note in brackets keeps them apart */
+const mnParts=s=>{const t=foldD(String(s||'').toLowerCase());return {n:(t.match(/\(([^)]*)\)/)||[])[1]||'',w:t.replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9,\/; ]+/g,' ').split(/[,\/;]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean)};};
+function sameMean(a,b){const x=mnParts(a),y=mnParts(b);return !(x.n&&y.n&&x.n!==y.n)&&x.w.some(w=>y.w.includes(w));}
+/* typed answers: short and full forms, digits, commas and British/American spelling don't matter */
+const TR_NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+function trForms(s){let v=norm(String(s||'')).replace(/[,;:"“”!?]/g,' ').replace(/\s+/g,' ').trim();
+  v=v.replace(/\bmom\b/g,'mum').replace(/\bmommy\b/g,'mummy').replace(/\btelevision\b/g,'tv').replace(/\b(col|fav|neighb|flav)or/g,'$1our').replace(/\bgray\b/g,'grey').replace(/\bcenter\b/g,'centre').replace(/\btheater\b/g,'theatre').replace(/(\S) o'?clock\b/g,'$1').replace(/\bok\b/g,'okay');
+  if(/ /.test(v))v=v.replace(/\b(\d|1[0-2])\b(?![:.])/g,(m,d)=>TR_NUM[+d]);
+  v=v.replace(/\bcan't\b|\bcan not\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/\bi'm\b/g,'i am').replace(/\blet's\b/g,'let us');
+  let out=[v];[["'d",[' had',' would']],["'s",[' is',' has',"'s"]]].forEach(([a,bs])=>{out=out.flatMap(x=>x.includes(a)?bs.map(b=>x.split(a).join(b)):[x]);});return out;}
+function trSame(v,answers){const f=trForms(v);return !!f[0]&&answers.some(a=>trForms(a).some(x=>f.includes(x)));}
 function trRender(blocks,tag,title,sub){TR={};let h='';blocks.forEach(b=>{TR[b.id]=b.items;h+=`<p style="font-weight:800;margin:16px 0 6px;">${b.label}</p>`+b.items.map((it,i)=>`<div class="gap-card" style="text-align:left;"><p style="font-weight:700;font-size:16px;margin:0 0 8px;">${it.prompt}</p><input type="text" class="gap-input" style="width:100%;max-width:320px;box-sizing:border-box;" id="${b.id}-in-${i}" placeholder="Type the translation..." autocomplete="off" onkeydown="if(event.key==='Enter'){trCheck('${b.id}',${i})}"><div style="margin-top:6px;"><button class="gap-check" onclick="trCheck('${b.id}',${i})">Check</button><button class="gap-show-btn" onclick="trShow('${b.id}',${i})">Show answer</button></div><div class="gap-msg" id="${b.id}-msg-${i}"></div></div>`).join('');});
  return `${zoneTag(tag)}<h2 class="title">${title}</h2><p class="sub">${sub}</p>${h}${navRow(true)}`;}
-function trCheck(id,i){const inp=$(id+'-in-'+i),m=$(id+'-msg-'+i);if(inp.disabled)return;const v=norm(inp.value);if(v&&TR[id][i].answers.map(norm).includes(v)){inp.classList.remove('wrong');inp.classList.add('correct');inp.disabled=true;m.textContent="Great! ✅";m.className="gap-msg ok";if(!inp.dataset.s){addScore(5);inp.dataset.s=1;}}else{inp.classList.add('wrong');m.textContent=v?"Try again! 🔄":"Type the translation.";m.className="gap-msg bad";}}
+function trCheck(id,i){const inp=$(id+'-in-'+i),m=$(id+'-msg-'+i);if(inp.disabled)return;const v=norm(inp.value);if(v&&trSame(v,TR[id][i].answers)){inp.classList.remove('wrong');inp.classList.add('correct');inp.disabled=true;m.textContent="Great! ✅";m.className="gap-msg ok";if(!inp.dataset.s){addScore(5);inp.dataset.s=1;}}else{inp.classList.add('wrong');m.textContent=v?"Try again! 🔄":"Type the translation.";m.className="gap-msg bad";}}
 function trShow(id,i){const inp=$(id+'-in-'+i);if(inp.disabled)return;inp.value=TR[id][i].answers[0];inp.classList.remove('wrong','correct');inp.classList.add('shown');inp.disabled=true;$(id+'-msg-'+i).textContent="Answer shown";}
 
 /* sentence builder (tiles) */
@@ -1337,7 +1350,7 @@ function wheelCheck(){
   const inp=$('wheelInput'), msg=$('wheelMsg');
   if(!inp) return;
   const v=norm(inp.value);
-  if(v && v===norm(item.en)){
+  if(v && trSame(v,[item.en])){
     FW.solved=true;
     inp.disabled=true;
     inp.classList.remove('wrong');

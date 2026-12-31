@@ -72,7 +72,7 @@ function dcRender(i){const z=zones[i],s=st(i,()=>({v:{},r:{}}));const done=z.ite
 window.SH_dcSay=(i,k,slow)=>say(zones[i].items[k].en,{slow:!!slow});
 function dcFinish(i){const z=zones[i],s=SX[i];if(z.items.every((_,k)=>s.r[k]==='ok'||s.r[k]==='shown')&&!s.rec){s.rec=1;recordZoneStars(z.items.filter((_,k)=>s.first[k]).length,z.items.length);}}
 window.SH_dcCheck=(i,k)=>{const z=zones[i],s=st(i,()=>({v:{},r:{}}));s.first=s.first||{};const el=$('shdc-'+i+'-'+k);if(!el||el.disabled)return;s.v[k]=el.value;
-  if(nrm(el.value)===nrm(z.items[k].en)){if(s.r[k]!=='bad'){s.first[k]=1;}s.r[k]='ok';addScore(5);sfxCorrect();}else{s.r[k]='bad';sfxWrong();}
+  if(trSame(el.value,[z.items[k].en])){if(s.r[k]!=='bad'){s.first[k]=1;}s.r[k]='ok';addScore(5);sfxCorrect();}else{s.r[k]='bad';sfxWrong();}
   rp();dcFinish(i);};
 window.SH_dcShow=(i,k)=>{const s=st(i,()=>({v:{},r:{}}));s.first=s.first||{};const el=$('shdc-'+i+'-'+k);if(el&&!el.disabled){s.v[k]=zones[i].items[k].en;s.r[k]='shown';rp();dcFinish(i);}};
 
@@ -121,7 +121,7 @@ window.SH_utPick=(i,id,k)=>{SX[i].a[id]=k;sfxPop&&sfxPop();rp();};
 window.SH_utType=(i,id,v)=>{SX[i].a[id]=v;};
 window.SH_utSay=(i,si,qi)=>say(zones[i].sections[si].qs[qi].say);
 window.SH_utEnd=i=>{const z=zones[i],s=SX[i];clearInterval(UT_TICK);s.phase='done';s.res={};let ok=0;const all=utAll(z);
-  all.forEach(x=>{const v=s.a[x.id];const r=x.q.type==='type'?(v!=null&&x.q.answers.map(nrm).includes(nrm(v))):v===x.q.correct;s.res[x.id]=r;if(r)ok++;});
+  all.forEach(x=>{const v=s.a[x.id];const r=x.q.type==='type'?(v!=null&&trSame(v,x.q.answers)):v===x.q.correct;s.res[x.id]=r;if(r)ok++;});
   addScore(ok*3);recordZoneStars(ok,all.length);if(ok/all.length>=0.9){try{burstConfetti();sfxBigWin();}catch(e){}}rp();window.scrollTo({top:0,behavior:'smooth'});};
 window.SH_utAgain=i=>{delete SX[i];rp();};
 

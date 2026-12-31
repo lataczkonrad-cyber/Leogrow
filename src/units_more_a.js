@@ -268,7 +268,7 @@ mkUnit({id:"af1",level:"A1",track:"adults",topic:"Body & Health",title:"My Body 
    {before:"I've got a",blank:"cold",after:"— my nose is red.",bank:["cold","headache","rest"],emoji:"🤧"},
    {before:"She's hot — she's got a",blank:"temperature",after:".",bank:["temperature","toothache","water"],emoji:"🌡️"},
    {before:"Take this",blank:"medicine",after:"three times a day.",bank:["medicine","exercise","cough"],emoji:"💊"},
-   {before:"You're",blank:"tired",after:". Go to bed early.",bank:["tired","healthy","sick"],emoji:"🥱"},
+   {before:"You're",blank:"tired",after:". Go to bed early.",bank:["tired","healthy","thirsty"],emoji:"🥱"},
    {before:"Drink a lot of",blank:"water",after:".",bank:["water","medicine","rest"],emoji:"💧"},
    {before:"I",blank:"exercise",after:"three times a week. I'm very healthy.",bank:["exercise","rest","cough"],emoji:"🏋️"},
    {before:"Stay at home and",blank:"rest",after:".",bank:["rest","exercise","cough"],emoji:"🛋️"},
@@ -286,14 +286,14 @@ mkUnit({id:"af1",level:"A1",track:"adults",topic:"Body & Health",title:"My Body 
   html:`<p><b>can / can't</b> + verb = ability or possibility. Same form for everyone!</p>${TBL(["","Example"],[["+","I <b>can</b> swim. She <b>can</b> run 10 km."],["–","He <b>can't</b> walk today — his leg hurts."],["?","<b>Can</b> you <b>touch</b> your toes?"]])}<p style="margin-top:12px;"><b>Imperatives</b> = instructions: just the verb.</p>${TBL(["Do it ✅","Don't do it ❌"],[["<b>Drink</b> water.","<b>Don't drink</b> coffee."],["<b>Rest</b>.","<b>Don't go</b> to work."],["<b>Take</b> this medicine.","<b>Don't eat</b> sweets."]])}<p style="margin-top:12px;">❗ No 'to' and no -s: She can <b>swim</b> (✗ cans swim, ✗ can to swim).</p>`,
   quizTag:"CAN & DO IT!",quiz:[
    {q:"My leg hurts. I ___ walk.",opts:["can't","can","don't"],correct:0},{q:"She ___ swim very well.",opts:["can","cans","can to"],correct:0},
-   {q:"___ you touch your toes?",opts:["Can","Do","Are"],correct:0},{q:"You've got a cold. ___ in bed.",opts:["Stay","Stays","To stay"],correct:0},
+   {q:"___ you touch your toes?",opts:["Can","Is","Are"],correct:0},{q:"You've got a cold. ___ in bed.",opts:["Stay","Stays","To stay"],correct:0},
    {q:"___ eat sweets before bed.",opts:["Don't","Not","No"],correct:0},{q:"He can ___ 20 push-ups.",opts:["do","does","to do"],correct:0},
    {q:"___ this medicine twice a day.",opts:["Take","Takes","Taking"],correct:0},{q:"I can't ___ — I've got a cold.",opts:["smell","smells","smelling"],correct:0},
   ],
   fill:[
    {before:"I",blank:"can't",after:"eat — I've got a toothache.",bank:["can't","don't","not"],emoji:"🦷😖"},
    {before:"My grandma is 80, but she",blank:"can",after:"walk 5 km!",bank:["can","cans","can to"],emoji:"👵"},
-   {before:"",blank:"Can",after:"you run fast?",bank:["Can","Do","Are"],emoji:"🏃"},
+   {before:"",blank:"Can",after:"you run fast?",bank:["Can","Is","Are"],emoji:"🏃"},
    {before:"",blank:"Drink",after:"a lot of water.",bank:["Drink","Drinks","To drink"],emoji:"💧"},
    {before:"",blank:"Don't",after:"go to work today.",bank:["Don't","Not","No"],emoji:"🏢"},
    {before:"Open your mouth and",blank:"say",after:"'aaa'.",bank:["say","says","saying"],emoji:"👄"},
@@ -405,14 +405,14 @@ mkUnit({id:"ad2",level:"A2",track:"adults",topic:"At the Doctor's",title:"At the
   html:`<p>Use <b>should</b> + verb to give <b>advice</b> — to say what is a good idea.</p>${TBL(["","Example"],[["+","You <b>should</b> see a doctor."],["–","You <b>shouldn't</b> (should not) eat so much sugar."],["?","<b>Should</b> I <b>take</b> a tablet?"],["Asking for advice","What <b>should</b> I <b>do</b>?"]])}<p style="margin-top:12px;">Same form for everyone: he <b>should</b> (✗ shoulds). No 'to': should <b>rest</b> (✗ should to rest).</p><p style="margin-top:8px;">Softer: <b>I think you should…</b> / <b>I don't think you should…</b></p>`,
   quizTag:"ADVICE",quiz:[
    {q:"You've got a temperature. You ___ stay in bed.",opts:["should","shouldn't","shoulds"],correct:0},{q:"You ___ smoke. It's bad for you.",opts:["shouldn't","should","should to"],correct:0},
-   {q:"___ I take this medicine after meals?",opts:["Should","Do","Am"],correct:0},{q:"She should ___ more water.",opts:["drink","drinks","to drink"],correct:0},
+   {q:"___ I take this medicine after meals?",opts:["Should","Does","Am"],correct:0},{q:"She should ___ more water.",opts:["drink","drinks","to drink"],correct:0},
    {q:"What should I ___?",opts:["do","to do","doing"],correct:0},{q:"He ___ go to work today. He's sick.",opts:["shouldn't","should","doesn't should"],correct:0},
    {q:"I don't think you ___ eat that.",opts:["should","shouldn't","should to"],correct:0},{q:"You've got toothache. You should ___ the dentist.",opts:["see","seeing","sees"],correct:0},
   ],
   fill:[
    {before:"You",blank:"should",after:"see a doctor about that cough.",bank:["should","shouldn't","shoulds"],emoji:"😷"},
    {before:"You",blank:"shouldn't",after:"go running with a broken foot!",bank:["shouldn't","should","don't should"],emoji:"🦴"},
-   {before:"",blank:"Should",after:"I make an appointment?",bank:["Should","Do","Am"],emoji:"📅"},
+   {before:"",blank:"Should",after:"I make an appointment?",bank:["Should","Does","Am"],emoji:"📅"},
    {before:"He should",blank:"rest",after:"for a few days.",bank:["rest","rests","to rest"],emoji:"🛌"},
    {before:"What",blank:"should",after:"I do?",bank:["should","do","am"],emoji:"❓"},
    {before:"I don't think you",blank:"should",after:"drive today.",bank:["should","shouldn't","should to"],emoji:"🚗"},
@@ -463,7 +463,7 @@ mkUnit({id:"ad2",level:"A2",track:"adults",topic:"At the Doctor's",title:"At the
   wordle:[["sleep","😴"],["worry","😟"],["calm","😌"],["phone","📱"]]},
  test:{grammar:[
    {q:"You look tired. You ___ go to bed.",opts:["should","shouldn't","shoulds"],correct:0},{q:"You ___ carry heavy bags with a bad back.",opts:["shouldn't","should","should to"],correct:0},
-   {q:"___ we call an ambulance?",opts:["Should","Do","Are"],correct:0},{q:"She should ___ a plaster on it.",opts:["put","puts","to put"],correct:0},
+   {q:"___ we call an ambulance?",opts:["Should","Does","Are"],correct:0},{q:"She should ___ a plaster on it.",opts:["put","puts","to put"],correct:0},
    {q:"Pain when you swallow:",opts:["sore throat","earache","backache"],correct:0},{q:"Where you buy medicine:",opts:["pharmacy","waiting room","surgery"],correct:0},
    {q:"A meeting with a doctor at a set time:",opts:["appointment","emergency","prescription"],correct:0},{q:"When your head spins:",opts:["dizzy","swollen","allergic"],correct:0}],
   errors:[
@@ -531,7 +531,7 @@ mkUnit({id:"ae2",level:"A2",track:"adults",topic:"Work & Jobs",title:"Work & Job
   fill:[
    {before:"I've",blank:"worked",after:"in three different countries.",bank:["worked","work","working"],emoji:"🌍"},
    {before:"",blank:"Have",after:"you ever been to a job interview?",bank:["Have","Did","Has"],emoji:"🤝"},
-   {before:"She has",blank:"never",after:"been late for work.",bank:["never","ever","not"],emoji:"⏰"},
+   {before:"She has",blank:"never",after:"been late for work.",bank:["never","ever","yet"],emoji:"⏰"},
    {before:"Has he ever",blank:"been",after:"a chef?",bank:["been","be","was"],emoji:"👨‍🍳"},
    {before:"I",blank:"haven't",after:"seen the new office.",bank:["haven't","hasn't","didn't"],emoji:"🏢"},
    {before:"We've",blank:"done",after:"this job before.",bank:["done","did","do"],emoji:"✅"},
@@ -582,7 +582,7 @@ mkUnit({id:"ae2",level:"A2",track:"adults",topic:"Work & Jobs",title:"Work & Job
   wordle:[["plates","🍽️"],["bored","🥱"],["hotel","🏨"],["happy","😊"]]},
  test:{grammar:[
    {q:"___ she ever worked at night?",opts:["Has","Have","Did"],correct:0},{q:"I've never ___ a uniform.",opts:["worn","wear","wore"],correct:0},
-   {q:"They ___ visited our office.",opts:["have never","has never","never have"],correct:0},{q:"He ___ here two years ago.",opts:["started","has started","starts"],correct:0},
+   {q:"They ___ visited our office.",opts:["have never","has never","never has"],correct:0},{q:"He ___ here two years ago.",opts:["started","has started","starts"],correct:0},
    {q:"This person repairs cars:",opts:["mechanic","accountant","chef"],correct:0},{q:"To get money for work:",opts:["earn","spend","meet"],correct:0},
    {q:"A day when you don't work:",opts:["day off","meeting","uniform"],correct:0},{q:"A big building where things are made:",opts:["factory","office","shop"],correct:0}],
   errors:[
@@ -644,7 +644,7 @@ mkUnit({id:"af2",level:"A2",track:"adults",topic:"Phones & Tech",title:"Phones &
   quizTag:"WILL",quiz:[
    {q:"I think we ___ have flying cars in 2050.",opts:["will","are","do"],correct:0},{q:"You're cold? I ___ close the window.",opts:["'ll","am","do"],correct:0},
    {q:"The phone is ringing. I ___ it!",opts:["'ll answer","answer","answered"],correct:0},{q:"Don't worry, I ___ tell anyone.",opts:["won't","willn't","don't will"],correct:0},
-   {q:"___ you help me with my laptop?",opts:["Will","Do","Are"],correct:0},{q:"I promise I ___ you tomorrow.",opts:["'ll call","call","calling"],correct:0},
+   {q:"___ you help me with my laptop?",opts:["Will","Does","Are"],correct:0},{q:"I promise I ___ you tomorrow.",opts:["'ll call","call","calling"],correct:0},
    {q:"In the future people ___ use cash.",opts:["won't","will not to","don't will"],correct:0},{q:"She will ___ the photos tonight.",opts:["send","sends","to send"],correct:0},
   ],
   fill:[

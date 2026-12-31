@@ -31,7 +31,7 @@ mkUnit({id:"be1",level:"B1",track:"adults",topic:"Travel Stories",title:"Travel 
    {before:"",blank:"Unfortunately",after:", the museum was closed.",bank:["Unfortunately","Luckily","Eventually"],emoji:"😞"},
    {before:"We waited for hours, but",blank:"eventually",after:"the bus came.",bank:["eventually","suddenly","while"],emoji:"🏁⏳"},
    {before:"",blank:"At first",after:"I hated the food, but then I loved it.",bank:["At first","In the end","Meanwhile"],emoji:"1️⃣"},
-   {before:"I was buying tickets.",blank:"Meanwhile",after:", Tom was looking for a taxi.",bank:["Meanwhile","Eventually","Luckily"],emoji:"🔀"},
+   {before:"I was buying tickets.",blank:"Meanwhile",after:", Tom was looking for a taxi.",bank:["Meanwhile","Eventually","As soon as"],emoji:"🔀"},
    {before:"",blank:"As soon as",after:"we arrived, it started raining.",bank:["As soon as","While","At first"],emoji:"⏱️"},
    {before:"It was an",blank:"unforgettable",after:"holiday.",bank:["unforgettable","unfortunately","eventually"],emoji:"💫"},
   ],
@@ -49,14 +49,14 @@ mkUnit({id:"be1",level:"B1",track:"adults",topic:"Travel Stories",title:"Travel 
   quizTag:"PAST CONTINUOUS",quiz:[
    {q:"I ___ when the phone rang.",opts:["was sleeping","slept","am sleeping"],correct:0},{q:"They ___ dinner when we arrived.",opts:["were having","was having","had having"],correct:0},
    {q:"While we were walking, it ___ to snow.",opts:["started","was starting","starts"],correct:0},{q:"What ___ you doing at 8 p.m. yesterday?",opts:["were","did","was"],correct:0},
-   {q:"She broke her leg while she ___.",opts:["was skiing","skied","skis"],correct:0},{q:"___ I was cooking, he was cleaning.",opts:["While","When","During"],correct:0},
+   {q:"She broke her leg while she ___.",opts:["was skiing","skied","skis"],correct:0},{q:"___ I was cooking, he was cleaning.",opts:["While","Meanwhile","During"],correct:0},
    {q:"The sun ___ and the birds were singing.",opts:["was shining","shined","shines"],correct:0},{q:"We ___ a bear while we were hiking!",opts:["saw","were seeing","see"],correct:0},
   ],
   fill:[
    {before:"I",blank:"was reading",after:"when the train stopped.",bank:["was reading","read","were reading"],emoji:"📖"},
    {before:"We",blank:"were",after:"waiting at the gate when they called our names.",bank:["were","was","did"],emoji:"✈️"},
    {before:"While she was swimming, a fish",blank:"touched",after:"her leg!",bank:["touched","was touching","touches"],emoji:"🐟"},
-   {before:"",blank:"While",after:"we were driving, the kids were sleeping.",bank:["While","When","During"],emoji:"🚗"},
+   {before:"",blank:"While",after:"we were driving, the kids were sleeping.",bank:["While","Meanwhile","During"],emoji:"🚗"},
    {before:"What were you",blank:"doing",after:"when the storm started?",bank:["doing","do","did"],emoji:"⛈️"},
    {before:"He wasn't",blank:"listening",after:"when the guide explained the route.",bank:["listening","listen","listened"],emoji:"👂"},
    {before:"I",blank:"lost",after:"my passport while I was shopping.",bank:["lost","was losing","lose"],emoji:"🛂"},
@@ -69,8 +69,8 @@ mkUnit({id:"be1",level:"B1",track:"adults",topic:"Travel Stories",title:"Travel 
   errors:[
    {s:"I was sleep when you called.",wrong:2,ok:"I was sleeping when you called."},
    {s:"They was walking in the park.",wrong:1,ok:"They were walking in the park."},
-   {s:"While I cooked, the phone was ringing.",wrong:2,ok:"While I was cooking, the phone rang."},
-   {s:"When we were arriving, it was dark.",wrong:3,ok:"When we arrived, it was dark."},
+   {s:"While I cooking, the phone rang.",wrong:2,ok:"While I was cooking, the phone rang."},
+   {s:"When we arriving, it was dark.",wrong:2,ok:"When we arrived, it was dark."},
    {s:"What did you doing at 9 p.m.?",wrong:1,ok:"What were you doing at 9 p.m.?"},
   ],
   whack:[
@@ -112,7 +112,7 @@ mkUnit({id:"be1",level:"B1",track:"adults",topic:"Travel Stories",title:"Travel 
   errors:[
    {s:"We was driving when it happened.",wrong:1,ok:"We were driving when it happened."},
    {s:"I was walk to the station.",wrong:2,ok:"I was walking to the station."},
-   {s:"While I was eating, he was calling me.",wrong:6,ok:"While I was eating, he called me."},
+   {s:"While I was eating, he calls me.",wrong:5,ok:"While I was eating, he called me."},
    {s:"We got lost and eventually we never arrived.",wrong:6,ok:"We got lost and eventually we arrived."}],
   typed:[
    {prompt:"Padało, kiedy wylądowaliśmy.",answers:["It was raining when we landed"]},
@@ -173,7 +173,7 @@ mkUnit({id:"bf1",level:"B1",track:"adults",topic:"Cooking",title:"Food & Cooking
   ],
   fill:[
    {before:"This coffee is",blank:"too",after:"hot to drink.",bank:["too","enough","much"],emoji:"☕"},
-   {before:"There's",blank:"too much",after:"garlic in this sauce.",bank:["too much","too many","enough"],emoji:"🧄"},
+   {before:"There's",blank:"too much",after:"garlic in this sauce.",bank:["too much","too many","too"],emoji:"🧄"},
    {before:"You put",blank:"too many",after:"chillies in the curry!",bank:["too many","too much","few"],emoji:"🌶️"},
    {before:"The cake isn't sweet",blank:"enough",after:".",bank:["enough","too","much"],emoji:"🍰"},
    {before:"Add",blank:"a little",after:"olive oil to the pan.",bank:["a little","a few","many"],emoji:"🫒"},
@@ -344,7 +344,7 @@ mkUnit({id:"bg1",level:"B1",track:"adults",topic:"Relationships",title:"Feelings
   wordle:[["cafe","☕"],["laugh","😂"],["pride","🦚"],["sister","👭"]]},
  test:{grammar:[
    {q:"I was really ___ by the news.",opts:["shocked","shocking"],correct:0},{q:"The trip was ___.",opts:["tiring","tired"],correct:0},
-   {q:"We ___ out last year but now we're friends again.",opts:["fell","made","split"],correct:0},{q:"They ___ up after ten years of marriage.",opts:["split","made","fell"],correct:0},
+   {q:"We ___ out last year but now we're friends again.",opts:["fell","made","split"],correct:0},{q:"They ___ up after ten years of marriage.",opts:["split","went","fell"],correct:0},
    {q:"Feeling happy that something bad is over:",opts:["relieved","jealous","bored"],correct:0},{q:"To have a good relationship with someone:",opts:["get on with","fall out with","break up"],correct:0},
    {q:"I'm ___ in science.",opts:["interested","interesting"],correct:0},{q:"Thankful:",opts:["grateful","proud","lonely"],correct:0}],
   errors:[
@@ -383,11 +383,11 @@ mkUnit({id:"bh1",level:"B1",track:"adults",topic:"Technology",title:"Tech at Hom
   ],
   wordle:[["laptop","💻"],["screen","🖥️"],["tablet","📲"],["router","📡"]]},
  l2:{title:"Have you tried switching it off?",emoji:"🔄",intro:"Download, update, log in, back up, crash — the verbs of tech life (and tech problems).",fillTag:"TECH VERBS",fill:[
-   {before:"I need to",blank:"download",after:"the new app.",bank:["download","switch off","crash"],emoji:"⬇️"},
+   {before:"I need to",blank:"download",after:"the new app.",bank:["download","log in","crash"],emoji:"⬇️"},
    {before:"Don't forget to",blank:"back up",after:"your photos.",bank:["back up","log out","crash"],emoji:"💾"},
    {before:"My laptop",blank:"crashed",after:"and I lost my work!",bank:["crashed","uploaded","installed"],emoji:"💥💻"},
    {before:"Please",blank:"log in",after:"with your email and password.",bank:["log in","back up","switch off"],emoji:"🔑"},
-   {before:"Your phone needs to",blank:"update",after:"— it'll take 10 minutes.",bank:["update","download","connect"],emoji:"🔄"},
+   {before:"Your phone needs to",blank:"update",after:"— it'll take 10 minutes.",bank:["update","crash","print"],emoji:"🔄"},
    {before:"I can't",blank:"connect",after:"to the Wi-Fi.",bank:["connect","log","install"],emoji:"🔗"},
    {before:"My phone",blank:"ran out of",after:"battery during the call.",bank:["ran out of","switched off","logged out of"],emoji:"🪫"},
    {before:"I",blank:"uploaded",after:"the video to YouTube.",bank:["uploaded","downloaded","crashed"],emoji:"⬆️"},
