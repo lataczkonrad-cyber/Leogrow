@@ -1192,6 +1192,17 @@ body[class*="theme-"] .topbar,body[class*="theme-"] .side-nav{background:color-m
 .rw-lvls{display:flex;flex-direction:column;gap:6px;width:100%}
 .rw-lvls small{font-weight:800;font-size:12px;color:#8b8ba0;text-align:center}
 .rw-lvls .btn{width:100%;font-size:13px;padding:8px 10px}
+
+/* My progress inside the Daily goal box; the profile at the top of the side menu opens it too */
+.sp-prog{display:block;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px solid rgba(255,255,255,.16);background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;}
+.sp-prog .sp-pt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.sp-prog b{font-family:'Baloo 2',sans-serif;font-size:17px;line-height:1.2;}
+.sp-prog em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.sp-prog .sp-pbar{display:block;height:7px;margin-top:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;}
+.sp-prog .sp-pbar i{display:block;height:100%;border-radius:99px;background:var(--gold);}
+.sp-prog:hover b{color:var(--gold-light);}
+.sp-prog:focus-visible,.sn-profile:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px;}
+.sn-profile{cursor:pointer;}
 /* ---------- Leogrow Premium ---------- */
 .prem-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:10px;letter-spacing:.5px;}
 .lesson-card.premium-lock{cursor:pointer;}
@@ -1557,6 +1568,9 @@ body.adult .fr-crown{animation-duration:4s;}
 .fr-sp .fr-mini.me{background:rgba(236,184,58,.22);}
 .fr-sp .fr-mini>span,.fr-sp .fr-mini b{color:#fff;}
 .fr-sp .fr-mini em{color:var(--gold-light);}
+
+.side-nav .sn-item.sn-alt{display:none;}
+@media (min-width:1024px) and (max-width:1099px) and (hover:hover) and (pointer:fine){.side-nav .sn-item.sn-alt{display:flex;}}
 /* ===== Leo is the star: lemurs in menus, panels and level pages ===== */
 .leo-head{display:block;border-radius:50%;box-shadow:0 0 0 2px var(--gold);background:#000b3b;}
 /* home: the five Leos */
@@ -19524,8 +19538,9 @@ function shopHtml(){
     _rc();const m=document.querySelector('#courseView .course-main');if(m)m.insertAdjacentHTML('afterbegin',mobWallet());renderWallet();};
   const _sn=sideNav;sideNav=function(){let h=_sn();
     const shop=`<a href="#" class="sn-item ${VIEW.track==='shop'?'on':''}" onclick="nav('shop');return false;"><span>🛍️</span><b>${T2('Shop','Sklep')}</b><small>🪙 ${coins()}</small></a>`;
-    h=h.replace('<div class="sn-title">Menu</div>',`<div class="sn-profile">${avatarHtml(40)}<div class="sn-money"><b>🪙 ${coins()}</b><small>⚡ ${energyFree()?'∞':energyNow()+'/'+EN_MAX}</small></div><div class="sn-who"><b>${typeof frMyName==='function'?frMyName():T2('Learner','Uczeń')}</b><small>${T2('My profile','Mój profil')}</small></div></div><div class="sn-title">Menu</div>`);
-    const i=h.indexOf('My progress</b>');if(i>=0){const e=h.indexOf('</a>',i)+4;h=h.slice(0,e)+shop+h.slice(e);}else h=h.replace('</aside>',shop+'</aside>');
+    h=h.replace('<div class="sn-title">Menu</div>',`<div class="sn-profile" role="button" tabindex="0" title="${T2('My progress','Mój postęp')}" onclick="nav('me')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nav('me');}">${avatarHtml(40)}<div class="sn-money"><b>🪙 ${coins()}</b><small>⚡ ${energyFree()?'∞':energyNow()+'/'+EN_MAX}</small></div><div class="sn-who"><b>${typeof frMyName==='function'?frMyName():T2('Learner','Uczeń')}</b><small>${T2('My profile','Mój profil')}</small></div></div><div class="sn-title">Menu</div>`);
+    /* the shop takes the place of My progress, which now sits with the Daily goal on the right (user, 2026-12-31) */
+    const i=h.indexOf('My progress</b>');if(i>=0){const e=h.indexOf('</a>',i)+4;h=h.slice(0,h.lastIndexOf('<a ',i))+shop+h.slice(e);}else h=h.replace('</aside>',shop+'</aside>');
     return h;};
   if(typeof myHomeHtml==='function'){const _mh=myHomeHtml;myHomeHtml=function(p){return _mh(p).replace('📊 My progress</button></div>',`📊 My progress</button><button class="btn secondary" onclick="nav('shop')">🛍️ ${T2('Shop','Sklep')} · 🪙 ${coins()}</button></div>`);};}
   if(typeof progressHtml==='function'){const _ph=progressHtml;progressHtml=function(){return _ph().replace(/(MY PROGRESS<\/span>)?(<h2 class="title">)/,(m,a,b)=>(a||'')+`<div class="rw-prog-ava">${avatarHtml(72)}</div>`+b);};}
@@ -19619,6 +19634,9 @@ SHOP_ITEMS.filter(i=>i.cat==='lesson').forEach(it=>{const ls=BONUS_LESSONS.filte
 (function(){const _lp=loadProgress;loadProgress=function(){_lp();applyTheme();shopEarn(30,'welcome');setTimeout(renderWallet,0);};})();
 
 /* ---------- PC: full-width page with a right column of panels ---------- */
+/* My progress, the second part of the Daily goal box */
+function progRowHtml(p){const s=statsOf(p?levelUnitsLessons(p.track,p.level):TRACKS.flatMap(t=>trackLessons(t.id))),pc=s.total?Math.round(s.done/s.total*100):0;
+  return `<button class="sp-prog" onclick="nav('me')"><span class="sp-pt"><b>📊 ${T2('My progress','Mój postęp')}</b><em>${p?p.level+' · ':''}${s.done}/${s.total} ${T2('lessons','lekcji')} ›</em></span><span class="sp-pbar"><i style="width:${pc}%"></i></span></button>`;}
 function sidePanels(){
   const n=streakOf(C.days),v=energyNow(),free=energyFree(),p=typeof PROF==='function'?PROF():null;
   const chip=(click,icon,val,tip,cls)=>`<a href="#" class="sp-stat ${cls||''}" title="${tip}" onclick="${click};return false;"><span>${icon}</span><b>${val}</b></a>`;
@@ -19634,7 +19652,7 @@ function sidePanels(){
   h+=`<div class="sp-card"><div class="sp-head"><b>🎯 ${T2('Daily goal','Dzienny cel')}</b><a href="#" onclick="openHabits();return false;">${T2('Change','Zmień')}</a></div>
     <div class="sp-row">${goalRing(58)}<div><b>${done?T2('Done for today!','Na dziś zrobione!'):T2(`${m} of ${g} min`,`${m} z ${g} min`)}</b>
     <small>${n?T2(`🔥 ${n}-day streak`,`🔥 seria: ${n} dni`):T2('Do one lesson to start a streak','Zrób lekcję, by zacząć serię')}</small></div></div>
-    <div class="dc-week sp-week">${weekDots()}</div></div>`;
+    <div class="dc-week sp-week">${weekDots()}</div>${progRowHtml(p)}</div>`;
   /* premium (when available) */
   if(typeof openPremium==='function'&&!(typeof isPremium==='function'&&isPremium()))
     h+=`<div class="sp-card sp-prem"><small class="sp-tag">LEOGROW PREMIUM</small><b class="sp-big">${T2('Learn without limits','Ucz się bez limitów')}</b>
@@ -20429,9 +20447,10 @@ function frPanelHtml(){
       if(LANG==='pl'&&typeof applyLang==='function')applyLang();renderWallet();return;}
     _rc();
     if(!VIEW.track&&frOn()){const mb=document.querySelector('#courseView .ch-mob')||document.querySelector('#courseView .rw-mob');if(mb)mb.insertAdjacentHTML('afterend',frMobHtml());}};
-  const _sn=sideNav;sideNav=function(){const h=_sn(),r=frMyRank();
-    const it=`<a href="#" class="sn-item ${VIEW.track==='friends'?'on':''}" onclick="nav('friends');return false;"><span>🏆</span><b>${T2('Friends','Znajomi')}</b>${r?`<small>${r}</small>`:''}</a>`;
-    const i=h.indexOf(`<b>${T2('Shop','Sklep')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
+  /* Friends and My progress are not in the side menu (user, 2026-12-31): the right column has both, and phones have the More sheet.
+     Only small PC windows without a right column (1024-1099px) still show the two lines (.sn-alt in friends.css). */
+  const _sn=sideNav;sideNav=function(){const h=_sn(),t=VIEW.track,it=(k,ic,n)=>`<a href="#" class="sn-item sn-alt ${t===k?'on':''}" onclick="PT=null;nav('${k}');return false;"><span>${ic}</span><b>${n}</b></a>`;
+    return h.replace('</aside>',it('me','📊',T2('My progress','Mój postęp'))+it('friends','🏆',T2('Friends','Znajomi'))+'</aside>');};
   const _sp=sidePanels;sidePanels=function(){const h=_sp(),card=frPanelHtml();if(!card)return h;const k=h.indexOf('ch-sp');
     if(k<0)return h+card;const e=h.indexOf('<div class="sp-card',k);return e<0?h+card:h.slice(0,e)+card+h.slice(e);};
 })();
@@ -21060,7 +21079,8 @@ function mhDecorate(){
 
 /* tablet/PC: every box in the right column (Daily goal, Friends league, Quiz battle, Premium) shares one height
    (user asked 2026-11-30). fitSidePanels() calls lgEqualize after each tightening step, so equal boxes still fit the screen. */
-function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.sp-goal,:scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
+/* since 2026-12-31 the Daily goal box also holds My progress, so it has its own height */
+function lgEqualize(sp){const cs=[...sp.querySelectorAll(':scope>.fr-sp,:scope>.qb-side-card,:scope>.sp-prem-big')];
   cs.forEach(c=>c.style.minHeight='');if(cs.length<2){sp.classList.remove('eqc');return;}sp.classList.add('eqc');
   /* keep the boxes slim (user: "they're too big"): tighten until the tallest box is about 120px */
   const tall=()=>Math.max(...cs.map(c=>c.getBoundingClientRect().height));
@@ -21675,7 +21695,7 @@ function qbHomeCard(){return `<a href="#" class="qb-homecard" onclick="nav('batt
   const _nav=nav;nav=function(track){if(track!=='battle'&&QB.scr!=='home')qbReset();return _nav.apply(this,arguments);};
   const _sn=sideNav;sideNav=function(){const h=_sn();
     const it=`<a href="#" class="sn-item ${VIEW.track==='battle'?'on':''}" onclick="nav('battle');return false;"><span>🏁</span><b>${T2('Leo Race','Wyścig Leo')}</b><small class="qb-new">${T2('NEW','NOWE')}</small></a>`;
-    const i=h.indexOf(`<b>${T2('Friends','Znajomi')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
+    const i=h.indexOf(`<b>${T2('Shop','Sklep')}</b>`);if(i>=0){const e=h.indexOf('</a>',i)+4;return h.slice(0,e)+it+h.slice(e);}return h.replace('</aside>',it+'</aside>');};
   window.addEventListener('beforeunload',()=>{try{if(QB.net)QB.net.close();if(QB.mnet)QB.mnet.close();}catch(e){}});
 })();
 Object.assign(PL_UI,{"⚔️ Quiz battle":"⚔️ Bitwa quizowa","🏁 Leo Race":"🏁 Wyścig Leo"});

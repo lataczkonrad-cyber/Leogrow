@@ -168,3 +168,14 @@ body[class*="theme-"] .topbar,body[class*="theme-"] .side-nav{background:color-m
 .rw-lvls{display:flex;flex-direction:column;gap:6px;width:100%}
 .rw-lvls small{font-weight:800;font-size:12px;color:#8b8ba0;text-align:center}
 .rw-lvls .btn{width:100%;font-size:13px;padding:8px 10px}
+
+/* My progress inside the Daily goal box; the profile at the top of the side menu opens it too */
+.sp-prog{display:block;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px solid rgba(255,255,255,.16);background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;}
+.sp-prog .sp-pt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.sp-prog b{font-family:'Baloo 2',sans-serif;font-size:17px;line-height:1.2;}
+.sp-prog em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.sp-prog .sp-pbar{display:block;height:7px;margin-top:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;}
+.sp-prog .sp-pbar i{display:block;height:100%;border-radius:99px;background:var(--gold);}
+.sp-prog:hover b{color:var(--gold-light);}
+.sp-prog:focus-visible,.sn-profile:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px;}
+.sn-profile{cursor:pointer;}
