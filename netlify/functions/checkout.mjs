@@ -1,8 +1,9 @@
 // Starts a Stripe Checkout for a logged-in learner. Body: { plan: 'month' | 'year', lang: 'en' | 'pl' }
-import { PLANS, TRIAL_DAYS, json, siteUrl, stripe, userFromToken, getPremium, bearer } from '../lib/leogrow.mjs';
+import { PLANS, TRIAL_DAYS, SALES_OPEN, json, siteUrl, stripe, userFromToken, getPremium, bearer } from '../lib/leogrow.mjs';
 
 export default async req => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  if (!SALES_OPEN) return json({ error: 'Online payments are off. Write to konradlatacz.office@gmail.com to get Premium.' }, 403);
   try {
     const user = await userFromToken(bearer(req));
     if (!user) return json({ error: 'Please log in first.' }, 401);

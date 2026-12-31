@@ -7,6 +7,9 @@
 const PREMIUM={
   freeLevels:['A0'], freeLessonsPerUnit:1, dailyFree:3, trialDays:0,   // no free trial on sign-up: the 7 free days come only with the monthly subscription (Stripe trial)
   price:{month:'24,99 zł',year:'199 zł'},
+  // 'contact' = no online payment: the Premium window asks people to e-mail the owner, who turns Premium on by hand.
+  // 'stripe'  = Stripe checkout (also set SALES_OPEN=true in netlify/lib/leogrow.mjs).
+  sales:'contact', contact:'konradlatacz.office@gmail.com',
   row:null, loadedFor:null,
 };
 const _todayKey=()=>localDay();
@@ -98,6 +101,8 @@ function openPremium(why){
   let body;
   if(paidPremium()){
     body=`<p class="prem-state">✅ ${subTrial()?T2('Free days — your first payment is on','Darmowe dni — pierwsza płatność')+' ':''}${subTrial()?'':T2('You have Premium until','Masz Premium do')} <b>${new Date(premiumUntil()).toLocaleDateString(LANG==='pl'?'pl-PL':'en-GB')}</b>.</p>${manageBtn()}`;
+  }else if(PREMIUM.sales==='contact'){
+    body=premContactBody();
   }else if(!USER){
     body=`<p class="prem-state">${T2('Create a free account first, then pick a plan. Both plans start with <b>3 days free</b>.','Najpierw załóż darmowe konto, potem wybierz plan. Oba plany zaczynają się od <b>3 dni za darmo</b>.')}</p>
       <button class="btn btn-gold auth-go" onclick="openAuth('up')">${T2('Create free account →','Załóż darmowe konto →')}</button>
@@ -117,6 +122,16 @@ function openPremium(why){
   authModal(`<button class="auth-x" onclick="closeAuth()">✕</button>${zoneTag('LEOGROW PREMIUM')}
     <h2 class="title">⭐ Leogrow Premium</h2><p class="sub">${reason}</p><ul class="prem-feats">${feats}</ul>${body}`);
 }
+function premContactBody(){
+  const em=PREMIUM.contact;
+  const subj=encodeURIComponent(T2('Leogrow Premium','Leogrow Premium'));
+  const txt=encodeURIComponent(T2('Hi, I would like Leogrow Premium.\nMy Leogrow account e-mail: ','Dzień dobry, chcę kupić Leogrow Premium.\nE-mail mojego konta Leogrow: ')+((USER&&USER.email)||'')+'\n');
+  const acc=USER?`<p class="prem-state">${T2('Write to us and we\'ll turn Premium on for your account','Napisz do nas, a włączymy Premium na Twoim koncie')}${USER.email?` (<b>${String(USER.email).replace(/</g,"&lt;")}</b>)`:''}.</p>`
+    :`<p class="prem-state">${T2('Create a free account first, then write to us and we\'ll turn Premium on for it.','Najpierw załóż darmowe konto, a potem napisz do nas – włączymy na nim Premium.')}</p>
+      <button class="btn secondary auth-go" onclick="openAuth('up')">${T2('Create free account →','Załóż darmowe konto →')}</button>`;
+  return acc+`<a class="btn btn-gold auth-go prem-mail" href="mailto:${em}?subject=${subj}&body=${txt}">✉️ ${T2('Write to us to get Premium','Napisz do nas, aby kupić Premium')}</a>
+    <p class="auth-note">${T2('E-mail','E-mail')}: <b>${em}</b></p>`;
+}
 function manageBtn(){
   const r=PREMIUM.row;
   return r&&r.stripe_subscription_id?`<button class="btn secondary auth-go" onclick="managePremium(this)">${T2('Manage or cancel subscription','Zarządzaj subskrypcją lub ją anuluj')}</button><p class="auth-msg" id="premMsg"></p>`:'';
@@ -130,6 +145,7 @@ async function _premFetch(path,body){
   return j.url;
 }
 async function buyPremium(plan,btn){
+  if(PREMIUM.sales==='contact') return openPremium();
   const msg=$('premMsg'), ok=$('premConsent');
   if(ok&&!ok.checked){ if(msg) msg.textContent=T2('Please tick the box above first.','Najpierw zaznacz pole powyżej.'); ok.parentNode.classList.add('need'); return; }
   document.querySelectorAll('.prem-plan,.prem-once').forEach(b=>b.disabled=true); if(msg) msg.textContent='…';
@@ -197,7 +213,11 @@ openAccount=function(){
 /* ---------- Terms & privacy links ---------- */
 const legalLinks=()=>`<p class="legal-links"><a href="terms.html?lang=${LANG}" target="_blank">${T2('Terms','Regulamin')}</a> · <a href="privacy.html?lang=${LANG}" target="_blank">${T2('Privacy','Prywatność')}</a></p>`;
 const _openSettingsPlain=openSettings;
-openSettings=function(){const r=_openSettingsPlain.apply(this,arguments);const box=document.querySelector('#authModal .auth-box');if(box&&!box.querySelector('.legal-links'))box.insertAdjacentHTML('beforeend',legalLinks());return r;};
+// Terms + privacy as a proper Settings row, right under Language, so it's easy to find without scrolling
+openSettings=function(){const r=_openSettingsPlain.apply(this,arguments);const l=document.querySelector('#authModal .set-list');
+  if(l&&!l.querySelector('.set-legal')){const row=`<div class="set-row set-legal"><b>📄 ${T2('Terms & privacy','Regulamin i prywatność')}</b><div class="set-ctl"><a class="seg" href="terms.html?lang=${LANG}" target="_blank">${T2('Terms','Regulamin')}</a><a class="seg" href="privacy.html?lang=${LANG}" target="_blank">${T2('Privacy','Prywatność')}</a></div></div>`;
+    const first=l.querySelector('.set-row');first?first.insertAdjacentHTML('afterend',row):l.insertAdjacentHTML('afterbegin',row);}
+  return r;};
 const _openAuthPlain=openAuth;
 openAuth=function(mode){const r=_openAuthPlain.apply(this,arguments);const box=document.querySelector('#authModal .auth-box');
   if(box&&mode==='up'&&!box.querySelector('.legal-links'))box.insertAdjacentHTML('beforeend',`<p class="legal-links">${T2('By creating an account you accept the','Zakładając konto, akceptujesz')} <a href="terms.html?lang=${LANG}" target="_blank">${T2('Terms','Regulamin')}</a> ${T2('and','i')} <a href="privacy.html?lang=${LANG}" target="_blank">${T2('Privacy policy','Politykę prywatności')}</a>.</p>`);return r;};

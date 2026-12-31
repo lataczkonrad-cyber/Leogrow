@@ -40,3 +40,6 @@
   /* the right column no longer repeats Premium */
   .side-panels .sp-prem,.side-panels .sp-prem-big{display:none!important;}
 }
+
+.set-legal a.seg{text-decoration:none;display:inline-flex;align-items:center;}
+.prem-mail{text-decoration:none!important;display:flex;align-items:center;justify-content:center;}
