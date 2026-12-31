@@ -48,6 +48,15 @@ input,select{min-height:46px;border:1px solid #c9c4b4;border-radius:12px;backgro
 .bars button:hover,.bars button:focus-visible{background:rgba(236,184,58,.22)}
 .scale{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:6px}
 .tip{position:absolute;top:-8px;transform:translate(-50%,-100%);background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:9px;white-space:nowrap;pointer-events:none;z-index:2}
+.money{margin-bottom:18px}
+.nowrap{white-space:nowrap}
+.sums{display:flex;flex-wrap:wrap;gap:14px 44px;margin:12px 0 6px}
+.sums b{display:block;font:800 30px/1.1 'Baloo 2',sans-serif;color:var(--navy)}.sums div:first-child b{color:#8a5d08}
+.big{font:800 26px/1 'Baloo 2',sans-serif;color:#8a5d08}
+.money td:first-child{padding-left:0}.money td:last-child{padding-right:0}
+.pay{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;margin:14px 0 8px}
+.pay label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}.pay input{width:100%}
+.paid{display:block;font-size:13px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
 
 .tools{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:28px 0 12px}
@@ -92,6 +101,8 @@ details ul{margin:0;padding-left:20px}
   .brand{font-size:18px;white-space:nowrap}#acts{gap:0}#acts button{padding:0 8px;font-size:14px}
   .accs td[data-l=Joined]{display:none!important}.accs td[data-l=Premium]{grid-column:1/-1!important}
   .two{grid-template-columns:minmax(0,1fr)}
+  .pay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pay label:nth-child(3),.pay .go{grid-column:1/-1}
+  .paid{display:inline;margin-left:8px}
   .tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}
   .accs thead{display:none}
   .accs,.accs tbody{display:block}

@@ -8,7 +8,7 @@ const cfg = window.LINGROW_CONFIG;
 const db = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { storageKey: 'leogrow-tracker', flowType: 'pkce' } });
 const app = document.getElementById('app'), acts = document.getElementById('acts');
 const DAY = 864e5;
-let user = null, accounts = null, loadedAt = 0, lessons = null, drawn = 0;
+let user = null, accounts = null, payments = [], loadedAt = 0, lessons = null, drawn = 0;
 const list = { q: '', show: 'all', sort: 'seen' };
 
 /* ---------- small helpers ---------- */
@@ -30,6 +30,9 @@ function ago(ms) {
   const n = Math.round((keyDate(keyBack(0)) - keyDate(dayKey(new Date(ms)))) / DAY);
   return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 30 ? n + ' days ago' : fmt(ms);
 }
+const zl = gr => (gr / 100).toLocaleString('pl-PL', { minimumFractionDigits: gr % 100 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' }) + ' zł';
+const sum = list => list.reduce((s, p) => s + p.amount, 0);
+const paidBy = a => payments.filter(p => p.user === a.id);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const mins = s => Math.round(s / 60);
 const time = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
@@ -98,7 +101,7 @@ async function load(force) {
   const me = ++drawn;
   try {
     if (!lessons) lessons = await fetch('/tracker/lessons.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    if (force || !accounts) { if (!accounts) wait('Loading accounts…'); const d = await ask('owner_accounts'); if (!d) return; accounts = d.accounts; loadedAt = Date.now(); }
+    if (force || !accounts) { if (!accounts) wait('Loading accounts…'); const d = await ask('owner_accounts'); if (!d) return; accounts = d.accounts; payments = d.payments; loadedAt = Date.now(); }
     if (me !== drawn) return;
     const m = location.hash.match(/^#\/a\/([0-9a-f-]{36})$/);
     if (!m) return drawList();
@@ -108,11 +111,36 @@ async function load(force) {
   } catch (e) { if (me === drawn) problem(e.message, () => load(true)); }
 }
 
+/* ---------- money: typed in by the owner, because payments are taken outside the app ---------- */
+const payRow = (p, title, extra) => h('tr', {}, h('td', { class: 'who' }, title, h('small', {}, [fmt(keyDate(p.day)), p.note].filter(Boolean).join(', '))), h('td', { class: 'r nowrap' }, h('b', {}, zl(p.amount))), extra && h('td', { class: 'r' }, extra));
+function moneyBox() {
+  const now = keyBack(0), month = payments.filter(p => p.day.slice(0, 7) === now.slice(0, 7)), year = payments.filter(p => p.day.slice(0, 4) === now.slice(0, 4));
+  return h('section', { class: 'box money' }, h('h2', {}, 'Money collected'),
+    h('div', { class: 'sums' }, [[sum(payments), 'in total'], [sum(year), 'this year'], [sum(month), 'this month']].map(([v, t]) => h('div', {}, h('b', {}, zl(v)), h('span', {}, t)))),
+    payments.length ? h('details', {}, h('summary', {}, 'All payments', h('span', { class: 'soft' }, `: ${payments.length}`)), h('table', {}, h('tbody', {}, payments.map(p => payRow(p, p.user ? h('a', { href: '#/a/' + p.user }, nameOf(accounts.find(a => a.id === p.user) || { email: p.who })) : h('b', {}, p.who + ' (account deleted)'))))))
+      : h('p', { class: 'soft small' }, 'Nothing written down yet. Open a person and add what they paid.'));
+}
+function payBox(a) {
+  const mine = paidBy(a), err = h('p', { class: 'err', role: 'alert' });
+  const amount = h('input', { inputmode: 'decimal', placeholder: '24,99', required: true, autocomplete: 'off' }), day = h('input', { type: 'date', value: keyBack(0), max: keyBack(0), required: true });
+  const note = h('input', { maxlength: 200, placeholder: '1 month, BLIK', autocomplete: 'off' }), go = h('button', { class: 'go' }, 'Add payment'), id = crypto.randomUUID();
+  const save = async (btn, fn, args) => { btn.disabled = true; err.textContent = ''; try { if (await ask(fn, args)) await load(true); } catch (e) { err.textContent = 'Not saved. ' + e.message; btn.disabled = false; } };
+  return h('section', { class: 'box money' }, h('div', { class: 'head' }, h('h2', {}, 'Paid for Premium'), h('b', { class: 'big' }, zl(sum(mine)))),
+    mine.length ? h('table', {}, h('tbody', {}, mine.map(p => { let sure = false; return payRow(p, h('b', {}, 'Payment'), h('button', { class: 'alt', onclick: e => {
+      if (!sure) { sure = true; e.target.textContent = 'Really delete?'; return; } save(e.target, 'owner_payment_delete', { p_id: p.id }); } }, 'Delete')); }))) : '',
+    h('form', { class: 'pay', onsubmit: e => { e.preventDefault();
+      const v = amount.value.replace(/\s|zł/g, '').replace(',', '.'), gr = Math.round(Number(v) * 100);
+      if (!/^\d+(\.\d{1,2})?$/.test(v) || gr < 1 || gr > 1e7) { err.textContent = 'Write the amount like 24,99.'; amount.focus(); return; }
+      save(go, 'owner_payment_add', { p_id: id, p_user: a.id, p_amount: gr, p_day: day.value, p_note: note.value }); } },
+      h('label', {}, 'Amount in zł', amount), h('label', {}, 'Date', day), h('label', {}, 'Note (optional)', note), go), err,
+    h('p', { class: 'soft small' }, 'This only writes the money down. It does not turn Premium on.'));
+}
+
 /* ---------- all accounts ---------- */
 const SHOW = { all: ['All accounts', () => true], prem: ['Premium', isPrem], free: ['Without Premium', a => !isPrem(a)],
   week: ['Opened in the last 7 days', a => seen(a) > Date.now() - 7 * DAY], quiet: ['Not opened for 14 days', a => seen(a) < Date.now() - 14 * DAY], none: ['No lesson finished yet', a => !a.done] };
 const SORT = { seen: ['Last opened', a => -seen(a)], joined: ['Newest accounts', a => -a.joined], done: ['Most lessons', a => -a.done], secs: ['Most time this week', a => -secs(a, 7)],
-  streak: ['Longest streak', a => -streak(a)], prem: ['Premium ends soonest', a => isPrem(a) ? a.premium : Infinity], name: ['Name', a => nameOf(a).toLowerCase()] };
+  streak: ['Longest streak', a => -streak(a)], paid: ['Paid the most', a => -sum(paidBy(a))], prem: ['Premium ends soonest', a => isPrem(a) ? a.premium : Infinity], name: ['Name', a => nameOf(a).toLowerCase()] };
 function drawList() {
   document.title = 'Leogrow Tracker';
   const n = accounts.length, week = accounts.filter(SHOW.week[1]).length, fresh = accounts.filter(a => a.joined > Date.now() - 7 * DAY).length, prem = accounts.filter(isPrem);
@@ -128,14 +156,14 @@ function drawList() {
         h('td', { class: 'who' }, h('a', { href: '#/a/' + a.id }, nameOf(a)), h('small', {}, a.email || '')),
         h('td', { 'data-l': 'Level' }, levelOf(a)), h('td', { 'data-l': 'Opened' }, ago(seen(a))),
         h('td', { class: 'r', 'data-l': 'Streak' }, plural(streak(a), 'day')), h('td', { class: 'r', 'data-l': 'Lessons' }, String(a.done)), h('td', { class: 'r', 'data-l': '7 days' }, time(mins(secs(a, 7)))),
-        h('td', { 'data-l': 'Premium' }, h('span', { class: isPrem(a) ? 'prem' : 'soft' }, premText(a))), h('td', { 'data-l': 'Joined' }, fmt(a.joined)))))) :
+        h('td', { 'data-l': 'Premium' }, h('span', { class: isPrem(a) ? 'prem' : 'soft' }, premText(a)), paidBy(a).length ? h('small', { class: 'soft paid' }, 'paid ' + zl(sum(paidBy(a)))) : ''), h('td', { 'data-l': 'Joined' }, fmt(a.joined)))))) :
       h('p', { class: 'empty' }, n ? 'No account matches. Change the search or the filter.' : 'Nobody has signed up yet.'));
   };
   const pick = (k, opts, label) => h('select', { 'aria-label': label, onchange: e => { list[k] = e.target.value; rows(); } }, Object.entries(opts).map(([v, o]) => h('option', { value: v, selected: list[k] === v }, (k === 'sort' ? 'Sort: ' : '') + o[0])));
   put(h('div', { class: 'head' }, h('h1', {}, 'Accounts'), h('span', { class: 'soft small' }, 'Updated ' + new Date(loadedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))),
     h('div', { class: 'nums' }, num(n, n === 1 ? 'account' : 'accounts', fresh ? `${fresh} new this week` : 'none new this week'), num(week, 'opened the app', 'in the last 7 days'),
       num(prem.length, 'with Premium', soon ? `${soon} ending within 14 days` : 'none ending within 14 days'), num(time(mins(accounts.reduce((s, a) => s + secs(a, 7), 0))), 'of learning', 'in the last 7 days')),
-    chart(all, 'Learning time, everyone'),
+    moneyBox(), chart(all, 'Learning time, everyone'),
     h('div', { class: 'tools' }, h('input', { type: 'search', placeholder: 'Search a name or e-mail', 'aria-label': 'Search a name or e-mail', value: list.q, oninput: e => { list.q = e.target.value; rows(); } }), pick('show', SHOW, 'Which accounts'), pick('sort', SORT, 'Sort by')), box);
   rows();
 }
@@ -156,7 +184,7 @@ function drawAccount(a) {
       fact('Level', a.level ? `${trackName(a.track)} ${a.level}` : 'not chosen'), fact('Placement test', placed), fact('Premium', premText(a)), fact('Class', a.classes.join(', ')), a.tester && fact('Tester account', 'yes')),
     h('div', { class: 'nums' }, num(streak(a), 'day streak', plural(a.days.length, 'day') + ' practised in total'), num(a.done, a.done === 1 ? 'lesson finished' : 'lessons finished', 'since joining'),
       num(time(mins(secs(a, 7))), 'of learning', 'in the last 7 days'), num(a.points, 'points', 'since joining')),
-    chart(a.secs, 'Learning time'),
+    payBox(a), chart(a.secs, 'Learning time'),
     h('div', { class: 'two' },
       h('section', { class: 'box' }, h('h2', {}, 'Latest lessons'), a.log.length ? h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': 'Latest lessons' }, h('table', {}, h('tbody', {}, a.log.map(e =>
         h('tr', {}, h('td', { class: 'who' }, h('b', {}, e.k === 'R' && !lessons[e.l] ? 'Review' : name(e.l)), h('small', {}, [lessons[e.l] && group(e.l), fmt(e.t), e.m >= 60 && time(mins(e.m))].filter(Boolean).join(', '))),

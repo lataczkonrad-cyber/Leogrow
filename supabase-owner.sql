@@ -4,7 +4,8 @@
 -- Who can see what:
 --   * only accounts in public.owners get anything. Nobody can add themselves: the website can't read or write that table
 --   * being a teacher is not enough
---   * both functions only read. Never returned: passwords, push addresses, payment ids, teacher notes
+--   * learners' data is only read. The only thing the tracker can write is the owner's own list of payments
+--   * never returned: passwords, push addresses, payment ids, teacher notes
 --   * progress is written by the learner's own browser, so every value is checked or cut to a length here
 create table if not exists public.owners (
   user_id    uuid primary key references auth.users on delete cascade,
@@ -12,6 +13,21 @@ create table if not exists public.owners (
 );
 alter table public.owners enable row level security;
 revoke all on public.owners from anon, authenticated;
+
+-- money the owner received for Premium, typed in by the owner (payments are taken outside the app). Amounts in grosze.
+-- "who" keeps the e-mail, so the sales record stays when the account is deleted.
+create table if not exists public.payments (
+  id         uuid primary key,
+  user_id    uuid references auth.users on delete set null,
+  who        text not null check (char_length(who) <= 254),
+  amount     integer not null check (amount between 1 and 10000000),
+  paid_on    date not null,
+  note       text not null default '' check (char_length(note) <= 200),
+  created_at timestamptz not null default now()
+);
+create index if not exists payments_user on public.payments (user_id);
+alter table public.payments enable row level security;
+revoke all on public.payments from anon, authenticated;
 
 -- ---------- small helpers (not callable from the website) ----------
 create or replace function public._own_ok() returns boolean
@@ -60,12 +76,14 @@ language sql stable set search_path = '' as $$
   where u.id = p_user;
 $$;
 
--- ---------- the two functions the tracker calls ----------
+-- ---------- the functions the tracker calls ----------
 create or replace function public.owner_accounts() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
   if not public._own_ok() then return jsonb_build_object('ok', false, 'why', 'notowner'); end if;
-  return jsonb_build_object('ok', true, 'accounts',
+  return jsonb_build_object('ok', true,
+    'payments', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'user', user_id, 'who', who, 'amount', amount, 'day', paid_on, 'note', note) order by paid_on desc, created_at desc), '[]'::jsonb) from public.payments),
+    'accounts',
     (select coalesce(jsonb_agg(public._own_row(u.id) order by u.created_at desc), '[]'::jsonb) from auth.users u));
 end $$;
 
@@ -94,9 +112,29 @@ begin
                 select left(k, 80) as k, public._own_n(public._own_o(v)->>'n') as n from jsonb_each(public._own_o(c->'review')) as x(k, v) order by 2 desc, 1 limit 40) q)));
 end $$;
 
-revoke execute on function public._own_ok(), public._own_ms(timestamptz), public._own_o(jsonb), public._own_n(text), public._own_days(jsonb),
+-- the page makes the id, so sending the same payment twice (bad connection) saves it once
+create or replace function public.owner_payment_add(p_id uuid, p_user uuid, p_amount integer, p_day date, p_note text) returns jsonb
+language plpgsql volatile security definer set search_path = '' as $$
+declare mail text;
+begin
+  if not public._own_ok() then return jsonb_build_object('ok', false, 'why', 'notowner'); end if;
+  select coalesce(email, '') into mail from auth.users where id = p_user;
+  if not found then return jsonb_build_object('ok', false, 'why', 'gone'); end if;
+  insert into public.payments (id, user_id, who, amount, paid_on, note)
+  values (p_id, p_user, mail, p_amount, p_day, left(btrim(coalesce(p_note, '')), 200)) on conflict (id) do nothing;
+  return jsonb_build_object('ok', true);
+end $$;
+create or replace function public.owner_payment_delete(p_id uuid) returns jsonb
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not public._own_ok() then return jsonb_build_object('ok', false, 'why', 'notowner'); end if;
+  delete from public.payments where id = p_id;
+  return jsonb_build_object('ok', true);
+end $$;
+
+revoke execute on function public.owner_payment_add(uuid, uuid, integer, date, text), public.owner_payment_delete(uuid), public._own_ok(), public._own_ms(timestamptz), public._own_o(jsonb), public._own_n(text), public._own_days(jsonb),
   public._own_secs(jsonb, int), public._own_row(uuid), public.owner_accounts(), public.owner_account(uuid) from public, anon, authenticated;
-grant execute on function public.owner_accounts(), public.owner_account(uuid) to authenticated;
+grant execute on function public.owner_payment_add(uuid, uuid, integer, date, text), public.owner_payment_delete(uuid), public.owner_accounts(), public.owner_account(uuid) to authenticated;
 notify pgrst, 'reload schema';
 
 -- ---------- choose the owner (run once, with the e-mail you log in with) ----------

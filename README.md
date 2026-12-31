@@ -19,6 +19,6 @@ falls back to Fluent flat, then [Twemoji](https://github.com/jdecked/twemoji) (g
 Lesson phrases may use two pictures (e.g. 🏃🚌 "catch the bus") to be specific; two words in one set never share a picture.
 
 ## Accounts tracker (owner only)
-`site/tracker/` is a separate small program at `/tracker/`: all accounts and their progress, read-only. The database
+`site/tracker/` is a separate small program at `/tracker/`: all accounts, their progress and the payments the owner writes down. The database
 functions in `supabase-owner.sql` answer only accounts in `public.owners`. After adding lessons, run
 `node tools/tracker_lessons.js` so the tracker knows their names.
