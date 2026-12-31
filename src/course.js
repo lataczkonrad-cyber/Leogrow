@@ -2574,7 +2574,7 @@ function openLesson(id){
   Object.keys(QS).forEach(k=>delete QS[k]);
   FW.earned=new Set(); FW.rotation=0;
   bonusShown=false; combo=0;
-  const resume=C.active&&C.active.id===id;
+  const resume=!!(C.active&&C.active.id===l.id&&!(typeof TL!=='undefined'&&TL.stu)&&!l.exam&&!l.gram&&!l.wl&&!l.biz&&!l.review);   // the wrappers pass the lesson itself; exams, Business, reviews and word lists keep their own place
   zoneStars=resume?(C.active.zoneStars||{}):{};
   lessonStartScore=resume?C.active.startScore:score;
   current=-1;
