@@ -17625,7 +17625,7 @@ function openLesson(id){
   Object.keys(QS).forEach(k=>delete QS[k]);
   FW.earned=new Set(); FW.rotation=0;
   bonusShown=false; combo=0;
-  const resume=C.active&&C.active.id===id;
+  const resume=!!(C.active&&C.active.id===l.id&&!(typeof TL!=='undefined'&&TL.stu)&&!l.exam&&!l.gram&&!l.wl&&!l.biz&&!l.review);   // the wrappers pass the lesson itself; exams, Business, reviews and word lists keep their own place
   zoneStars=resume?(C.active.zoneStars||{}):{};
   lessonStartScore=resume?C.active.startScore:score;
   current=-1;
@@ -19264,7 +19264,12 @@ function mergeW(a,b){a=a||{};b=b||{};const o={e:Object.assign({},a.e,b.e),p:Obje
 })();
 
 /* ---------- stamina (energy) ---------- */
-const EN_MAX=20, EN_MS=3*60*1000;
+/* Rules (2026-12-31, agreed with the owner; idea from Duolingo's energy, softer because our lessons are longer):
+   25 max; a question costs 1 at most, however many tries it takes; the "Say it" step never costs (the microphone can mishear);
+   at 0 the open lesson can always be finished, only starting another one waits. Free: Premium, homework, reviews, exams, Business. */
+const EN_MAX=25, EN_MS=3*60*1000, EN_BACK=[0,1,3,5]; // energy back for 1, 2, 3 stars
+const enExempt=l=>!l||!!(l.review||l.exam||l.biz)||(typeof hwOpen==='function'&&hwOpen(l.id));
+const enBack=l=>l.review?5:EN_BACK[lessonStarsNow()]||0;
 // tester accounts never get blocked; local tester mode (file / ?tester) keeps stamina so it can be tested
 const energyFree=()=>(typeof isTesterAccount==='function'&&isTesterAccount())||(typeof isPremium==='function'&&isPremium()&&!TESTER);
 function energyNow(){const w=W(),now=Date.now();let en=w.en;if(!en||typeof en.v!=='number'){en=w.en={v:EN_MAX,t:now,s:now};}
@@ -19273,12 +19278,13 @@ function energyNow(){const w=W(),now=Date.now();let en=w.en;if(!en||typeof en.v!
   return en.v;}
 function energyNextMs(){const v=energyNow();if(v>=EN_MAX)return 0;return Math.max(0,EN_MS-(Date.now()-W().en.t));}
 function energySet(v){energyNow();const en=W().en,now=Date.now();if(en.v>=EN_MAX&&v<EN_MAX)en.t=now;en.v=Math.max(0,Math.min(EN_MAX,v));en.s=now;saveProgress();renderWallet();}
-const energyCounts=()=>!!(activeLesson&&!activeLesson.review)&&!energyFree()&&!(typeof hwOpen==='function'&&hwOpen(activeLesson.id)); // homework costs no energy
-let _lastSpend=0;
+const energyCounts=()=>!!activeLesson&&!enExempt(activeLesson)&&!energyFree()&&!(zones[current]&&zones[current].type==='speak');
+let _lastSpend=0,_lastTry={n:0,t:0};
 function spendEnergy(){
-  if(!energyCounts())return;const now=Date.now();if(now-_lastSpend<300)return;_lastSpend=now;
-  const v=energyNow();energySet(v-1);
-  if(v-1<=0)setTimeout(()=>showNoEnergy(),700);
+  if(!energyCounts())return;const now=Date.now();if(now-_lastSpend<300)return;
+  if(_lastTry.n>1&&now-_lastTry.t<300)return;   // the same question again: already paid
+  _lastSpend=now;const v=energyNow();if(v<=0)return;energySet(v-1);
+  if(v===1)setTimeout(()=>_comboToastText(T2('⚡ Energy used up, but you can finish this lesson!','⚡ Energia się skończyła, ale możesz dokończyć tę lekcję!')),1500);
 }
 const _fmtMs=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 (function(){const _rw=registerWrongAnswer;registerWrongAnswer=function(){const r=_rw.apply(this,arguments);spendEnergy();return r;};})();
@@ -19292,13 +19298,13 @@ function showNoEnergy(lesson){
     m.innerHTML=`<div class="bonus-modal rw-modal"><div class="rw-big">${v>0?'⚡':'😴'}</div>
       <h3>${v>0?T2('Energy is back!','Energia wróciła!'):T2('Out of energy','Brak energii')}</h3>
       <div class="rw-meter big"><i style="width:${v/EN_MAX*100}%"></i><span>⚡ ${v}/${EN_MAX}</span></div>
-      <p>${v>0?T2('You can carry on.','Możesz grać dalej.'):T2('Every wrong try uses 1 ⚡. Leo needs a little rest.','Każda błędna próba zabiera 1 ⚡. Leo potrzebuje chwili odpoczynku.')}</p>
+      <p>${v>0?T2('You can carry on.','Możesz grać dalej.'):T2('Leo needs a little rest before a new lesson. The daily review gives you +5 ⚡.','Leo potrzebuje chwili odpoczynku przed nową lekcją. Powtórka dnia daje +5 ⚡.')}</p>
       <p class="rw-small">${T2('+1 ⚡ every 3 minutes','+1 ⚡ co 3 minuty')}${v<EN_MAX?` · ${T2('next in','następna za')} <b id="enNext">${_fmtMs(energyNextMs())}</b>`:''}</p>
       <div class="rw-actions">
         ${v>0?`<button class="btn btn-gold" onclick="closeNoEnergy(true)">${T2('Continue →','Dalej →')}</button>`:''}
         <button class="btn ${v>0?'secondary':'btn-gold'}" ${c<30?'disabled':''} onclick="buyItem('energy');closeNoEnergy(true)">⚡ ${T2('Refill','Napełnij')} · 30 🪙</button>
         ${c<30?`<p class="rw-small">${T2('You have','Masz')} ${c} 🪙</p>`:''}
-        ${rv?`<button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse();openDailyReview(drDoneToday())">🔁 ${T2('Daily review (no energy needed)','Powtórka dnia (bez energii)')}</button>`:''}
+        ${rv?`<button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse();openDailyReview(drDoneToday())">🔁 ${T2('Daily review · +5 ⚡','Powtórka dnia · +5 ⚡')}</button>`:''}
         <button class="btn secondary" onclick="closeNoEnergy();if(activeLesson)showCourse()">🗺️ ${T2('Back to course','Wróć do kursu')}</button>
         ${TESTER?`<button class="btn secondary" onclick="energySet(${EN_MAX});closeNoEnergy(true)">🧪 ${T2('Tester: refill free','Tester: napełnij za darmo')}</button>`:''}
       </div></div>`;
@@ -19324,7 +19330,7 @@ setInterval(()=>{if(activeLesson)renderWallet();},20000);
 
 /* ---------- 3 tries per question ---------- */
 let TRIES={};
-function tryMiss(k,max){k=current+':'+k;TRIES[k]=(TRIES[k]||0)+1;const left=max-TRIES[k];
+function tryMiss(k,max){k=current+':'+k;TRIES[k]=(TRIES[k]||0)+1;_lastTry={n:TRIES[k],t:Date.now()};const left=max-TRIES[k];
   if(left>0)setTimeout(()=>_comboToastText(T2(`✋ Not quite — ${left} ${left===1?'try':'tries'} left`,`✋ Jeszcze nie — ${left===1?'została 1 próba':'zostały '+left+' próby'}`)),60);
   return left;}
 const _maxT=n=>Math.max(1,Math.min(3,n-1));
@@ -19440,7 +19446,7 @@ let _RUN=null;
 (function(){
   const _ol=openLesson;openLesson=function(id){
     const l=typeof id==='object'?id:(ALL_LESSONS.find(x=>x.id===id)||BONUS_LESSONS.find(x=>x.id===id));
-    if(l&&!l.review&&!energyFree()&&energyNow()<=0&&!(typeof hwOpen==='function'&&hwOpen(l.id))&&(l.bonus_lesson||lessonUnlocked(l.id))){showNoEnergy(l);return;}
+    if(l&&!enExempt(l)&&!energyFree()&&energyNow()<=0&&!(C.active&&C.active.id===l.id)&&(l.bonus_lesson||lessonUnlocked(l.id))){showNoEnergy(l);return;}
     TRIES={};if(typeof FW!=='undefined'){FW.spins=0;FW.extra=false;}
     if(l&&l.bonus_lesson&&!l.lv){const p=PROF()||{track:'kids',level:'A1'};l.unit.track=p.track;l.unit.level=p.level;}
     if(l&&l.lv){l.unit.track=l.lv.track;l.unit.level=l.lv.level;} // bonus lessons with levels keep their own level and Leo
@@ -19451,9 +19457,9 @@ let _RUN=null;
     let h=_fin();
     if(_RUN&&_RUN.id===l.id&&!_RUN.paid){_RUN.paid=true;
       let n=Math.round(pts/5)+(l.review?0:stars*3+(first?10:0));if(l.test)n*=2;n=Math.max(n,3);
-      _RUN.n=shopEarn(n,'L:'+l.id+':'+_uid());if(!energyFree())energySet(energyNow()+3);}
+      _RUN.n=shopEarn(n,'L:'+l.id+':'+_uid());_RUN.en=energyFree()?0:enBack(l);if(_RUN.en)energySet(energyNow()+_RUN.en);}
     const n=_RUN&&_RUN.n;
-    if(n)h=h.replace('<div class="nav-row" style="justify-content:center',`<div class="rw-earn"><span>🪙</span><div><b>+${n} ${T2('coins','monet')}</b><small>${T2('Spend them in the shop','Wydaj je w sklepie')} · ${T2('you have','masz')} ${coins()} 🪙${energyFree()?'':' · +3 ⚡'}</small></div><button class="btn btn-gold" onclick="openShop()">🛍️ ${T2('Shop','Sklep')}</button></div><div class="nav-row" style="justify-content:center`);
+    if(n)h=h.replace('<div class="nav-row" style="justify-content:center',`<div class="rw-earn"><span>🪙</span><div><b>+${n} ${T2('coins','monet')}</b><small>${T2('Spend them in the shop','Wydaj je w sklepie')} · ${T2('you have','masz')} ${coins()} 🪙${_RUN.en?` · +${_RUN.en} ⚡`:''}</small></div><button class="btn btn-gold" onclick="openShop()">🛍️ ${T2('Shop','Sklep')}</button></div><div class="nav-row" style="justify-content:center`);
     if(l.bonus_lesson){h=h.replace(/<button class="btn btn-gold" id="nextLessonBtn"[^>]*>[^<]*<\/button>/,'').replace(/ — <b>[^<]*<\/b> is now unlocked! 🔓/,'');}
     return h;};
 })();
@@ -19508,7 +19514,7 @@ function shopHtml(){
       <div class="rw-hero-txt"><h2 class="title">${T2('Rewards shop','Sklep z nagrodami')} 🛍️</h2>
         <div class="rw-balance"><span>🪙</span><b>${c}</b><small>${T2('coins','monet')}</small></div>
         <div class="rw-meter big"><i style="width:${free?100:v/EN_MAX*100}%"></i><span>⚡ ${T2('Energy','Energia')} ${free?'∞':v+'/'+EN_MAX}</span></div>
-        <p class="rw-small">${free?T2('Premium: unlimited energy','Premium: nieograniczona energia'):(v<EN_MAX?T2(`+1 ⚡ every 3 min · next in ${_fmtMs(energyNextMs())}`,`+1 ⚡ co 3 min · następna za ${_fmtMs(energyNextMs())}`):T2('Energy full · each wrong try uses 1 ⚡','Energia pełna · każda błędna próba zabiera 1 ⚡'))}</p>
+        <p class="rw-small">${free?T2('Premium: unlimited energy','Premium: nieograniczona energia'):(v<EN_MAX?T2(`+1 ⚡ every 3 min · next in ${_fmtMs(energyNextMs())}`,`+1 ⚡ co 3 min · następna za ${_fmtMs(energyNextMs())}`):T2('Energy full · each question you get wrong uses 1 ⚡','Energia pełna · każde pytanie z błędem zabiera 1 ⚡'))}</p>
         <div class="rw-profile">${avatarHtml(54)}<small>${T2('Your profile picture','Twoje zdjęcie profilowe')}</small></div>
       </div></div>
     <p class="rw-small rw-how">${T2('Earn coins by finishing lessons: more points and stars = more coins. Unit tests pay double.','Zdobywaj monety, kończąc lekcje: więcej punktów i gwiazdek = więcej monet. Testy na koniec działu płacą podwójnie.')}</p>
