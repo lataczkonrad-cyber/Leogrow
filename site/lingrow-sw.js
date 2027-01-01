@@ -23,6 +23,8 @@ self.addEventListener('fetch', e => {
   if (url.hostname.endsWith('.supabase.co') || url.hostname === 'accounts.google.com' || url.pathname.startsWith('/.netlify/')) return;
   // the owner's accounts tracker is a separate program: never keep any of it on the device
   if (url.origin === location.origin && /^\/tracker(\/|$)/.test(url.pathname)) return;
+  // the printed book's pages and recordings: straight from the network
+  if (url.origin === location.origin && /^\/book(\/|\.html|$)/.test(url.pathname)) return;
   // the app page: try the network first so updates arrive, fall back to the saved copy offline
   // other pages (terms, privacy, parents): network first, their own saved copy offline
   if (url.origin === location.origin && /\/((terms|privacy|parents)(\.html)?|rodzice)\/?$/.test(url.pathname)) {

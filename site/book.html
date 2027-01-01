@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food I Like: nagrania do zeszytu Leogrow</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a30">
+<link rel="icon" type="image/png" href="/lingrow-icon-192.png">
+<link rel="stylesheet" href="/parents.css">
+<style>
+body{min-height:100vh;background:var(--cream)}
+main{max-width:560px;margin:0 auto;padding:26px 20px 48px}
+h1{font-size:38px;color:var(--navy)}
+main>p{margin-top:6px;color:var(--soft)}
+.tr{scroll-margin-top:80px;margin-top:20px;padding:20px;border-radius:20px;background:#fff;box-shadow:0 6px 22px rgba(12,23,89,.08)}
+.tr.on{background:var(--navy2);color:#fff}.tr.on h2{color:#f6cf5c}.tr.on p{color:#dfe1f0}
+.tr h2{font-size:24px;color:var(--navy)}.tr p{color:var(--soft);font-size:15px}
+.tr audio{display:block;width:100%;margin-top:14px}
+.game{margin-top:28px;text-align:center}.game .go{width:100%}.game p{margin-top:10px;font-size:15px;color:var(--soft)}
+</style>
+</head>
+<body>
+<!-- Opened by the QR codes in the printed activity book: /book/food#1, #2 (recordings) and /book/food/play (the game).
+     These addresses are printed on paper: never change or remove them. Recordings are made by tools/book_audio.py. -->
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/parents/badge.webp" alt="" width="38" height="38"><span><b>Leo</b>grow</span></a></div></header>
+<main>
+  <h1>Food I Like</h1>
+  <p>Nagrania do zeszytu ćwiczeń</p>
+  <section class="tr" id="t1"><h2>Yummy words</h2><p>Strona 2, zadanie 1. Słuchaj, pokazuj i powtarzaj.</p><audio controls preload="metadata" src="/book/food-1.mp3"></audio></section>
+  <section class="tr" id="t2"><h2>At the shop</h2><p>Strona 3, zadanie 3. Wpisz L (Leo) albo M (Mia).</p><audio controls preload="metadata" src="/book/food-2.mp3"></audio></section>
+  <div class="game"><a class="go" href="/book/food/play">Zagraj z Leo</a><p>Otworzy się lekcja „Fruit salad”. Nie trzeba zakładać konta.</p></div>
+</main>
+<script>
+const all=[...document.querySelectorAll('audio')];
+all.forEach(a=>a.addEventListener('play',()=>all.forEach(b=>b!==a&&b.pause())));
+function pick(){const n=location.hash.slice(1),t=/^[12]$/.test(n)&&document.getElementById('t'+n);document.querySelectorAll('.tr').forEach(x=>x.classList.toggle('on',x===t));if(t)t.scrollIntoView({block:'center'});}
+addEventListener('hashchange',pick);pick();
+</script>
+</body>
+</html>
