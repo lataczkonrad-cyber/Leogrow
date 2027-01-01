@@ -4946,6 +4946,18 @@ body .zone-tag,body.adult .zone-tag{background:none;border:0;box-shadow:none;pad
 .bonus-modal{border:0;border-radius:24px;}
 .rw-mob,.ch-mob{border-color:var(--cl-dline)!important;}
 
+/* matching: the two columns always stay next to each other, rows line up, and on a phone all pairs fit without scrolling back and forth */
+.match-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:14px 24px;}
+.match-col{display:grid;grid-auto-rows:1fr;min-width:0;}
+.match-item{display:flex;align-items:center;justify-content:center;min-width:0;overflow-wrap:break-word;}
+@media (max-width:720px){
+  .match-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .match-col{gap:7px;}
+  .match-item{padding:5px 7px;min-height:44px;font-size:14.5px;line-height:1.2;border-radius:13px;}
+}
+@media (max-width:370px){.match-item{font-size:13.5px;padding:5px 4px;}}
+@media (max-width:350px){.match-item{font-size:12px;}}
+
 /* ===== Explore: stories, chats, dictionary, my words, 5 minutes ===== */
 .px-page .px-hero .btn{margin-top:14px;}
 .px-lv{margin-top:14px;}
