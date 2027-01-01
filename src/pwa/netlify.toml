@@ -14,6 +14,17 @@
   to = "/parents.html"
   status = 200
 
+# the printed activity book's QR codes: these addresses are on paper, never change them
+[[redirects]]
+  from = "/book/food"
+  to = "/book.html"
+  status = 200
+
+[[redirects]]
+  from = "/book/food/play"
+  to = "/?try=food&lang=pl"
+  status = 302
+
 # the tester version (Netlify matches "/tester" and "/tester/" alike; never add a /tester/ -> /tester redirect, it loops)
 [[redirects]]
   from = "/tester"
